@@ -1,0 +1,106 @@
+﻿@model OmniApp.Domain.RCSModels.RcsSystemTrafficModel
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+@{
+    ViewData["Title"] = "Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<style>
+    table {
+        text-align: center;
+    }
+
+    .mvc-grid-table .sortable {
+        padding-right: 0.5em;
+    }
+
+</style>
+
+<div class="col-lg-12">
+    <div>
+        <h5>
+            System Traffic Analysis
+        </h5>
+        <!-- Breadcrumb navigation -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="#">Rcs</a></li>
+                <li class="breadcrumb-item active" aria-current="page">System Traffic</li>
+            </ol>
+        </nav>
+        <hr />
+    </div>
+</div>
+
+@await Html.PartialAsync("_RCSSystemTrafficPartial")
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // Hide table_Container by default
+            $("#table_Container").hide();
+
+            // Function to check if FromDate field is empty and toggle btnShowTraffic button state
+            $("#FromDate").on('change', function () {
+                var fromDateIsEmpty = $(this).val().trim() === '';
+                $("#btnShowTraffic").prop('disabled', fromDateIsEmpty);
+            });
+
+            $("#btnReset").click(function () {
+                $("#FromDate").val('');
+                $("#table_Container").hide();
+            });
+
+            // Show table_Container on btnShowTraffic click if FromDate is not empty
+                (function () {
+            $(document).off('click', '#btnShowTraffic').on('click', '#btnShowTraffic', function () {
+                const fromDate = $("#FromDate").val().trim();
+
+                if (fromDate === '') {
+                    showNotification('danger', 'Please choose a valid date.');
+                    return;
+                }
+
+                const gridElement = document.querySelector(".mvc-grid");
+                if (!gridElement) {
+                    showNotification('danger', 'Grid not found.');
+                    return;
+                }
+
+                $("#table_Container").hide();
+
+                const grid = new MvcGrid(gridElement);
+
+                // Clear and set grid parameters
+                grid.url.searchParams.delete("startDate");
+                grid.url.searchParams.set("startDate", fromDate);
+
+                grid.reload();
+            });
+
+            $(document).on('change', '#FromDate', function () {
+                $("#btnShowTraffic").prop('disabled', $(this).val().trim() === '');
+            });
+
+            $("#btnShowTraffic").prop('disabled', $("#FromDate").val().trim() === '');
+        })();
+
+
+            // Function to pad single-digit numbers with leading zeros
+            function pad(number) {
+                return (number < 10 ? '0' : '') + number;
+            }
+
+        });
+
+         function ViewSentSmsReport(username) {
+            const encodedUser = btoa(username);
+            window.open('/Admin/SmsConfiguration/SentSMSReport?userName=' + encodeURIComponent(encodedUser), '', 'width=1250,height=700,scrollbars=yes');
+        }
+    </script>
+}

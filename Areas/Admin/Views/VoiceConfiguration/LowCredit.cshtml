@@ -1,0 +1,149 @@
+﻿@model OmniApp.Data.DBModels.VoiceLowCreditSettingsViewModel;
+@using NonFactors.Mvc.Grid
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<script src="~/js/site.js"></script>
+
+<style>
+    input[type="time"]::-webkit-calendar-picker-indicator {
+        display: inline-block;
+        background: url(https://mywildalberta.ca/images/GFX-MWA-Parks-Reservations.png) no-repeat;
+    }
+</style>
+
+<!-- Notification Container (initially empty) -->
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<form id="lowCreditForm">
+    <input type="hidden" asp-for="VoiceUserSettingId" />
+    <input type="hidden" asp-for="UserId" />
+    <br />
+
+
+    <div class="row">
+        <hr>
+        <div class="text-center">
+            <h6 class="badge  fs-xs me-2 mb-2 text-info" style="translate: 0px -30px;filter: drop-shadow(2px 3px 2px gray);background-color: aliceblue !important;">
+                Set Low Credit Notification
+            </h6>
+        </div>
+        <div class="col-12 col-md-3 form-check form-switch mb-2">
+            <label class="">
+                &nbsp; Low Credit Notification  <span class="info-icon">
+                    <i class="fa fa-circle-question text-info "></i>
+
+                    <span class="info-content">Your hover text content here</span>
+                </span>
+            </label>
+            <input asp-for="LowCreditNotification" class="form-check-input mt-1" type="checkbox" style="margin-left:0px;" role="switch" onchange="showDivBasedOnCheckbox(this,'lowCreditUnitDiv');" value="@Model?.LowCreditNotification" />
+            <div class="input-group mt-1" style="--ar-input-group-padding-y:none;display:none;" id="lowCreditUnitDiv">
+                <input asp-for="LowCreditUnit" class="form-control " type="number" min="0" placeholder="0" value="@Model?.LowCreditUnit" />
+            </div>
+        </div>
+        <div class="col-12 col-md-3 form-check form-switch mb-2">
+            <label class="">&nbsp; LowCredit Email Notifiction<span class="info-icon">
+                    <i class="fa fa-circle-question text-info "></i>
+
+                    <span class="info-content">Your hover text content here</span>
+                </span>
+            </label>
+            <input asp-for="EmailLowCreditNotification" class="form-check-input mt-1" type="checkbox" style="margin-left:0px;" role="switch" onchange="showDivBasedOnCheckbox(this,'lowCreditEmailIdDiv');" value="@Model?.EmailLowCreditNotification" />
+            <div class="input-group mt-1" style="--ar-input-group-padding-y:none;display:none;" id="lowCreditEmailIdDiv">
+                <input asp-for="LowCreditEmailId" class="form-control " type="email" placeholder="YourEmailAddress@DomainName.OrgName" value="@Model?.LowCreditEmailId" />
+            </div>
+        </div>
+        <div class="col-12 col-md-3 form-check form-switch">
+            <label class="">
+                &nbsp; LowCredit Voice Number   <span class="info-icon">
+                    <i class="fa fa-circle-question text-info "></i>
+                    <span class="info-content">Your hover text content here</span>
+                </span>
+            </label>
+            <input asp-for="VoiceLowCreditNotification" class="form-check-input mt-1" type="checkbox" style="margin-left:0px;" role="switch" onchange="showDivBasedOnCheckbox(this,'lowCreditVoiceNumberDiv');" value="@Model?.VoiceLowCreditNotification" />
+            <div class="input-group mt-1" style="--ar-input-group-padding-y:none;display:none;" id="lowCreditVoiceNumberDiv">
+                <input asp-for="LowCreditVoiceNumbers" class="form-control mobileNumber" type="tel" maxlength="10" placeholder="Enter Mobile Number" value="@Model?.LowCreditVoiceNumbers" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+            </div>
+        </div>
+        <div class="col-12 col-md-3 form-check form-switch">
+            <label class="">
+                Assigned Voice Plan <span class="info-icon">
+                    <i class="fa fa-circle-question text-info "></i>
+                    <span class="info-content">Your hover text content here</span>
+            </label>
+            <select asp-for="AssignedVoicePlan" class="form-select form-control  mt-1" asp-items="ViewBag.AssignedVoicePlan" placeholder="">
+                <option value="0">Select Voice Plan</option>
+            </select>
+        </div>
+    </div>
+    <br />
+    <div class="float-end">
+        <button class="btn btn-outline-primary" type="submit">
+            <i class="fa fa-save me-2"></i>Update Settings
+        </button>
+    </div>
+</form>
+
+
+
+<script>
+    $(document).ready(function () {
+        // Checkbox logic
+        $("input[type=checkbox]").each(function () {
+            if ($(this).is(":checked")) {
+                $(this).next("div").show();
+            } else {
+                $(this).next("div").hide();
+            }
+        });
+
+        $("input[type=checkbox]").change(function () {
+            $(this).val($(this).prop("checked"));
+        });
+
+        function showNotification(type, message) {
+            const iconUrl = type === 'success'
+                ? 'https://cdn.lordicon.com/guqkthkk.json'
+                : 'https://cdn.lordicon.com/nocovwne.json';
+
+            const bgColor = type === 'success' ? 'bg-success text-white' : 'bg-danger text-white';
+            const headerText = type.charAt(0).toUpperCase() + type.slice(1);
+
+            const toastHtml = `
+                    <div class="toast align-items-center ${bgColor} border-0 fade show mb-2" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="4000">
+                        <div class="d-flex toast-header text-white">
+                            <lord-icon src="${iconUrl}" trigger="loop" style="width:20px;height:20px"></lord-icon>
+                            <span class="me-auto ms-2">${headerText}</span>
+                            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                        </div>
+                        <div class="toast-body bg-white text-${type}">
+                            ${message}
+                        </div>
+                    </div>
+                `;
+
+            $('#notificationContainer').append(toastHtml);
+            const newToast = $('#notificationContainer .toast').last()[0];
+            new bootstrap.Toast(newToast).show();
+        }
+
+        $(document).ready(function () {
+            $('#lowCreditForm').on('submit', function (e) {
+                e.preventDefault();
+                $.ajax({
+                    type: 'POST',
+                    url: '/Admin/VoiceConfiguration/AddupdateLowCreditVoiceSettings',
+                    data: $(this).serialize(), 
+                    success: function (response) {
+                        if (response.success) {
+                            showNotification('success', response.message);
+                        } else {
+                            showNotification('danger', response.message);
+                        }
+                    },
+                    error: function () {
+                        toastr.error('An error occurred while saving settings.');
+                    }
+                });
+            });
+        });
+    });
+</script>

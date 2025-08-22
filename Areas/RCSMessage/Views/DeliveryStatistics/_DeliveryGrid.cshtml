@@ -1,0 +1,42 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@inject IUsersService usersService
+@model IQueryable<ViewRcsSentBox>
+@using OmniApp.Domain.Commons
+@using OmniApp.Services.RepoInterfaces
+
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.ReceivedDate.ToString("dd-MM-yyyy")).Titled("Sent Date").Sortable(true);
+        columns.Add(model => model.Number).Titled("Number").Sortable(true);
+        columns.Add(model => usersService.GetUserNameByUserId(model.UserId).Result).Titled("User Name").Sortable(true);
+        @* columns.Add(model => model.UserId).Titled("UserId").Sortable(true); *@
+        columns.Add(model => model.AgentName).Titled("AgentName").Sortable(true);
+        @* columns.Add(model => model.MessagePayload).Titled("Message").Sortable(true); *@
+        columns.Add(model => model.DeliveryStatus).Titled("Delivery Status").Sortable(true);
+        columns.Add(model => model.ErrorMessage).Titled("Error Message").Sortable(true);
+        columns.Add(model => model.DeliveryDate).Titled("DeliveryDate").Sortable(true).RenderedAs(model => model.DeliveryDate != null? model.DeliveryDate?.ToString("dd MMM yyyy hh:mm tt"): "-")
+ .Encoded(false);
+
+        columns.Add(model => Enum.GetName(typeof(EnumInterfaceType), model.Interface)).Titled("Interface").Sortable(true);
+    })
+
+    @* .UsingUrl(Url.Action("DeliveryInfoList", "DeliveryStatistics", new { area = "RCSMessage" })) *@
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

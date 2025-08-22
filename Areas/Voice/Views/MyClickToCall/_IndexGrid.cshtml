@@ -1,0 +1,99 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Services.RepoServices
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.UserModels
+@using Microsoft.AspNetCore.Html
+@model IQueryable<Viewctcusercampaign>
+
+@{
+    var currentDate = DateTime.Now;
+    var filteredModel = Model.Where(x =>
+        !x.IsSoftDeleted &&
+        x.Status == (int)EnumNumberStatus.Free
+    );
+}
+
+@functions {
+    public string FormatEndDateWithDaysCount(DateTime endDate, DateTime currentDate)
+    {
+        var timeSpan = endDate - currentDate;
+        var daysCount = timeSpan.Days;
+        var hoursCount = timeSpan.Hours;
+        var color = endDate > currentDate ? "green" : "red";
+        var formattedEndDate = endDate.ToString("dd MMMM yyyy");
+
+        if (Math.Abs(daysCount) == 0)
+        {
+            var hoursText = endDate > currentDate
+                ? $"{Math.Abs(hoursCount)} hour(s) left"
+                : $"validity expired {Math.Abs(hoursCount)} hour(s) ago";
+            return $"{formattedEndDate} <span style=\"color:{color};\">({hoursText})</span>";
+        }
+
+        var daysText = endDate > currentDate
+            ? $"due in {Math.Abs(daysCount)} day(s)"
+            : $"validity expired {Math.Abs(daysCount)} day(s) ago";
+
+        return $"{formattedEndDate} <span style=\"color:{color};\">({daysText})</span>";
+    }
+}
+
+@if (filteredModel.Any())
+{
+    @(Html.Grid(filteredModel)
+        .Build(columns =>
+        {
+            columns.Add(model => model.CampaignName)
+                .Titled("Campaign Name")
+                .Sortable(true);
+
+            columns.Add(model => model.ChannelNumber)
+                .Titled("Channel Number")
+                .Sortable(true);
+
+            columns.Add(model => model.AgentAllowed)
+                .Titled("Agent Allowed")
+                .Sortable(true);
+
+            columns.Add(model =>
+                new HtmlString(FormatEndDateWithDaysCount(model.EndDate, currentDate))
+            ).Titled("End Date")
+             .Encoded(false)
+             .Sortable(true);
+
+            columns.Add(model =>
+                $@"
+
+ <button type='button' class='btn btn-outline-primary' onclick='OnMyCTCEditActionClicked({model.CTCUserCampaignId})' title='Edit' style='height: 33px; width: 61px;'>
+                        <i class='bi bi-pencil-square'></i>
+                    </button>
+                "
+            )
+            .Encoded(false)
+            .Titled("Action");
+        })
+        .UsingUrl(Url.Action("MyClickToCallList", "MyClickToCall"))
+        .Empty("No data found")
+        .Using(GridProcessingMode.Manual)
+        .Pageable(pager =>
+        {
+            pager.PageSizes = new Dictionary<int, string> {
+                { int.MaxValue, "All" },
+                { 10, "10" },
+                { 20, "20" },
+                { 50, "50" },
+                { 100, "100" }
+            };
+            pager.TotalRows = ViewBag.TotalRows;
+            pager.ShowPageSizes = true;
+            pager.PagesToDisplay = 5;
+            pager.RowsPerPage = 2;
+        })
+        .Sortable()
+    )
+}
+else
+{
+    <p>No active campaigns.</p>
+}

@@ -1,0 +1,104 @@
+﻿@model IQueryable<OmniApp.Data.DBModels.ScheduleVoiceCampaign>
+@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Schedule Report";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+
+}
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">Schedule Voice Campaign Report</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Voice</a></li>
+                <li class="breadcrumb-item"><a href="#">Schedule Voice Campaign Reports</a></li>
+            </ol>
+        </nav>
+    </div>
+
+</div>
+<hr>
+<div id="DataFilter">
+    <div>
+        <h2 id="headingOne">
+            <button type="button" class="btn btn-outline-info float-start btn-sm" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date range </button></br>
+        </h2>
+
+    </div>
+</div>
+<br>
+<div id="scheduleGridContainer">
+    @Html.AjaxGrid(Url.Action("VoiceScheduleReportList", "VoiceSchedule"))
+
+</div>
+<!-- Modal -->
+<div class="modal fade" id="mdlRescheduleVoice" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">ReSchedule Voice</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvRescheduleVoice">
+                @await Html.PartialAsync("_ReScheduleVoice")
+            </div>
+        </div>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<script>
+
+    $(function () {
+        var start = moment().subtract(2, 'days');
+        var end = moment();
+
+        function cb(start, end) {
+            $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY'));
+            startDate = start.format('YYYY-MM-DD'); // Assign start date to global variable
+            endDate = end.format('YYYY-MM-DD'); // Assign end date to global variable
+            updateGridData(startDate, endDate);
+        }
+
+        $('#reportrange').daterangepicker({
+            "showDropdowns": true,
+            "linkedCalendars": false,
+            startDate: start,
+            endDate: end,
+            ranges: {
+                'Today': [moment(), moment()],
+                'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                'This Month': [moment().startOf('month'), moment().endOf('month')],
+                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+            },
+            "cancelClass": "btn-warning",
+        }, cb);
+
+        cb(start, end);
+        $('#reportrange').on('apply.daterangepicker', function (ev, picker) {
+            debugger;
+            var selectedOption = $('#reportrange').val();
+            // GetDateRange(selectedOption); // Check if this function is needed
+            updateGridData(picker.startDate.format('YYYY-MM-DD'), picker.endDate.format('YYYY-MM-DD'));
+        });
+    });
+    function updateGridData(startDate, endDate, selectedOption) {
+        // Encode the date values
+        startDate = encodeURIComponent(startDate);
+        endDate = encodeURIComponent(endDate);
+        const grid = new MvcGrid(document.querySelector("#scheduleGridContainer .mvc-grid"));
+        grid.url.searchParams.set("startDate", startDate);
+        grid.url.searchParams.set("endDate", endDate);
+        grid.reload();
+    }
+
+</script>
+
+<script src="~/projectlibs/voice/voiceschedulejs.js"></script>

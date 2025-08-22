@@ -1,0 +1,48 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+
+@model IQueryable<ViewUserCreditHistory>
+
+@(
+Html
+.Grid(Model)
+.Build(columns =>
+{
+    columns.Add(model => model.TransferDate)
+    .Titled("TransferDate")
+    .RenderedAs(model => model.TransferDate.ToString("dd-MMM-yyyy | hh:mm:ss tt"))
+    .Sortable(true);
+    columns.Add(model => model.Credits).Titled("Credits").Sortable(true)
+    .RenderedAs(model => "<span class=\' badge text-info bg-opacity-10 fs-xs \'>" + ((int)model.Credits).ToString() +
+    "</span>")
+    .Encoded(false);
+    @* columns.Add(model => model.CreditType)
+     .Titled("Credit Type")
+     .Sortable(true)
+     .RenderedAs(model =>
+         model.CreditType == (int)EnumChannelType.SMS ? "SMS" :
+         model.CreditType == (int)EnumChannelType.Inbound ? "Inbound" :
+         model.CreditType == (int)EnumChannelType.Outbound ? "Outbound" :
+         model.CreditType == (int)EnumChannelType.RCSText ? "RCS Text" :
+         model.CreditType == (int)EnumChannelType.RCSRichText ? "RCS Rich Text" :
+         model.CreditType == (int)EnumChannelType.ClickToCall ? "Click To Call" :
+         model.CreditType == (int)EnumChannelType.TextToSpeech ? "Text To Speech" :
+         "Unknown"
+     ); *@
+})
+.UsingUrl(Url.Action("CreditHistoryList", "CreditHistory", new { area = "Client" }))
+.Empty("No data found")
+.Using(GridProcessingMode.Manual)
+.Pageable(pager =>
+{
+    pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50"
+}, { 100, "100" } };
+    pager.TotalRows = ViewBag.TotalRows;
+    pager.ShowPageSizes = true;
+    pager.PagesToDisplay = 5;
+    pager.RowsPerPage = 2;
+})
+//.Filterable()
+.Sortable()
+)

@@ -1,0 +1,57 @@
+﻿@* @using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@using Newtonsoft.Json
+@model IEnumerable<OmniApp.UI.Areas.SmppConfig.Models.ViewRoutingGatewayModel> *@
+@{
+
+}
+ 
+@* // ******** NOTE: Currently, this functionality is not in use ********
+Instead of utilizing _IndexGrid.cshtml, we have opted for _TrafficRouteList.cshtml, which incorporates routing and gateway details. *@
+
+
+
+ @*@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        @*columns.Add(model => model.RouteId).Titled("Route Id"); *@
+@*         columns.Add(model => model.ConfiguredDate).Titled("Configured Date");
+        columns.Add(model => model.RouteName).Titled("Route Name").Sortable(true);
+        @*columns.Add(model => model.RouteType).Titled("Route Type"); *@
+        @* @model IQueryable<Routing> *@
+        @*columns.Add(model => Enum.GetName(typeof(EnumRouteType), model.RouteType)).Titled("Route Type").Sortable(true); 
+        columns.Add(model => model.IsActive).Titled("Active Status");
+        columns.Add(model => model.IsDefault).Titled("Default Status");
+        columns.Add(model => model.IsOpentTemplateRoute).Titled("Template Status");
+        columns.Add(model => $@"
+        <button type='button' class='btn btn-primary btn-icon rounded-pill' aria-label='Bookmark' onclick='OnEditActoinClicked({model.RouteId})'> <i class='ai-edit-alt'></i></button>&nbsp
+        <button type='button' class='btn btn-dark btn-icon rounded-pill' aria-label='Bookmark' onclick='OnGatewayActionClicked({model.RouteId})'> <i class='ai-plug'></i></button>&nbsp
+        <button type='button' class='btn btn-danger btn-icon rounded-pill' aria-label='Bookmark' onclick='confirmDelete({model.RouteId})'> <i class='ai-trash''></i></button>").Encoded(false).Titled("Action");
+
+    }) *@
+@* .UsingUrl(Url.Action("RoutingList", "TrafficRouting", new { area = "SmppConfig" })) 
+
+
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover") 
+) 
+@* <script>
+    document.getElementById("CheckAll").addEventListener("change", function () {
+        document.querySelectorAll("[id^='Check_'").forEach(checkbox => checkbox.checked = this.checked);
+    });
+</script> *@ 

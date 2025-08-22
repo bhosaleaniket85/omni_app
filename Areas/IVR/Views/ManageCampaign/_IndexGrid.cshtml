@@ -1,0 +1,29 @@
+﻿@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Services.RepoInterfaces
+@inject IUsersService usersService
+
+@model IQueryable<ViewBalanceDetail>
+
+@(
+    Html.Grid(Model)
+        .Build(columns =>
+        {
+            columns.Add(column => column.CampaignName).Titled("Campaign Name");
+            columns.Add(column => column.ParentId).Titled("ParentUser Name")
+                .RenderedAs(model =>
+                {
+                    var name = usersService.GetParentUserNameByParentId(model.ParentId).Result;
+                    return name;
+                })
+                .Encoded(false);
+            columns.Add(column => column.UserName).Titled("User Name");
+            columns.Add(column => column.ChannelNumber).Titled("Channel Number");
+            columns.Add(column => column.StartDate.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("Start Date");
+            columns.Add(column => column.EndDate.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("End Date");
+            columns.Add(model => $"<button type=\"button\" class=\"btn btn-danger\" aria-label=\"Bookmark\" onclick=\"SentMail({model.UserId},{model.ChannelNumber},'{model.EndDate:yyyy-MM-dd HH:mm:ss}')\"> <i class=\"fa fa-send\"></i>Sent Mail</button>").Encoded(false).Titled("Action");        })
+        .Empty("No data found")
+        .Using(GridProcessingMode.Manual)
+        .Sortable()
+)

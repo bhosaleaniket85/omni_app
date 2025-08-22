@@ -1,0 +1,177 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@model OmniApp.Domain.RcsModels.RCSUserModel
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext;
+@{
+    ViewData["Title"] = "User Management";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+    var userName = ViewBag.UserName;
+    var userId = ViewBag.UserId;
+
+    int roleId = workContext.CurrentUser.RoleId;
+}
+<script src="~/js/site.js"></script>
+
+
+<style>
+    .info-icon {
+        position: relative;
+        display: inline-block;
+        cursor: pointer; /* Add a cursor pointer for better UX */
+    }
+
+    .info-content {
+        display: none;
+        position: absolute;
+        background-color: var(--ar-card-bg);
+        border: 1px solid #ccc;
+        padding: 6px;
+        width: max-content;
+        left: 0px;
+        top: -33px;
+        z-index: 1;
+        border-radius: 6px;
+        box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+        height: fit-content;
+    }
+
+    .info-icon:hover .info-content {
+        display: block;
+    }
+
+</style>
+
+<div>
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Manage User</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Manage User</a></li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <hr>
+</div>
+<!-- Button trigger modal -->
+<div class="row">
+    <div class="col-md-8 col-12">
+        <div class="row">
+            <div data-url="People" data-multi="False" data-title="People" data-for="Autocomplete" class="mvc-lookup mvc-lookup-browseless col-md-6 col-8">
+                <div class="mvc-lookup-values" data-for="Autocomplete">
+                    <input autocomplete="off" class="mvc-lookup-value" id="Autocomplete" name="Autocomplete" type="hidden" value="@userId" />
+                </div>
+                <div class="mvc-lookup-control" data-for="Autocomplete">
+                    <input asp-for="UserName" type="text" value="@userName" id="Username" class="mvc-lookup-input form-control" autocomplete="off" required />
+                </div>
+             
+            </div>
+            <div class="col-md-6 col-4">
+                <button type="button" class="btn btn-outline-info" value="Search" onclick="OmniApp.RCS.Searchbtn()">
+                    <i class="fa fa-search me-2"></i>Search
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <button type="button" class="btn btn-outline-primary float-end mt-1" id="addUser" data-bs-target="#mdlAddUser" data-bs-title="Add New User" onclick="OmniApp.RCS.Add()">
+            <i class="fa fa-plus me-2"></i>Add User
+        </button>
+    </div>
+
+   
+</div>
+
+<!-- Modal Add new User-->
+<div class="modal fade" id="myModel" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modal-title"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditUser">
+               @*  @await Html.PartialAsync("_AddUser") *@
+            </div>
+        </div>
+    </div>
+</div>
+<!--End Modal-->
+<div class="" id="divCard" style="display:none;margin-top:25px;">
+    <div class="col-lg-12">
+        <div class="">
+            <hr>
+            <div class="">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+
+                    <li id="liProfile" class="nav-item">
+                        <a href="#tabProfile" id="Profile-tab" class="nav-link active" data-toggle="tab" role="tab" aria-selected="true" onclick="OmniApp.RCS.DisplayPanel('Profile');">
+                            <i class="fa fa-user me-2"></i>
+                            <span class="hidden-xs">Profile</span>
+                        </a>
+                    </li>
+                    <li id="liSMS" class="nav-item">
+                        <a href="#tabSMS" id="SMS-tab" class="nav-link" data-toggle="tab" role="tab" aria-controls="tabSMS" aria-selected="false" onclick="return DisplayPanel('Template');">
+                            <i class="fa fa-sms me-2"></i>
+                            <span class="hidden-xs">Template</span>
+                        </a>
+                    </li>
+                  
+                    <li id="liFunds" class="nav-item">
+                        <a href="#tabFunds" id="Credits-tab" class="nav-link" data-toggle="tab" role="tab" aria-controls="tabFunds" aria-selected="false" onclick="return DisplayPanel('Credits');">
+                            <i class="fa fa-credit-card me-2"></i>
+                            <span class="hidden-xs">Funds</span>
+                        </a>
+                    </li>
+                   
+                    <li id="liVoice" class="nav-item">
+                        <a href="#tabVoice" id="Voice-tab" class="nav-link" data-toggle="tab" role="tab" aria-controls="tabVoice" aria-selected="false" onclick="return DisplayPanel('Voice');">
+                            <i class="fa fa-phone-volume me-2"></i>
+                            <span class="hidden-xs">Report Camping</span>
+                        </a>
+                    </li>
+                    <li id="liother" class="nav-item">
+                        <a href="#tabOther" id="Other-tab" class="nav-link" data-toggle="tab" role="tab" aria-controls="tabOther" aria-selected="false" onclick="return DisplayPanel('Other');">
+                            <i class="fa ai-user-check me-2"></i>
+                            <span class="hidden-xs">Deleviry Statistic</span>
+                        </a>
+                    </li>
+                </ul>
+                <hr>
+            </div>
+            <!--Card body start-->
+            <div class="tab-content " id="myTabContent">
+                <div class="tab-pane fade show active" role="tabpanel" id="">
+                    <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+                    <div id="DivContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts{
+ @*    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation/1.19.5/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script> *@
+     
+    <script>
+        //Change the tab
+        $(document).ready(function () {
+            $('#myTab a').on('click', function (e) {
+                e.preventDefault();
+                $(this).tab('show');
+            })
+            $('#myTab li:first-child a').tab('show'); // Select first tab
+        });
+      </script>
+  
+
+    <script src="~/js/omniapp.js"></script>
+    <script src="~/js/omniapp.rcs.js"></script>
+}

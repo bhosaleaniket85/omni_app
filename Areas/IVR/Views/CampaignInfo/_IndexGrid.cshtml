@@ -1,0 +1,102 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<viewivrcampaigns>
+@using OmniApp.Domain.UserModels
+@using Microsoft.AspNetCore.Html
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@{
+    var currentDate = DateTime.Now;
+    int role = workContext.CurrentUser.RoleId;
+}
+
+@functions {
+    public string FormatEndDateWithDaysCount(DateTime endDate, DateTime currentDate)
+    {
+        var timeSpan = endDate - currentDate;
+        var daysCount = timeSpan.Days;
+        var hoursCount = timeSpan.Hours;
+        var color = endDate > currentDate ? "green" : "red";
+        var formattedEndDate = endDate.ToString("dd MMMM yyyy");
+
+        if (daysCount == 0)
+        {
+            var hoursText = (endDate > currentDate) ? $"{Math.Abs(hoursCount)} hours left" : $"-{Math.Abs(hoursCount)} hours Overdue";
+            return $"{formattedEndDate} <span style=\"color:{color};\">({hoursText})</span>";
+        }
+
+        var daysText = (endDate > currentDate) ? $"{Math.Abs(daysCount)} days left" : $"-{Math.Abs(daysCount)} days OverDue";
+        return $"{formattedEndDate} <span style=\"color:{color};\">({daysText})</span>";
+    }
+}
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => Enum.GetName(typeof(EnumUserRoles), model.UserId)).Titled("UserName").Sortable(true);
+        columns.Add(model => model.Number).Titled("PriNumber").Sortable(true);
+        columns.Add(model => model.CampaignName).Titled("CampaignName").Sortable(true);
+        // For Admin , Here's Play button is available when campaign are blocked
+        if (role == (int)(EnumUserRoles.Admin))
+        {
+            columns.Add(model => new HtmlString(
+               "<div class='d-flex align-items-center'>" +
+                   "<h4>" +
+                (model.Status == 1 ?
+                     "<span class='badge bg-opacity-10 text-primary fs-sm p-0'>Running</span>" :
+                    (model.Status == 2 ?
+                        "<span class='badge bg-opacity-10 text-danger fs-sm'>Stopped</span>" :
+                        "<span class='badge bg-opacity-10 text-dark fs-sm'>Blocked</span>")) +
+                "</h4>" +
+                "<div class='btn-group ms-2'>" +
+                (model.Status == 1 ?
+     "<button type='button' class='btn btn-outline-secondary btn-icon' onclick='OnChangeStatus(" + model.CampaignId + ", 2);' title='Stop'><i class='fa-solid' style='color: red;'>&#xf04d;</i></button>" : (model.Status == 2 ?
+                        "<button type='button' class='btn btn-outline-secondary btn-icon' onclick='OnChangeStatus(" + model.CampaignId + ", 1);' title='Run'><i class='fa-solid fa-play' style='color: green;'></i></button>" :
+                        "<button type='button' class='btn btn-outline-secondary btn-icon' onclick='OnChangeStatus(" + model.CampaignId + ", 1);' title='Run'><i class='fa-solid fa-play'style='color: green;'></i></button>"
+                    )) +
+                "</div>" +
+            "</div>"
+
+            ))
+            .Titled("Status");
+        }
+        // Used for users ,Here Play button is not available when campaign are blocked
+        else
+        {
+            columns.Add(model => new HtmlString(
+         "<div class='d-flex align-items-center'>" +
+               "<h4>" +
+               (model.Status == 1 ?
+                   "<span class='badge bg-opacity-10 text-primary fs-sm'>Running</span>" :
+                   (model.Status == 2 ?
+                       "<span class='badge bg-opacity-10 text-danger fs-sm'>Stopped</span>" :
+                       "<span class='badge bg-opacity-10 text-dark fs-sm'>Blocked</span>")) +
+               "</h4>" +
+               "<div class='btn-group'>" +
+               (model.Status == 1 ?
+    "<button type='button' class='btn btn-outline-secondary btn-icon' onclick='OnChangeStatus(" + model.CampaignId + ", 2);' title='Stop'><i class='fa-solid' style='color: red;'>&#xf04d;</i></button>" : (model.Status == 2 ?
+                       "<button type='button' class='btn btn-outline-secondary btn-icon' onclick='OnChangeStatus(" + model.CampaignId + ", 1);' title='Run'><i class='fa-solid fa-play' style='color: green;'></i></button>" : ""
+                   )) +
+               "</div>" +
+            "</div>"
+           ))
+           .Titled("Status");
+        }
+
+        columns.Add(model => $@"<button type='button' class='btn btn-outline-info' onclick='redirectToVoiceFlowBuilder({model.UserId})' title='View'style='height: 33px;width:61px;'>View</button>").Encoded(false).Titled("Action");
+    })
+     .UsingUrl(Url.Action("CampaignInfoList", "CampaignInfo"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+)

@@ -1,0 +1,143 @@
+﻿@model OmniApp.Data.DBModels.RcsUserResponse
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<div>
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">RCS CTA Response</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">RCS</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">CTA Response</li>
+                </ol>
+            </nav>
+        </div>
+
+    </div>
+    <hr>
+</div>
+<!-- Button trigger modal -->
+
+<div class="">
+    <div class="row">
+        <div class="col-md-12">
+            <button type="button" style="margin-bottom: 1rem;" class="btn btn-outline-info float-end btn-sm" id="btnDownload" onclick="OnDownloadClicked()">
+                <i class="fa-solid fa-download"></i>&nbsp; Download
+            </button>
+        </div>
+    </div>
+   @*  <div class="mb-2">
+        <button type="button" class="btn btn-outline-info btn-sm" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date Range </button>
+    </div>
+ *@
+    <div class="accordion" id="DataFilter">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                <div class="accordion-body">
+                    <form id="frmFilter" class="row mt-2">
+                        <div class="col-md-3">
+                            <label for="FilterNumber" class="form-label">Number :</label>
+                            <input type="text" class="form-control" id="FilterNumber" required>
+                        </div>
+                        <div class="col-md-3 mt-1">
+                            <br>
+                            <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"> <i class="fa fa-filter"></i> &nbsp; Filter</button>
+                            <button class="btn btn-outline-info mb-1" id="btnClear" type="button"><i class="fa-solid fa-rotate-left"></i> &nbsp; Clear Filter</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @Html.AjaxGrid(Url.Action("GetRcsCTAReport", "RcsCTAReports", new { area = "RCSMessage" }))
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+@* 
+@Html.AjaxGrid(Url.Action("GetRcsCTAReport", "RcsCTAReports")) *@
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+<script>
+        btnFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("Number", FilterNumber.value.trim());
+        grid.reload();
+    });
+    //filter button
+
+        //clear button
+        btnClear.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            FilterNumber.value = "";
+
+            grid.url.searchParams.set("Number", FilterNumber.value);
+            grid.reload();
+        });
+        //clear button
+
+        function escapeHtml(unsafe) {
+        return unsafe
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+        function OnDownloadClicked() {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        const params = new URLSearchParams(grid.url.searchParams);
+        const exportUrl = `/RCSMessage/RcsCTAReports/ExportToCsv?${params.toString()}`;
+
+        fetch(exportUrl)
+            .then(async response => {
+                const contentType = response.headers.get("Content-Type");
+
+                // ✅ If server returns JSON with an error
+                if (contentType && contentType.includes("application/json")) {
+                    const json = await response.json();
+                    if (json.success === false) {
+                        showNotification('danger', json.errorMessage); // ✅ your custom alert function
+                        throw new Error(json.errorMessage);
+                    }
+                }
+
+                if (!response.ok) {
+                    const errorText = await response.text();
+                    alert(escapeHtml(errorText));
+                    throw new Error(errorText);
+                }
+
+                // ✅ Proceed with file download
+                return response.blob();
+            })
+            .then(blob => {
+                const downloadUrl = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = downloadUrl;
+                a.download = "RCS_CTA_Report.csv";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                window.URL.revokeObjectURL(downloadUrl);
+            })
+            .catch(error => {
+                console.error("Download failed:", error);
+            });
+    }
+</script>
+

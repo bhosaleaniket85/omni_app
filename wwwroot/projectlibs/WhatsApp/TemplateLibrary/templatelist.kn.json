@@ -1,0 +1,782 @@
+{
+    "data": [
+        {
+            "name": "ಖಾತೆ_ಸೃಷ್ಟಿ_ದೃಢೀಕರಣ_3",
+            "language": "kn",
+            "category": "Utility",
+            "subtype": "ಖಾತೆ ಸೃಷ್ಟಿ ದೃಢೀಕರಣ",
+            "subtypekey": "1",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "TEXT",
+                    "text": "ಖಾತೆ ಸೆಟಪ್ ಪೂರ್ಣಗೊಳಿಸಿ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ಪ್ರಿಯ {{1}}, ನಿಮ್ಮ ಖಾತೆಗೆ {{2}} {{3}} ಯುನಿಟ್ಗಳನ್ನು ಕ್ರೆಡಿಟ್ ಮಾಡಲಾಗಿದೆ.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಅನೀಷ್",
+                                "ಕ್ರೆಡಿಟ್ ಮಾಡಲಾಗಿದೆ",
+                                "3"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ಖಾತೆ ದೃಢೀಕರಿಸಿ",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ಡೆಲಿವರಿ_ವಿಫಲವಾಗಿ_ನೋಟಿಫಿಕೇಶನ್_1",
+            "language": "kn",
+            "category": "Utility",
+            "subtype": "ಡೆಲಿವರಿ ವಿಫಲವಾಗಿದೆ",
+            "subtypekey": "2",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "TEXT",
+                    "text": "ನಿಮ್ಮ ಆರ್ಡರ್ ಡೆಲಿವರ್ ಆಗಿಲ್ಲ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ಹಾಯ್ {{1}},\n\nನಾವು ನಿಮ್ಮ ಆರ್ಡರ್ ಅನ್ನು {{2}} ರಂದು ಡೆಲಿವರ್ ಮಾಡಲು ಪ್ರಯತ್ನಿಸಿದ，但是 ಯಶಸ್ವಿಯಾಗಲಿಲ್ಲ.\n\nದಯವಿಟ್ಟು ನಮ್ಮೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಿ {{3}} ನಂಬರ್‍ನಲ್ಲಿ ಡೆಲಿವರಿ ಮರುನಿಗಮಣೆಯನ್ನು ಹೊಂದಿಸಲು.\n\nಧನ್ಯವಾದಗಳು.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಜಾನ್",
+                                "2025-07-29",
+                                "+1-555-123-4567"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ಡೆಲಿವರಿ ನಿರ್ವಹಣೆ ಮಾಡಿ",
+                            "url": "https://www.example.com"
+                        },
+                        {
+                            "type": "PHONE_NUMBER",
+                            "text": "ನಮಗೆ ಕರೆ ಮಾಡಿ",
+                            "phone_number": "911231231231"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "appointment_reminder",
+            "language": "kn",
+            "category": "Utility",
+            "subtype": "ನಿಯೋಜಿತ ಭೇಟಿಯ ನೆನಪಿಸು",
+            "subtypekey": "3",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ನೆನಪಿಸು: ನಮ್ಮ ತಂತ್ರಜ್ಞನು ನಿಮ್ಮ ಬ್ರಾಡ್ಬ್ಯಾಂಡ್ ಸ್ಥಾಪನೆಗಾಗಿ {{1}} ರಂದು {{2}} ಗಂಟೆಗೆ ನಿಮ್ಮ ಸ್ಥಳಕ್ಕೆ ಭೇಟಿ ನೀಡಲಿದ್ದಾರೆ. ದಯವಿಟ್ಟು ಲಭ್ಯವಿರಿರಿ.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "2025-12-31",
+                                "10:00 AM"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+
+        {
+            "name": "ಪುನರ್‌ನವೀಕರಣ ರಿಮೈಂಡರ್",
+            "language": "kn",
+            "category": "Utility",
+            "subtype": "ಪುನರ್‌ನವೀಕರಣ ರಿಮೈಂಡರ್",
+            "subtypekey": "4",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ಸೇವೆಯ ಪುನರ್‌ನವೀಕರಣ ರಿಮೈಂಡರ್"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ನಿಮ್ಮ {{1}} ಪ್ಲಾನ್ {{2}} ರಂದು ಪುನರ್‌ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ. ದಯವಿಟ್ಟು ಸೇವೆಯನ್ನು ಸಕ್ರಿಯವಾಗಿಡಲು ಅಗತ್ಯವಿರುವ ಪ್ರಮಾಣವನ್ನು ಸಂಗ್ರಹಿಸಿ.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "FibreMax 100",
+                                "2025-12-31"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ಪ್ಯಾಕ್_ಎಕ್ಸ್ಪೈರಿ_ರಿಮೈಂಡರ್",
+            "language": "kn",
+            "category": "Utility",
+            "subtype": "ಪುನರ್‌ನವೀಕರಣ ರಿಮೈಂಡರ್",
+            "subtypekey": "5",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ಪ್ಯಾಕ್ ಅವಧಿ ಮುಕ್ತಾಯ ರಿಮೈಂಡರ್"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ಹಾಯ್ {{1}}, ನಿಮ್ಮ {{2}} ಇಂದೂ ರಾತ್ರಿ ಮುಕ್ತಾಯವಾಗುತ್ತಿದೆ. ಯಾವುದೇ ವ್ಯತ್ಯಯವಿಲ್ಲದೆ ಬಳಸಲು ದಯವಿಟ್ಟು ರಿಚಾರ್ಜ್ ಮಾಡಿ.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಜಾನ್",
+                                "ಸ್ಕೈ ಪ್ಯಾಕ್"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ರಿಚಾರ್ಜ್ ಮಾಡಿ",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ರದ್ದು_ಮಾಡುವ_ದೃಢೀಕರಣ",
+            "language": "kn",
+            "category": "Utility",
+            "subtype": "ರದ್ದು ಮಾಡುವ ದೃಢೀಕರಣ",
+            "subtypekey": "6",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ಹಾಯ್ {{1}}, ನಾವು ನಿಮ್ಮ {{2}} ರದ್ದು ಮಾಡಲಾಗಿದೆ ಎಂದು ಮನವಿ ಪಡೆದಿದ್ದೇವೆ. ಹೊಸ ಏಜೆಂಟ್‌ಗೆ ನಿಯೋಜಿಸಲು YES ಎಂದು ಉತ್ತರಿಸಿ ಅಥವಾ ರದ್ದು ಮಾಡಲು NO ಎಂದು ಉತ್ತರಿಸಿ.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಜಾನ್",
+                                "xyz"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ಹೌದು"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ಇಲ್ಲ"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ಪಾಸ್ವರ್ಡ್ರಿಕವರಿ_ದೃಢೀಕರಣ",
+            "language": "kn",
+            "category": "AUTHENTICATION",
+            "library_template_name": "verify_password_recovery",
+            "subtype": "ವೈಯಕ್ತಿಕ ದೃಢೀಕರಣ",
+            "subtypekey": "7",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* ಇದು ನಿಮ್ಮ ಪಾಸ್ವರ್ಡ್ ರಿಕವರಿ ಕೋಡ್.\n\nಯಾವುದೇ ಕಳವಳಗಳು ಅಥವಾ ಪ್ರಶ್ನೆಗಳಿದ್ದರೆ, ದಯವಿಟ್ಟು ನಮ್ಮೊಂದಿಗೆ ಸಂಪರ್ಕಿಸಿ {{2}}.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456",
+                                "1800-555-1234"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ಕೋಡ್ ನಕಲಿಸಿ"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "network_troubleshooting",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "network_troubleshooting",
+            "subtype": "ನೆಟ್‌ವರ್ಕ್ ಸಮಸ್ಯೆಗಳ ಪರಿಹಾರ",
+            "subtypekey": "8",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ನೆಟ್‌ವರ್ಕ್ ಸಮಸ್ಯೆಗಳ ಪರಿಹಾರ ಕ್ರಮಗಳು"
+                },
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಪುನರುಜ್ಜೀವನ ಕೋಡ್ ಆಗಿದೆ.\n\nನಿಮಗೆ ಯಾವುದೇ ಪ್ರಶ್ನೆಗಳಿದ್ದರೆ, ದಯವಿಟ್ಟು {{2}} ಕ್ಕೆ ಸಂಪರ್ಕಿಸಿ.\n\nನಮಸ್ಕಾರ, {{3}} ನಲ್ಲಿ ನೀವು ನೆಟ್‌ವರ್ಕ್ ಸಮಸ್ಯೆಗಳನ್ನು ಅನುಭವಿಸುತ್ತಿದ್ದೀರಿ ಎಂದು ನಾವು ಅರ್ಥಮಾಡಿಕೊಂಡಿದ್ದೇವೆ.\nನೀವು ಈ ಸರಳ ಕ್ರಮಗಳನ್ನು ಪ್ರಯತ್ನಿಸಬಹುದು:\nಪ್ರಥಮ ಕ್ರಮ: {{4}},\nರಂಡನೇ ಕ್ರಮ: {{5}},\nಮೂರನೇ ಕ್ರಮ: {{6}}.\nಹೆಚ್ಚಿನ ಸಹಾಯ ಬೇಕಿದ್ದರೆ, ದಯವಿಟ್ಟು {{7}} ಅಥವಾ ವಿವರಗಳನ್ನು ವೀಕ್ಷಿಸಿ.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456",
+                                "1800-555-1234",
+                                "ಪ್ಯಾರಿಸ್",
+                                "ಫೋನ್ ಮರುಪ್ರಾರಂಭಿಸಿ",
+                                "2G/3G/LTE/4G ಗೆ ಬದಲಾಯಿಸಿ (5G ಅಲ್ಲ)",
+                                "ಮ್ಯಾನುಯಲ್ ನೆಟ್‌ವರ್ಕ್ ಆಯ್ಕೆಯನ್ನು ಪ್ರಯತ್ನಿಸಿ",
+                                "+123456789"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ವಿವರಗಳನ್ನು ನೋಡಿ",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+
+        {
+            "name": "ಪುನರ್‌ನವೀಕರಣ_ಯಶಸ್ವಿ",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "renewal_successful",
+            "subtype": "ಪುನರ್‌ನವೀಕರಣ ದೃಢೀಕರಣ",
+            "subtypekey": "9",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ಹಾಯ್ {{1}},\n\nನಿಮ್ಮ {{2}} ಪ್ಲಾನ್ ಯಶಸ್ವಿಯಾಗಿ ಪುನರ್‌ನವೀಕರಿಸಲಾಗಿದೆ.\nನಿಮ್ಮ ಹೊಸ ಪ್ಲಾನ್ ವಿವರಗಳು:\n\nಪ್ಲಾನ್ ಹೆಸರು: {{3}}\nಡೇಟಾ ಮಿತಿ: {{4}}\nವಾಲಿಡಿಟಿ: {{5}}\n\nನಮ್ಮ ಸೇವೆಯನ್ನು ಆಯ್ಕೆ ಮಾಡಿದಕ್ಕೆ ಧನ್ಯವಾದಗಳು!",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಅಲೆಕ್ಸ್",
+                                "ಪ್ರೀಮಿಯಂ",
+                                "ಸುಪರ್‌ಸೆವರ್ 499",
+                                "100 GB",
+                                "30 ದಿನಗಳು"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ಊರಹೊತ್ತಿದ_ನೆಟ್‌ವರ್ಕ್ ರಿಮೈಂಡರ್",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "roaming_cost_advisory",
+            "subtype": "ಊರಹೊತ್ತಿದ ನೆಟ್‌ವರ್ಕ್ ರಿಮೈಂಡರ್",
+            "subtypekey": "10",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ಹಾಯ್ {{1}}, ನಿಮ್ಮ ಸಂಖ್ಯೆ ಈಗ {{2}} ಬಯಲಾದ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಇದೆ. ಹೆಚ್ಚಿನ ಪೇ-ಅಸ್-ಯು-ಗೋ ಚಾರ್ಜ್‌ಗಳನ್ನು ತಪ್ಪಿಸಲು, ನೀವು ಅಂತರರಾಷ್ಟ್ರೀಯ ಊರಹೊತ್ತಿದ ಪ್ಯಾಕ್ ಸಕ್ರಿಯಗೊಳಿಸಬಹುದು.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಅಲೆಕ್ಸ್",
+                                "ಭಾರತ"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ಸಕ್ರಿಯಗೊಳಿಸಿ",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ಸೇವೆಯ_ವ್ಯತ್ಯಯ",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "service_disruption",
+            "subtype": "ಸೇವೆಯ ವ್ಯತ್ಯಯ",
+            "subtypekey": "11",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ಪ್ರಿಯ ಗ್ರಾಹಕ, ನಾವು {{1}} ರಂದು {{2}} ಮತ್ತು {{3}} ನಡುವೆ ನೆಟ್‌ವರ್ಕ್ ಅಪ್‌ಡೇಟುಗಳನ್ನು ಯೋಜಿಸಿದ್ದೇವೆ. ನೀವು ತಾತ್ಕಾಲಿಕ ಸೇವೆಯ ವ್ಯತ್ಯಯವನ್ನು ಅನುಭವಿಸಬಹುದು. ನಿಮ್ಮ ಅರ್ಥವತ್ತಾದತೆಗಾಗಿ ಧನ್ಯವಾದಗಳು.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "2025-08-01",
+                                "02:00 AM",
+                                "05:00 AM"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ಅಪ್‌ಗ್ರೇಡ್ ದೃಢೀಕರಣ",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "upgrade_confirmation",
+            "subtype": "ಅಪ್‌ಗ್ರೇಡ್ ದೃಢೀಕರಣ",
+            "subtypekey": "12",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ಗುಣಮಟ್ಟ ಹೆಚ್ಚಿಸುವ ಸೂಚನೆ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ನಾವು ನಿಮಗೆ ತಿಳಿಸಲು ಸಂತೋಷವಾಗಿದೆ कि ನಿಮ್ಮ ಇಂಟರ್‌ನೆಟ್ ಸ್ಪೀಡ್ {{1}} Mbps ಗೆ ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಲಾಗಿದೆ. ನಮ್ಮ ಸೇವೆಗಳನ್ನು ಆಯ್ಕೆ ಮಾಡಿದಕ್ಕೆ ಧನ್ಯವಾದಗಳು.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "200"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ಪ್ರತಿಕ್ರಿಯಾ_ಸಂಗ್ರಹ",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "feedback_collection",
+            "subtype": "ಪ್ರತಿಕ್ರಿಯಾ ವಿನಂತಿ",
+            "subtypekey": "13",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ನಮಸ್ಕಾರ {{1}}, ನಾವು {{2}} ರಂದು ನೀವು ಮಾಡಿದ ಸೇವೆ ಕೋರಿಕೆಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿದ್ದೇವೆ. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಅನುಭವವನ್ನು 1-5 ಅಂಕೆಗಳಲ್ಲಿ ರೇಟು ಮಾಡಿ ಮತ್ತು ನಮ್ಮನ್ನು ಸುಧಾರಿಸಲು ಯಾವುದೇ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಹಂಚಿಕೊಡಿ.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಅಲೆಕ್ಸ್",
+                                "2025-07-26"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ಪ್ರತಿಕ್ರಿಯಾ_ಸಮೀಕ್ಷೆ_1",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_1",
+            "subtype": "ಪ್ರತಿಕ್ರಿಯಾ ಸಮೀಕ್ಷೆ",
+            "subtypekey": "14",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ನಮಸ್ಕಾರ {{1}},\n\nನೀವು ನಮ್ಮೊಂದಿಗೆ ಇತ್ತೀಚೆಗೆ ಮಾಡಿದ {{2}}ಗಾಗಿ ಧನ್ಯವಾದಗಳು.\n\nನಮಗೆ ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆ ಬಹುಮಾನವಾಗಿದೆ, ದಯವಿಟ್ಟು ಕೆಳಗಿನ ಲಿಂಕ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಅನುಭವವನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.\n\nಇದು ಕೇವಲ 5 ನಿಮಿಷಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳುತ್ತದೆ. ನಿಮ್ಮ ಸಮಯಕ್ಕೆ ಧನ್ಯವಾದಗಳು.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಅಲೆಕ್ಸ್",
+                                "ಸಂದರ್ಶನ"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ಪ್ರತಿಕ್ರಿಯೆ ನೀಡಲು",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ಪ್ರತಿಕ್ರಿಯಾ_ಸಮೀಕ್ಷೆ_2",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_2",
+            "subtype": "ಪ್ರತಿಕ್ರಿಯಾ ಸಮೀಕ್ಷೆ",
+            "subtypekey": "15",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ನಾವು ಹೇಗೆ ಮಾಡಿದೆವು?"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ನೀವು {{1}} ನಲ್ಲಿ {{2}} ರಂದು ನಮ್ಮನ್ನು ಭೇಟಿಯಾದುದಕ್ಕಾಗಿ ಧನ್ಯವಾದಗಳು.\n\nನಮಗೆ ನಿಮ್ಮ ಪ್ರತಿಕ್ರಿಯೆ ಬಹುಮಾನವಾಗಿದೆ.\n\nನಾವು ಇನ್ನೂ ಸುಧಾರಿಸಲು ದಯವಿಟ್ಟು ಈ ಚಿಕ್ಕ ಸಮೀಕ್ಷೆಯನ್ನು ಭರ್ತಿ ಮಾಡಿ.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123 ಮುಖ್ಯ ಬೀದಿ, ಸ್ಪ್ರಿಂಗ್ಫೀಲ್ಡ್",
+                                "2025-07-27"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ಸಮೀಕ್ಷೆಯನ್ನು ಭರ್ತಿ ಮಾಡಿ",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ಪ್ರತಿಕ್ರಿಯಾ_ಸಮೀಕ್ಷೆ_3",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_3",
+            "subtype": "ಪ್ರತಿಕ್ರಿಯಾ ಸಮೀಕ್ಷೆ",
+            "subtypekey": "16",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ನಾವು ಹೇಗೆ ಮಾಡಿದೆವು?"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ನಾವು ಹೇಗೆ ಮಾಡಿದೆವು?\n\n{{1}} ನಲ್ಲಿ, ನಾವು ಗ್ರಾಹಕ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಮಹತ್ವ ನೀಡುತ್ತೇವೆ ಮತ್ತು ಅದನ್ನು ನಮ್ಮ {{2}} ಅನ್ನು ನಿರಂತರವಾಗಿ ಸುಧಾರಿಸಲು ಬಳಸುತ್ತೇವೆ.\n\nದಯವಿಟ್ಟು ಕೆಳಗಿನ ಲಿಂಕ್‌ನಲ್ಲಿ ಒಂದು ಚಿಕ್ಕ {{3}} ಭರ್ತಿ ಮಾಡಿ, ನಾವು ನಿಮ್ಮ ಇತ್ತೀಚಿನ {{4}} ಬಗ್ಗೆ ಹೆಚ್ಚು ತಿಳಿಯಲು ಸಹಾಯಮಾಡಿ.\n\nಹಣಿಕೆಗೆ ಧನ್ಯವಾದಗಳು.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಟೆಕ್ ಸೊಲ್ಯೂಷನ್ಸ್",
+                                "ಸೇವೆಗಳು",
+                                "ಸಮೀಕ್ಷೆ",
+                                "ಆತ್ಮೀಯತೆ"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ಪ್ರತಿಕ್ರಿಯೆ ನೀಡಿ",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ಅಗಲಿದ_ಕೋಲ್ಗೆ_ಪರಿಶೀಲನೆ",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "followup_missed_calls",
+            "subtype": "ಅಗಲಿದ ಕೋಲ್ಗೆ ಪರಿಶೀಲನೆ",
+            "subtypekey": "17",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ಅಗಲಿದ ಕಾಲ್"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ನಮಸ್ಕಾರ {{1}}, ನಾವು ನಿಮ್ಮ ಕಾಲ್ ಅನ್ನು ತಪ್ಪಿಸಿಕೊಂಡಿದ್ದೇವೆ. ದಯವಿಟ್ಟು ತಿಳಿಸಿ ನೀವು ಪುನಃ ಸಮಯವನ್ನು ಸಿದ್ದಪಡಿಸಲು ಲಭ್ಯವಿದ್ದೀರಾ.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಅಲೆಕ್ಸ್"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ಕಾಲ್ ಅನ್ನು ಪುನಃ ಸಿದ್ಧಪಡಿಸು"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ನಿಯೋಜಿತ_ಭೇಟಿ_ವ್ಯವಸ್ಥೆ",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "followup_missed_calls",
+            "subtype": "ನಿಯೋಜಿತ ಭೇಟಿ ವ್ಯವಹಾರ",
+            "subtypekey": "18",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ತಂತ್ರಜ್ಞನ ಭೇಟಿಯು"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ನಮಸ್ಕಾರ {{1}}, ನಾವು ನಿಮ್ಮ {{2}}ಗಾಗಿ {{3}} ರಂದು {{4}} ಮತ್ತು {{5}} ನಡುವೆ ತಂತ್ರಜ್ಞನ ಭೇಟಿಯನ್ನು ನಿಗದಿಪಡಿಸುತ್ತಿದ್ದೇವೆ. ದಯವಿಟ್ಟು ಈ ಸಮಯ ಶೇಖರಣೆಯನ್ನು ನೀವು ಒಪ್ಪಿಗೆಯಾದರೆ ಖಚಿತಪಡಿಸಿ.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಅಲೆಕ್ಸ್",
+                                "ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ",
+                                "2025-07-28",
+                                "10:00 AM",
+                                "12:00 PM"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ಮರುನಿಗದಿಪಡಿಸು"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ಖಚಿತಪಡಿಸು"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ನಿಯೋಜಿತ_ಭೇಟಿ_ವ್ಯವಸ್ಥೆ_ವಿಳಾಸ",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "appointment_scheduling_address",
+            "subtype": "ನಿಯೋಜಿತ ಭೇಟಿಯು",
+            "subtypekey": "19",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ತಂತ್ರಜ್ಞನ ಭೇಟಿಯು"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ನಮಸ್ಕಾರ {{1}}, ನಾವು {{3}} ರಂದು {{2}}ಗೆ ನಿಮ್ಮ ಬಗ್ಗೆ ತಂತ್ರಜ್ಞನ ಭೇಟಿಯನ್ನು ನಿಗದಿಪಡಿಸುತ್ತಿದ್ದೇವೆ, {{4}} ಮತ್ತು {{5}} ನಡುವೆ. ದಯವಿಟ್ಟು ಈ ಸಮಯ ಶೇಖರಣೆಯನ್ನು ನೀವು ಒಪ್ಪಿಗೆಯಾದರೆ ಖಚಿತಪಡಿಸಿ.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಅಲೆಕ್ಸ್",
+                                "123 ಪಾರ್ಕ್ ಅವೆನ್ಯೂ, ಸ್ಪ್ರಿಂಗ್ಫೀಲ್ಡ್",
+                                "2025-07-29",
+                                "2:00 PM",
+                                "4:00 PM"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ಮರುನಿಗದಿಪಡಿಸು"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ಖಚಿತಪಡಿಸು"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ಸ್ಟೇಟ್‌ಮೆಂಟ್_ಲಭ್ಯವಿದೆ_1",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "statement_available_1",
+            "subtype": "ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಲಭ್ಯವಿದೆ",
+            "subtypekey": "20",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಲಭ್ಯವಿದೆ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ನಮಸ್ಕಾರ {{1}},\n\nನಿಮ್ಮ {{2}} ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಅನ್ನು ನಿಮ್ಮ ಖಾತೆ ಸಂಖ್ಯೆ {{3}} ಅಂಕಿಯನ್ನು ಪಡೆದುಕೊಂಡಿದೆ.\n\nನಿಮ್ಮ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ನೋಡಲು ಕೆಳಗಿನ ಲಿಂಕ್ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಅಲೆಕ್ಸ್",
+                                "ಮಾಸಿಕ",
+                                "7890"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ಸ್ಟೇಟ್‌ಮೆಂಟ್ ನೋಡಿ",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ಸ್ಟೇಟ್‌ಮೆಂಟ್_ಲಭ್ಯವಿದೆ_2",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "statement_available_2",
+            "subtype": "ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಲಭ್ಯವಿದೆ",
+            "subtypekey": "21",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಲಭ್ಯವಿದೆ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ನಿಮ್ಮ {{1}} ಖಾತೆಗೆ ಸಂಬಂಧಿಸಿದ ನಿಮ್ಮ ಇತ್ತೀಚಿನ ಸ್ಟೇಟ್‌ಮೆಂಟ್ ಈಗ ಲಭ್ಯವಿದೆ.\n\nನೀವು ಸ್ಟೇಟ್‌ಮೆಂಟ್ ನೋಡಲು ನಿಮ್ಮ ಖಾತೆಗೆ ಲಾಗಿನ್ ಮಾಡಿ.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಉಳಿತಾಯ"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ಸ್ಟೇಟ್‌ಮೆಂಟ್ ನೋಡಿ",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ಅಂಗೀಕೃತ_ಅಲ್ಲದ_ಚೆತ್ತಣಿಕೋಡ್_1",
+            "language": "kn",
+            "category": "Utility",
+            "library_template_name": "fraud_alert_1",
+            "subtype": "ಊರಿನ_alert",
+            "subtypekey": "22",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ಹಲೋ {{1}},\n\nನಾವು ನಿಮ್ಮ {{3}} ರಲ್ಲಿ {{4}} ನಲ್ಲಿ {{2}} ವ್ಯವಹಾರವನ್ನು ಗಮನಿಸಿದ್ದೇವೆ, ಆದಾಗ್ಯೂ ಇದಕ್ಕೆ {{5}} ಹಣವನ್ನು ವ್ಯವಹರಿಸಿತು.\n\nನೀವು ಈ ವ್ಯವಹಾರವನ್ನು ಮಾಡಿರಬಹುದಾದರೆ, ದಯವಿಟ್ಟು {{6}} ಗೆ ಕರೆ ಮಾಡಿ {{7}}.\n\nನೀವು ಕೆಳಗಿನ ಲಿಂಕ್‌ನಿಂದ ನಿಮ್ಮ {{8}}ನ್ನು ಶೇಕ್ ಅನ್ನು ಸ್ಥಗಿತಗೊಳಿಸಬಹುದು.\n\nಹಣಿಕೆಗೆ ಧನ್ಯವಾದಗಳು!",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ಅಲೆಕ್ಸ್",
+                                "ಸন্দೇಹಕಾರಿ",
+                                "ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್",
+                                "XYZ ಸ್ಟೋರ್",
+                                "$249.99",
+                                "ತಕ್ಷಣ",
+                                "1800-555-1234",
+                                "ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ಕಾರ್ಡ್ ಫ್ರೀಜ್ ಮಾಡಿ",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ಪರಿಶೀಲನೆ_ಕೋಡ್_1",
+            "language": "kn",
+            "category": "AUTHENTICATION",
+            "library_template_name": "verify_code_1",
+            "subtype": "ಯೂಸರ್ ಪರಿಶೀಲನೆ",
+            "subtypekey": "23",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* ನಿಮ್ಮ ಪರಿಶೀಲನೆ ಕೋಡ್ ಆಗಿದೆ.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ಕೋಡ್ ಅನ್ನು ನಕಲು ಮಾಡಿ"
+                        }
+                    ]
+                }
+            ]
+        }
+
+
+
+
+
+
+
+
+    ]
+}

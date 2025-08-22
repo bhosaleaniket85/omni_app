@@ -1,0 +1,144 @@
+﻿@model OmniApp.Data.DBModels.VoiceDailyDeliveryInfo
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using OmniApp.Domain.UserModels
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@{
+    int role = workContext.CurrentUser.RoleId;
+    ViewData["Title"] = "Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<style>
+    .select2-container--default .select2-results__option {
+        display: flex;
+        align-items: center;
+    }
+
+        .select2-container--default .select2-results__option .select-checkbox {
+            margin-right: 8px;
+        }
+
+    .select2-container--default .select2-selection--single {
+        height: 38px;
+    }
+
+    #loader {
+        position: fixed;
+           left: 55%;
+    top: 60%;
+        transform: translate(-50%, -50%);
+    
+        padding: 20px;
+        border-radius: 10px;
+        font-size: 8px;
+        font-family: Arial, sans-serif;
+        text-align: center;
+    }
+
+  
+</style>
+<div class="">
+    <h5 class="mt-2">
+        Delivery Statistics Info
+    </h5>
+
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Home</a></li>
+            <li class="breadcrumb-item"><a href="#">Voice</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Delivery Statistics</li>
+        </ol>
+    </nav>
+    <hr />
+    @if (role == (int)EnumUserRoles.Admin || role == (int)EnumUserRoles.Reseller)
+    {
+        <form id="statisticsForm" class="row row-cols-sm-auto  align-items-center" method="post" asp-area="Voice" asp-controller="DeliveryStatistics" asp-action="Index">
+            <div class="col-lg-3 mb-2 mb-sm-0">
+                <input type="hidden" id="CurrentUserId" name="CurrentUserId" value="@workContext.CurrentUser.UserId" />
+                <div class="">
+                    <label class="">From Date</label>
+                    <input id="FromDate" name="FromDate" type="date" class="form-control" data-errormessage="Select From-Date" required />
+                    <div id="FromDateError" class="text-danger" style="display:none;">Select From-Date</div>
+                </div>
+            </div>
+            <div class="col-lg-3 mb-2 mb-sm-0">
+                <div class="">
+                    <label class="">To Date</label>
+                    <input id="ToDate" name="ToDate" type="date" class="form-control" data-errormessage="Select To-Date" required />
+                    <div id="ToDateError" class="text-danger" style="display:none;">Select To-Date</div>
+                </div>
+            </div>
+
+            <div class="col-lg-3">
+                <div class="">
+                    <label class="">Username</label>
+                    <select id="Username" name="Username" class="form-control form-select" multiple required>
+                        <option value="">Select Username</option>
+                        <option value="all">Select All</option>
+                        @foreach (var item in ViewBag.Usernames as List<SelectListItem>)
+                        {
+                            <option value="@item.Value">@item.Text</option>
+                        }
+                    </select>
+                    <div id="UsernameError" class="text-danger" style="display:none;">Select a Username</div>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <br>
+                <div class=" d-flex justify-content-start">
+                    <button id="btnStatistics" type="button" class="btn btn-outline-primary btn-sm "><i class="fa-solid fa-chart-simple"></i>&nbsp; Statistics</button>&nbsp;
+                    <button type="button" id="btnExport" class="btn btn-outline-danger  btn-sm "><i class="fa-solid fa-download"></i>&nbsp; Export</button>
+                </div>
+            </div>
+            <input type="hidden" id="SelectedUsernames" name="SelectedUsernames" />
+
+
+        </form>
+    }
+    else
+    {
+        <form id="statisticsForm1" class="row row-cols-sm-auto g-3 align-items-center" method="post" asp-area="Voice" asp-controller="DeliveryStatistics" asp-action="Index">
+            <div class="col-lg-4">
+                <input type="hidden" id="CurrentUserId" name="CurrentUserId" value="@workContext.CurrentUser.UserId" />
+                <div class="">
+                    <label class="">From Date:</label>
+                    <input id="FromDate" name="FromDate" type="date" class="form-control" required />
+                    <div id="fromDateError" class="text-danger "></div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="">
+                    <label class="">To Date:</label>
+                    <input id="ToDate" name="ToDate" type="date" class="form-control" required />
+                    <div id="toDateError" class="text-danger "></div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <br>
+                <div class="d-flex justify-content-center gap-3">
+                    <button type="button" onclick="Export()" class="btn btn-outline-danger btn-sm"><i class="fa-solid fa-download"></i>&nbsp; Export</button>
+                    <button type="button" onclick="Statistics()" class="btn btn-outline-primary btn-sm"><i class="fa-solid fa-chart-simple"></i>&nbsp; Statistics</button>&nbsp;
+                </div>
+
+            </div>
+        </form>
+    }
+    <br />
+</div>
+<div id="dynamicContent" class="d-none">
+    @Html.AjaxGrid(Url.Action("DeliveryStatisticsList", "DeliveryStatistics", new { area = "Voice" }), new { id = "voice-delivery" })
+</div>
+<div id="loader" class="" style="display:none;">
+    <lord-icon
+    src="https://cdn.lordicon.com/mfblariy.json"
+    trigger="loop"
+    state="loop-cycle"
+    style="width:50px;height:50px">
+</lord-icon>
+</div>
+<script src="https://cdn.lordicon.com/lordicon.js"></script>
+<script src="~/projectlibs/voice/deliverystatistics.js"></script>

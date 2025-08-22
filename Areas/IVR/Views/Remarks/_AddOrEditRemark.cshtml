@@ -1,0 +1,39 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model Remarks
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-controller="Remarks" asp-action="AddUpdateRemarksData" class="needs-validation" method="post" id="AddOrEditForm">
+    <div class="modal-body pb-2">
+        <div class="col-md-12">
+            <input type="hidden" class="form-control" asp-for="RemarkId">
+        </div>      
+        <div class="mt-2">
+            <label asp-for="ProductId" class="mb-1">Product Name :</label>
+            <select asp-for="ProductId" class="form-select form-control" required data-errormessage="Product Name can not be blank" asp-items="Html.GetEnumSelectList<EnumProducts>()">
+                <option value="">Select Product</option>
+            </select>
+        </div>
+        <div class="mt-2">
+            <label asp-for="RemarkName" class="mb-1" > Remark Name :</label>
+            <input type="text" asp-for="RemarkName" class="form-control" minlength="4" maxlength="100" required data-errormessage="Remarks length should be between 4 to 100" />
+        </div>
+        <div class="d-flex mt-2 mb-2"> 
+            <label asp-for="Status" class="">Status:</label> &nbsp; &nbsp;
+            <input type="checkbox" asp-for="Status" class="form-check-input" />
+        </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Save</button> &nbsp;
+        <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button>
+    </div>
+    </div>
+</form>
+
+
+<script src="~/projectlibs/commonjs/commonaddeditgridresolvejs.js"></script>
+<script>
+      $(document).ready(function () {
+              // Used for add edit grid reload problem
+    bindFormSubmissionGridResolve('#AddOrEditForm', '#mdlAddEditRemark');
+      });
+</script>

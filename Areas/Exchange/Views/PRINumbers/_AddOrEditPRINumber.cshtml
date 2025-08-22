@@ -1,0 +1,229 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model PRINumbers
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<div class="modal-body pb-2">
+    <div class="">
+        <ul class="nav nav-tabs  flex-nowrap align-items-center mb-n1" id="myTab" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" href="#singleNumber" data-bs-toggle="tab" role="tab" aria-controls="singleNumber" aria-selected="true">
+                    <i class="ai-square-plus fs-lg opacity-90 me-2"></i>
+                    Add Single Number
+                </a>
+            </li>
+            <li class="vr opacity-20 my-3 me-3"></li>
+            <li class="nav-item">
+                <a class="nav-link" href="#bulkUpload" data-bs-toggle="tab" role="tab" aria-controls="profile" aria-selected="false">
+                    <i class="ai-upload fs-xl opacity-90 me-2"></i>
+                    Bulk Upload
+                </a>
+            </li>
+        </ul>
+    </div>
+    <hr>
+    <div class="tab-content">
+        <div class="tab-pane fade show active" id="singleNumber" role="tabpanel">
+            <form method="post" class="needs-validation" method="post" asp-controller="PRINumbers" asp-action="AddOrEditPRINumber" id="AddOrEditForm" enctype="multipart/form-data">
+                <input type="hidden" class="form-control" asp-for="PriNumberId">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="mb-1">
+                            <label for="number-input" asp-for="Number" class="form-label">Number :</label>
+                            <input type="number" asp-for="Number" class="form-control" required data-errormessage="Please enter a valid Number" />
+                        </div>
+                        <div class="mb-1">
+                            <label for="number-input" asp-for="MaskNumber" class="form-label">Mask Number :</label>
+                            <input type="number" asp-for="MaskNumber" class="form-control" />
+                        </div>
+                        <div class="mb-1">
+                            <label asp-for="Status" class="form-label">Status :</label>
+                            <select asp-for="Status" class="form-select form-control" required data-errormessage="Status can not be blank" asp-items="Html.GetEnumSelectList<EnumNumberStatus>()">
+                                <option value="">Please select Status</option>
+                            </select>
+                        </div>
+                        <div class="mb-1">
+                            <label asp-for="NumberType" class="form-label">Number Type :</label>
+                            <select asp-for="NumberType" class="form-select form-control" required data-errormessage="Number Type can not be blank" asp-items="Html.GetEnumSelectList<EnumNumberType>()">
+                                <option value="">Please select NumberType</option>
+                            </select>
+                        </div>
+                        <div class="mb-1">
+                            <label asp-for="StartDate" class="form-label">Start Date :</label>
+                            <input type="date" asp-for="StartDate" class="form-control">
+                        </div>
+                        <div class="mb-1">
+                            <label asp-for="ChannelAllowed" class="form-label">ChannelAllowed :</label>
+                            <input type="number" asp-for="ChannelAllowed" class="form-control" required data-errormessage="ChannelAllowed can not be blank" />
+                        </div>
+                        @*  <div class="mb-1">
+                        <label asp-for="CategoryType" class="form-label">Category :</label>
+                        <select asp-for="CategoryType" class="form-select form-control" required data-errormessage="Category can not be blank" asp-items="Html.GetEnumSelectList<EnumCategoryType>()">
+                        <option value="">Please select Category</option>
+                        </select>
+                        </div> *@
+                        @*  <div class="mb-1">
+                        <label asp-for="HitsPerDay" class="form-label">HitsPerDay :</label>
+                        <input type="number" asp-for="HitsPerDay" class="form-control" required data-errormessage="HitsPerDay can not be blank" />
+                        </div>
+                        <div class="mb-1">
+                        <label asp-for="LastCallReceived" class="form-label">LastCallReceived :</label>
+                        <input type="date" asp-for="LastCallReceived" class="form-control" required data-errormessage="LastCallReceived can not be blank" />
+                        </div> *@
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-1">
+                            <label asp-for="AsteriskServerId" class="form-label">Server Name :</label>
+                            <select name="AsteriskServerId" asp-for="AsteriskServerId " class="form-control form-select" required
+                                    asp-items="@(new SelectList(ViewBag.AsteriskServers,"Value","Text"))">
+                                <option value="">Select Server Name</option>
+                            </select>
+                        </div>
+                        <div class="mb-1">
+                            <label asp-for="ProductId" class="form-label">Product Name :</label>
+                            <select asp-for="ProductId" class="form-select form-control" required data-errormessage="Product Name can not be blank" asp-items="Html.GetEnumSelectList<EnumProducts>()">
+                                <option value="">Please select Product</option>
+                            </select>
+                        </div>
+
+                      @*   <div class="mb-1">
+                            <label asp-for="ResellerUserId" class="form-label">UserName :</label>
+                            <select name="ResellerUserId"
+                                    asp-for="ResellerUserId " class="form-control form-select" required
+                                    asp-items="@(new SelectList(ViewBag.UsersList,"Value","Text"))">
+                                <option value="">Select UserName</option>
+                            </select>
+                        </div> *@
+                        <div class="mb-1">
+                            <label asp-for="ResellerUserId" class="form-label">UserName :</label>
+                            <select name="ResellerUserId"
+                                    asp-for="ResellerUserId " class="form-control form-select" required
+                                    asp-items="@(new SelectList(ViewBag.UsersList,"Value","Text"))">
+                                <option value="">Select UserName</option>
+                            </select>
+                        </div>
+
+
+
+                        @*   <div class="mb-1">
+                        <label asp-for="CallingChannel" class="form-label">Calling Channel :</label>
+                        <select name="CallingChannelId"
+                        asp-for="CallingChannel" class="form-control form-select" required
+                        asp-items="@(new SelectList(ViewBag.CallingChannels,"Value","Text"))">
+                        <option value="">Select Calling Channel</option>
+                        </select>
+                        </div>    *@
+                        <div class="mb-1">
+                            <label asp-for="RingingWait" class="form-label">RingingWait :</label>
+                            <input type="number" asp-for="RingingWait" class="form-control" required data-errormessage="RingingWait can not be blank" />
+                        </div>
+                        @*  <div class="mb-1">
+                        <label asp-for="TotalUnits" class="form-label">TotalUnits :</label>
+                        <input type="number" asp-for="TotalUnits" class="form-control" required data-errormessage="TotalUnits can not be blank" />
+                        </div> *@
+                        <div class="mb-1">
+                            <label asp-for="EndDate" class="form-label">End Date :</label>
+                            <input type="date" asp-for="EndDate" class="form-control">
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Save</i></button> &nbsp;
+                    <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="tab-pane fade" id="bulkUpload" role="tabpanel">
+            <form method="post" class="needs-validation" method="post" asp-controller="PRINumbers" asp-action="ImportPRINumber" id="ImportPRINumberForm" enctype="multipart/form-data">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="mb-1">
+                            <label asp-for="AsteriskServerId" class="form-label">Server Name :</label>
+                            <select name="AsteriskServerId" asp-for="AsteriskServerId " class="form-control form-select" required
+                                    asp-items="@(new SelectList(ViewBag.AsteriskServers,"Value","Text"))">
+                                <option value="">Select Server Name</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-1">
+                            <label asp-for="ProductId" class="form-label">Product Name :</label>
+                            <select asp-for="ProductId" class="form-select form-control" required data-errormessage="Product Name can not be blank" asp-items="Html.GetEnumSelectList<EnumProducts>()">
+                                <option value="">Please select Product</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <label>
+                            From XLS or XLSX &nbsp;
+                            <input type="radio" name="radioInput" class="minimal" id="rbtXLS" value="From XLS or XLSX" checked />
+                            <img src="~/images/prinumbersample.png" alt="Sample File" class="mt-1" style="width: 70%;"/>
+                        </label>
+                    </div>
+                    <div class="col-md-6">
+
+                        <br>
+                        <input type="file" id="file" name="file" class="form-control" required data-errormessage="Please Choose a File">
+                        <a href="~/doc/prinumberseed.xlsx" style="text-decoration: none;font-size: 13px;color: red;float: right;"><i class="fa fa-download"></i> Sample File download </a>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary">Upload</button> &nbsp;
+                    <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        // Remove any existing event handlers to prevent duplicates
+        $('#AddOrEditForm').off('submit');
+
+        $('#AddOrEditForm').on('submit', function (event) {
+            // Prevent the default form submission
+            event.preventDefault();
+            event.stopPropagation();
+
+            // Prevent multiple submissions
+            var submitButton = $(this).find('button[type="submit"]');
+            if (submitButton.prop('disabled')) {
+                return false;
+            }
+
+            // Disable submit button to prevent multiple clicks
+            submitButton.prop('disabled', true).text('Saving...');
+
+            var form = $(this);
+            var url = form.attr('action');
+            var formData = form.serialize();
+
+            $.post(url, formData)
+                .done(function (response) {
+                    if (response.success) {
+                        $('#mdlAddEditPRINumber').modal('hide');
+                        form.trigger('reset');
+                        showNotification('success', response.message);
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                    } else {
+                        showNotification('danger', response.message);
+                    }
+                })
+                .fail(function (xhr, status, error) {
+                    console.error('AJAX Error:', error);
+                    showNotification('danger', 'An error occurred: ' + error);
+                })
+                .always(function() {
+                    // Re-enable submit button
+                    submitButton.prop('disabled', false).text('Save');
+                });
+
+            return false; 
+        });
+    });
+</script>

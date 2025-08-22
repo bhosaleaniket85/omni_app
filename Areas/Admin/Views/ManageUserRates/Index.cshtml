@@ -1,0 +1,221 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Manage User Rate Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+
+    int userId = 0;
+    if (ViewBag.UserId != null)
+    {
+        userId = ViewBag.UserId;
+    }
+    string userName = "";
+    if (ViewBag.UserName != "")
+    {
+        userName = ViewBag.UserName;
+    }
+    bool isRedirectPage = false;
+    if (ViewBag.RedirectValue != null)
+    {
+        isRedirectPage = ViewBag.RedirectValue;
+    }
+}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="~/js/site.js"></script>
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">Manage User Rate</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Manage User Rate</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+    </div>
+</div>
+<hr>
+
+<div class="tab-content">
+    <div id="tabFunds" class="tab-pane active">
+        <div class="col-12">
+            <div class="row">
+                <div data-url="People" data-multi="False" data-title="People" data-for="Autocomplete" class="mvc-lookup mvc-lookup-browseless col-sm-4 col-md-3">
+                    <div class="mvc-lookup-values" data-for="Autocomplete">
+                        <input autocomplete="off" class="mvc-lookup-value" id="Autocomplete" name="Autocomplete" type="hidden" value="@userId" />
+                    </div>
+                    <div class="mvc-lookup-control" data-for="Autocomplete">
+                        <input id="Username" type="text" value="@userName" class="col-md-12 form-control mvc-lookup-input" autocomplete="off" data-errormessage="User Name can not be blank" required />
+                    </div>
+                </div>
+                <div class="userrateBtn col-sm-7 col-md-8 mt-3 mt-sm-0">
+                    <button type="button" class="btn btn-outline-info" id="searchUserRatesBtn">
+                        <i class="fa fa-search me-2"></i>Search
+                    </button>&nbsp;
+                    <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" id="addUserRates" data-bs-target="#mdlAddOrEditRates" data-bs-title="Add Rates">
+                        <i class="fa fa-plus me-2"></i>Add Rates
+                    </button>
+                </div>
+                @*  <div class="col-2">
+                <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" id="" data-bs-target="#" data-bs-title="Reset Rates">
+                <i class="fa fa-reset me-2"></i>Reset user's rate in cache
+                </button>
+                </div> *@
+            </div>
+        </div>
+    </div>
+    <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+    <br />
+</div>
+
+@Html.AjaxGrid(Url.Action("UserRateList", "ManageUserRates", new { area = "Admin", UserName = userName, IsRedirectPage = isRedirectPage }))
+
+
+<div id="gridContainer">
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddOrEditRates" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-m">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modal-title"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="divAddOrEditRates">
+                @await Html.PartialAsync("_AddOrEditRates")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    //Filter Data
+    const SearchUserName = document.getElementById('Username');
+    const searchUserRatesBtn = document.getElementById('searchUserRatesBtn');
+    //const UserName = document.getElementById('UserId');
+    //const CreditType = document.getElementById('CreditType');
+    // const btnFilter = document.getElementById('btnFilter');
+    // const btnClear = document.getElementById('btnClear');
+    // const FilterUserName = document.getElementById('FilterUserName');
+    // const FilterCreditType = document.getElementById('FilterCreditType');
+    // btnFilter.addEventListener('click', e => {
+    //     const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+    //     grid.url.searchParams.set("UserName", FilterUserName.value);
+    //     grid.url.searchParams.set("CreditType", FilterCreditType.value);
+    //     grid.reload();
+    // })
+
+
+     $(document).ready(function () {
+          //  LoadUserRats();
+     });
+
+
+    function LoadUserRats() {
+        debugger;
+        var UserName  = $('#UserName').val();
+        $.ajax({
+            url: '/Admin/ManageUserRates/UserRateList',
+            type: 'GET',
+            data: { UserName: UserName }, // pass the ID to backend
+            success: function (data) {
+        debugger;
+
+        // Inject the returned partial into the container
+                $('#gridContainer').html(data);
+            },
+             error: function (xhr, status, error) {
+            console.error("[LoadUserRats] AJAX Error", {
+                status: status,
+                httpStatusCode: xhr.status,
+                responseText: xhr.responseText,
+                error: error
+            });
+
+            // Optional: display user-friendly message
+            $('#gridContainer').html(
+                '<div class="alert alert-danger">Failed to load user rates. Please try again later.</div>'
+            );
+        }
+        });
+     }
+
+    searchUserRatesBtn.addEventListener('click', e => {
+        if (SearchUserName.value == "") {
+            alert("User name found null.");
+            return false;
+        }
+        else {
+            debugger;
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.url.searchParams.set("UserName", SearchUserName.value);
+            grid.reload();
+        }
+         $('#gridContainer').show();
+    })
+    // btnClear.addEventListener('click', e => {
+    //     const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+    //     FilterUserName.value = "";
+    //     FilterCreditType.value = "";
+    //     grid.url.searchParams.set("UserName", FilterUserName.value);
+    //     grid.url.searchParams.set("CreditType", FilterCreditType.value);
+    //     grid.reload();
+    // });
+    //Add new group //Modal open
+    $('#addUserRates').click(function () {
+        $('#mdlAddOrEditRates').modal('show');
+        $('#modal-title').text('Create User Rate');
+        $('#UserId').prop('disabled', false);
+        ClearData($("#AddOrEditUserRateForm"));
+    });
+    //Clear the input data
+    function ClearData($form) {
+        $form.find(':input:not(:submit)').val('');
+        $form.find(':checkbox, :radio').prop('checked', false);
+    }
+    //For update user rates
+    function EditData(UserRateId) {
+        //$('#mdlAddOrEditRates').modal('show');
+        //$('#modal-title').text('Edit User Rate');
+        var PlaceHolderElement = $('#divAddOrEditRates');
+        let formData = {
+            userRateId: UserRateId
+        };
+        var url = "@Url.Action("GetUserRate", "ManageUserRates", new { area = "Admin" })";
+        $.get(url, formData, function (data) {
+            PlaceHolderElement.html(data);
+            $('#modal-title').text('Edit User Rate');
+            $('#UserId').prop('disabled', true);
+            $('#mdlAddOrEditRates').modal('show');
+        });
+    }
+    //For delete user rates
+    function DeleteData(UserRateId) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var Url = '@Url.Action("DeleteUserRates", "ManageUserRates", new { area = "Admin" })';
+                $.post(Url, { userRateId: UserRateId }, function (response) {
+                    if (response.success) {
+                        const grid = new MvcGrid(document.getElementById("CreditGrid"));
+                        grid.reload();
+                        showNotification('success', response.message);
+                    } else {
+                        showNotification('danger', response.message);
+                    }
+                });
+            }
+        });
+    }
+</script>

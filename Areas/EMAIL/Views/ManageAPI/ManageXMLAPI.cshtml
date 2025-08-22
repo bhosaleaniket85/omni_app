@@ -1,0 +1,200 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "XML API";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<div class="">
+    <div class="col-lg-12">
+        <div class="">
+        
+             <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Web API Documents</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Web API Documents</a></li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+
+           
+        
+        </div>
+    </div>
+    <hr>
+            <div class="">
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="myTab" role="tabpanel">
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#single_sms" data-bs-toggle="tab" role="tab">
+                                    <i class="ai-mail-filled me-2"></i>
+                                    Single SMS
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#multiple_sms" data-bs-toggle="tab" role="tab">
+                                    <i class="ai-messages me-2"></i>
+                                    Multiple SMS
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#schedule_sms" data-bs-toggle="tab" role="tab">
+                                    <i class="ai-mail-filled me-2"></i>
+                                    Schedule SMS
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#group_sms" data-bs-toggle="tab" role="tab">
+                                    <i class="ai-mail-filled me-2"></i>
+                                    Group SMS
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="tab-content   border p-2 rounded-1" style="font-size: 14px;">
+                            <div class="tab-pane fade show active" id="single_sms" role="tabpanel">
+                                <div class="code-toolbar">
+
+                                    <pre style="line-height: initial;">
+
+                                    <button  class="copyButton  bg-primary float-end badge border border-primary text-white fs-sm  " style="margin-top: -29px;" type="button" data-copy-state="copy"><span>Copy</span></button>
+                                    <br>
+                                    <p style="margin-top: -59px;white-space: normal;" class="paragraphToCopy">http://@ViewBag.DomainName/api/mt/SendSMS?</p>
+                                    <b style="float: left;">Data : </b>
+                                    <p style="white-space: normal;"> @Html.Raw(ViewData["Single_SmsData"]).ToString() </p>
+                                    <b style="float: left;">Response : </b>
+                                    <p style="white-space: normal;"> @Html.Raw(ViewData["Single_SmsResponse"]).ToString() </p>
+                                    </pre>
+
+
+
+                        </div>
+                                
+                            </div>
+
+                            <div class="tab-pane fade" id="multiple_sms" role="tabpanel">
+                                              <div class="code-toolbar">
+
+                                        <pre style="line-height: initial;">
+
+                                        <button  class="copyButton  bg-primary float-end badge border border-primary text-white fs-sm  " style="margin-top: -29px;" type="button" data-copy-state="copy"><span>Copy</span></button>
+                                        <br>
+                                        <p style="margin-top: -59px;white-space: normal;" class="paragraphToCopy">http://@ViewBag.DomainName/api/mt/SendSMS?</p>
+                                        <b style="float: left;">Data : </b>
+                                        <p style="white-space: normal;">  @Html.Raw(ViewData["Multiple_SmsData"]).ToString() </p>
+                                        <b style="float: left;">Response : </b>
+                                        <p style="white-space: normal;">  @Html.Raw(ViewData["Single_SmsResponse"]).ToString()</p>
+                                        </pre>
+
+
+
+                                </div>
+                         
+                            </div>
+
+                            <div class="tab-pane fade" id="schedule_sms" role="tabpanel">
+                                              <div class="code-toolbar">
+
+                                        <pre style="line-height: initial;">
+
+                                        <button  class="copyButton  bg-primary float-end badge border border-primary text-white fs-sm  " style="margin-top: -29px;" type="button" data-copy-state="copy"><span>Copy</span></button>
+                                        <br>
+                                        <p style="margin-top: -59px;white-space: normal;" class="paragraphToCopy">http://@ViewBag.DomainName/api/mt/SendSMS?</p>
+                                        <b style="float: left;">Data : </b>
+                                        <p style="white-space: normal;">  @Html.Raw(ViewData["Schedule_SmsData"]).ToString()</p>
+                                        <b style="float: left;">Response : </b>
+                                        <p style="white-space: normal;">  @Html.Raw(ViewData["Schedule_SmsResponse"]).ToString()</p>
+                                        </pre>
+
+
+
+                                </div>
+                           
+                            </div>
+
+                            <div class="tab-pane fade" id="group_sms" role="tabpanel">
+                                              <div class="code-toolbar">
+
+                                        <pre style="line-height: initial;">
+
+                                        <button  class="copyButton  bg-primary float-end badge border border-primary text-white fs-sm  " style="margin-top: -29px;" type="button" data-copy-state="copy"><span>Copy</span></button>
+                                        <br>
+                                        <p style="margin-top: -59px;white-space: normal;" class="paragraphToCopy">http://@ViewBag.DomainName/api/mt/SendSMS?</p>
+                                        <b style="float: left;">Data : </b>
+                                        <p style="white-space: normal;"> @Html.Raw(ViewData["Group_SmsData"]).ToString() </p>
+                                        <b style="float: left;">Response : </b>
+                                        <p style="white-space: normal;">  @Html.Raw(ViewData["Group_SmsResponse"]).ToString() </p>
+                                        </pre>
+
+
+
+                                </div>
+                            
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br>
+            <div class="">
+                <div class="">
+                    <h5 class="c-grey-900">Parameter Information</h5>
+                </div>
+                @{
+                    Html.RenderPartial("_ParametersInfo");
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="toast-container position-fixed top-0 end-0 p-3 mt-5">
+  <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header bg-info text-white">
+    <i class=" fa fa-circle-info fs-lg me-2"></i> &nbsp;&nbsp;&nbsp;
+      <strong class="me-auto">API</strong>
+      <small>Few Second ago</small>
+      <button type="button" class="btn-close text-white" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body toast-body text-info">
+         API Successfully Copied
+    </div>
+  </div>
+</div>  
+<script>
+    var copyButtons = document.getElementsByClassName('copyButton');
+    for (var i = 0; i < copyButtons.length; i++) {
+        copyButtons[i].addEventListener('click', function () {
+            var paragraph = this.closest('.code-toolbar').querySelector('.paragraphToCopy');
+            var range = document.createRange();
+            range.selectNode(paragraph);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            document.execCommand('copy');
+            window.getSelection().removeAllRanges();
+            this.textContent = 'Copied'; // Change button text
+           
+        
+        });
+    }
+</script>
+<script>
+  // Add click event listener to elements with the 'copyButton' class
+  var copyButtons = document.querySelectorAll('.copyButton');
+  copyButtons.forEach(function(button) {
+    button.addEventListener('click', function() {
+      // Show the toast message
+      var toast = new bootstrap.Toast(document.getElementById('liveToast'));
+      toast.show();
+
+      // Hide the toast after 3 seconds
+      setTimeout(function() {
+        toast.hide();
+      }, 3000); // 3000 milliseconds = 3 seconds
+    });
+  });
+</script>

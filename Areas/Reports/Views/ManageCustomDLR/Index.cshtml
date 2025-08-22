@@ -1,0 +1,87 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Manage Custom DLR";
+    @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+        var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+}
+
+<div>
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Manage Custom DLR</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Manage Custom DLR</a></li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <hr>
+</div>
+
+<form class="row row-cols-sm-auto g-3 align-items-center" method="post" asp-area="Reports" asp-controller="ManageCustomDLR" asp-action="UpdateDLR">
+    <div class="col-md-2">
+        <label class="form-label">From Date</label>
+        <input id="FromDate" name="FromDate" type="date" class="form-control" value="" data-errormessage="Select FromDate" required />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">To Date</label>
+        <input id="ToDate" name="ToDate" type="date" class="form-control" value="" data-errormessage="Select ToDate" required />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">From Status</label>
+        <input id="FromStatus" name="FromStatus" type="text" class="form-control" value="" placeholder="Enter From Status" data-errormessage="Enter existing Status." required />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">To Status</label>
+        <input id="ToStatus" name="ToStatus" type="text" class="form-control" value="" placeholder="Enter To Status" data-errormessage="Enter Status for update." required />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Row To Update</label>
+        <input id="RowToUpdate" name="RowToUpdate" type="number" class="form-control" value="" placeholder="0" min="0" data-errormessage="Enter number of Row which you want to update." />
+    </div>
+    <div class="mb-lg-n4">
+        <button type="submit" id="btnSubmit" class="btn btn-outline-info"><i class="fa fa-chart-bar me-2"></i>Submit</button>
+        @* <button type="submit" class="btn btn-primary" onclick="return updateDLR();"><i class="fa fa-chart-bar me-2"></i>Submit</button> *@
+    </div>
+</form>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const fromDateInput = document.getElementById('FromDate');
+        const toDateInput = document.getElementById('ToDate');
+
+        function validateDateRange() {
+            const fromDate = new Date(fromDateInput.value);
+            const toDate = new Date(toDateInput.value);
+
+            if (toDate < fromDate) {
+                alert("Please enter appropriate date.To Date cannot be earlier than From Date");
+                $("#btnSubmit").prop('disabled', true);
+                $("#ToDate").val('');
+            } else {
+                $("#btnSubmit").prop('disabled', false);
+            }
+        }
+
+        fromDateInput.addEventListener('change', function () {
+            if (toDateInput.value) {
+                validateDateRange();
+            }
+        });
+
+        toDateInput.addEventListener('change', function () {
+            if (fromDateInput.value) {
+                validateDateRange();
+            }
+        });
+    });
+    // Set the default value for From Date and To Date inputs
+    var today = new Date().toISOString().split('T')[0];
+    document.getElementById('FromDate').value = today;
+    document.getElementById('ToDate').value = today;
+</script>

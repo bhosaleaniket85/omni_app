@@ -1,0 +1,370 @@
+﻿@{
+    var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+
+}
+
+<style>
+    .voice-card {
+        border-radius: 12px;
+        padding: 0.9rem;
+        transition: transform 0.2s;
+        cursor: pointer;
+        box-shadow: 1px 4px 6px rgba(32, 31, 31, 0.1), 0 1px 3px rgba(0, 0, 0, 0.358);
+    }
+
+        .voice-card:hover {
+            transform: translateY(-4px);
+        }
+
+    .voice-icon {
+        font-size: 1.5rem;
+    }
+
+    .arrow-icon {
+        font-size: 1.2rem;
+        color: #0d6efd;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+        padding-bottom: 0.3rem;
+        border-bottom: 1px solid #d3d3d3bd;
+    }
+
+    .title-card {
+        font-weight: 500;
+        margin-left: 0.5rem;
+        font-size: 15px;
+    }
+
+    .card-itemslist {
+        margin-bottom: 0;
+        padding-left: 1.2rem;
+        font-size: 13px;
+        line-height: 2.5;
+    }
+
+    .card-icon {
+        font-size: 21px;
+    }
+    /* Optional: style the badge */
+    .status-badge {
+        float: right !important;
+        background-color: red;
+        color: white;
+        padding: 1px 5px;
+        border-radius: 50%;
+        font-size: 12px;
+        margin-left: 7px;
+        font-weight: 700;
+    }
+
+        .status-badge.active {
+            background-color: #2ecc71; /* green */
+        }
+</style>
+
+
+<div class="">
+    <div class="d-flex justify-content-between">
+        <h5 class="my-2">API's</h5>
+
+        <a asp-controller="ProductsHome" asp-action="Index" class=" btn btn-info btn-sm my-2">
+            Quick Links <i class="fa-solid fa-link ms-2"></i>
+        </a>
+
+    </div>
+
+</div>
+
+<hr>
+
+<p class="alert alert-info d-flex" style="    font-size: 14px;">
+    <i class="ai-circle-info lead me-2 me-sm-3"></i>	Our API empowers seamless communication with SMS, RCS, WhatsApp, IVR, Voice, Click-to-Call, and Text-to-Speech. Easily integrate to engage users across channels with reliable delivery, interactive experiences, and personalized voice messaging—all through a single powerful platform.
+
+</p>
+
+@* product api *@
+<div class="card-section p-2">
+    <div class="row">
+
+        <div class="col-md-6 cards col-lg-3 mb-3 " data-product="SMS">
+            <a href="#">
+                <div class="voice-card">
+                    <div class="header">
+                        <div class="d-flex align-items-center">
+                            @* <i class="fa-solid fa-envelope-open-text card-icon"></i> *@
+                            <lord-icon src="https://cdn.lordicon.com/abhwievu.json"
+                                       trigger="loop"
+                                       delay="2000"
+                                       style="width:50px;height:50px">
+                            </lord-icon>
+                            <span class="title-card">SMS <span class="status-badge"></span></span>
+                        </div>
+                        <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                    </div>
+                    <ul class="card-itemslist">
+                        <li>Multi-Channel Integration</li>
+                        <li>High Delivery Rates</li>
+                        <li>Personalized Messaging</li>
+                        <li>Secure Messaging</li>
+                    </ul>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6 cards col-lg-3 mb-3 " data-product="RCSMessage">
+            <a href="#">
+                <div class="voice-card">
+                    <div class="header">
+                        <div class="d-flex align-items-center">
+                            <lord-icon src="https://cdn.lordicon.com/trzrkprn.json"
+                                       trigger="loop"
+                                       delay="2000"
+                                       style="width:50px;height:50px">
+                            </lord-icon>
+                            <span class="title-card">RCS <span class="status-badge"></span></span>
+                        </div>
+                        <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                    </div>
+                    <ul class="card-itemslist">
+                        <li>Enhanced Messaging Feature</li>
+                        <li>Real-Time Delivery</li>
+                        <li>Branding Opportunities</li>
+                        <li>Rich Interactions</li>
+                    </ul>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6 cards col-lg-3 mb-3 " data-product="Voice">
+            <a href="#">
+                <div class="voice-card">
+                    <div class="header">
+                        <div class="d-flex align-items-center">
+                            <lord-icon src="https://cdn.lordicon.com/fzxfahqr.json"
+                                       trigger="loop"
+                                       delay="2000"
+                                       style="width:50px;height:50px">
+                            </lord-icon>
+                            <span class="title-card">Voice <span class="status-badge"></span></span>
+                        </div>
+                        <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                    </div>
+                    <ul class="card-itemslist">
+                        <li>Voice Calls Integration</li>
+                        <li>Clear Voice Quality</li>
+                        <li>Scalable Platform</li>
+                        <li>Customizable Call Flows</li>
+                    </ul>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6 cards col-lg-3 mb-3 " data-product="WhatsApp">
+            <a href="#">
+                <div class="voice-card">
+                    <div class="header">
+                        <div class="d-flex align-items-center">
+                            <lord-icon src="https://cdn.lordicon.com/czyzlqzd.json"
+                                       trigger="loop"
+                                       delay="2000"
+                                       style="width:50px;height:50px">
+                            </lord-icon>
+                            <span class="title-card">Whatsapp <span class="status-badge"></span></span>
+                        </div>
+                        <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                    </div>
+                    <ul class="card-itemslist">
+                        <li>Wide Global Reach</li>
+                        <li>Multimedia Support</li>
+                        <li>Two-Way Messaging</li>
+                        <li>Interactive Messaging</li>
+                    </ul>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6 cards col-lg-3 mb-3 " data-product="Email">
+            <a href="#">
+                <div class="voice-card">
+                    <div class="header">
+                        <div class="d-flex align-items-center">
+                            <lord-icon src="https://cdn.lordicon.com/wpxdmpuk.json"
+                                       trigger="loop"
+                                       delay="2000"
+                                       style="width:50px;height:50px">
+                            </lord-icon>
+                            <span class="title-card">Miss Call <span class="status-badge"></span></span>
+                        </div>
+                        <i class="fa-solid fa-arrow-right arrow-icon"></i>
+
+                    </div>
+                    <ul class="card-itemslist">
+                        <li>Miss Call Notifications</li>
+                        <li>Automated Call Tracking</li>
+                        <li>Cost-Effective Communication</li>
+                        <li>Integrated Callback Options</li>
+                    </ul>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6 cards col-lg-3 mb-3 " data-product="IVR">
+            <a href="#">
+                <div class="voice-card">
+                    <div class="header">
+                        <div class="d-flex align-items-center">
+                            <lord-icon src="https://cdn.lordicon.com/ipyszerf.json"
+                                       trigger="loop"
+                                       delay="2000"
+                                       style="width:50px;height:50px">
+                            </lord-icon>
+                            <span class="title-card">IVR <span class="status-badge"></span></span>
+                        </div>
+                        <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                    </div>
+                    <ul class="card-itemslist">
+                        <li>Automated Voice Interaction</li>
+                        <li>Personalized Prompts</li>
+                        <li>Multi-Language Support</li>
+                        <li>Easy Integration</li>
+                    </ul>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6 cards col-lg-3 mb-3 " data-product="ClickToCall">
+            <a href="#">
+                <div class="voice-card">
+                    <div class="header">
+                        <div class="d-flex align-items-center">
+                            <lord-icon src="https://cdn.lordicon.com/iuqyhlid.json"
+                                       trigger="loop"
+                                       delay="2000"
+                                       style="width:50px;height:50px">
+                            </lord-icon>
+                            <span class="title-card">Click-to-Call <span class="status-badge"></span></span>
+                        </div>
+                        <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                    </div>
+                    <ul class="card-itemslist">
+                        <li>Instant Call Connections</li>
+                        <li>Seamless Experience</li>
+                        <li>Click-to-Action Buttons</li>
+                        <li>Trackable Analytics</li>
+                    </ul>
+                </div>
+            </a>
+        </div>
+        <div class="col-md-6 cards col-lg-3 mb-3 " data-product="TextToSpeech">
+            <a href="#">
+                <div class="voice-card">
+                    <div class="header">
+                        <div class="d-flex align-items-center">
+                            <lord-icon src="https://cdn.lordicon.com/qijdpsxl.json"
+                                       trigger="loop"
+                                       delay="2000"
+                                       style="width:50px;height:50px">
+                            </lord-icon>
+                            <span class="title-card">Text To Speech <span class="status-badge"></span></span>
+                        </div>
+                        <i class="fa-solid fa-arrow-right arrow-icon"></i>
+                    </div>
+                    <ul class="card-itemslist">
+                        <li>Natural Sounding Voice</li>
+                        <li>Language and Accent Support</li>
+                        <li>Customizable Voice Settings</li>
+                        <li>Real-Time Application</li>
+                    </ul>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+@* <script>
+	function loadNavbar(section,product,isApiDoc) {
+			debugger;
+		console.log("loadNavbar called with section:", section, "product:", product, "isApiDoc:", isApiDoc);
+			localStorage.setItem("selectedProduct", product);
+	     	var url = `/Navbar/ProductSectionNavbar?product=${encodeURIComponent(product)}&section=${encodeURIComponent(section)}&isApiDoc=${encodeURIComponent(isApiDoc)}`;
+			window.location.href = url;
+		}
+</script> *@
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    fetch('/ProductsHome/GetAssignedProducts')
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch assigned products.");
+        }
+        return response.json();
+      })
+      .then(assignedProducts => {
+      
+        document.querySelectorAll(".cards").forEach(card => {
+          const product = card.getAttribute("data-product");
+          const badge = card.querySelector(".status-badge");
+          const goButton = card.querySelector("a");
+
+          // Check if user has access to this product
+          const hasAccess = assignedProducts.some(p => p.productName === product && !p.isProductHide);
+
+          if (hasAccess) {
+            badge.textContent = "✓";
+            badge.classList.add("active");
+
+            goButton.onclick = function (e) {
+              e.preventDefault();
+              localStorage.setItem("selectedProduct", product);
+
+              $.ajax({
+                url: `/ApiHome/RedirectToProduct`,
+                type: 'GET',
+                data: { product: product },
+                success: function (response) {
+                  if (response.success === false) {
+                    Swal.fire({
+                      html: `<h3 style="font-size:20px; margin:0;color:black;">🚧 Product Under Development...</h3>
+                             <p style="font-size:13px;padding-top:8px;">Coming Soon...</p>`,
+                      icon: "warning",
+                      confirmButtonText: "OK"
+                    });
+                  } else if (response.redirectUrl) {
+                    window.location.href = response.redirectUrl;
+                  }
+                },
+                error: function () {
+                  Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Something went wrong. Please try again.',
+                  });
+                }
+              });
+            };
+          } else {
+            badge.textContent = "✕";
+            badge.classList.remove("active");
+
+            goButton.onclick = function (e) {
+              e.preventDefault();
+              Swal.fire({
+                icon: 'warning',
+                html: `<h3 style="font-size:20px; margin:0;color:black;">💻 Please Update Your Plan ...</h3>
+                       <p style="font-size:13px;padding-top:8px;">Reach out to the administrator for access.</p>`,
+                confirmButtonText: 'OK'
+              });
+            };
+          }
+        });
+      })
+      .catch(error => console.error('Error fetching assigned products:', error));
+  });
+</script>
+

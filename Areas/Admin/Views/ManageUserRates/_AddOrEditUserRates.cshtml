@@ -1,0 +1,314 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model OmniApp.Domain.PricingPlanViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    var enabledChannels = Model.Channels.Where(c => c.IsEnabled).ToList();
+}
+
+<style>
+.nav-tabs .nav-link {
+    border-radius: 0;
+    }
+
+.nav-item .active {
+    color: var(--ar-info) !important;
+    border-bottom: 3px solid var(--ar-info) !important;
+  
+}
+.badge1{
+    border-radius: 3px;
+}
+#SellingPrice{
+   
+    border-bottom: 2px solid;
+    border-radius: 0;
+    padding: 2px 4px;
+
+}
+</style>
+<form id="AddOrEditUserRateForm" method="post" asp-area="Admin" asp-controller="ManageUserRates" asp-action="SaveUserRates">
+   
+    <input type="hidden" class="form-control" asp-for="@Model.UserId">
+<!-- Bootstrap Nav Tabs for Channels -->
+<div class="row" style="box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;">
+
+<div class="col-md-2 border-end">
+<ul class="nav nav-tabs mt-2 mx-2 mb-1" id="channelTab" role="tablist">
+    @for (int i = 0; i < enabledChannels.Count; i++)
+    {
+        var channel = enabledChannels[i];
+        string iconClass = "fa-bullhorn"; // Default
+        switch (channel.Channel.ToString())
+        {
+            case "SMS":
+                iconClass = "fa-square-envelope";
+                break;
+            case "VOICE":
+                iconClass = "fa-phone";
+                break;
+            case "RCS":
+                iconClass = "fa-vr-cardboard";
+                break;
+            case "WhatsApp":
+                iconClass = "fa-whatsapp";
+                break;
+        }
+        <li class="nav-item" role="presentation">
+            <button class="nav-link @(i == 0 ? "active" : "")" id="@channel.Channel.ToString()-tab"
+                    data-bs-toggle="tab" data-bs-target="#@channel.Channel.ToString()-pane" type="button"
+                    role="tab" aria-controls="@channel.Channel.ToString()-pane" aria-selected="@(i == 0 ? "true" : "false")">
+                <i class="fa-solid @iconClass"></i>&nbsp; @channel.Channel.ToString()
+            </button>
+        </li>
+    }
+</ul>
+</div>
+<div class="accordion-item tab-content col  px-3 pb-3" id="channelTabContent" >
+
+    @for (int i = 0; i < Model.Channels.Where(c => c.IsEnabled).Count(); i++)
+    {
+        var channel = Model.Channels.Where(c => c.IsEnabled).ElementAt(i);
+        <div class="tab-pane fade @(i == 0 ? "show active" : "")" id="@channel.Channel.ToString()-pane" role="tabpanel"
+             aria-labelledby="@channel.Channel.ToString()-tab">
+            <div class="row mt-2">
+                <div class="mb-2 col-md-3">
+                    <label class="form-label">Margin Type</label>
+                    <select class="form-control form-select margin-type-select" id="ddlProductMarginType-@channel.Channel.ToString()"
+                            data-id="@channel.Channel.ToString()" asp-for="@channel.MarginType" required>
+                        <option value="">Select Channel Type</option>
+                        @foreach (var maringType in Enum.GetValues(typeof(EnumMarginType)))
+                        {
+                            var name = maringType.ToString();
+                            var label = System.Text.RegularExpressions.Regex.Replace(name,"(?<=[A-Z])(?=[A-Z][a-z])|(?<=[a-z])(?=[A-Z])",  " " );
+                            <option value="@maringType">@label</option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-2 col-md-2" id="dvMarginValue-@channel.Channel.ToString()" style="display:@(channel.MarginType.ToString() == "FixedPrice" ? "none" : "block")">
+                    <label class="form-label">@channel.MarginType</label>
+                    <input id="MarginValue-@channel.Channel.ToString()" min="0.01" data-id="@channel.Channel.ToString()" type="number"
+                           class="form-control margin-value" value="@channel.MarginValue" step="0.010" />
+                </div>
+                <p class="text-muted small mb-0 col-md-12 fs-sm text-end mb-1">Selling price can not be set <span class="badge badge1 bg-danger text-danger bg-opacity-10 h8">less than 50%</span> of your cost price</p>
+            </div>
+
+            <table id="tblPrice-@channel.Channel.ToString()" class="table table-bordered table-sm  table-hover">
+                <thead class="fs-sm">
+                    
+                    <tr>
+                        <th  class="bg-primary bg-opacity-10 text-muted small ">Country Info</th>
+                        <th  class="bg-primary bg-opacity-10 text-muted small ">Channel Type</th>
+                        <th  class="bg-primary bg-opacity-10 text-muted small ">My Rate / Unit</th>
+                        <th  class="bg-primary bg-opacity-10 text-muted small ">Selling Rate / Unit</th>
+                    </tr>
+                </thead>
+                <tbody class="fs-sm">
+                    @foreach (var rate in channel.CountryRates)
+                    {
+                        var flagUrl = $"https://flagcdn.com/16x12/{rate.CountryISO.ToLower()}.png";
+                        <tr>
+                            <td> (@rate.CountryCode) @rate.CountryName - @rate.CountryISO <img src="@flagUrl" alt="@rate.CountryName flag" /></td>
+                            <td>@rate.ChannelType</td>
+                            <td>
+                                <input type="hidden" class="form-control" asp-for="@rate.MarginRules">
+                                <input type="hidden" class="form-control" asp-for="@rate.MarginRuleId">
+                                <input type="hidden" class="form-control" asp-for="@rate.CountryISO">
+                                <label id="CostPrice" class="badge badge1 h8 bg-info bg-opacity-10 text-info fs-xs">@rate.CostPrice</label>
+                            </td>
+                            <td>
+                                <input id="SellingPrice" type="number" class="form-control w-25 costprice-@channel.Channel.ToString()" @(channel.MarginType.ToString() == "FixedPrice" ? "" : "disabled")
+                                       value="@rate.SellingPrice" step="0.0001" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                                
+
+            </table>
+        </div>
+    }
+ <div class="text-end">
+        <button type="button" class="btn btn-outline-primary" id="btnShowPasswordConfirm"><i class="fa fa-save"></i>&nbsp;Save</button>
+    </div>
+</div>
+</div>
+
+   
+
+
+    <div class="modal fade" id="passwordConfirmModal" tabindex="-1" aria-labelledby="passwordConfirmModalLabel" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content" style="box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;">
+                <div class="modal-header mb-2 pb-1">
+                    <h5 class="modal-title text-danger">Confirm Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="Enter your password">
+                    <div class="text-danger mt-1" id="passwordError" style="display:none;">Invalid password</div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="confirmSave" class="btn btn-primary">Confirm</button> &nbsp;
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+<form id="DynamicPostForm" style="display:none;"></form>
+<script>
+     $(document).on('input', 'input[id^="SellingPrice"]', function () {
+        const $sellingInput = $(this);
+        const $row = $sellingInput.closest('tr');
+        const $p = $sellingInput.closest('p');
+        const costPriceText = $row.find('label#CostPrice').text().trim();
+        const costPrice = parseFloat(costPriceText);
+        const sellingPrice = parseFloat($sellingInput.val());
+        if (!isNaN(costPrice) && !isNaN(sellingPrice)) {
+            if (sellingPrice < (costPrice * 0.5)) {
+                //alert(`Selling price cannot be less than 50% of your cost price (${(costPrice * 0.5).toFixed(4)})`);
+                //$sellingInput.val((costPrice * 0.5).toFixed(4)).focus(); // reset to minimum allowed
+                //$sellingInput.val().focus(); // reset to minimum allowed
+                $p.val(`Selling price cannot be less than 50% of your cost price (${(costPrice * 0.5).toFixed(4)})`);
+            }
+        }
+    });
+    $(document).on('change', '.margin-type-select', function () {
+          let selectedType = $(this).val();
+              let channelId = $(this).data('id'); // preferred way
+              var classNameProductWise = '.costprice-'+channelId;
+              var divProductMaringValue = 'dvMarginValue-'+channelId;
+
+            if (selectedType === 'FixedPrice') {
+                $(classNameProductWise).prop('disabled', false );
+                $("#"+divProductMaringValue).css({display: "none"});
+            } else {
+                $(classNameProductWise).prop('disabled', true);
+                $("#"+divProductMaringValue).css({display: "block"});
+            }
+            calculateAllSellingRates(channelId,selectedType);
+    });
+
+    $(document).on('input change', '.margin-value', function () {
+         let channelId = $(this).data('id'); // preferred way
+         let marginType = $('#ddlProductMarginType-' + channelId).val();
+        calculateAllSellingRates(channelId, marginType);
+    });
+
+    function calculateAllSellingRates(channelId, marginType){
+    const MarginValue = parseFloat( $('#MarginValue-'+ channelId).val()) || 0;
+    //const CostPrice = parseFloat( $('#CostPrice-'+ channelId).val()) || 0;
+    //const SellingPrice = parseFloat( $('#SellingPrice-'+ channelId).val()) || 0;
+    var tableBodyTrId = '#tblPrice-' + channelId + ' tbody tr';
+    $(tableBodyTrId).each(function () {
+        const row = $(this);
+        var costPrice = parseFloat($(this).find('label#CostPrice').text().trim()) || 0;
+        //const CostPrice = parseFloat(row.find('#CostPrice').val()) || 0;
+        var sellingPrice = parseFloat(row.find('#SellingPrice').val()) || 0;
+        var sellingRate = 0;
+        switch (marginType) {
+            case 'MarginOnPrice':
+                sellingRate = MarginValue + costPrice;
+                break;
+            case 'PercentOnPrice':
+                sellingRate = costPrice +  (costPrice * MarginValue / 100);
+                break;
+            case 'FixedPrice':
+                sellingRate = MarginValue;
+                break;
+            default:
+                sellingRate = sellingPrice;
+        }
+        sellingRate = sellingRate.toFixed(4);
+        row.find('#SellingPrice').val(sellingRate)
+        //row.find('#SellingPrice').val(sellingRate.toFixed(4));
+    });
+    }
+
+    $(document).ready(function () {
+        $("#btnShowPasswordConfirm").click(function () {
+            $("#confirmPassword").val('');
+            $("#passwordError").hide();
+            $("#passwordConfirmModal").modal("show");
+        });
+        $("#confirmSave").click(function () {
+            const password = $("#confirmPassword").val();
+            if (!password) {
+                $("#passwordError").text("Password is required").show();
+                return;
+            }
+            // OPTIONAL: Call an API to verify password
+            // For now, let's assume password is valid if it's not empty
+            $("#passwordConfirmModal").modal("hide");
+            saveRateForm(); // Proceed to save
+        });
+        function saveRateForm() {
+            buildDynamicFormData(); // dynamically build hidden form
+            const form = $("#AddOrEditUserRateForm");
+            $.ajax({
+                url: form.attr("action"),
+                method: form.attr("method"),
+                data: $("#DynamicPostForm").serialize(),
+                success: function (resp) {
+                    if(resp.success)
+                    {
+                        showNotification('success', resp.message);
+                    }
+                    else
+                    {
+                        showNotification('danger', resp.message);
+                    }
+                    $('#mdlAddEditUserRates').modal('hide');
+                },
+                error: function (xhr) {
+                    alert("Error while saving. Please try again.");
+                }
+            });
+        }
+        function buildDynamicFormData() {
+            const form = $("#DynamicPostForm");
+            form.empty(); // Clear previous data
+            let channelIndex = 0;
+                    debugger;
+
+            // 👉 Add global UserId (if available from page or JS variable)
+            const userId = $("#UserId").val(); // Assuming you store it somewhere on the page
+            if (userId) {
+                form.append(`<input type="hidden" name="UserId" value="${userId}" />`);
+            }
+            debugger;
+
+            $(".accordion-item").each(function () {
+                const channelContainer = $(this);
+                const channelName = channelContainer.find("select.margin-type-select").data("id");
+                // MarginType
+                const marginType = channelContainer.find("select.margin-type-select").val();
+                form.append(`<input type="hidden" name="Channels[${channelIndex}].Channel" value="${channelName}" />`);
+                form.append(`<input type="hidden" name="Channels[${channelIndex}].MarginType" value="${marginType}" />`);
+                // MarginValue
+                const marginValue = channelContainer.find(".margin-value").val();
+                form.append(`<input type="hidden" name="Channels[${channelIndex}].MarginValue" value="${marginValue}" />`);
+                // Loop country rows
+                channelContainer.find("table tbody tr").each(function (j) {
+                    debugger;
+                    const row = $(this);
+                    const costPrice = row.find("label.form-label").text().trim();
+                    const sellingPrice = row.find("input[type='number']").val();
+                    const marginRuleId = row.find("input[name*='MarginRuleId']").val();
+                    const countryISO = row.find("input[name*='CountryISO']").val();
+                    const marginRules = row.find("input[name*='rate.MarginRules']").val();
+                    form.append(`<input type="hidden" name="Channels[${channelIndex}].CountryRates[${j}].CostPrice" value="${costPrice}" />`);
+                    form.append(`<input type="hidden" name="Channels[${channelIndex}].CountryRates[${j}].SellingPrice" value="${sellingPrice}" />`);
+                    form.append(`<input type="hidden" name="Channels[${channelIndex}].CountryRates[${j}].MarginRuleId" value="${marginRuleId}" />`);
+                    form.append(`<input type="hidden" name="Channels[${channelIndex}].CountryRates[${j}].CountryISO" value="${countryISO}" />`);
+                    //const marginRulesJson = JSON.stringify(marginRules);
+                    //const encodedMarginRules = encodeURIComponent(marginRulesJson);
+                    form.append(`<input type="hidden" name="Channels[${channelIndex}].CountryRates[${j}].marginRules" value="${marginRules}" />`);
+                });
+                channelIndex++;
+            });
+        }
+    });
+</script>

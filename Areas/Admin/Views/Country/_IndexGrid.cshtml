@@ -1,0 +1,31 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels;
+@model IQueryable<Countries>
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.CountryName).Titled("Country Name").Encoded(false).Sortable(false);
+        columns.Add(model => model.CountryISO).Titled("Country ISO").Encoded(false).Sortable(false);
+        columns.Add(model => model.CountryCode).Titled("Country Code").Encoded(false).Sortable(false);
+        columns.Add(model => model.TimeZone).Titled("TimeZone").Encoded(false).Sortable(false);
+        columns.Add(model => "").Titled("Actions").Encoded(false).RenderedAs(model => $@"
+        <button class='btn btn-outline-info btn-icon ' title='Edit Group' onclick='EditData({@model.CountryId})'><i class='fa fa-pencil'></i></button>
+        <button class='btn btn-outline-danger btn-icon ' title='Delete Group' onclick='DeleteData({model.CountryId});'><i class='fa fa-trash-can'></i></button>"
+        );
+    })
+    .UsingUrl(Url.Action("CountryList", "Country", new { area = "Admin" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

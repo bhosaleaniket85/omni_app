@@ -1,0 +1,256 @@
+﻿@model bool
+<div class="" id="dvTable">
+    <div class="table-responsive">
+        <table class=" table mt-2 table-hover table-striped" id="tblOptionList">
+            <tr style="font-size: 13px;">
+                <th>Date</th>
+                <th>Pending</th>
+                <th>Submit</th>
+                <th>Delivered</th>
+                <th>Read</th>
+                <th>Failed</th>
+                <th>SMS_SENT</th>
+                <th>SMS_Delivered</th>
+                <th>SMS_Expired</th>
+                <th>SMS_Rejected</th>
+                <th>SMS_Undelivered</th>
+                <th>NON_RCS_NO</th>
+                <th>Total_Submit</th>
+            </tr>
+            <tbody id="messagesTableCount" class="table" style="width:100%;font-size: 13px;"></tbody>
+        </table>
+        @if (!Model)
+        {
+            <button class="btn btn-primary" onclick="DownloadFile()" style="position: fixed; right:0;margin-right:85px;bottom:36px;"><i class="ai-download"></i></button>
+        }
+        <br />
+    </div>
+</div>
+
+<script>
+
+    // var dateWiseData;
+    // $(document).ready(function () {
+    //     try {
+    //         var jsoDateWiseData = '@Html.Raw(TempData["DateWiseData"])';
+    //         var tabnew = $('#messagesTableCount');
+    //         if (jsoDateWiseData != null && jsoDateWiseData != "") {
+    //             debugger;
+    //             var a2 = JSON.parse(jsoDateWiseData);
+    //             console.log(a2);
+    //             if (a2.length > 0) {
+    //                 // Group and sum data by formatted date
+    //                 var groupedData = {};
+
+    //                 $.each(a2, function (key, value) {
+    //                     const ReceivedDate = new Date(value.ReceivedDate);
+    //                     const day = ReceivedDate.getDate().toString().padStart(2, '0');
+    //                     const month = (ReceivedDate.getMonth() + 1).toString().padStart(2, '0');
+    //                     const year = ReceivedDate.getFullYear();
+    //                     const formattedDate = `${day}-${month}-${year}`;
+
+    //                     if (!groupedData[formattedDate]) {
+    //                         groupedData[formattedDate] = {
+    //                             Pending: 0,
+    //                             Submitted: 0,
+    //                             Delivered: 0,
+    //                             Read: 0,
+    //                             Failed: 0,
+    //                             SMS_SENT: 0,
+    //                             SMS_Delivered: 0,
+    //                             SMS_Expired: 0,
+    //                             SMS_Rejected: 0,
+    //                             SMS_Undelivered: 0,
+    //                             NON_RCS_NO: 0,
+    //                             TotalSubmit: 0,
+    //                             ReceivedDate: value.ReceivedDate
+    //                         };
+    //                     }
+
+    //                     groupedData[formattedDate].Pending += value.Pending || 0;
+    //                     groupedData[formattedDate].Submitted += value.Submitted || 0;
+    //                     groupedData[formattedDate].Delivered += value.Delivered || 0;
+    //                     groupedData[formattedDate].Read += value.Read || 0;
+    //                     groupedData[formattedDate].Failed += value.Failed || 0;
+    //                     groupedData[formattedDate].SMS_SENT += value.SMS_SENT || 0;
+    //                     groupedData[formattedDate].SMS_Delivered += value.SMS_Delivered || 0;
+    //                     groupedData[formattedDate].SMS_Expired += value.SMS_Expired || 0;
+    //                     groupedData[formattedDate].SMS_Rejected += value.SMS_Rejected || 0;
+    //                     groupedData[formattedDate].SMS_Undelivered += value.SMS_Undelivered || 0;
+    //                     groupedData[formattedDate].NON_RCS_NO += value.NON_RCS_NO || 0;
+    //                     groupedData[formattedDate].TotalSubmit += value.TotalSubmit || 0;
+    //                 });
+
+    //                 // Render to table
+    //                 tabnew.empty();
+    //                 $.each(groupedData, function (formattedDate, value) {
+    //                     tabnew.append('<tr>' +
+    //                         '<td>' + formattedDate + '</td>' +
+    //                         '<td>' + value.Pending + '<a href="#" onclick="ViewDelstatus(\'PENDING\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-warning"></i></a></td>' +
+    //                         '<td>' + value.Submitted + '<a href="#" onclick="ViewDelstatus(\'SUBMITTED\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-primary"></i></a></td>' +
+    //                         '<td>' + value.Delivered + '<a href="#" onclick="ViewDelstatus(\'DELIVERED\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-success"></i></a></td>' +
+    //                         '<td>' + value.Read + '<a href="#" onclick="ViewDelstatus(\'READ\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-success"></i></a></td>' +
+    //                         '<td>' + value.Failed + '<a href="#" onclick="ViewDelstatus(\'FAILED\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-danger"></i></a></td>' +
+    //                         '<td>' + value.SMS_SENT + '<a href="#" onclick="ViewDelstatus(\'SMS_SENT\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-info"></i></a></td>' +
+    //                         '<td>' + value.SMS_Delivered + '<a href="#" onclick="ViewDelstatus(\'SMS_Delivered\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-info"></i></a></td>' +
+    //                         '<td>' + value.SMS_Expired + '<a href="#" onclick="ViewDelstatus(\'SMS_Expired\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-warning"></i></a></td>' +
+    //                         '<td>' + value.SMS_Rejected + '<a href="#" onclick="ViewDelstatus(\'SMS_Rejected\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-danger"></i></a></td>' +
+    //                         '<td>' + value.SMS_Undelivered + '<a href="#" onclick="ViewDelstatus(\'SMS_Undelivered\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-secondary"></i></a></td>' +
+    //                         '<td>' + value.NON_RCS_NO + '<a href="#" onclick="ViewDelstatus(\'NON_RCS_NO\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-muted"></i></a></td>' +
+    //                         '<td>' + value.TotalSubmit + '</td>' +
+    //                         '</tr>');
+    //                 });
+
+    //             } else {
+    //                 var alertHtml = '<center><div role="alert">' +
+    //                     '<div><b>No data found.</b></div>' +
+    //                     '</div></center>';
+    //                 $('#ErrorContainer').html(alertHtml);
+    //                 $('#ErrorContainer').show();
+    //             }
+    //         }
+    //         $('#dvTable').show();
+    //         $('#AlertContainer').hide();
+    //     } catch (err) {
+    //         console.log(err);
+    //     }
+    // });
+        var dateWiseData;
+
+    $(document).ready(function () {
+        try {
+            var jsoDateWiseData = '@Html.Raw(TempData["DateWiseData"])';
+            var tabnew = $('#messagesTableCount');
+
+            // ✅ Clear previous errors and table rows
+            $('#ErrorContainer').hide().empty();
+            tabnew.empty();
+
+            // ✅ If no data or invalid JSON
+            if (!jsoDateWiseData || jsoDateWiseData === "[]") {
+                tabnew.html('<tr><td colspan="13" class="text-center"><b>No data found for the selected date range.</b></td></tr>');
+                $('#dvTable').show();
+                return;
+            }
+
+            var a2 = JSON.parse(jsoDateWiseData);
+            console.log(a2);
+
+            if (a2.length > 0) {
+                var groupedData = {};
+
+                $.each(a2, function (key, value) {
+                    const ReceivedDate = new Date(value.ReceivedDate);
+                    const day = ReceivedDate.getDate().toString().padStart(2, '0');
+                    const month = (ReceivedDate.getMonth() + 1).toString().padStart(2, '0');
+                    const year = ReceivedDate.getFullYear();
+                    const formattedDate = `${day}-${month}-${year}`;
+
+                    if (!groupedData[formattedDate]) {
+                        groupedData[formattedDate] = {
+                            Pending: 0,
+                            Submitted: 0,
+                            Delivered: 0,
+                            Read: 0,
+                            Failed: 0,
+                            SMS_SENT: 0,
+                            SMS_Delivered: 0,
+                            SMS_Expired: 0,
+                            SMS_Rejected: 0,
+                            SMS_Undelivered: 0,
+                            NON_RCS_NO: 0,
+                            TotalSubmit: 0,
+                            ReceivedDate: value.ReceivedDate
+                        };
+                    }
+
+                    groupedData[formattedDate].Pending += value.Pending || 0;
+                    groupedData[formattedDate].Submitted += value.Submitted || 0;
+                    groupedData[formattedDate].Delivered += value.Delivered || 0;
+                    groupedData[formattedDate].Read += value.Read || 0;
+                    groupedData[formattedDate].Failed += value.Failed || 0;
+                    groupedData[formattedDate].SMS_SENT += value.SMS_SENT || 0;
+                    groupedData[formattedDate].SMS_Delivered += value.SMS_Delivered || 0;
+                    groupedData[formattedDate].SMS_Expired += value.SMS_Expired || 0;
+                    groupedData[formattedDate].SMS_Rejected += value.SMS_Rejected || 0;
+                    groupedData[formattedDate].SMS_Undelivered += value.SMS_Undelivered || 0;
+                    groupedData[formattedDate].NON_RCS_NO += value.NON_RCS_NO || 0;
+                    groupedData[formattedDate].TotalSubmit += value.TotalSubmit || 0;
+                });
+
+                // Render table rows
+                $.each(groupedData, function (formattedDate, value) {
+                    tabnew.append('<tr>' +
+                        '<td>' + formattedDate + '</td>' +
+                        '<td>' + value.Pending + '<a href="#" onclick="ViewDelstatus(\'PENDING\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-warning"></i></a></td>' +
+                        '<td>' + value.Submitted + '<a href="#" onclick="ViewDelstatus(\'SUBMITTED\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-primary"></i></a></td>' +
+                        '<td>' + value.Delivered + '<a href="#" onclick="ViewDelstatus(\'DELIVERED\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-success"></i></a></td>' +
+                        '<td>' + value.Read + '<a href="#" onclick="ViewDelstatus(\'READ\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-success"></i></a></td>' +
+                        '<td>' + value.Failed + '<a href="#" onclick="ViewDelstatus(\'FAILED\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-danger"></i></a></td>' +
+                        '<td>' + value.SMS_SENT + '<a href="#" onclick="ViewDelstatus(\'SMS_SENT\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-info"></i></a></td>' +
+                        '<td>' + value.SMS_Delivered + '<a href="#" onclick="ViewDelstatus(\'SMS_Delivered\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-info"></i></a></td>' +
+                        '<td>' + value.SMS_Expired + '<a href="#" onclick="ViewDelstatus(\'SMS_Expired\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-warning"></i></a></td>' +
+                        '<td>' + value.SMS_Rejected + '<a href="#" onclick="ViewDelstatus(\'SMS_Rejected\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-danger"></i></a></td>' +
+                        '<td>' + value.SMS_Undelivered + '<a href="#" onclick="ViewDelstatus(\'SMS_Undelivered\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-secondary"></i></a></td>' +
+                        '<td>' + value.NON_RCS_NO + '<a href="#" onclick="ViewDelstatus(\'NON_RCS_NO\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-muted"></i></a></td>' +
+                        '<td>' + value.TotalSubmit + '</td>' +
+                        '</tr>');
+                });
+
+            } else {
+                // If JSON parsed but empty array
+                tabnew.html('<tr><td colspan="13" class="text-center"><b>No data found for the selected date range.</b></td></tr>');
+            }
+
+            $('#dvTable').show();
+            $('#AlertContainer').hide();
+
+        } catch (err) {
+            console.log(err);
+        }
+    });
+
+
+    function DownloadFile() {
+        const table = document.getElementById("tblOptionList");
+
+        // Check if the table element exists
+        if (!table) {
+            showNotification('danger', 'Table not found.');
+            return;
+        }
+
+        const rows = table.querySelectorAll("tr");
+        if (rows.length <= 1) {
+            showNotification('danger', 'No data available to download.');
+            return; // Stop the function execution
+        }
+        let csv = [];
+        for (let i = 0; i < rows.length; i++) {
+            const row = [], cols = rows[i].querySelectorAll("td, th");
+            for (let j = 0; j < cols.length; j++) {
+                row.push(cols[j].innerText);
+            }
+            csv.push(row.join(","));
+        }
+        const csvData = new Blob([csv.join("\n")], { type: "text/csv" });
+        const downloadLink = document.createElement("a");
+        downloadLink.href = URL.createObjectURL(csvData);
+        downloadLink.download = "Delivery_Stats_Report.csv";
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+
+        URL.revokeObjectURL(downloadLink.href);
+        document.body.removeChild(downloadLink);
+
+        showNotification('success', 'File downloaded successfully!');
+    }
+
+    function BindSMSAllData() {
+        var tbodySMSTodayReport = $('#tbodySMSTodayReport');
+        tbodySMSTodayReport.empty();
+        $.each(dateWiseData, function (key, value) {
+            tbodySMSTodayReport.append('<tr>' + '<td>' + value.DeliveryStatus + '</td>' + '<td>' + value.StatusCount + '</td></tr>');
+        });
+    }
+</script>

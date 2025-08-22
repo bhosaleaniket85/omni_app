@@ -1,0 +1,46 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.SmsModels
+@model IQueryable<SystemTrafficModel>
+@using OmniApp.Domain.Commons
+
+@(
+Html.Grid(Model)
+.Build(columns =>
+{
+    columns.Add(model => model.UserName).Titled("UserName").Sortable(true).Encoded(false);
+    columns.Add(model => model.SmsSent).Titled("Sent").Sortable(true)
+    .RenderedAs(model => "<span class=\' badge text-success bg-opacity-10 fs-xs \'>" + (model.SmsSent).ToString() +
+    "</span>")
+    .Encoded(false);
+    columns.Add(model => model.Dlr).Titled("DLR")
+    .RenderedAs(model => "<span class=\' badge text-primary bg-opacity-10 fs-xs \'>" + (model.Dlr).ToString() + "</span>")
+    .Encoded(false);
+    columns.Add(model => model.Pending).Titled("Pending").Sortable(true)
+    .RenderedAs(model => "<span class=\' badge text-danger bg-opacity-10 fs-xs \'>" + ((int)model.Pending).ToString() +
+    "</span>")
+    .Encoded(false);
+    columns.Add(model => model.Credits).Titled("Credits").Sortable(true)
+    .RenderedAs(model => "<span class=\' badge text-info bg-opacity-10 fs-xs \'>" + ((int)model.Credits).ToString() +
+    "</span>")
+    .Encoded(false);
+    columns.Add(model => model.UserName)
+            .Titled("Action").Sortable(false)
+            .RenderedAs(model => 
+          $"<button type='button' class='btn btn-outline-info btn-icon' aria-label='Bookmark' onclick='ViewSentSmsReport(\"{model.UserName}\")'> <lord-icon src='https://cdn.lordicon.com/fmjvulyw.json' trigger='hover'></lord-icon></button>")
+    .Encoded(false);
+
+})
+.UsingUrl(Url.Action("SystemTrafficList", "SmsSystemTraffic"))
+.Empty("No data found")
+.Using(GridProcessingMode.Manual)
+.Pageable(pager =>
+{
+    pager.PageSizes = new Dictionary<int, string> { { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+    pager.TotalRows = ViewBag.TotalRows;
+    pager.ShowPageSizes = true;
+    pager.PagesToDisplay = 5;
+    pager.RowsPerPage = Model.Any() ? Model.Count() : 10;
+})
+.Sortable()
+)

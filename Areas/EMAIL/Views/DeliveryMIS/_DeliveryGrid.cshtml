@@ -1,0 +1,50 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<SmsSentBox>
+@using OmniApp.Domain.Commons
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.ReceivedDate.ToString("dd-MMM-yyyy")).Titled("Received Date").Sortable(true);
+        columns.Add(model => model.Number).Titled("Number").Sortable(true);
+        columns.Add(model => model.SenderId).Titled("SenderId").Sortable(true);
+        columns.Add(model => model.Message).Titled("Message").Sortable(true);
+        columns.Add(model => model.DeliveryStatus).Titled("Delivery Status").Sortable(true);
+        columns.Add(model => model.DataCoding).Titled("Data Coding").Sortable(true);
+        columns.Add(model => model.ErrorCode).Titled("Error Code").Sortable(true);
+        columns.Add(model => model.DeliveryDate.ToString("dd-MM-yyyy")).Titled("Delivery Date").Sortable(true);
+        columns.Add(model => Enum.GetName(typeof(EnumInterfaceType), model.Interface)).Titled("Interface").Sortable(true);
+        columns.Add(column => "").Titled("DLT Params").Encoded(false).RenderedAs(model => $@"
+             <div style='width: 400px;'>
+                 <label style='font-weight:100 !important;'> TemplateId : {model.DLTTemplateID} </label></br>
+                 <label style='font-weight:100 !important;'> EntityId : {model.DLTEntityID}</label>
+             </div>"
+        ).Sortable(true);
+    })
+
+    .UsingUrl(Url.Action("DeliveryInfoList", "DeliveryMIS", new { area = "Sms"}))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)
+
+<script>
+    const grid = document.querySelector(".mvc-grid");
+    grid.pager.bind();
+</script> 
+
+
+

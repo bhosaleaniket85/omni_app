@@ -1,0 +1,814 @@
+{
+    "data": [
+        {
+            "name": "ਖਾਤਾ_ਸਿਰਜਣ_ਦੀ_ਪੁਸ਼ਟੀ",
+            "language": "pa",
+            "category": "Utility",
+            "subtype": "ਖਾਤਾ ਸਿਰਜਣ ਦੀ ਪੁਸ਼ਟੀ",
+            "subtypekey": "1",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "TEXT",
+                    "text": "ਖਾਤਾ ਸੈਟਅਪ ਨੂੰ ਪੂਰਾ ਕਰੋ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ਪਿਆਰੇ {{1}}, ਤੁਹਾਡਾ ਖਾਤਾ {{2}} ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ ਅਤੇ ਇਸ ਵਿੱਚ {{3}} ਯੂਨਿਟ ਹਨ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਅਨਿਸ਼",
+                                "ਕ੍ਰੈਡਿਟ ਕੀਤਾ ਗਿਆ",
+                                "3"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ਖਾਤਾ ਵੈਰੀਫਾਈ ਕਰੋ",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ਡਿਲਿਵਰੀ_ਅਸਫਲਤਾ_ਸੁਚਨਾ",
+            "language": "pa",
+            "category": "Utility",
+            "subtype": "ਡਿਲਿਵਰੀ ਅਸਫਲ",
+            "subtypekey": "2",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "TEXT",
+                    "text": "ਤੁਹਾਡਾ ਆਰਡਰ ਡਿਲਿਵਰ ਨਹੀਂ ਹੋ ਸਕਿਆ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ਹੈਲੋ {{1}},\n\nਅਸੀਂ {{2}} ਨੂੰ ਤੁਹਾਡਾ ਆਰਡਰ ਡਿਲਿਵਰ ਕਰਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ ਸੀ ਪਰ ਅਸੀਂ ਸਫਲ ਨਹੀਂ ਹੋਏ।\n\nਕ੍ਰਿਪਾ ਕਰਕੇ ਰੀ-ਡਿਲਿਵਰੀ ਲਈ ਸਾਡੇ ਨਾਲ {{3}} 'ਤੇ ਸੰਪਰਕ ਕਰੋ।\n\nਧੰਨਵਾਦ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਜੋਹਨ",
+                                "29 ਜੁਲਾਈ 2025",
+                                "+1-555-123-4567"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ਡਿਲਿਵਰੀ ਪ੍ਰਬੰਧਿਤ ਕਰੋ",
+                            "url": "https://www.example.com"
+                        },
+                        {
+                            "type": "PHONE_NUMBER",
+                            "text": "ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ",
+                            "phone_number": "911231231231"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ਐਪੋਇੰਟਮੈਂਟ_ਯਾਦ_ਦਿਲਾਉਣਾ",
+            "language": "pa",
+            "category": "Utility",
+            "subtype": "ਐਪੋਇੰਟਮੈਂਟ ਯਾਦ ਦਿਲਾਉਣਾ",
+            "subtypekey": "3",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ਯਾਦ ਦਿਲਾਉਣਾ: ਸਾਡਾ ਤਕਨੀਕੀ ਵਿਅਕਤੀ {{1}} ਨੂੰ {{2}} ਵਜੇ ਤੁਹਾਡੇ ਸਥਾਨ 'ਤੇ ਬ੍ਰੌਡਬੈਂਡ ਇੰਸਟਾਲੇਸ਼ਨ ਲਈ ਆਵੇਗਾ। ਕ੍ਰਿਪਾ ਕਰਕੇ ਉਪਲਬਧ ਰਹੋ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "2025-12-31",
+                                "10:00 AM"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ਨਵੀਨੀਕਰਨ_ਯਾਦ_ਦਿਲਾਉਣਾ",
+            "language": "pa",
+            "category": "Utility",
+            "subtype": "ਨਵੀਨੀਕਰਨ ਯਾਦ ਦਿਲਾਉਣਾ",
+            "subtypekey": "4",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ਸੇਵਾ ਨਵੀਨੀਕਰਨ ਯਾਦ ਦਿਲਾਉਣਾ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ਤੁਹਾਡੀ {{1}} ਯੋਜਨਾ {{2}} ਨੂੰ ਨਵੀਨੀਕਰਨ ਲਈ ਨਿਰਧਾਰਿਤ ਕੀਤੀ ਗਈ ਹੈ। ਕ੍ਰਿਪਾ ਕਰਕੇ ਸੇਵਾ ਨੂੰ ਕਾਇਮ ਰੱਖਣ ਲਈ ਯੋਗ ਬਕਾਇਆ ਰੱਖੋ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "FibreMax 100",
+                                "2025-12-31"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ਰੀਚਾਰਜ_ਯਾਦ_ਦਿਲਾਉਣਾ",
+            "language": "pa",
+            "category": "Utility",
+            "subtype": "ਰੀਚਾਰਜ ਯਾਦ ਦਿਲਾਉਣਾ",
+            "subtypekey": "5",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ਪੈਕ ਖਤਮ ਹੋਣ ਦੀ ਯਾਦ ਦਿਲਾਉਣਾ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ਹੈਲੋ {{1}}, ਤੁਹਾਡਾ {{2}} ਅੱਜ ਰਾਤ ਖਤਮ ਹੋ ਰਿਹਾ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਬਿਨਾਂ ਕਿਸੇ ਰੁਕਾਵਟ ਦੇ ਸੇਵਾ ਜਾਰੀ ਰੱਖਣ ਲਈ ਰੀਚਾਰਜ ਕਰੋ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਜੋਹਨ",
+                                "Sky Pack"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ਰੀਚਾਰਜ ਕਰੋ",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ਰੱਦ_ਕਰਨ_ਦੀ_ਪੁਸ਼ਟੀ",
+            "language": "pa",
+            "category": "Utility",
+            "subtype": "ਰੱਦ ਕਰਨ ਦੀ ਪੁਸ਼ਟੀ",
+            "subtypekey": "6",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ਹੈਲੋ {{1}}, ਅਸੀਂ ਤੁਹਾਡੇ {{2}} ਲਈ ਰੱਦ ਕਰਨ ਦੀ ਅਰਜ਼ੀ ਪ੍ਰਾਪਤ ਕੀਤੀ ਹੈ। ਨਵਾਂ ਏਜੰਟ ਨਿਯੁਕਤ ਕਰਨ ਲਈ YES ਭੇਜੋ ਜਾਂ ਰੱਦ ਕਰਨ ਲਈ NO ਭੇਜੋ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਜੋਹਨ",
+                                "xyz"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ਹਾਂ"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ਨਹੀਂ"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ਪਾਸਵਰਡ_ਪੁਨਰਪ੍ਰਾਪਤੀ_ਨੂੰ_ਪ੍ਰਮਾਣਿਤ_ਕਰੋ",
+            "language": "pa",
+            "category": "AUTHENTICATION",
+            "library_template_name": "verify_password_recovery",
+            "subtype": "ਸਮੂਹ ਪੁਸ਼ਟੀਕਰਨ",
+            "subtypekey": "7",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* ਤੁਹਾਡਾ ਪਾਸਵਰਡ ਪੁਨਰਪ੍ਰਾਪਤੀ ਕੋਡ ਹੈ।\n\nਜੇਕਰ ਤੁਹਾਡੇ ਕੋਲ ਕੋਈ ਸਵਾਲ ਜਾਂ ਚਿੰਤਾ ਹੋਵੇ ਤਾਂ ਕ੍ਰਿਪਾ ਕਰਕੇ {{2}} 'ਤੇ ਸਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰੋ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456",
+                                "1800-555-1234"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ਕੋਡ ਕਾਪੀ ਕਰੋ"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ਨੈੱਟਵਰਕ_ਸਮੱਸਿਆ_ਨਿਵਾਰਣ",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "network_troubleshooting",
+            "subtype": "ਨੈੱਟਵਰਕ ਸਮੱਸਿਆ ਨਿਵਾਰਣ",
+            "subtypekey": "8",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ਨੈੱਟਵਰਕ ਸਮੱਸਿਆ ਨਿਵਾਰਣ ਦੇ ਕਦਮ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* ਤੁਹਾਡਾ ਪਾਸਵਰਡ ਰੀਕਵਰੀ ਕੋਡ ਹੈ।\n\nਜੇਕਰ ਤੁਹਾਨੂੰ ਕਿਸੇ ਵੀ ਤਰ੍ਹਾਂ ਦੀ ਚਿੰਤਾ ਜਾਂ ਸਵਾਲ ਹਨ ਤਾਂ ਸਾਡੇ ਨਾਲ {{2}} 'ਤੇ ਸੰਪਰਕ ਕਰੋ।\n\nਸਤ ਸ੍ਰੀ ਅਕਾਲ, ਅਸੀਂ ਸਮਝਦੇ ਹਾਂ ਕਿ ਤੁਹਾਨੂੰ {{3}} ਵਿੱਚ ਨੈਟਵਰਕ ਸਮੱਸਿਆ ਆ ਰਹੀ ਹੋ ਸਕਦੀ ਹੈ।\nਤੁਸੀਂ ਇਹ ਸਧਾਰਣ ਕਦਮ ਅਜ਼ਮਾਈ ਸਕਦੇ ਹੋ:\nਪਗ 1: {{4}},\nਪਗ 2: {{5}},\nਪਗ 3: {{6}}।\nਹੋਰ ਮਦਦ ਚਾਹੀਦੀ ਹੈ? ਕਿਰਪਾ ਕਰਕੇ {{7}} 'ਤੇ ਸੰਪਰਕ ਕਰੋ ਜਾਂ ਹੇਠਾਂ ਦਿੱਤੇ ਵੇਰਵੇ ਵੇਖੋ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456",
+                                "1800-555-1234",
+                                "ਚੰਡੀਗੜ੍ਹ",
+                                "ਫੋਨ ਮੁੜ ਚਾਲੂ ਕਰੋ",
+                                "2G/3G/LTE/4G 'ਤੇ ਸਵਿੱਚ ਕਰੋ (5G ਨਹੀਂ)",
+                                "ਨੈਟਵਰਕ ਮੈਨੁਅਲ ਚੁਣੋ",
+                                "+911234567890"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ਵੇਰਵਾ ਵੇਖੋ",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ਨਵੀਨੀਕਰਨ_ਸਫਲ",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "renewal_successful",
+            "subtype": "ਨਵੀਨੀਕਰਨ ਦੀ ਪੁਸ਼ਟੀ",
+            "subtypekey": "9",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ਹੈਲੋ {{1}},\n\nਤੁਹਾਡੀ {{2}} ਯੋਜਨਾ ਸਫਲਤਾਪੂਰਕ ਨਵੀਨੀਕਰਨ ਹੋ ਗਈ ਹੈ।\nਤੁਹਾਡੇ ਨਵੇਂ ਯੋਜਨਾ ਵੇਰਵੇ ਹਨ:\n\nਯੋਜਨਾ ਦਾ ਨਾਮ: {{3}}\nਡੇਟਾ ਸੀਮਾ: {{4}}\nਮਿਆਦ: {{5}}\n\nਸਾਡੇ ਨਾਲ ਸੇਵਾ ਚੁਣਨ ਲਈ ਧੰਨਵਾਦ!",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਅਲੇਕਸ",
+                                "ਪ੍ਰੀਮੀਅਮ",
+                                "SuperSaver 499",
+                                "100 GB",
+                                "30 ਦਿਨ"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ਰੋਮੀੰਗ_ਯਾਦ_ਦਿਲਾਉਣਾ",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "roaming_cost_advisory",
+            "subtype": "ਰੋਮੀੰਗ ਯਾਦ ਦਿਲਾਉਣਾ",
+            "subtypekey": "10",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ਹੈਲੋ {{1}}, ਤੁਹਾਡਾ ਨੰਬਰ ਹੁਣ {{2}} ਦੇ ਬਾਹਰ ਇੱਕ ਨੈੱਟਵਰਕ 'ਤੇ ਹੈ। ਉੱਚ ਪੇ-ਏਜ਼-ਯੂ-ਗੋ ਚਾਰਜ ਤੋਂ ਬਚਣ ਲਈ, ਤੁਸੀਂ ਇੱਕ ਅੰਤਰਰਾਸ਼ਟਰੀ ਰੋਮੀੰਗ ਪੈਕ ਐਕਟੀਵੇਟ ਕਰ ਸਕਦੇ ਹੋ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਅਲੇਕਸ",
+                                "ਭਾਰਤ"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ਐਕਟੀਵੇਟ ਕਰੋ",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ਸੇਵਾ_ਵਿਘਟਨ",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "service_disruption",
+            "subtype": "ਸੇਵਾ ਵਿਘਟਨ",
+            "subtypekey": "11",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ਪਿਆਰੇ ਗ੍ਰਾਹਕ, ਅਸੀਂ {{1}} ਨੂੰ {{2}} ਅਤੇ {{3}} ਦੇ ਦਰਮਿਆਨ ਨੈੱਟਵਰਕ ਅਪਡੇਟਾਂ ਨਿਰਧਾਰਿਤ ਕੀਤੀਆਂ ਹਨ। ਤੁਸੀਂ ਅਸਥਾਈ ਸੇਵਾ ਵਿਘਟਨ ਦਾ ਸਾਹਮਣਾ ਕਰ ਸਕਦੇ ਹੋ। ਤੁਹਾਡੀ ਸਮਝ ਲਈ ਧੰਨਵਾਦ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "2025-08-01",
+                                "02:00 AM",
+                                "05:00 AM"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ਸਪੀਡ_ਅਪਗਰੇਡ_ਪੁਸ਼ਟੀ",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "upgrade_confirmation",
+            "subtype": "ਅਪਗਰੇਡ ਪੁਸ਼ਟੀ",
+            "subtypekey": "12",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ਸਪੀਡ ਅਪਗਰੇਡ ਸੂਚਨਾ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ਸਾਨੂੰ ਇਹ ਸੂਚਿਤ ਕਰਕੇ ਖੁਸ਼ੀ ਹੋ ਰਹੀ ਹੈ ਕਿ ਤੁਹਾਡੀ ਇੰਟਰਨੈੱਟ ਸਪੀਡ ਨੂੰ {{1}} Mbps ਤੱਕ ਅਪਗਰੇਡ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ। ਸਾਡੇ ਨਾਲ ਸੇਵਾਵਾਂ ਚੁਣਨ ਲਈ ਧੰਨਵਾਦ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "200"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ਪ੍ਰਤੀਕਿਰਿਆ_ਸੰਗ੍ਰਹਿ",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "feedback_collection",
+            "subtype": "ਪ੍ਰਤੀਕਿਰਿਆ ਸੰਗ੍ਰਹਿ",
+            "subtypekey": "13",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ਹੈਲੋ {{1}}, ਜੇ ਤੁਹਾਡੇ ਲਈ ਸੇਵਾ ਦੀ ਅਰਜ਼ੀ {{2}} ਨੂੰ ਅਸੀਂ ਪੂਰੀ ਕਰ ਦਿੱਤੀ ਹੈ ਅਤੇ ਇਹ ਬੰਦ ਕਰ ਦਿੱਤੀ ਗਈ ਹੈ। ਕ੍ਰਿਪਾ ਕਰਕੇ 1 ਤੋਂ 5 ਤੱਕ ਆਪਣਾ ਅਨੁਭਵ ਦਰਜ ਕਰੋ ਅਤੇ ਹਮਾਰੀ ਮਦਦ ਕਰਨ ਲਈ ਕੋਈ ਪ੍ਰਤੀਕਿਰਿਆ ਸਾਂਝੀ ਕਰੋ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਜੋਹਨ",
+                                "2025-07-26"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ਪ੍ਰਤੀਕਿਰਿਆ ਸਰਵੇ 1",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_1",
+            "subtype": "ਪ੍ਰਤੀਕਿਰਿਆ ਸਰਵੇ",
+            "subtypekey": "14",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ਹੈਲੋ {{1}},\n\nਸਾਡੇ ਨਾਲ ਤੁਹਾਡੀ ਹਾਲ ਦੀ {{2}} ਲਈ ਧੰਨਵਾਦ।\n\nਅਸੀਂ ਤੁਹਾਡੇ ਫੀਡਬੈਕ ਨੂੰ ਮੁੱਲਦੇ ਹਾਂ ਅਤੇ ਇਸ ਲਿੰਕ ਰਾਹੀਂ ਤੁਸੀਂ ਆਪਣੇ ਅਨੁਭਵ ਬਾਰੇ ਹੋਰ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹੋ।\n\nਇਹ ਸਿਰਫ 5 ਮਿੰਟ ਲਵੇਗਾ। ਅਸੀਂ ਤੁਹਾਡੇ ਸਮੇਂ ਦੀ ਕਦਰ ਕਰਦੇ ਹਾਂ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਅਲੇਕਸ",
+                                "ਗੱਲਬਾਤ"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ਪ੍ਰਤੀਕਿਰਿਆ ਛੱਡੋ",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ਪ੍ਰਤੀਕਿਰਿਆ_ਸਰਵੇ_2",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_2",
+            "subtype": "ਪ੍ਰਤੀਕਿਰਿਆ ਸਰਵੇ",
+            "subtypekey": "15",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ਅਸੀਂ ਕਿਵੇਂ ਕੀਤਾ?"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ਤੁਹਾਡੇ ਸਾਡੇ ਕੋਲ {{1}} 'ਤੇ ਆਉਣ ਲਈ ਧੰਨਵਾਦ।\n\nਅਸੀਂ ਤੁਹਾਡੇ ਫੀਡਬੈਕ ਨੂੰ ਮੁੱਲਦੇ ਹਾਂ।\n\nਕ੍ਰਿਪਾ ਕਰਕੇ ਇਸ ਛੋਟੇ ਸਰਵੇ ਨੂੰ ਭਰੋ ਤਾਂ ਜੋ ਅਸੀਂ ਜਾਣ ਸਕੀਏ ਕਿ ਅਸੀਂ ਆਪਣੇ ਕੰਮ ਵਿੱਚ ਕਿਵੇਂ ਸੁਧਾਰ ਕਰ ਸਕਦੇ ਹਾਂ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123 ਮੇਨ ਸਟ੍ਰੀਟ, ਸਪ੍ਰਿੰਗਫੀਲਡ",
+                                "2025-07-27"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ਸਰਵੇ ਭਰੋ",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ਪ੍ਰਤੀਕਿਰਿਆ_ਸਰਵੇ_3",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_3",
+            "subtype": "ਪ੍ਰਤੀਕਿਰਿਆ ਸਰਵੇ",
+            "subtypekey": "16",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ਅਸੀਂ ਕਿਵੇਂ ਕੀਤਾ?"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ਅਸੀਂ ਕਿਵੇਂ ਕੀਤਾ?\n\n{{1}} ਵਿੱਚ, ਅਸੀਂ ਗਾਹਕਾਂ ਦੀ ਪ੍ਰਤੀਕਿਰਿਆ ਨੂੰ ਮੁੱਲਦੇ ਹਾਂ ਅਤੇ ਇਸਨੂੰ ਆਪਣੀਆਂ ਸੇਵਾਵਾਂ ਵਿੱਚ ਸੁਧਾਰ ਲਿਆਉਣ ਲਈ ਵਰਤਦੇ ਹਾਂ।\n\nਕ੍ਰਿਪਾ ਕਰਕੇ ਇੱਕ ਛੋਟਾ {{3}} ਭਰੋ, ਜੋ ਹੇਠਾਂ ਦਿੱਤੇ ਗਏ ਲਿੰਕ ਨਾਲ ਹੈ, ਤਾਂ ਜੋ ਅਸੀਂ ਤੁਹਾਡੇ ਹਾਲੀਆ {{4}} ਬਾਰੇ ਹੋਰ ਜਾਣ ਸਕੀਏ।\n\nਤੁਹਾਡੇ ਧੰਨਵਾਦ ਲਈ!",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਟੈਕ ਸਲੂਸ਼ਨ",
+                                "ਸੇਵਾਵਾਂ",
+                                "ਸਰਵੇ",
+                                "ਇੰਟਰਐਕਸ਼ਨ"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ਪ੍ਰਤੀਕਿਰਿਆ ਦਿਓ",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ਮਿਸਡ_ਕਾਲ_ਫਾਲੋਅਪ",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "followup_missed_calls",
+            "subtype": "ਮਿਸਡ ਕਾਲ ਫਾਲੋਅਪ",
+            "subtypekey": "17",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ਮਿਸਡ ਕਾਲ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ਹੈਲੋ {{1}}, ਅਸੀਂ ਤੁਹਾਡੀ ਕਾਲ ਮਿਸ ਕਰ ਗਏ। ਕ੍ਰਿਪਾ ਕਰਕੇ ਸਾਨੂੰ ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਦੁਬਾਰਾ ਸਮਾਂ ਮਿਲਾਉਣ ਲਈ ਉਪਲਬਧ ਹੋ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਅਲੈਕਸ"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ਕਾਲ ਦੁਬਾਰਾ ਸ਼ਡਿਊਲ ਕਰੋ"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ਅਪੋਇੰਟਮੈਂਟ_ਸ਼ਡਿਊਲਿੰਗ",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "followup_missed_calls",
+            "subtype": "ਅਪੋਇੰਟਮੈਂਟ ਸ਼ਡਿਊਲਿੰਗ",
+            "subtypekey": "18",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ਟੈਕਨੀਸ਼ੀਅਨ ਦਾ ਦੌਰਾ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ਹੈਲੋ {{1}}, ਅਸੀਂ ਤੁਹਾਡੇ {{2}} ਲਈ ਟੈਕਨੀਸ਼ੀਅਨ ਦਾ ਦੌਰਾ {{3}} ਨੂੰ {{4}} ਅਤੇ {{5}} ਦੇ ਵਿਚਕਾਰ ਸ਼ਡਿਊਲ ਕਰ ਰਹੇ ਹਾਂ। ਕ੍ਰਿਪਾ ਕਰਕੇ ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਇਹ ਸਮਾਂ ਸਲਾਟ ਤੁਹਾਡੇ ਲਈ ਸਹੀ ਹੈ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਅਲੈਕਸ",
+                                "ਇੰਟਰਨੈਟ ਕਨੈਕਸ਼ਨ",
+                                "2025-07-28",
+                                "10:00 AM",
+                                "12:00 PM"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ਦੁਬਾਰਾ ਸ਼ਡਿਊਲ ਕਰੋ"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ਪੁਸ਼ਟੀ ਕਰੋ"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ਪਤਾ_ਅਪੋਇੰਟਮੈਂਟ_ਸ਼ਡਿਊਲਿੰਗ",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "appointment_scheduling_address",
+            "subtype": "ਅਪੋਇੰਟਮੈਂਟ ਸ਼ਡਿਊਲਿੰਗ",
+            "subtypekey": "19",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ਟੈਕਨੀਸ਼ੀਅਨ ਦਾ ਦੌਰਾ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ਹੈਲੋ {{1}}, ਅਸੀਂ {{2}} ਨੂੰ {{3}} ਅਤੇ {{4}} ਦੇ ਵਿਚਕਾਰ {{5}} ਲਈ ਟੈਕਨੀਸ਼ੀਅਨ ਦਾ ਦੌਰਾ ਸ਼ਡਿਊਲ ਕਰ ਰਹੇ ਹਾਂ। ਕ੍ਰਿਪਾ ਕਰਕੇ ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਇਹ ਸਮਾਂ ਸਲਾਟ ਤੁਹਾਡੇ ਲਈ ਸਹੀ ਹੈ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਅਲੈਕਸ",
+                                "123 ਪਾਰਕ ਐਵੇਨਿਊ, ਸਪ੍ਰਿੰਗਫੀਲਡ",
+                                "2025-07-29",
+                                "2:00 PM",
+                                "4:00 PM"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ਦੁਬਾਰਾ ਸ਼ਡਿਊਲ ਕਰੋ"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ਪੁਸ਼ਟੀ ਕਰੋ"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ਬਿੱਲ_ਉਪਲਬਧ_1",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "statement_available_1",
+            "subtype": "ਬਿੱਲ ਉਪਲਬਧ",
+            "subtypekey": "20",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ਬਿੱਲ ਉਪਲਬਧ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ਹੈਲੋ {{1}},\n\nਤੁਹਾਡਾ {{2}} ਬਿੱਲ, ਜਿਸ ਦਾ ਖਾਤਾ ਨੰਬਰ {{3}} ਨਾਲ ਖਤਮ ਹੁੰਦਾ ਹੈ, ਹੁਣ ਉਪਲਬਧ ਹੈ।\n\nਕਿਰਪਾ ਕਰਕੇ ਹੇਠਾਂ ਕਲਿੱਕ ਕਰਕੇ ਆਪਣੇ ਬਿੱਲ ਨੂੰ ਦੇਖੋ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "Alex",
+                                "ਮਹੀਨਾਵਾਰ",
+                                "7890"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ਬਿੱਲ ਵੇਖੋ",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ਬਿੱਲ ਉਪਲਬਧ 2",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "statement_available_2",
+            "subtype": "ਬਿੱਲ ਉਪਲਬਧ",
+            "subtypekey": "21",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ਬਿੱਲ ਉਪਲਬਧ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ਇਹ ਤੁਹਾਨੂੰ ਸੂਚਿਤ ਕਰਨ ਲਈ ਹੈ ਕਿ ਤੁਹਾਡਾ {{1}} ਖਾਤਾ ਲਈ ਨਵਾਂ ਬਿੱਲ ਹੁਣ ਉਪਲਬਧ ਹੈ।\n\nਕਿਰਪਾ ਕਰਕੇ ਆਪਣੇ ਖਾਤੇ ਵਿੱਚ ਲਾਗਿਨ ਕਰੋ ਅਤੇ ਆਪਣੇ ਬਿੱਲ ਨੂੰ ਵੇਖੋ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਸੇਵਿੰਗਸ"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ਬਿੱਲ ਵੇਖੋ",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+
+        {
+            "name": "ਪ੍ਰਤੀਕਿਰਿਆ_ਇਕੱਤਰਣ",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "feedback_collection",
+            "subtype": "ਪ੍ਰਤੀਕਿਰਿਆ ਬੇਨਤੀ",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ਹੈਲੋ {{1}}, ਜਿਸ ਸੇਵਾ ਅਰਜ਼ੀ ਨੂੰ ਅਸੀਂ {{2}} 'ਤੇ ਪੂਰਾ ਕੀਤਾ ਸੀ, ਹੁਣ ਵੱਧੀਆਂ ਗਈ ਹੈ। ਕ੍ਰਿਪਾ ਕਰਕੇ 1 ਤੋਂ 5 ਤੱਕ ਆਪਣਾ ਅਨੁਭਵ ਦਰਜ ਕਰੋ ਅਤੇ ਸਾਡੇ ਵਿੱਚ ਸੁਧਾਰ ਲਈ ਆਪਣੀ ਪ੍ਰਤੀਕਿਰਿਆ ਸਾਂਝੀ ਕਰੋ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਅਲੈਕਸ",
+                                "2025-07-26"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ਠੱਗੀ ਅਲਰਟ 1",
+            "language": "pa",
+            "category": "Utility",
+            "library_template_name": "fraud_alert_1",
+            "subtype": "ਠੱਗੀ ਅਲਰਟ",
+            "subtypekey": "22",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ਹੈਲੋ {{1}},\n\nਅਸੀਂ ਤੁਹਾਡੇ {{3}} 'ਤੇ {{4}} ਤੋਂ {{2}} ਲੈਣ ਵਾਲੀ ਲੈਣ-ਦੇਣ ਨੂੰ ਨੋਟਿਸ ਕੀਤਾ ਹੈ ਜਿਸ ਦੀ ਰਕਮ {{5}} ਹੈ।\n\nਜੇਕਰ ਤੁਸੀਂ ਇਹ ਲੈਣ-ਦੇਣ ਨਹੀਂ ਕੀਤਾ, ਤਾਂ ਕਿਰਪਾ ਕਰਕੇ ਸਾਨੂੰ {{6}} ਤੇ ਕਾਲ ਕਰੋ: {{7}}।\n\nਤੁਸੀਂ ਹੇਠਾਂ ਦਿੱਤੇ ਲਿੰਕ 'ਤੇ ਕਲਿਕ ਕਰਕੇ ਆਪਣਾ {{8}} ਫ੍ਰੀਜ਼ ਵੀ ਕਰ ਸਕਦੇ ਹੋ।\n\nਧੰਨਵਾਦ!",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ਐਲੈਕਸ",
+                                "ਸੰਦੇਹਜਨਕ",
+                                "ਕ੍ਰੈਡਿਟ ਕਾਰਡ",
+                                "XYZ ਸਟੋਰ",
+                                "$249.99",
+                                "ਤੁਰੰਤ",
+                                "1800-555-1234",
+                                "ਕ੍ਰੈਡਿਟ ਕਾਰਡ"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ਕਾਰਡ ਫ੍ਰੀਜ਼ ਕਰੋ",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        }
+,
+        {
+            "name": "ਪਾਸਵਰਡ ਪੁਸ਼ਟੀ ਕੋਡ 1",
+            "language": "pa",
+            "category": "AUTHENTICATION",
+            "library_template_name": "verify_code_1",
+            "subtype": "ਉਪਭੋਗੀ ਦੀ ਪੁਸ਼ਟੀ",
+            "subtypekey": "23",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* ਤੁਹਾਡਾ ਪੁਸ਼ਟੀ ਕੋਡ ਹੈ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ਕੋਡ ਨਕਲ ਕਰੋ"
+                        }
+                    ]
+                }
+            ]
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ]
+}

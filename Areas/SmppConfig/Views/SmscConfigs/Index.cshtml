@@ -1,0 +1,129 @@
+﻿@model OmniApp.Data.DBModels.SmppServers
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+@{
+    @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+        var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+}
+<style>
+    table {
+        text-align: center;
+    }
+</style>
+<div class="">
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Smpp Server</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">SMPP</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Smpp Server</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <hr>
+    <button type="button" class="btn-outline-info btn btn-sm mb-2" data-bs-toggle="modal" id="addServer" data-bs-target="#mdlAddEditServer">
+        <i class="fa fa-plus pe-lg-2"></i> Add Server
+    </button>
+</div>
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row g-2">
+                    <div class="col-md-4">
+                        <label for="validationDefault01" class="form-label">ServerIP</label>
+                        <input type="text" class="form-control" id="FilterServerIP" value="" required>
+                    </div>
+                    <div class="col-6">
+                        <label for="validationDefault01" class="form-label">&nbsp;</label>
+                        <div>
+
+                            <button class="btn btn-outline-primary" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                            <button class="btn btn-outline-info" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+@Html.AjaxGrid(Url.Action("ServerList", "SmscConfigs", new { area = "SmppConfig" }))
+<div class="modal fade" id="mdlAddEditServer" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modal-title">Manage Server</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditServer">
+                @await Html.PartialAsync("_AddEditServer")
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/projectlibs/smppconfig.js"></script>
+<script>
+
+    function OnEditActionClicked(id) {
+        var PlaceHolderElement = $('#dvAddEditServer');
+        var url = "@Url.Action("GetServer", "SmscConfigs", new { area = "SmppConfig" })";
+        PlaceHolderElement.empty();
+        let formData = {
+            SmppServerId: id,
+        };
+        $.get(url, formData, function (data) {
+            PlaceHolderElement.html(data);
+            debugger;
+            var data = document.getElementById('mdlAddEditServer');
+            $('#mdlAddEditServer').modal('show')
+        });
+    }
+
+      function OnDeleteActionClicked(id) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("DeleteServer", "SmscConfigs", new { area = "SmppConfig" })',
+                    data: { SmppServerId: id },
+                    success: function (data) {
+                        if (data.success) {
+                            showNotification('success', data.message);
+                            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                            grid.reload();
+                        } else {
+                            showNotification('danger', data.message);
+                        }
+                    },
+                    error: function (xhr) {
+                        const message = xhr.responseJSON?.message;
+                        showNotification('danger', message);
+                    }
+                });
+            }
+        });
+    }
+</script>

@@ -1,0 +1,202 @@
+﻿@using OmniApp.Data.DBModels
+@model OmniApp.Domain.OutboundModel.StatisticsModels.VoiceStatisticReportModel
+
+@{
+    int answerCount = Model.Dispositions?.FirstOrDefault(d => d.CallStatus == "ANSWERED")?.StatusCount ?? 0;
+    int busyCount = Model.Dispositions?.FirstOrDefault(d => d.CallStatus == "BUSY")?.StatusCount ?? 0;
+    int cancelCount = Model.Dispositions?.FirstOrDefault(d => d.CallStatus == "CANCEL")?.StatusCount ?? 0;
+    int pendingCount = Model.Dispositions?.FirstOrDefault(d => d.CallStatus == "PENDING")?.StatusCount ?? 0;
+    int noanswerCount = Model.Dispositions?.FirstOrDefault(d => d.CallStatus == "NOANSWERED")?.StatusCount ?? 0;
+    int rejectedCount = Model.Dispositions?.FirstOrDefault(d => d.CallStatus == "REJECTED")?.StatusCount ?? 0;
+    int congestionCount = Model.Dispositions?.FirstOrDefault(d => d.CallStatus == "CONGESTION")?.StatusCount ?? 0;
+    int dialedCount = Model.Dispositions?.FirstOrDefault(d => d.CallStatus == "DIALED")?.StatusCount ?? 0;
+    int aAnsweredCount = Model.Dispositions?.FirstOrDefault(d => d.CallStatus == "A-ANSWER")?.StatusCount ?? 0;
+    int blacklistedCount = Model.Dispositions?.FirstOrDefault(d => d.CallStatus == "BLACKLISTED")?.StatusCount ?? 0;
+    int abandonCount = Model.Dispositions?.FirstOrDefault(d => d.CallStatus == "ABANDON")?.StatusCount ?? 0;
+    //int totalCount = answerCount + busyCount + cancelCount + pendingCount + noanswerCount + rejectedCount + congestionCount + dialedCount + aAnsweredCount + blacklistedCount + abandonCount;
+}
+
+<div class="card-header m-0">
+    Status Overview
+</div>
+<div class="card-body">
+    <div class="row">
+        <div class="col-xl-9">
+            <div class="row">
+                <!-- Answer Card -->
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center card-shadow-answer">
+                        <div class="card-body">
+                            <h4 class="card-title" id="answerCount">@answerCount</h4>
+                            <p class="card-text">Answer</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Busy Card -->
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center card-shadow-busy">
+                        <div class="card-body">
+                            <h4 class="card-title" id="busyCount">@busyCount</h4>
+                            <p class="card-text">Busy</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Cancel Card -->
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center card-shadow-cancel">
+                        <div class="card-body">
+                            <h4 class="card-title" id="cancelCount">@cancelCount</h4>
+                            <p class="card-text">Cancel</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pending Card -->
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center card-shadow-pending">
+                        <div class="card-body">
+                            <h4 class="card-title" id="pendingCount">@pendingCount</h4>
+                            <p class="card-text">Pending</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- No-Answer Card -->
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center card-shadow-noanswer">
+                        <div class="card-body">
+                            <h4 class="card-title" id="noanswerCount">@noanswerCount</h4>
+                            <p class="card-text">No Answer</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Rejected Card -->
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center card-shadow-rejected">
+                        <div class="card-body">
+                            <h4 class="card-title" id="rejectedCount">@rejectedCount</h4>
+                            <p class="card-text">Rejected</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Congestion Card -->
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center card-shadow-congestion">
+                        <div class="card-body">
+                            <h4 class="card-title" id="congestionCount">@congestionCount</h4>
+                            <p class="card-text">Congestion</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Dialed Card -->
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center card-shadow-dialed">
+                        <div class="card-body">
+                            <h4 class="card-title" id="dialedCount">@dialedCount</h4>
+                            <p class="card-text">Dialed</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- A-Answered Card -->
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center card-shadow-aAnswerCount">
+                        <div class="card-body">
+                            <h4 class="card-title" id="aAnsweredCount">@aAnsweredCount</h4>
+                            <p class="card-text">A-Answered</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Blacklisted Card -->
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center card-shadow-blacklisted">
+                        <div class="card-body">
+                            <h4 class="card-title" id="blacklistedCount">@blacklistedCount</h4>
+                            <p class="card-text">Blacklisted</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Abandon Card -->
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center card-shadow-abandon">
+                        <div class="card-body">
+                            <h4 class="card-title" id="abandonCount">@abandonCount</h4>
+                            <p class="card-text">Abandon</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- TotalCount Card -->
+                <div class="col-md-3 col-6 mb-3">
+                    <div class="card text-center card-shadow-total">
+                        <div class="card-body">
+                            <h4 class="card-title" id="totalCount">@ViewBag.TotalCount</h4>
+                            <p class="card-text">Total</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Doughnut Chart Container -->
+        <div class="col-xl-3 d-flex align-items-center justify-content-center">
+            <div class="position-relative echart-contact-by-source-container">
+                <div id="VoiceStatisticsChart" style="width: 300px; height: 300px;"></div>
+
+                <!-- Centered Circle with Total Count -->
+                <div class="position-absolute rounded-circle bg-primary-subtle d-flex justify-content-center align-items-center"
+                     style="height: 100px; width: 100px; top: 50%; left: 50%; transform: translate(-50%, -50%);">
+                    <h3 class="fw-bolder" id="totalChartCount">@ViewBag.TotalCount</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    google.charts.load('current', {
+        'packages': ['corechart']
+    });
+
+    google.charts.setOnLoadCallback(initializeVoiceStatisticsChart);
+
+    function initializeVoiceStatisticsChart() {
+        var data = google.visualization.arrayToDataTable([
+            ['Status', 'Count'],
+            ['Answer', @answerCount],
+            ['Busy', @busyCount],
+            ['Cancel', @cancelCount],
+            ['Pending', @pendingCount],
+            ['No Answer', @noanswerCount],
+            ['Rejected', @rejectedCount],
+            ['Congestion', @congestionCount],
+            ['Dialed', @dialedCount],
+            ['A-Answered', @aAnsweredCount],
+            ['Blacklisted', @blacklistedCount],
+            ['Abandon', @abandonCount]
+        ]);
+
+        var options = {
+            title: 'Voice Statistics',
+            pieHole: 0.5,
+            colors: [
+                '#008000',  // Green for Answer
+                '#00FFFF',  // Cyan for Busy
+                '#FF0000',  // Red for Cancel
+                '#FFA07A',  // Light Coral for Pending
+                '#FFA500',  // Orange for No Answer
+                '#800080',  // Purple for Rejected
+                '#808080',  // Gray for Congestion
+                '#FFC0CB',  // Pink for Dialed
+                '#008080',  // Teal for A-Answered
+                '#4B0082',  // Indigo for Blacklisted
+                '#D2691E'   // Chocolate for Abandon
+            ],
+            pieSliceText: 'none',
+            legend: 'none',
+            chartArea: { width: '100%', height: '100%' }
+        };
+
+        var chart = new google.visualization.PieChart(document.getElementById('VoiceStatisticsChart'));
+        chart.draw(data, options);
+    }
+
+    $(document).ready(function () {
+        initializeVoiceStatisticsChart();
+    });
+</script>

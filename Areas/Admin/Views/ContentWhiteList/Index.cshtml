@@ -1,0 +1,134 @@
+﻿@using NonFactors.Mvc.Grid
+@model IQueryable<OmniApp.Data.DBModels.WhiteListedContents>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "ContentWhiteList";
+    // var registerUrl = Url.RouteUrl("Register", new { returnUrl = Context.Request.Query["returnUrl"] });
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<h2>Content WhiteList</h2>
+<button type="button" class="btn btn-primary" data-bs-toggle="modal" id="addWhitelistContent" data-bs-target="#mdlAddEditWhiteListContent">
+    <i class="ai-plus pe-lg-2"></i> Add WhiteListContent
+</button>
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i> Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row g-5">
+                    <div class="col-md-4">
+                        <label for="validationDefault01" class="form-label">Text</label>
+                        <input type="text" class="form-control" id="filtterText" value="" required>
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-primary" id="btnFilter" type="button">Filter</button>
+                        <button class="btn btn-info" id="btnClear" type="button">Clear Filter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+
+
+
+
+@Html.AjaxGrid(Url.Action("GetwhitelistContent", "ContentWhiteList", new { area = "Admin" }))
+
+<div class="modal fade" id="mdlAddEditWhiteListContent" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">WhiteListContent Info</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditContent">
+                @await Html.PartialAsync("_AddEditWhiteListContent")
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts {
+
+    <script>
+ 
+        const btnFilter = document.getElementById('btnFilter');
+        const btnClear = document.getElementById('btnClear');
+        const filtterText = document.getElementById('filtterText');
+
+        btnFilter.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.url.searchParams.set("Text", filtterText.value);
+            grid.reload();
+        })
+
+        btnClear.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            filtterText.value = "";
+            grid.url.searchParams.set("Text", filtterText.value);
+            grid.reload();
+        });
+      
+        $('#addWhitelistContent').click(function () {
+            debugger;
+            const UserName = document.getElementById('UserName');
+            const Text = document.getElementById('Text');
+            Text.value = '';
+            UserName.value = '';
+            $('#mdlAddEditWhiteListContent').modal('show');
+        });
+
+        function OnEditActoinClicked(id) {
+            var PlaceHolderElement = $('#dvAddEditContent');
+            var url = "@Url.Action("GetWhiteList", "ContentWhiteList")";
+            PlaceHolderElement.empty();
+            let formData = {
+                WhiteListedContentId: id,
+            };
+            $.get(url, formData, function (data) {
+                PlaceHolderElement.html(data);
+                PlaceHolderElement.html(data);
+                $('#mdlAddEditWhiteListContent').modal('show');
+            });
+        }
+
+
+           function OnDeleteActionClicked(WhiteListedContentId) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "This action will delete the selected entry.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    var url = "@Url.Action("DeleteWhiteListContent", "ContentWhiteList")";
+                    let formData = {
+                        WhiteListedContentId: WhiteListedContentId,
+                    };
+
+                    $.get(url, formData, function (data, status) {
+                        showNotification('success', data.message);
+
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                    }).fail(function (error) {
+                        showNotification('danger', error.responseText);
+                    });
+                }
+            });
+        }
+
+    </script>
+}

@@ -1,0 +1,177 @@
+﻿@using Newtonsoft.Json
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.SmsModels;
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using OmniApp.Common;
+@using OmniApp.Common.Infrastructure;
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@using OmniApp.Domain.UserModels;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    //Layout = "~/Views/Shared/themes/default/_Layout.cshtml";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+    int roleId = workContext.CurrentUser.RoleId;
+}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<style>
+    table {
+        text-align: center;
+    }
+</style>
+
+<div class="col-lg-12">
+    <div>
+        <h5>Delivery MIS Report</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="#">Sms</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Delivery MIS</li>
+            </ol>
+        </nav>
+        <hr />
+    </div>
+</div>
+
+@await Html.PartialAsync("_DateWiseSMSStatistics")
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+@section Scripts {
+    <script>
+        function ViewDelstatus(deliveryStatus, ReceivedDate) {
+            debugger;
+            const username = document.getElementById('UserName').value;
+            const area = '@ViewContext.RouteData.Values["area"]';
+            sessionStorage.setItem('fromdate', ReceivedDate);
+            sessionStorage.setItem('todate', ReceivedDate);
+            sessionStorage.setItem('deliverystatus', deliveryStatus);
+            //var url = '/' + area + '/SMS/DeliveryMIS/DeliveryInfoList?' + $.param({
+            var url = '/SMS/DeliveryMIS/DeliveryInfoList?' + $.param({
+                fromdate: ReceivedDate,
+                todate: ReceivedDate,
+                deliverystatus: deliveryStatus,
+                username: username
+            });
+            window.open(url, '', 'width=1200,height=700,scrollbars=yes');
+        }
+
+
+        document.addEventListener('DOMContentLoaded', function () {
+               flatpickr("#dateRange", {
+            mode: "range",
+            dateFormat: "Y-m-d", // Internal format
+            altInput: true,
+            altFormat: "Y-m-d",  // Display format
+            maxDate: "today",
+            onChange: function (selectedDates, dateStr, instance) {
+                if (selectedDates.length === 2) {
+                    const start = selectedDates[0];
+                    const end = selectedDates[1];
+                    const diffDays = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
+
+                    if (diffDays > 30) {
+                        showNotification('danger','Please select a date range of 30 days or less.');
+                        instance.clear(); // Clear the picker
+                        document.getElementById('FilterFromDate').value = "";
+                        document.getElementById('FilterToDate').value = "";
+                        return;
+                    }
+
+                    const altInput = instance.altInput.value;
+                    const dates = altInput.split(' to ');
+                    if (dates.length === 2) {
+                        document.getElementById('FilterFromDate').value = dates[0];
+                        document.getElementById('FilterToDate').value = dates[1];
+                    }
+                }
+            }
+        });
+
+            const btnFilter = document.getElementById('btnFilter');
+            const UserName = document.getElementById('UserName');
+            btnFilter.addEventListener('click', e => {
+                const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                const dateRange = document.getElementById('dateRange').value;
+                const dates = dateRange.split(' to ');
+                if (dates.length === 2) {
+                    grid.url.searchParams.set("startdate", dates[0]);
+                    grid.url.searchParams.set("enddate", dates[1]);
+                }
+                grid.url.searchParams.set("username", UserName.value);
+                grid.reload();
+            });
+        });
+
+        function handleDownload() {
+            const dateRange = document.getElementById('dateRange').value;
+            const dates = dateRange.split(' to ');
+
+            if (dates.length === 2) {
+                DownloadFile(dates[0], dates[1]);
+            } else {
+                 showNotification('danger','Please select a date range of 30 days or less.');
+            }
+        }
+
+
+        document.getElementById('downloadButton')?.addEventListener('click', function () {
+            const from = document.getElementById('FilterFromDate')?.value;
+            const to = document.getElementById('FilterToDate')?.value;
+            const user = document.querySelector('.mvc-lookup-input')?.value || "";
+
+
+            if (from && to) {
+                const formData = new FormData();
+                formData.append('startDate', from);
+                formData.append('endDate', to);
+                formData.append('username', user);
+     
+                $.ajax({
+                    url: '/SMS/DeliveryMIS/ExportCSV',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        if (response.success) {
+                            const byteCharacters = atob(response.fileContent);
+                            const byteNumbers = new Array(byteCharacters.length);
+                            for (let i = 0; i < byteCharacters.length; i++) {
+                                byteNumbers[i] = byteCharacters.charCodeAt(i);
+                            }
+                            const byteArray = new Uint8Array(byteNumbers);
+                            const blob = new Blob([byteArray], { type: 'application/zip' });
+                            const link = document.createElement('a');
+                            const url = URL.createObjectURL(blob);
+                            link.href = url;
+                            link.download = response.fileName;
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                            URL.revokeObjectURL(url);
+                        } else {
+                           showNotification('danger','No data found or an error occurred.');
+                        }
+                    },
+                    error: function () {
+                       showNotification('danger','Error occurred while downloading file.');
+                    }
+                });
+            } else {
+                   showNotification('danger','Please select a date range.');
+            }
+        });
+
+        function formatDate(dateStr) {
+            const parts = dateStr.split('-');
+            return `${parts[0]}-${parts[1]}-${parts[2]}`;
+        }
+    </script>
+}

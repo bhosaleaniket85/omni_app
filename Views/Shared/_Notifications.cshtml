@@ -1,0 +1,144 @@
+﻿<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+
+<style>
+    .notification {
+        position: absolute;
+        top: 1em;
+        right: 1em;
+        z-index: 100000;
+    }
+
+    .toast {
+        transition: .4s;
+    }
+</style>
+@{
+    //success messages
+    var successMessages = new List<string>();
+    if (TempData[string.Format("OmniApp.notifications.{0}", NotifyType.Success)] != null)
+    {
+        successMessages.AddRange(TempData[string.Format("OmniApp.notifications.{0}", NotifyType.Success)] as IList<string>);
+    }
+    if (ViewData[string.Format("OmniApp.notifications.{0}", NotifyType.Success)] != null)
+    {
+        successMessages.AddRange(ViewData[string.Format("OmniApp.notifications.{0}", NotifyType.Success)] as IList<string>);
+    }
+
+    //error messages
+    var errorMessages = new List<string>();
+    if (TempData[string.Format("OmniApp.notifications.{0}", NotifyType.Error)] != null)
+    {
+        errorMessages.AddRange(TempData[string.Format("OmniApp.notifications.{0}", NotifyType.Error)] as IList<string>);
+    }
+    if (ViewData[string.Format("OmniApp.notifications.{0}", NotifyType.Error)] != null)
+    {
+        errorMessages.AddRange(ViewData[string.Format("OmniApp.notifications.{0}", NotifyType.Error)] as IList<string>);
+    }
+
+    //warning messages
+    var warningMessages = new List<string>();
+    if (TempData[string.Format("OmniApp.notifications.{0}", NotifyType.Warning)] != null)
+    {
+        warningMessages.AddRange(TempData[string.Format("OmniApp.notifications.{0}", NotifyType.Warning)] as IList<string>);
+    }
+    if (ViewData[string.Format("OmniApp.notifications.{0}", NotifyType.Warning)] != null)
+    {
+        warningMessages.AddRange(ViewData[string.Format("OmniApp.notifications.{0}", NotifyType.Warning)] as IList<string>);
+    }
+}
+
+@foreach (var message in successMessages)
+{
+    <!-- Success toast -->
+    <div class="toast notification top-0 end-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+        <div class="toast-header bg-success text-white">
+            <lord-icon src="https://cdn.lordicon.com/guqkthkk.json" colors="primary:#ffffff" trigger="loop" style="width:20px;height:20px"></lord-icon>
+            &nbsp; <span class="me-auto">Success</span>
+            <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body text-success">  @message</div>
+        <div class="progress" role="progressbar" style="height: 4px;border-radius: 0;" aria-label="success example" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar bg-success" id="toastProgressBar" style="width: 100%"></div>
+        </div>
+    </div>
+    <script>
+        $(document).ready(function () {
+            $('.toast').toast('show');
+
+            // Set the duration for the progress bar
+            var duration = 3000;
+            var progressBar = document.getElementById('toastProgressBar');
+            var width = 100;
+            var intervalTime = duration / 100;
+
+            var progressInterval = setInterval(function () {
+                width--;
+                progressBar.style.width = width + '%';
+                if (width <= 0) {
+                    clearInterval(progressInterval);
+                }
+            }, intervalTime);
+
+            // Delay hiding the toast by 3 seconds
+            setTimeout(function () {
+                $('.toast').toast('hide');
+            }, duration);
+        });
+    </script>
+}
+@foreach (var message in errorMessages)
+{
+    <!-- Danger toast -->
+    <div class="toast notification  top-0 end-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+        <div class="toast-header bg-danger text-white">
+            <lord-icon src="https://cdn.lordicon.com/jqnbdcqr.json" trigger="loop" colors="primary:#e83a30,secondary:#ffffff" style="width:20px;height:20px"></lord-icon>
+            &nbsp;   <span class="me-auto">Danger</span>
+            <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body text-danger">@message</div>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            $('.toast').toast('show');
+            setTimeout(function () {
+                $('.toast').toast('hide');
+            }, 3000);
+
+        });
+    </script>
+}
+@foreach (var message in warningMessages)
+{
+    <!-- Warning toast -->
+    <div class="toast notification top-0 end-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+        <div class="toast-header bg-warning text-white">
+            <lord-icon src="https://cdn.lordicon.com/akqsdstj.json" trigger="loop" colors="primary:#ffffff,secondary:#eeaa66"> </lord-icon>
+            <span class="me-auto">Warning</span>
+            <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body text-warning"> @message</div>
+    </div>
+    <script>
+        $(document).on(function () {
+
+            $('.toast').toast('show');
+            setTimeout(function () {
+                $('.toast').toast('hide');
+            }, 3000);
+
+        });
+    </script>
+}
+
+<!-- Error toast notification -->
+@*   <div class="toast notification" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+        <div class="toast-header bg-danger text-white">
+            <i class="ai-circle-check fs-lg me-2"></i>
+            <span class="me-auto">Error</span>
+            <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+        <div class="toast-body text-danger" id="toastData"></div>
+    </div>
+ *@
+

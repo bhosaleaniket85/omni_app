@@ -1,0 +1,25 @@
+﻿@model List<OmniApp.Domain.SmsModels.ErrorCodeWiseStatus>
+
+@* This view expects a list of ErrorCodeWiseStatus objects as its model. *@
+
+<div style="width: 100%;">
+    <table class="table table-bordered table-striped table-sm w-100">
+        <thead>
+            <tr>
+                <th class="bg-primary text-white">Delivery Status</th>
+                <th class="bg-primary text-white">Status Count</th>
+                <th class="bg-primary text-white">Error Code</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.DeliveryStatus</td>
+                    <td>@item.StatusCount</td>
+                    <td>@item.ErrorCode</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

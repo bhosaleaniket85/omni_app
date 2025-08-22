@@ -1,0 +1,53 @@
+﻿@model OmniApp.Data.DBModels.Groups;
+@using NonFactors.Mvc.Grid
+@{
+    ViewData["Title"] = "Group Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">Export Contact List</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Export Contact List</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+    </div>
+</div>
+<hr>
+
+<!-- Button trigger modal -->
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse hide" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row">
+                    <div class="col-md-4 mt-2">
+                        <label for="validationDefaultGroupName" class="form-label">Group Name</label>
+                        <input type="text" class="form-control" id="FilterGroupName" placeholder="Enter GroupName" value="" required>
+                    </div>
+                    <div class="col-md-4 mt-0 mt-md-2">
+                        <br>
+                        <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                        <button class="btn btn-outline-info mb-1" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.AjaxGrid(Url.Action("GroupList", "ExportContacts", new { area = "Client" }))
+
+<!-- Include JavaScript files  -->
+ <script src="~/projectlibs/Client/ExportContacts.js"></script>

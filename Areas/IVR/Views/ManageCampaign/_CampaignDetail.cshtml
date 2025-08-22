@@ -1,0 +1,48 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model IVRCampaigns
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="get" asp-controller="ManageCampaign" asp-action="GetExpiryCampaignDetail" id="CampaignDetailModal">
+    <div class="modal-body">
+        <div class="col-md-12">
+            <input type="hidden" class="form-control" asp-for="CampaignId" id="CampaignId">
+            <input type="hidden" class="form-control" asp-for="UserId" id="UserId">
+        </div>
+        <div class="mt-2">
+            <label>User Name :</label>
+            <input type="text" class="form-control" value="@ViewBag.Username" readonly />
+        </div>
+        <div class="mt-2">
+            <label asp-for="CampaignName" class="">Campaign Name :</label>
+            <input type="text" asp-for="CampaignName" class="form-control" readonly />
+        </div>
+        <div class="mt-2">
+            <label asp-for="PriNumberId" class="">Channel Name :</label>
+            <input type="text" asp-for="PriNumberId" class="form-control" readonly />
+        </div>
+       @*  <div class="mt-2">
+            <label asp-for="StartDate" class="">StartDate :</label>
+            <input type="text" asp-for="StartDate" class="form-control" readonly />
+        </div>
+        <div class="mt-2">
+            <label asp-for="EndDate" class="">EndDate :</label>
+            <input type="text" asp-for="EndDate" class="form-control" readonly />
+        </div> *@
+      
+       <div class="modal-footer">
+            @if (@ViewBag.Status == 2)
+            {
+                <button type="button" class="btn btn-primary d-flex" id="btnEnable" onclick="ChangeEnableStatus()"> Enable</button>
+            }
+            else if (@ViewBag.Status == 1)
+            {             
+                <button type="button" class="btn btn-primary d-flex" id="btnDisable" onclick="ChangeDisableStatus()"> Disable</button>             
+            }&nbsp; &nbsp;
+
+            <button type="button" class="btn btn-danger d-flex" onclick="DeleteIVRCampaign()"><i class="fa fa-trash-can"></i>&nbsp; Delete</button>&nbsp;
+            <button type="button" class="btn btn-danger d-flex" onclick="SentMail(document.getElementById('UserId').value, document.getElementById('ChannelNumber').value, document.getElementById('EndDate').value)"><i class="ai-send"></i> &nbsp;Send Mail</button> &nbsp;                  
+            <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button> &nbsp;            
+        </div>
+    </div>
+</form>

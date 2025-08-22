@@ -1,0 +1,674 @@
+﻿@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@using OmniApp.Domain.UserModels
+@{
+    int role = workContext.CurrentUser.RoleId;
+}
+
+@*    <style>
+       .cardsTitle{
+        box-shadow: rgba(0, 0, 0, 0.30) 0px 0px 3px;
+        padding: 12px 20px;
+        margin-bottom: 20px;
+        align-items: center;
+    }
+     .chart-icon i{
+        font-size: 27px !important;
+    }
+   </style>
+    *@
+<style>
+    .card-stats .card-body:hover .icon {
+        transform: scaleX(-1);
+    }
+
+    .card-stats .card-body .icon {
+        transition: 0.5s ease-in-out;
+    }
+
+    .chart-icon i {
+        font-size: 27px !important;
+    }
+
+    .text-success {
+        color: rgba(var(--bs-success-rgb), var(--bs-text-opacity)) !important;
+    }
+
+    .card:hover {
+        box-shadow: 0px 8px 24px rgba(27, 46, 94, 0.32);
+    @* border-color: transparent; *@
+    }
+
+
+    .cardsTitle {
+        box-shadow: rgba(0, 0, 0, 0.30) 0px 0px 3px;
+    @* border-radius: 6px; *@
+        padding: 12px 20px;
+        margin-bottom: 20px;
+        align-items: center;
+    }
+
+    h5 {
+        font-size: 1.15rem;
+    }
+
+    h4, .h4 {
+        font-size: 1.2rem;
+    }
+
+    @@media(max-width:821px) {
+        h5 {
+            font-size: 1.09rem;
+        }
+    }
+
+    @@media (max-width: 450px) {
+        .card-body {
+            padding: var(--bs-card-spacer-y) var(--bs-card-spacer-x);
+        }
+    }
+	.loader {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #FFF;
+    border-bottom-color: #FF3D00;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+    }
+
+    @@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+    } 
+
+	.chart-icon img {
+        width: 35px;
+        height: 36px;
+    }
+ 
+    .chart-icon {
+        padding: 13px;
+        background: #fff;
+        border-radius: 50px;
+    }
+ 
+    span.h4 {
+        font-size: 1.4rem;
+    }
+</style>
+
+
+
+    <h5>Welcome to the RCS Dashboard!</h5>
+	<hr>
+<div class="row mb-4 justify-content-around">
+    <div class="col-md-4">
+        <div class="card card-stats mb-2 mb-xl-0" style="border-radius: 12px;">
+             <div class="card-body" style="padding: 22px;background:linear-gradient(45deg, #107d8c, #b7e4e3de);border-radius: 12px;">
+                <div class="row align-items-center">
+ 
+                    <div class="col pe-0">
+                        <span class="h4 font-weight-bold mb-0 text-light" id="totalSentCount"></span>
+                        <h6 class="card-title  mb-0 text-light">Total Submit</h6>
+                    </div>
+                    <div class="col-auto">
+                        <div class="icon icon-shape  chart-icon">
+                            <img src="/Image/ProductImages/graphup.png" alt="submit">
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-1 mb-0  text-sm">
+					<span id="sentChangeText" class="mr-2 text-light"></span>
+					<span class="text-nowrap text-light">Since yesterday</span>                </p>
+            </div>
+        </div>
+    </div>
+ 
+        <div class="col-md-4">
+        <div class="card card-stats mb-2 mb-xl-0" style="border-radius: 12px;">
+             <div class="card-body" style="padding: 22px;background:linear-gradient(45deg, #5b5fd9, #b9baed);border-radius: 12px;">
+                <div class="row align-items-center">
+ 
+                    <div class="col pe-0">
+                        <span class="h4 font-weight-bold mb-0 text-light" id="deliveredCount"></span>
+                        <h6 class="card-title  mb-0 text-light">Delivered</h6>
+                    </div>
+                    <div class="col-auto">
+                        <div class="icon icon-shape  chart-icon">
+                            <img src="/Image/ProductImages/sent-message.png" alt="graph-image">
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-1 mb-0  text-sm">
+					<span id="deliveredChangeText" class="mr-2 text-light"></span>
+					<span class="text-nowrap text-light">Since yesterday</span>                </p>
+            </div>
+        </div>
+    </div>
+ 
+        <div class="col-md-4">
+        <div class="card card-stats mb-2 mb-xl-0" style="border-radius: 12px;">
+             <div class="card-body" style="padding: 22px;background:linear-gradient(45deg, #2565b3, #b1d1eb);border-radius: 12px;">
+                <div class="row align-items-center">
+ 
+                    <div class="col pe-0">
+                        <span class="h4 font-weight-bold mb-0 text-light" id="readCount"></span>
+                        <h6 class="card-title  mb-0 text-light">Read</h6>
+                    </div>
+                    <div class="col-auto">
+                        <div class="icon icon-shape  chart-icon">
+                            <img src="/Image/ProductImages/cleaver-tap.png" alt="graph-image">
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-1 mb-0  text-sm">
+                    <span class="text-light mr-2"><i class="fa fa-arrow-up"></i> 3.48%</span>
+                    <span class="text-nowrap text-light">Since yesterday</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* @if (role == (int)EnumUserRoles.Admin || role == (int)EnumUserRoles.Reseller)
+{ *@
+    <div class="cardsTitle">
+        <div class="d-flex justify-content-between flex-wrap  rounded-3">
+            <div><p class="mb-0">Today RCS Report</p></div>
+            <div class="d-flex">
+                <span class="pt-2">Select Chart Type: &nbsp; </span>
+                <select id="chartTypeSelector" class="form-select form-control " style="width: 200px;">
+                    <option value="LineChart" selected>Line Chart</option>
+                    <option value="ColumnChart">Column Chart</option>
+                </select>
+            </div>
+
+        </div>
+        <div class="row mb-4">
+            <hr class="mt-2">
+            <div class="col-md-12">
+                <div class="rounded-3">
+                    <div class="">
+                        <div class="hide" id="dvRcsPieChart1">
+							 <div class="text-center" id="ChartLoader" style="display: none;" >
+
+                               <span class="loader"></span>
+                           </div>
+                            <div id="rcsChartData" style="width: 100%; height: 500px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+@* } *@
+
+
+
+ <script>
+
+		 google.charts.load('current', { packages: ['corechart'] });
+
+	let day1Data = [], day2Data = [], day3Data = [], day4Data = [], day5Data = [], day6Data = [], day7Data = [];
+
+	function formatLocalDate(date) {
+		const year = date.getFullYear();
+		const month = (date.getMonth() + 1).toString().padStart(2, '0');
+		const day = date.getDate().toString().padStart(2, '0');
+		return `${day}-${month}-${year}`;
+	}
+
+	function getDateNDaysAgo(n) {
+		const d = new Date();
+		d.setDate(d.getDate() - n);
+		return formatLocalDate(d);
+	}
+
+	function calculateStatusCount(data, statusToMatch) {
+		return data
+			.filter(item => item.deliveryStatus?.toLowerCase() === statusToMatch.toLowerCase())
+			.reduce((total, item) => total + (parseInt(item.statusCount) || 0), 0);
+	}
+
+	function getPercentageChange(today, yesterday) {
+		if (yesterday === 0 && today === 0) return 0;
+		if (yesterday === 0) return 100;
+		return ((today - yesterday) / yesterday) * 100;
+	}
+
+	$("#ChartLoader").show();
+
+	$(document).ready(function () {
+		$.ajax({
+			url: '/Dashboard/Get7DaysRcsDashboardData',
+			type: 'GET',
+			success: function (data) {
+				console.log("Received:", data);
+				$("#ChartLoader").hide();
+
+				// Render counters early
+				$('#totalSentCount').text(data.totalSentCount);
+				$('#deliveredCount').text(data.deliveredCount);
+				$('#readCount').text(data.readCount);
+
+				const rcsList = data.rcsList || [];
+
+				if (!Array.isArray(rcsList) || rcsList.length === 0) {
+					$('#tbodyRCSReport').html('<tr><td colspan="2"> No data available</td></tr>');
+					$('#Allreportdata').text('NO RCS DATA AVAILABLE FOR TODAY');
+					google.charts.setOnLoadCallback(drawEmptyChart);
+					return;
+				}
+
+				const groupedByDate = {};
+				rcsList.forEach(item => {
+					if (item?.receivedDate) {
+						const d = new Date(item.receivedDate);
+						if (!isNaN(d)) {
+							const dateKey = formatLocalDate(d);
+							if (!groupedByDate[dateKey]) groupedByDate[dateKey] = [];
+							groupedByDate[dateKey].push(item);
+						}
+					}
+				});
+
+				const datesToCheck = Array.from({ length: 7 }, (_, i) => getDateNDaysAgo(i));
+
+				[day1Data, day2Data, day3Data, day4Data, day5Data, day6Data, day7Data] =
+					datesToCheck.map(date => groupedByDate[date] || []);
+
+				const todayDelivered = calculateStatusCount(day1Data, 'delivered');
+				const yesterdayDelivered = calculateStatusCount(day2Data, 'delivered');
+
+				const todaySent = day1Data.reduce((t, i) => t + (parseInt(i.statusCount) || 0), 0);
+				const yesterdaySent = day2Data.reduce((t, i) => t + (parseInt(i.statusCount) || 0), 0);
+
+				const deliveredChange = getPercentageChange(todayDelivered, yesterdayDelivered).toFixed(2);
+				const sentChange = getPercentageChange(todaySent, yesterdaySent).toFixed(2);
+
+				$('#deliveredChangeText')
+					.text(`${Math.abs(deliveredChange)}%`)
+					.removeClass('text-light text-danger')
+					.addClass(deliveredChange >= 0 ? 'text-light' : 'text-danger')
+					.prepend(`<i class="fa fa-arrow-${deliveredChange >= 0 ? 'up' : 'down'}"></i> `);
+
+				$('#sentChangeText')
+					.text(`${Math.abs(sentChange)}%`)
+					.removeClass('text-light text-danger')
+					.addClass(sentChange >= 0 ? 'text-light' : 'text-danger')
+					.prepend(`<i class="fa fa-arrow-${sentChange >= 0 ? 'up' : 'down'}"></i> `);
+
+				// Marquee
+				const todayStatusMap = {};
+				day1Data.forEach(x => {
+					const status = (x.deliveryStatus || 'Unknown').toUpperCase();
+					todayStatusMap[status] = (todayStatusMap[status] || 0) + (parseInt(x.statusCount) || 0);
+				});
+				const marqueeText = Object.entries(todayStatusMap)
+					.map(([status, count]) => `${status} : ${count}`)
+					.join(' | ') || 'Today NO DATA AVAILABLE';
+				$('#Allreportdata').text(marqueeText);
+
+				// Table
+				const statusCountMap = {};
+				rcsList.forEach(item => {
+					const status = (item.deliveryStatus || "Unknown").toUpperCase();
+					statusCountMap[status] = (statusCountMap[status] || 0) + (parseInt(item.statusCount) || 0);
+				});
+				const rowsHtml = Object.entries(statusCountMap)
+					.map(([status, count]) => `<tr><td>${status}</td><td>${count}</td></tr>`)
+					.join('');
+				$('#tbodyRCSReport').html(rowsHtml || '<tr><td colspan="2">No data available</td></tr>');
+				$('#dvRcsTable1').removeClass('hide').show();
+
+				// Defer chart drawing slightly to allow browser to render UI first
+				setTimeout(() => {
+					google.charts.setOnLoadCallback(drawRCSLineChart);
+				}, 50);
+
+				function drawRCSLineChart() {
+					const chartContainer = $('#rcsChartData').empty();
+					chartContainer.append(`<div id="chartDiv" style="width: 100%; height: 450px;"></div>`);
+
+					const uniqueStatuses = new Set();
+					for (let i = 0; i < 7; i++) {
+						const dateKey = datesToCheck[i];
+						(groupedByDate[dateKey] || []).forEach(item => {
+							if (item.deliveryStatus) uniqueStatuses.add(item.deliveryStatus.toUpperCase());
+						});
+					}
+					if (uniqueStatuses.size === 0) uniqueStatuses.add('NONE');
+
+					const statusList = Array.from(uniqueStatuses);
+					const chartArray = [['Date', ...statusList]];
+
+					for (let i = 6; i >= 0; i--) {
+						const dateKey = datesToCheck[i];
+						const dayData = groupedByDate[dateKey] || [];
+						const dayMap = {};
+						dayData.forEach(item => {
+							const status = (item.deliveryStatus || 'Unknown').toUpperCase();
+							dayMap[status] = (dayMap[status] || 0) + (parseInt(item.statusCount) || 0);
+						});
+						const row = [dateKey, ...statusList.map(status => dayMap[status] || 0)];
+						chartArray.push(row);
+					}
+
+					const chartData = google.visualization.arrayToDataTable(chartArray);
+					const options = {
+						title: '7-Day RCS Status Trend',
+						curveType: 'function',
+						legend: { position: 'top', alignment: 'end', textStyle: { fontSize: 12 } },
+						height: 450,
+						backgroundColor: 'transparent',
+						hAxis: { title: 'Date' },
+						vAxis: { title: 'Count', minValue: 0, format: 'short' },
+						bar: { groupWidth: "65%" },
+						colors: ['#f39c12', '#1abc9c', '#2980b9', '#e74c3c', '#8e44ad', '#285c62', '#3498db'],
+						chartArea: { width: '90%', height: '70%' },
+						pointSize: 8,
+						lineWidth: 2,
+						animation: { startup: true, duration: 1200, easing: 'out' }
+					};
+
+					function drawSelectedChart() {
+						const chartType = $('#chartTypeSelector').val();
+						const chart = new google.visualization[chartType](document.getElementById('chartDiv'));
+						chart.draw(chartData, options);
+					}
+
+					drawSelectedChart();
+					$('#chartTypeSelector').off('change').on('change', drawSelectedChart);
+					$('#dvRcsPieChart1').removeClass('hide').show();
+				}
+			},
+			error: function () {
+				console.error("Failed to load RCS dashboard data.");
+				$("#ChartLoader").hide();
+				$('#tbodyRCSReport').html('<tr><td colspan="2">Failed to load data</td></tr>');
+				$('#Allreportdata').text('FAILED TO LOAD RCS DATA');
+			}
+		});
+
+		function drawEmptyChart() {
+			const chartContainer = $('#rcsChartData').empty();
+			chartContainer.append(`<div id="chartDiv" style="width: 100%; height: 450px;"></div>`);
+			const chartArray = Array.from({ length: 7 }, (_, i) => [getDateNDaysAgo(6 - i), 0]);
+			chartArray.unshift(['Date', 'No Data']);
+			const chartData = google.visualization.arrayToDataTable(chartArray);
+			const options = {
+				title: '7-Day RCS Status Trend',
+				curveType: 'function',
+				legend: { position: 'top', alignment: 'end', textStyle: { fontSize: 12 } },
+				height: 450,
+				backgroundColor: 'transparent',
+				hAxis: { title: 'Date' },
+				vAxis: { title: 'Count', minValue: 0 },
+				colors: ['#999999'],
+				chartArea: { width: '90%', height: '70%' },
+				pointSize: 8,
+				lineWidth: 2,
+				animation: { startup: true, duration: 1200, easing: 'out' }
+			};
+
+			const chart = new google.visualization.LineChart(document.getElementById('chartDiv'));
+			chart.draw(chartData, options);
+			$('#dvRcsPieChart1').removeClass('hide').show();
+		}
+	});
+
+	// 	google.charts.load('current', { packages: ['corechart'] });
+
+	// var day1Data, day2Data = [], day3Data = [], day4Data = [], day5Data = [], day6Data = [], day7Data = [];
+
+	// function formatLocalDate(date) {
+	// 	const year = date.getFullYear();
+	// 	const month = (date.getMonth() + 1).toString().padStart(2, '0');
+	// 	const day = date.getDate().toString().padStart(2, '0');
+	// 	return `${day}-${month}-${year}`;
+	// }
+
+	// function getDateNDaysAgo(n) {
+	// 	const d = new Date();
+	// 	d.setDate(d.getDate() - n);
+	// 	return formatLocalDate(d);
+	// }
+
+	// // Calculate count by status
+	// function calculateStatusCount(data, statusToMatch) {
+	// 	return data
+	// 		.filter(item => item.deliveryStatus?.toLowerCase() === statusToMatch.toLowerCase())
+	// 		.reduce((total, item) => total + (parseInt(item.statusCount) || 0), 0);
+	// }
+
+	// // Calculate percentage change
+	// function getPercentageChange(today, yesterday) {
+	// 	if (yesterday === 0 && today === 0) return 0;
+	// 	if (yesterday === 0) return 100;
+	// 	return ((today - yesterday) / yesterday) * 100;
+	// }
+
+	// $("#ChartLoader").show();
+
+	// $(document).ready(function () {
+	// 	$.ajax({
+	// 		url: '/Dashboard/Get7DaysRcsDashboardData',
+	// 		type: 'GET',
+	// 		success: function (data) {
+	// 			console.log("Received:", data);
+	// 			$("#ChartLoader").hide();
+
+	// 			$('#totalSentCount').text(data.totalSentCount);
+	// 			$('#deliveredCount').text(data.deliveredCount);
+	// 			$('#readCount').text(data.readCount);
+
+	// 			const rcsList = data.rcsList || [];
+
+	// 			if (!Array.isArray(rcsList) || rcsList.length === 0) {
+	// 				$('#tbodyRCSReport').html('<tr><td colspan="2"> No data available</td></tr>');
+	// 				$('#Allreportdata').text('NO RCS DATA AVAILABLE FOR TODAY');
+	// 				google.charts.setOnLoadCallback(drawEmptyChart);
+	// 				return;
+	// 			}
+
+	// 			const groupedByDate = {};
+	// 			rcsList.forEach(item => {
+	// 				if (item && item.receivedDate) {
+	// 					let d = new Date(item.receivedDate);
+	// 					if (isNaN(d)) return;
+	// 					const dateKey = formatLocalDate(d);
+	// 					if (!groupedByDate[dateKey]) groupedByDate[dateKey] = [];
+	// 					groupedByDate[dateKey].push(item);
+	// 				}
+	// 			});
+
+	// 			const datesToCheck = [];
+	// 			for (let i = 0; i < 7; i++) {
+	// 				datesToCheck.push(getDateNDaysAgo(i));
+	// 			}
+
+	// 			day1Data = groupedByDate[datesToCheck[0]] || [];
+	// 			day2Data = groupedByDate[datesToCheck[1]] || [];
+	// 			day3Data = groupedByDate[datesToCheck[2]] || [];
+	// 			day4Data = groupedByDate[datesToCheck[3]] || [];
+	// 			day5Data = groupedByDate[datesToCheck[4]] || [];
+	// 			day6Data = groupedByDate[datesToCheck[5]] || [];
+	// 			day7Data = groupedByDate[datesToCheck[6]] || [];
+
+	// 			// ==== Percentage Change Section ====
+	// 			const todayDelivered = calculateStatusCount(day1Data, 'delivered');
+	// 			const yesterdayDelivered = calculateStatusCount(day2Data, 'delivered');
+
+	// 			const todaySent = day1Data.reduce((total, item) => total + (parseInt(item.statusCount) || 0), 0);
+	// 			const yesterdaySent = day2Data.reduce((total, item) => total + (parseInt(item.statusCount) || 0), 0);
+
+	// 			const deliveredChange = getPercentageChange(todayDelivered, yesterdayDelivered).toFixed(2);
+	// 			const sentChange = getPercentageChange(todaySent, yesterdaySent).toFixed(2);
+
+	// 			$('#deliveredChangeText')
+	// 				.text(`${Math.abs(deliveredChange)}%`)
+	// 				.removeClass('text-light text-danger')
+	// 				.addClass(deliveredChange >= 0 ? 'text-light' : 'text-danger')
+	// 				.prepend(`<i class="fa fa-arrow-${deliveredChange >= 0 ? 'up' : 'down'}"></i> `);
+
+	// 			$('#sentChangeText')
+	// 				.text(`${Math.abs(sentChange)}%`)
+	// 				.removeClass('text-success text-danger')
+	// 				.addClass(sentChange >= 0 ? 'text-success' : 'text-danger')
+	// 				.prepend(`<i class="fa fa-arrow-${sentChange >= 0 ? 'up' : 'down'}"></i> `);
+
+	// 			// ==== Status Marquee ====
+	// 			let todayStatusMap = {};
+	// 			day1Data.forEach(x => {
+	// 				const status = (x.deliveryStatus || 'Unknown').toUpperCase();
+	// 				const count = parseInt(x.statusCount) || 0;
+	// 				todayStatusMap[status] = (todayStatusMap[status] || 0) + count;
+	// 			});
+
+	// 			const marqueeText = Object.entries(todayStatusMap).map(([status, count]) => `${status} : ${count}`).join(' | ') || 'Today NO DATA AVAILABLE';
+	// 			$('#Allreportdata').text(marqueeText);
+
+	// 			// ==== Status Table ====
+	// 			const statusCountMap = {};
+	// 			rcsList.forEach(item => {
+	// 				const status = (item.deliveryStatus || "Unknown").toUpperCase();
+	// 				const count = parseInt(item.statusCount) || 0;
+	// 				statusCountMap[status] = (statusCountMap[status] || 0) + count;
+	// 			});
+
+	// 			// ==== Chart Drawing ====
+	// 			google.charts.setOnLoadCallback(drawRCSLineChart);
+
+	// 			function drawRCSLineChart() {
+	// 				const chartContainer = $('#rcsChartData').empty();
+	// 				chartContainer.append(`<div id="chartDiv" style="width: 100%; height: 450px;"></div>`);
+
+	// 				const uniqueStatuses = new Set();
+	// 				for (let i = 0; i < 7; i++) {
+	// 					const dateKey = datesToCheck[i];
+	// 					(groupedByDate[dateKey] || []).forEach(item => {
+	// 						if (item.deliveryStatus) uniqueStatuses.add(item.deliveryStatus.toUpperCase());
+	// 					});
+	// 				}
+	// 				if (uniqueStatuses.size === 0) uniqueStatuses.add('NONE');
+
+	// 				const statusList = Array.from(uniqueStatuses);
+	// 				const chartArray = [['Date', ...statusList]];
+
+	// 				for (let i = 6; i >= 0; i--) {
+	// 					const dateKey = datesToCheck[i];
+	// 					const dayData = groupedByDate[dateKey] || [];
+	// 					const dayMap = {};
+	// 					dayData.forEach(item => {
+	// 						const status = (item.deliveryStatus || 'Unknown').toUpperCase();
+	// 						const count = parseInt(item.statusCount) || 0;
+	// 						dayMap[status] = (dayMap[status] || 0) + count;
+	// 					});
+	// 					const row = [dateKey];
+	// 					statusList.forEach(status => row.push(dayMap[status] || 0));
+	// 					chartArray.push(row);
+	// 				}
+
+	// 				const chartData = google.visualization.arrayToDataTable(chartArray);
+	// 				const options = {
+	// 					title: '7-Day RCS Status Trend',
+	// 					curveType: 'function',
+	// 					legend: { position: 'top', alignment: 'end', textStyle: { fontSize: 12 } },
+	// 					height: 450,
+	// 					backgroundColor: 'transparent',
+	// 					hAxis: { title: 'Date' },
+	// 					vAxis: { title: 'Count', minValue: 0, format: 'short' },
+	// 					bar: { groupWidth: "65%" },
+	// 					colors: ['#f39c12', '#1abc9c', '#2980b9', '#e74c3c', '#8e44ad', '#285c62', '#3498db'],
+	// 					chartArea: { width: '90%', height: '70%' },
+	// 					pointSize: 8,
+	// 					lineWidth: 2,
+	// 					animation: { startup: true, duration: 1200, easing: 'out' }
+	// 				};
+
+	// 				drawSelectedChart();
+
+	// 				$('#chartTypeSelector').off('change').on('change', drawSelectedChart);
+
+	// 				function drawSelectedChart() {
+	// 					const chartType = $('#chartTypeSelector').val();
+	// 					const chart = new google.visualization[chartType](document.getElementById('chartDiv'));
+	// 					chart.draw(chartData, options);
+	// 				}
+
+	// 				$('#dvRcsPieChart1').removeClass('hide').show();
+	// 			}
+
+	// 			// ==== Table Render ====
+	// 			const tbody = $('#tbodyRCSReport').empty();
+	// 			if (Object.keys(statusCountMap).length === 0) {
+	// 				tbody.append('<tr><td colspan="2">No data available</td></tr>');
+	// 			} else {
+	// 				for (const [status, count] of Object.entries(statusCountMap)) {
+	// 					tbody.append(`<tr><td>${status}</td><td>${count}</td></tr>`);
+	// 				}
+	// 			}
+	// 			$('#dvRcsTable1').removeClass('hide').show();
+	// 		},
+	// 		error: function () {
+	// 			console.error("Failed to load RCS dashboard data.");
+	// 			$("#ChartLoader").hide();
+	// 			$('#tbodyRCSReport').html('<tr><td colspan="2">Failed to load data</td></tr>');
+	// 			$('#Allreportdata').text('FAILED TO LOAD RCS DATA');
+	// 		}
+	// 	});
+
+	// 	function drawEmptyChart() {
+	// 		const chartContainer = $('#rcsChartData').empty();
+	// 		chartContainer.append(`<div id="chartDiv" style="width: 100%; height: 450px;"></div>`);
+
+	// 		const chartArray = [
+	// 			['Date', 'No Data'],
+	// 			[getDateNDaysAgo(6), 0],
+	// 			[getDateNDaysAgo(5), 0],
+	// 			[getDateNDaysAgo(4), 0],
+	// 			[getDateNDaysAgo(3), 0],
+	// 			[getDateNDaysAgo(2), 0],
+	// 			[getDateNDaysAgo(1), 0],
+	// 			[getDateNDaysAgo(0), 0],
+	// 		];
+
+	// 		const chartData = google.visualization.arrayToDataTable(chartArray);
+	// 		const options = {
+	// 			title: '7-Day RCS Status Trend',
+	// 			curveType: 'function',
+	// 			legend: { position: 'top', alignment: 'end', textStyle: { fontSize: 12 } },
+	// 			height: 450,
+	// 			backgroundColor: 'transparent',
+	// 			hAxis: { title: 'Date' },
+	// 			vAxis: { title: 'Count', minValue: 0 },
+	// 			colors: ['#999999'],
+	// 			chartArea: { width: '90%', height: '70%' },
+	// 			pointSize: 8,
+	// 			lineWidth: 2,
+	// 			animation: { startup: true, duration: 1200, easing: 'out' }
+	// 		};
+
+	// 		const chart = new google.visualization.LineChart(document.getElementById('chartDiv'));
+	// 		chart.draw(chartData, options);
+	// 		$('#dvRcsPieChart1').removeClass('hide').show();
+	// 	}
+	// });
+
+
+
+</script>
+
+
+
+   
+
+
+
+

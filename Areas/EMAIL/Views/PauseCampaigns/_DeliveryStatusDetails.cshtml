@@ -1,0 +1,42 @@
+﻿@model List<OmniApp.Domain.SmsModels.DeliveryStatusInfo>
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+}
+@if(Model!=null){
+
+
+
+    <div class="modal-body">
+
+        <table class="table table-bordered">
+            <thead>
+                <tr class="info">
+                    <th>DeliveryStatus</th>
+                    <th>StatusCount</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var it in Model)
+                {
+                    <tr>
+                        <td class="text-center">@it.DeliveryStatus</td>
+                        <td>@it.StatusCount</td>
+                    </tr>
+                }
+            </tbody>
+        </table>     
+    </div>
+
+
+
+  @*   @foreach (var item in Model)
+    {
+        <div class="modal-body">
+            <p>Delivery Status: @item.DeliveryStatus</p>
+            <p>Delivery count: @item.Count</p>
+            <!-- Add more content as needed -->
+        </div>
+    } *@
+}
+

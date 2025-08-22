@@ -1,0 +1,192 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model Viewctcusercampaign
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+
+<form method="post" asp-controller="VoiceConfiguration" asp-action="EditCTCCampaign" class="needs-validation" id="EditCTCForm">
+    @Html.HiddenFor(m => m.CTCUserCampaignId)
+    @Html.HiddenFor(m => m.CampaignName)
+    @Html.HiddenFor(m => m.PriNumberId)
+    @Html.HiddenFor(m => m.UserId)
+    @Html.HiddenFor(m => m.ChannelNumber)
+    @Html.HiddenFor(m => m.AgentAllowed)
+    @Html.HiddenFor(m => m.NotifyOnCallStatus)
+    <div class="modal-body">
+        <!-- Tabs -->
+        <ul class="nav nav-tabs" id="settingsTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="auto-reply-tab" data-bs-toggle="tab" data-bs-target="#auto-reply" type="button" role="tab">AUTO REPLY</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="webhook-tab" data-bs-toggle="tab" data-bs-target="#webhook" type="button" role="tab">WEBHOOK</button>
+            </li>
+        </ul>
+
+        <div class="tab-content mt-3" id="settingsTabContent">
+            @* <input type="hidden" id="CTCUserCampaignId" name="CTCUserCampaignId" /> *@
+         
+            <!-- AUTO REPLY Tab -->
+            <div class="tab-pane fade show active" id="auto-reply" role="tabpanel">
+                <div class="form-check mb-2">
+                    <label class="form-check-label" for="IsNotificationEnable">Send Notification</label>
+                    <input class="form-check-input" type="checkbox" id="sendNotification" name="IsNotificationEnable" />
+
+                </div>
+
+                <div class="mb-3">
+                    <label for="CTCAutoReplyApi" class="form-label">Receiver API</label>
+                    <textarea class="form-control" id="receiverApi" name="CTCAutoReplyApi" rows="2" placeholder="http://www.yourapi.com?..." data-required-on="auto-reply">></textarea>
+
+                </div>
+
+                <div class="mb-3">
+                    <label for="CTCAutoReplyMessage" class="form-label">Message</label>
+<textarea class="form-control" id="messageText" name="CTCAutoReplyMessage" data-required-on="auto-reply" rows="2"></textarea>
+                </div>
+
+                <label class="form-label">Notify On Call Status</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="statusBusy" name="StatusBusy" />
+                    <label class="form-check-label" for="statusBusy">Busy</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="statusNoAnswer">
+                    <label class="form-check-label" for="statusNoAnswer">NoAnswer</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="statusCancel">
+                    <label class="form-check-label" for="statusCancel">Cancel</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="statusAnswer">
+                    <label class="form-check-label" for="statusAnswer">Answer</label>
+                </div>
+
+                <div class="mt-3 small">
+                    <strong>%who</strong> : Number to send message<br>
+                    <strong>%what</strong> : Message to send
+                </div>
+            </div>
+
+            <!-- WEBHOOK Tab -->
+            <!-- WEBHOOK Tab -->
+            <div class="tab-pane fade" id="webhook" role="tabpanel">
+                <div class="form-check mb-3 mt-2">
+                  <label class="form-check-label" for="IsWebHookEnable">IsWebHookEnable</label>
+                    <input class="form-check-input" type="checkbox" id="isWebhook" name="IsWebHookEnable" />
+
+                </div>
+
+                <div class="mb-4">
+                    <label for="WebHookUrl" class="form-label"> WebHookUrl</label>
+                    @*                     <textarea class="form-control" id="webhookUrl" rows="3" placeholder="http://www.abc.com/handler?...">
+                    http://www.abc.com/handler?calldatetime=%calldatetime%&agentcallinitdatetime=%agentcallinitdatetime%&agentnumber=%agentnumber%&agentcallstatus=%agentcallstatus%&callernumber=%callernumber%</textarea>
+                    *@
+<textarea class="form-control" id="webhookUrl" name="WebHookUrl" rows="3" placeholder="http://www.abc.com/handler?..." data-required-on="webhook">
+                    http://www.abc.com/handler?calldatetime=%calldatetime%&agentcallinitdatetime=%agentcallinitdatetime%&agentnumber=%agentnumber%&agentcallstatus=%agentcallstatus%&callernumber=%callernumber%></textarea>
+
+                </div>
+
+                <div class="alert alert-secondary small">
+                    <strong>You can now get a message with actual live values</strong> by simply replacing the placeholders in your message template.
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Place Holder</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>%calldatetime%</code></td>
+                                <td>Call date and time like 12-12-2014 12:00:00 on which it originated</td>
+                            </tr>
+                            <tr>
+                                <td><code>%agentcallinitdatetime%</code></td>
+                                <td>Agent Call date and time like 12-12-2014 12:00:00 on which it originated</td>
+                            </tr>
+                            <tr>
+                                <td><code>%agentnumber%</code></td>
+                                <td>Agent number information like 9898XXXXXX</td>
+                            </tr>
+                            <tr>
+                                <td><code>%agentcallstatus%</code></td>
+                                <td>Agent call status like e.g. BUSY, NOANSWER, CANCEL, ANSWER</td>
+                            </tr>
+                            <tr>
+                                <td><code>%callernumber%</code></td>
+                                <td>Caller number information like 9898XXXXXX</td>
+                            </tr>
+                            <tr>
+                                <td><code>%callerinitdatetime%</code></td>
+                                <td>Caller Call date and time like 12-12-2014 12:00:00</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">CLOSE</button>
+            <button type="submit" class="btn btn-primary">SAVE CHANGES</button>
+        </div>
+    </div>
+</form>
+
+<script>
+    function updateRequiredFields(activeTab) {
+        // Remove 'required' from all fields first
+        $('[data-required-on]').prop('required', false);
+
+        // Set 'required' only on fields in the active tab
+        $('[data-required-on="' + activeTab + '"]').prop('required', true);
+    }
+
+    // Ensure at least one call status checkbox is selected
+    function validateCallStatusCheckboxes() {
+        const anyChecked = $('.call-status:checked').length > 0;
+        if (!anyChecked) {
+            // Show custom validation error
+            alert("Please select at least one 'Notify On Call Status' checkbox.");
+            return false;
+        }
+        return true;
+    }
+
+    $(document).ready(function () {
+        let activeTab = 'auto-reply'; // default active
+        updateRequiredFields(activeTab);
+
+        // Handle tab switching
+        $('button[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+            activeTab = $(e.target).data('bs-target').replace('#', '');
+            updateRequiredFields(activeTab);
+        });
+
+        // Form submission
+        $('#EditCTCForm').on('submit', function (e) {
+            const form = this;
+            let isValid = form.checkValidity();
+
+            // Only apply checkbox group validation if on auto-reply tab
+            const activeTabId = $('.tab-pane.active').attr('id');
+            if (activeTabId === 'auto-reply' && !validateCallStatusCheckboxes()) {
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+            }
+
+            if (!isValid) {
+                e.preventDefault();
+                e.stopPropagation();
+                $(form).addClass('was-validated');
+            }
+        });
+    });
+</script>

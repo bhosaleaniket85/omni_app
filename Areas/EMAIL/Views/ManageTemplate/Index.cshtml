@@ -1,0 +1,127 @@
+﻿@model OmniApp.Data.DBModels.UserTemplates
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+@{
+    ViewData["Title"] = "Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="">
+    <div class="">
+
+        <div class="col-lg-12">
+
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h5 class="mb-0">My Template</h5>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                            <li class="breadcrumb-item"><a href="#">My Templates</a></li>
+                        </ol>
+                    </nav>
+                </div>
+
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6 col-2">
+                    <div>
+                        <!-- Button trigger modal -->
+                        <button type="button" class="btn btn-outline-info" data-bs-toggle="modal" id="addTemplate" data-bs-target="#mdlAddEditTemplate">
+                            <i class="fa fa-plus"></i> &nbsp;<span class="d-none d-md-block">Add Template</span> 
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-5 col-7">
+                    <input class="form-control" type="file" id="uploadfile" name="uploadfile">
+                    <p class="text-danger d-none d-md-block" style="font-size: 12px;"><b>Note:</b> Support's only <b>.xls</b> or <b>.xlsx</b> or <b>Excel</b> Files <span> <a class="float-end text-danger" href="~/doc/Template (1).xlsx"> <b> Sample File</b></a></span> </p>
+                </div>
+                <div class="col-md-1 col-3">
+                    <input type="button" value="Load" class="btn btn-outline-primary" id="bulkTemplate" />
+                </div>
+            </div>
+            <div class="accordion mt-1 mt-md-0" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse pe-lg-3"></i> Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body mt-2">
+                            <form id="frmFilter" class="row mt-2">
+                                <div class="col-md-3">
+                                    <label for="validationDefault01" class="form-label">SenderId </label>
+                                    <input type="text" class="form-control" id="FilterSenderId" value="" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="validationDefault01" class="form-label">TemplateName </label>
+                                    <input type="text" class="form-control" id="FilterTemplateName" value="" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="validationDefault01" class="form-label">DLTTemplateId </label>
+                                    <input type="text" class="form-control" id="FilterDLTTemplateId" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="TemplateType" class="form-label">TemplateType</label>
+                                    <select class="form-control form-select" id="FilterTemplateType">
+                                        <option value="">Select TemplateType</option>
+                                        <option value="1">Normal</option>
+                                        <option value="2">Unicode</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <br>
+                                    <button class="btn btn-outline-primary" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                                    <button class="btn btn-outline-info" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @Html.AjaxGrid(Url.Action("TemplateList", "ManageTemplate", new { area = "SMS" }))
+
+        </div>
+    </div>
+</div>
+<!-- Modal AddEditTemplate start-->
+<div class="modal fade" id="mdlAddEditTemplate" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Template</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditTemplate">
+                @await Html.PartialAsync("_AddEditTemplate")
+            </div>
+        </div>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Modal AddEditTemplate end-->
+<!-- Modal for Template Bulk Uploads start-->
+<div class="modal fade" id="mdlTemplateBulkUploads" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel1">Template Bulk Uploads</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="bulkUploadContent">
+                @await Html.PartialAsync("_TemplateBulkUploads")
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Template Bulk Uploads end-->
+<script src="~/projectlibs/sms/template.js"></script>

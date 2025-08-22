@@ -1,0 +1,34 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model Schedulesmscampaigns
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+
+@{
+}
+
+
+<form asp-area="SMS" asp-controller="ScheduleCampaign" asp-action="" method="post" id="ScheduleSmsCampaignn">
+    <div class="modal-body" style="margin-top:20px;">
+        <div class="row">
+            <input type="hidden" class="form-control" asp-for="ScheduleSmsCampaignsId" />
+
+            <div class="mb-3 col-md-6">
+                <label asp-for="ScheduleDate" class="form-label"><i class='fa-regular fa-calendar'></i>&nbsp;Date </label>
+                <input type="date" id="txtScheduleDate" class="form-control" data-errormessage="Schedule date cannot be blank." required>
+            </div>
+
+            <div class="mb-3 col-md-6">
+                <label asp-for="ScheduleDate" class="form-label"> <i class='fa-regular fa-clock'></i>&nbsp;Time </label>
+                <input type="time" id="txtScheduleTime" class="form-control" data-errormessage="Schedule time cannot be blank." required>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"> Close</button> &nbsp;
+        <button type="button" class="btn btn-outline-info" onclick="ReScheduleSms();">
+            <i class="fa-regular fa-paper-plane fa-beat"></i>&nbsp;Reschedule send
+        </button>
+    </div>
+</form>

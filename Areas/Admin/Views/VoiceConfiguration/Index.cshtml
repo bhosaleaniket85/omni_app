@@ -1,0 +1,714 @@
+﻿@model OmniApp.Data.DBModels.VoiceUserSettings;
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using Microsoft.AspNetCore.Html
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<script src="~/js/site.js"></script>
+
+<style>
+    input[type="time"]::-webkit-calendar-picker-indicator {
+        display: inline-block;
+        background: url(https://mywildalberta.ca/images/GFX-MWA-Parks-Reservations.png) no-repeat;
+    }
+</style>
+
+<div class="col-lg-12">
+    <div class="row  tab-pane active" id="tabVoice">
+        <input type="hidden" name="tab" value="Voice" />
+        <!--SMS header tab start-->
+        <div class="col-md-2">
+            <ul class="nav nav-tabs mx-3" id="InnerVoiceTab" role="tablist">
+                <li id="liIncoming" class="nav-item">
+                    <a href="#tabIncoming" id="Incoming-tab" class="nav-link active" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabAccountSettings" aria-selected="true">
+                        <i class="fa fa-sun me-2"></i>
+                        <span class="hidden-xs">Incoming</span>
+                    </a>
+                </li>
+                <li id="liOutGoing" class="nav-item">
+                    <a href="#tabOutGoing" id="OutGoing-tab" class="nav-link" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabMessageManagement" aria-selected="false">
+                        <i class="fa fa-mail-bulk me-2"></i>
+                        <span class="hidden-xs">OutGoing</span>
+                    </a>
+                </li>
+                <li id="liClickToCall" class="nav-item">
+                    <a href="#tabClickToCall" id="ClickToCall-tab" class="nav-link" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabTrafficRouting" aria-selected="false">
+                        <i class="fa fa-registered me-2"></i>
+                        <span class="hidden-xs">ClickToCall</span>
+                    </a>
+                </li>
+                <li id="liTextToSpeech" class="nav-item">
+                    <a href="#tabTextToSpeech" id="TextToSpeech-tab" class="nav-link" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabSenderIdAndTemplate" aria-selected="false">
+                        <i class="fa fa-mobile me-1"></i>
+                        <span class="hidden-xs">TextToSpeech</span>
+                    </a>
+                </li>
+                <li id="liFileGalley" class="nav-item">
+                    <a href="#tabFileGalley" id="FileGalley-tab" class="nav-link" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabFileGalley" aria-selected="false">
+                        <i class="fa fa-calendar-minus me-2"></i>
+                        <span class="hidden-xs">FileGalley</span>
+                    </a>
+                </li>
+                <li id="liLowCredit" class="nav-item">
+                    <a href="#tabLowCredit" id="LowCredit-tab" class="nav-link" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabLowCredit" aria-selected="false">
+                        <i class="fa fa-calendar-minus me-2"></i>
+                        <span class="hidden-xs">Low Credit</span>
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+
+        <div class="col-md-10 tab-content" id="InnerVoiceTabContent" style="border-left: 1px solid #c9c3c3;">
+            <!-- Inner SMS Profile Tab Panel-->
+            <div class="tab-pane fade show active" id="tabIncoming" role="tabpanel" aria-labelledby="tabIncoming-tab">
+                <div id="divIncomingContent">
+                    @await Html.PartialAsync("Incoming")
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tabOutGoing" role="tabpanel" aria-labelledby="tabOutGoing-tab">
+                <div id="divOutGoingContent">
+                    @await Html.PartialAsync("OutGoing")
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tabClickToCall" role="tabpanel" aria-labelledby="tabClickToCall-tab">
+                <div id="divClickToCallContent">
+                    @await Html.PartialAsync("ClickToCall")
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tabTextToSpeech" role="tabpanel" aria-labelledby="tabTextToSpeech-tab">
+                <div id="divTextToSpeechContent">
+                    @await Html.PartialAsync("TextToSpeech")
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tabFileGalley" role="tabpanel" aria-labelledby="tabFileGalley-tab">
+                <div id="divFileGalleyContent">
+                    @await Html.PartialAsync("FileGallery")
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tabLowCredit" role="tabpanel" aria-labelledby="tabLowCredit-tab">
+                <div id="divLowCreditContent">
+                    @await Html.PartialAsync("LowCredit")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@* <div class="tab-content">
+    <div id="tabVoice" class="tab-pane active">
+        <div class="">
+            <form id="VoiceUserSettingForm" method="post" asp-action="AddVoiceSettings" asp-controller="VoiceConfiguration" asp-area="Admin">
+                <input type="hidden" asp-for="VoiceUserSettingId" />
+                <input type="hidden" asp-for="UserId" />
+                <br>
+                <div class="row px-5">
+                    <div class="col-12 col-md-4 form-check form-switch mb-2">
+                        <label class="">
+                            Reseller Enabled For Cutting  <span class="info-icon">
+                                <i class="fa fa-circle-question text-info "></i>
+                                <span class="info-content">Your hover text content here</span>
+                            </span>
+                        </label>
+                        <input asp-for="ResellerEnabledForCutting" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.ResellerEnabledForCutting" />
+                    </div>
+                    @*   <div class="col-12 col-md-4 form-check form-switch mb-2">
+                    <label class="">Is DeliveryBase User</label>
+                    <input asp-for="IsDeliveryBaseUser" class="form-check-input mt-1" type="checkbox" role="switch" />
+                    </div> *@
+@*  <div class="col-12 col-md-4 form-check form-switch mb-2">
+                        <label class="">
+                            Secure Reporting Enabled  <span class="info-icon">
+                                <i class="fa fa-circle-question text-info "></i>
+                                <span class="info-content">Your hover text content here</span>
+                            </span>
+                        </label>
+                        <input asp-for="SecureReportingEnabled" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.SecureReportingEnabled" />
+                    </div>
+                    <div class="col-12 col-md-4 form-check form-switch mb-2">
+                        <label class="">
+                            Is APIUser  <span class="info-icon">
+                                <i class="fa fa-circle-question text-info "></i>
+                                <span class="info-content">Your hover text content here</span>
+                            </span>
+                        </label>
+                        <input asp-for="IsAPIUser" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.IsAPIUser" />
+                    </div>
+                    <div class="col-12 col-md-4 form-check form-switch mb-2">
+                        <label class="">
+                            Is Retry Mode Enabled  <span class="info-icon">
+                                <i class="fa fa-circle-question text-info "></i>
+                                <span class="info-content">Your hover text content here</span>
+                            </span>
+                        </label>
+                        <input asp-for="IsRetryModeEnabled" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.IsRetryModeEnabled" />
+                    </div>
+                    <div class="col-12 col-md-4 form-check form-switch mb-2">
+                        <label class="">
+                            Is FileApproval Rights  <span class="info-icon">
+                                <i class="fa fa-circle-question text-info "></i>
+                                <span class="info-content">Your hover text content here</span>
+                            </span>
+                        </label>
+                        <input asp-for="IsFileApprovalRights" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.IsFileApprovalRights" />
+                    </div>
+                    <div class="col-12 col-md-4 form-check form-switch mb-2">
+                        <label class="">
+                            Is CLI Mode  <span class="info-icon">
+                                <i class="fa fa-circle-question text-info "></i>
+                                <span class="info-content">Your hover text content here</span>
+                            </span>
+                        </label>
+                        <input asp-for="IsCLIMode" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.IsCLIMode" />
+                    </div>
+                    <div class="col-12 col-md-4 form-check form-switch mb-2">
+                        <label class="">
+                            Is IVR Plan Enabled  <span class="info-icon">
+                                <i class="fa fa-circle-question text-info "></i>
+                                <span class="info-content">Your hover text content here</span>
+                            </span>
+                        </label>
+                        <input asp-for="IsIVRPlanEnabled" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.IsIVRPlanEnabled" />
+                    </div>
+                    <div class="col-12 col-md-4 form-check form-switch mb-2">
+                        <label class="">
+                            Cutting Enabled  <span class="info-icon">
+                                <i class="fa fa-circle-question text-info "></i>
+                                <span class="info-content">Your hover text content here</span>
+                            </span>
+                        </label>
+                        <input asp-for="CuttingEnabled" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.CuttingEnabled" />
+                    </div> *@
+@* <div class="col-12 col-md-4 form-check form-switch mb-2">
+                    <label class="">Is OverSellingUser</label>
+                    <input asp-for="IsOverSellingUser" class="form-check-input mt-1" type="checkbox" role="switch" role="switch" />
+                    </div> *@
+@*    <br> <br> <br>
+                </div>
+
+                <div class="row ">
+                    <hr>
+                    <div class="text-center">
+                        <h6 class="badge r  fs-xs me-2 mb-2 text-info" style="translate: 0px -30px;filter: drop-shadow(2px 3px 2px gray);background-color: aliceblue !important;">
+                            Set Cutting Limit
+                        </h6>
+                    </div> *@
+@* <h6>Set Cutting & DeliveryBase AutoRefund</h6> *@
+@*  <div class="col-12 col-md-3 form-check form-switch">
+                        <label class="">Transactional Cutting Limit</label>
+                        <input asp-for="TransCuttingLimit" class="form-control" type="number" min="0" value="@Model?.TransCuttingLimit" />
+                    </div>
+                    <div class="col-12 col-md-3 form-check form-switch">
+                        <label class="">Transactional Cutting Percentage </label>
+                        <input asp-for="TransCuttingPercentage" class="form-control" type="number" min="0" value="@Model?.TransCuttingPercentage" />
+                    </div>
+                </div>
+                <br> *@
+@*  <div class="col-12 col-md-4 form-check form-switch mb-2">
+                <label class="">Credit Adjustment Days</label>
+                <input asp-for="CreditAdjustmentDays" class="form-control" type="number" />
+                </div>
+                <div class="col-12 col-md-4 form-check form-switch mb-2">
+                <label class="">Next Credit Adjust Date </label>
+                <input asp-for="NextCreditAdjustDate" class="form-control" type="date" />
+                </div>
+                <div class="col-12 col-md-4 form-check form-switch mb-2">
+                <label class="">AutoRefund DeliveryStatus</label>
+                <input asp-for="AutoRefundDeliveryStatus" class="form-control" type="text" />
+                </div>
+                <div class="col-12 col-md-4 form-check form-switch mb-2">
+                <label class="">Last DeliveryRefund Calculated</label>
+                <input asp-for="LastDeliveryRefundCalculated" class="form-control" type="date" />
+                </div>
+                <div class="col-12 col-md-4 form-check form-switch mb-2">
+                <label class="">Next Credit Notification Date</label>
+                <input asp-for="NextCreditNotificationDate" class="form-control" type="date" />
+                </div> *@
+@*  <br>
+                <div class="row">
+                    <hr>
+                    <div class="text-center">
+                        <h6 class="badge  fs-xs me-2 mb-2 text-info" style="translate: 0px -30px;filter: drop-shadow(2px 3px 2px gray);background-color: aliceblue !important;">
+                            Set Low Credit Notification
+                        </h6>
+                    </div>
+                    <div class="col-12 col-md-3 form-check form-switch mb-2">
+                        <label class="">
+                            &nbsp; Low Credit Notification  <span class="info-icon">
+                                <i class="fa fa-circle-question text-info "></i>
+
+                                <span class="info-content">Your hover text content here</span>
+                            </span>
+                        </label>
+                        <input asp-for="LowCreditNotification" class="form-check-input mt-1 ml-0" checked type="checkbox" style="margin-left:0px;" role="switch" onchange="showDivBasedOnCheckbox(this,'lowCreditUnitDiv');" value="@Model?.LowCreditNotification" />
+                        <div class="input-group mt-1" style="--ar-input-group-padding-y:none;display:none;" id="lowCreditUnitDiv">
+                            <input asp-for="LowCreditUnit" class="form-control " type="number" min="0" placeholder="0" value="@Model?.LowCreditUnit" />
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-3 form-check form-switch mb-2">
+                        <label class="">
+                            &nbsp; LowCredit EmailId Notifiction  <span class="info-icon">
+                                <i class="fa fa-circle-question text-info "></i>
+
+                                <span class="info-content">Your hover text content here</span>
+                            </span>
+                        </label>
+                        <input asp-for="EmailLowCreditNotification" class="form-check-input mt-1" type="checkbox" style="margin-left:0px;" role="switch" onchange="showDivBasedOnCheckbox(this,'lowCreditEmailIdDiv');" value="@Model?.EmailLowCreditNotification" />
+                        <div class="input-group mt-1" style="--ar-input-group-padding-y:none;display:none;" id="lowCreditEmailIdDiv">
+                            <input asp-for="LowCreditEmailId" class="form-control " type="email" placeholder="YourEmailAddress@DomainName.OrgName" value="@Model?.LowCreditEmailId" />
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-3 form-check form-switch">
+                        <label class="">
+                            &nbsp; LowCredit Voice Number   <span class="info-icon">
+                                <i class="fa fa-circle-question text-info "></i>
+                                <span class="info-content">Your hover text content here</span>
+                            </span>
+                        </label>
+                        <input asp-for="VoiceLowCreditNotification" class="form-check-input mt-1" type="checkbox" style="margin-left:0px;" role="switch" onchange="showDivBasedOnCheckbox(this,'lowCreditVoiceNumberDiv');" value="@Model?.VoiceLowCreditNotification" />
+                        <div class="input-group mt-1" style="--ar-input-group-padding-y:none;display:none;" id="lowCreditVoiceNumberDiv">
+                            <input asp-for="LowCreditVoiceNumbers" class="form-control mobileNumber" type="tel" maxlength="10" placeholder="Enter Mobile Number" value="@Model?.LowCreditVoiceNumbers" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-3 form-check form-switch">
+                        <label class="">
+                            Assigned Voice Plan <span class="info-icon">
+                                <i class="fa fa-circle-question text-info "></i>
+                                <span class="info-content">Your hover text content here</span>
+                        </label>
+                        <select asp-for="AssignedVoicePlan" class="form-select form-control  mt-1" asp-items="ViewBag.AssignedVoicePlan" placeholder="">
+                            <option value="0">Select Voice Plan</option>
+                        </select>
+                    </div>
+                </div>
+                <br>
+                <div class="row form-switch ">
+                    <hr>
+                    <div class="text-center">
+                        <h6 class="badge r  fs-xs me-2 mb-2 text-info" style="translate: -28px -30px;filter: drop-shadow(2px 3px 2px gray);background-color: aliceblue !important;">
+                            Campaign TimeSlot
+                        </h6>
+                    </div>
+                    <label class="col-md-12">
+                        Campaign TimeSlot <span class="info-icon">
+                            <i class="fa fa-circle-question text-info "></i>
+                            <span class="info-content">Your hover text content here</span>
+                        </span>
+                    </label>
+                    <div class="row">
+                        <div class="col-md-4">
+
+                            <input asp-for="StartTime" class="form-control mt-1" type="time" value="@(Model?.StartTime.Value == TimeSpan.Zero ? "09:00" : Model?.StartTime?.ToString(@"hh\:mm") ?? "09:00")" />
+                        </div>
+                        <div class="col-md-1 mt-2">
+
+                            <p>To</p>
+                        </div>
+                        <div class="col-md-4">
+
+                            <input asp-for="EndTime" class="form-control mt-1" type="time" value="@(Model?.EndTime.Value == TimeSpan.Zero ? "21:00" : Model?.EndTime?.ToString(@"hh\:mm") ?? "21:00")" />
+                        </div>
+                    </div>
+                </div>
+                <div class="float-end">
+                    <button class="btn btn-outline-primary" type="submit"> <i class="fa fa-save me-2"></i>Update Settings</button>
+                </div>
+            </form>
+            <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+        </div>
+    </div>
+</div>  *@
+<script>
+    function filterClickToCall() {
+        const filterVal = document.getElementById("FilterCallNumber1").value;
+        const gridElement = document.querySelector("#divGridContent2 .mvc-grid");
+      
+        const grid = new MvcGrid(gridElement);
+        grid.url.searchParams.set("ChannelNumber", filterVal);
+        grid.reload();
+    }
+
+    function clearFilterClickToCall() {
+        document.getElementById("FilterCallNumber1").value = '';
+        const gridElement = document.querySelector("#divGridContent2 .mvc-grid");
+      
+        const grid = new MvcGrid(gridElement);
+        grid.url.searchParams.set("ChannelNumber", '');
+        grid.reload();
+    }
+</script>
+<script>
+    //On tab click
+    $(document).ready(function () {
+        $('#InnerVoiceTab a').on('click', function (e) {
+            e.preventDefault();
+            $(this).tab('show');
+        })
+    });
+    function OnDeleteActionClicked(id) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Do you want to delete this ?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                DeleteCampaign(id);
+            }
+        });
+    }
+
+    function DeleteCampaign(id) {
+        const url = '/Admin/VoiceConfiguration/DeleteCampaign';
+        let formData = {
+            CampaignId: id
+        };
+
+        $.post(url, formData, function (data) {
+             showNotification('success', data.message);
+            ["#divGridContent .mvc-grid", "#divGridContent1 .mvc-grid"].forEach(selector => {
+            const gridElement = document.querySelector(selector);
+            if (gridElement) {
+                const grid = new MvcGrid(gridElement);
+                grid.reload();
+            } 
+        });
+        }).fail(function (error) {
+               showNotification('danger', error);
+        })
+    }
+    function redirectToVoiceFlowBuilder(botFlowId) {
+        window.location.href = `/Voice/VoiceFlowBuilder/Index?id=${botFlowId}`;
+    }
+
+    function OnDeletePriNumberClicked(priNumberId, productId) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Do you want to delete this campaign?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                DeletePriNumber(priNumberId, productId);
+            }
+        });
+    }
+
+    function DeletePriNumber(priNumberId, productId) {
+        const url = '/Admin/VoiceConfiguration/DeletePriNumber';
+
+        let formData = {
+            PriNumberId: priNumberId,
+            ProductId: productId
+        };
+
+        $.post(url, formData, function (data) {
+             showNotification('success', data.message);
+            const grid = new MvcGrid(document.querySelector("#divGridContent1 .mvc-grid"));
+            grid.reload();
+        }).fail(function (error) {
+            showNotification('danger', error);
+        })
+    }
+
+    function OnCTCDeleteActionClicked(cTCUserCampaignId) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "This will delete the CTC Campaign permanently!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, delete it!',
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                const url = '/Admin/VoiceConfiguration/DeleteCTCCampaign';
+                let formData = {
+                    CTCUserCampaignId: cTCUserCampaignId,
+                };
+
+                $.post(url, formData, function (data) {
+                     showNotification('success', data.message);
+                    const grid = new MvcGrid(document.querySelector("#divGridContent2 .mvc-grid"));
+                    grid.reload();
+                }).fail(function (error) {
+                    showNotification('danger', error);
+                });
+            }
+        });
+    }
+
+       function OnDeleteFileClicked(soundFileResourcesId) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "This will delete the file from the gallery!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, delete it!',
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                const url = '/Admin/VoiceConfiguration/DeleteFileGallery';
+                let formData = {
+                    SoundFileResourcesId: soundFileResourcesId,
+                };
+
+                $.post(url, formData, function (data) {
+                     showNotification('success', data.message);
+                    const grid = new MvcGrid(document.querySelector("#divGridContent4 .mvc-grid"));
+                    grid.reload();
+                }).fail(function (error) {
+                    showNotification('danger', error);
+                });
+            }
+        });
+    }
+
+    function OnDeleteTTSNumberClicked(priNumberId, productId) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: 'This will delete the TTS number campaign.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel',
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                const url = '/Admin/VoiceConfiguration/DeleteTTSCampaign';
+
+                let formData = {
+                    PriNumberId: priNumberId,
+                    ProductId: productId
+                };
+
+                $.post(url, formData, function (data) {  
+                    const grid = new MvcGrid(document.querySelector("#divGridContent7 .mvc-grid"));
+                    grid.reload();
+                    showNotification('success', data.message);
+                }).fail(function (error) {
+                    showNotification('danger', error);
+                });
+            }
+        });
+    }
+
+
+
+
+    function collectNotifyOnCallStatus() {
+        const selectedStatuses = [];
+        if ($('#statusBusy').is(':checked')) selectedStatuses.push('1');
+        if ($('#statusNoAnswer').is(':checked')) selectedStatuses.push('2');
+        if ($('#statusCancel').is(':checked')) selectedStatuses.push('3');
+        if ($('#statusAnswer').is(':checked')) selectedStatuses.push('4');
+
+        $('input[name="NotifyOnCallStatus"]').val(selectedStatuses.join(','));
+    }
+
+    function OnCTCEditActionClicked(ctcUserCampaignId, event) {
+        if (event) event.preventDefault();
+
+        $('#editCtcModal form')[0].reset(); // resets all inputs
+        $('#statusBusy, #statusNoAnswer, #statusCancel, #statusAnswer').prop('checked', false);
+
+        $.ajax({
+            url: '/Admin/VoiceConfiguration/GetCTCCampaignData?cTCUserCampaignId=' + ctcUserCampaignId,
+            type: 'GET',
+            success: function (data) {
+                // ✅ Populate form values as you're doing...
+                $('input[name="CTCUserCampaignId"]').val(data.ctcUserCampaignId ?? '');
+                $('input[name="CampaignName"]').val(data.campaignName ?? '');
+                $('input[name="PriNumberId"]').val(data.priNumberId ?? '');
+                $('input[name="UserId"]').val(data.userId ?? '');
+                $('input[name="ChannelNumber"]').val(data.channelNumber ?? '');
+                $('input[name="AgentAllowed"]').val(data.agentAllowed ?? '');
+
+                $('#CampaignName').val(data.campaignName ?? '');
+                $('#Status').val(data.status ?? '');
+                $('#PriNumberId').val(data.priNumberId ?? '');
+                $('#UserId').val(data.userId ?? '');
+                $('#ChannelNumber').val(data.channelNumber ?? '');
+                $('#AgentAllowed').val(data.agentAllowed ?? '');
+
+                $('#StartDate').val(data.startDate ? data.startDate.split('T')[0] : '');
+                $('#EndDate').val(data.endDate ? data.endDate.split('T')[0] : '');
+
+                // ✅ Checkboxes
+                $('#isWebhook').prop('checked', data.isWebHookEnable === true || data.isWebHookEnable === "true");
+                $('#webhookUrl').val(data.webHookUrl ?? '');
+
+                $('#sendNotification').prop('checked', data.isNotificationEnable === true || data.isNotificationEnable === "true");
+                $('#receiverApi').val(data.ctcAutoReplyApi?.replace(/"/g, '') ?? '');
+                $('#messageText').val(data.ctcAutoReplyMessage ?? '');
+                const channelNumber = data.channelNumber ?? ''; // The actual "number to send message"
+                const message = data.ctcAutoReplyMessage ?? ''; // The actual "message to send"
+
+                // Dynamically update the placeholders in the modal
+                $('.mt-3.small').html(`
+                <strong>${channelNumber}</strong> : Number to send message<br>
+                <strong>${message}</strong> : Message to send
+            `);
+                // NotifyOnCallStatus
+                const statusMap = {
+                    '1': 'statusBusy',
+                    '2': 'statusNoAnswer',
+                    '3': 'statusCancel',
+                    '4': 'statusAnswer'
+                };
+                const statuses = (data.notifyOnCallStatus ?? '').split(',');
+                statuses.forEach(status => {
+                    const checkboxId = statusMap[status.trim()];
+                    if (checkboxId) {
+                        $('#' + checkboxId).prop('checked', true);
+                    }
+                });
+
+                $('#editCtcModal').modal('show');
+            },
+            error: function () {
+                alert("Failed to load campaign data.");
+            }
+        });
+    }
+
+
+    $('#EditCTCForm').on('submit', function (e) {
+        e.preventDefault();
+        collectNotifyOnCallStatus();
+        var form = $(this);
+            if ($('#isWebhook').is(':checked') && $('#webhookUrl').val().trim() === '') {
+            showNotification('danger', 'Webhook URL is required when Webhook is enabled.');
+            return;
+        }
+        $.ajax({
+            type: 'POST',
+            url: '/Admin/VoiceConfiguration/EditCTCCampaign',
+            data: form.serialize(),
+            success: function (response) {
+                if (response.success) {
+                    // Hide the modal
+                    $('#editCtcModal').modal('hide');
+
+                    // Reset the form
+                    form.trigger('reset');
+
+                    // Show success notification
+                    showNotification('success', response.message);
+                          const grid = new MvcGrid(document.querySelector("#divGridContent2 .mvc-grid"));
+                grid.reload();
+                    // Optional: refresh part of the page
+                    // reloadCampaignGrid(); or location.reload();
+                } else {
+                    // Show error notification
+                    showNotification('danger', response.message);
+                }
+            },
+            error: function (xhr, status, error) {
+                // Show server error
+                showNotification('danger', 'Something went wrong while processing your request.');
+            }
+        });
+    });
+
+
+    function openEditCTCModal(cTCUserCampaignId) {
+        $.get('/Admin/VoiceConfiguration/GetCTCCampaignData', { cTCUserCampaignId: cTCUserCampaignId }, function (data) {
+            if (!data) {
+                alert("No data found.");
+                return;
+            }
+
+            $('#sendNotification').prop('checked', data.sendNotification);
+            $('#receiverApi').val(data.receiverApi || '');
+            $('#messageText').val(data.message || '');
+
+            $('#statusBusy').prop('checked', data.notifyOnBusy);
+            $('#statusNoAnswer').prop('checked', data.notifyOnNoAnswer);
+            $('#statusCancel').prop('checked', data.notifyOnCancel);
+            $('#statusAnswer').prop('checked', data.notifyOnAnswer);
+
+            $('#isWebhook').prop('checked', data.isWebhook);
+            $('#webhookUrl').val(data.webhookUrl || '');
+
+            // Show the modal after populating
+            $('#editCtcModal').modal('show');
+        });
+    }
+
+        function OnChangeCTCCampStatus(cTCUserCampaignId, statusToUpdate) {
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "Want to change the status!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: 'var(--ar-primary)',
+                    cancelButtonColor: 'var(--ar-danger)',
+                    confirmButtonText: 'Yes, change it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        var url = "@Url.Action("ChangeCTCCampStatus", "VoiceConfiguration", new { area = "Admin" })";
+                        $.post(url, { cTCUserCampaignId: cTCUserCampaignId, statusToUpdate: statusToUpdate }, function (response) {
+                            if (response.success) {
+                                // Refresh grid
+                                 const grid = new MvcGrid(document.querySelector("#divGridContent2 .mvc-grid"));
+                                 grid.reload();
+                                showNotification('success', response.message);
+                            } else {
+                                showNotification('danger', response.message);
+                            }
+                        });
+                    }
+                });
+            }
+
+    function OnChangeStatus(ttsTemplateId, Status) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Want to change the status!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)',
+            confirmButtonText: 'Confirm'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                ChangeStatus(ttsTemplateId, Status);
+            }
+        });
+    }
+
+    function ChangeStatus(ttsTemplateId, Status) {
+        var url = '/Voice/CreateTTSTemplate/ChangeStatus';
+        let formData = {
+            ttsTemplateId: ttsTemplateId,
+            statusToUpdate: Status
+        };
+
+        $.post(url, formData, function (data, status) {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+
+            if (data.success) {
+                showNotification('success', data.message);
+                // $('#divGridContent7').load('@Url.Action("TemplateList", "VoiceConfiguration", new { area = "Admin" })');
+                      const grid = new MvcGrid(document.querySelector("#divGridContent7 .mvc-grid"));
+                grid.reload();
+            } else {
+                showNotification('error', data.message);
+            }
+        }).fail(function (xhr, textStatus, errorThrown) {
+            showNotification('error', 'Something went wrong: ' + errorThrown);
+        });
+
+        return false;
+    }
+
+</script>

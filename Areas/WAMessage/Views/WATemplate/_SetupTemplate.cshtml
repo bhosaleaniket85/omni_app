@@ -1,0 +1,642 @@
+﻿@model OmniApp.Data.DBModels.WATemplates
+@using NonFactors.Mvc.Grid
+
+@{
+	var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+	Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<link href="~/projectlibs/whatsapp/watemplate.css" rel="stylesheet" />
+
+<style>
+	.disabled-label {
+		color: #a0a0a0;
+		cursor: not-allowed;
+	}
+
+	.nav-tabs .nav-link {
+		color: #6c757d;
+	}
+
+		.nav-tabs .nav-link.active {
+			background-color: #f8f9fa;
+			border-color: #dee2e6 #dee2e6 #f8f9fa;
+			color: #0d6efd;
+			font-weight: 600;
+		}
+
+	.card {
+		border: 1px solid #e0e0e0;
+	}
+
+	.nav-tabs .nav-link.active {
+		background-color: #d9dbdc;
+		border-color: #dee2e6 #dee2e6 #f8f9fa;
+		color: #0d6efd;
+		font-weight: 600;
+		border-bottom: none !important;
+	}
+
+	.nav-tabs .nav-item {
+		margin-right: .375rem;
+		margin-bottom: .375rem;
+		border: 1px solid #dcdbdb;
+	}
+
+	.voice-reports-container .nav-tabs {
+		border-bottom: none;
+		display: flex;
+		width: 90%;
+	}
+
+		.voice-reports-container .nav-tabs .nav-item {
+			flex: 1;
+			margin-right: 0 !important;
+		}
+
+		.voice-reports-container .nav-tabs .nav-link {
+			width: 100%;
+	@* color: #333; *@ transition: background-color 1s ease, color 1s ease;
+			justify-content: center;
+		}
+
+			.voice-reports-container .nav-tabs .nav-link.active {
+				background-color: var(--ar-secondary-bg-subtle);
+				border-radius: 0;
+			}
+
+	.form-checks {
+		padding: 11px 36px;
+		border-radius: 5px;
+	}
+
+	.active-radio {
+		background-color: var(--ar-info-bg-subtle) !important;
+		border: var(--ar-border-color);
+		;
+	}
+
+	#nextBtn[disabled] {
+		cursor: not-allowed;
+		opacity: 0.6;
+	}
+
+</style>
+
+<style>
+	.status-icons {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+	}
+
+	.header {
+		height: 45px;
+		background-color: white;
+		display: flex;
+		align-items: center;
+		padding:31px 10px;
+		border-bottom: 1px solid #f1f1f1;
+		box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 1px 3px 1px;
+	}
+
+	.chat-title {
+		font-size: 16px;
+		font-weight: 500;
+		color: #ffffff;
+		display: flex;
+		align-items: center;
+		gap: 3px;
+	}
+
+	.actions {
+		margin-left: auto;
+		display: flex;
+		gap: 15px;
+	}
+
+	.action-icon {
+		font-size: 18px;
+		color: #555;
+	}
+
+	.card-text {
+		font-size: 12px !important;
+		word-break: break-word;
+	}
+
+	.wifi-icon,
+	.network-icon,
+	.battery-icon {
+		display: inline-block;
+		vertical-align: middle;
+	}
+
+	::-webkit-scrollbar {
+		width: 3px;
+		height: 9px;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background-color: #5c5c5c;
+		border-radius: 6px;
+	}
+
+	/* WhatsApp message bubble styles */
+	.message-container {
+		padding: 10px;
+		height: 440px;
+		overflow-y: auto;
+		@* margin-top: -21px; *@
+	
+	}
+
+	.message-bubble {
+	background-color: #ffffff;
+    border-radius: 7.5px;
+    padding: 6px 8px 8px 8px;
+    font-size: 13px;
+    color: #111;
+    position: relative;
+    max-width: 91%;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    word-break: break-word;
+    font-family: sans-serif;
+	}
+	#previewFooter{
+		font-size: 11.5px;
+    color: #6c6d6d;
+	
+	}
+	#previewBody{
+		font-size: 12px;
+	color: #626161;
+	font-weight: 600 !important;
+	  white-space: pre-line;
+	}
+	.mobile-body{
+		    @* background-image: url('https://res.cloudinary.com/dukqjncca/image/upload/v1755075358/v8ib9s0JOMo_le4d2d.png'); *@
+			background-size: contain; 
+			background-repeat: no-repeat; 
+		    width: 308px;
+			margin-top: -1px;
+			margin-left: 21px;
+			border-radius:0px 0px 31px 31px;
+	}
+	.mobile-images{
+		background-image: url('/Image/ProductImages/whatsapp-mobile-image.png'); 
+		height:630px;
+		width: 348px;
+		background-repeat: no-repeat; 
+		background-size: 100% 100%;
+		
+	}
+</style>
+<div class="template-header-radio-group">
+	<div class="template-radio-item active">
+		<input class="template-radio-input" type="radio" id="setUpTemplate" name="templateStatus" value="setup" checked>
+		<label class="template-radio-label" for="setUpTemplate">Set up template</label>
+	</div>
+	<div class="template-radio-item">
+		<input class="template-radio-input" type="radio" id="editTemplate" name="templateStatus" value="edit" onclick="redirectToEditTemplate()">
+		<label class="template-radio-label" for="editTemplate">Edit template</label>
+	</div>
+
+	<div class="template-radio-item">
+		<input class="template-radio-input" type="radio" id="submitForReview" name="templateStatus" value="submit" disabled>
+		<label class="template-radio-label disabled-label" for="submitForReview">Submit for Review</label>
+	</div>
+</div>
+
+<div class="card pt-2 px-4 pb-4 shadow-sm">
+
+	<!-- Tabs -->
+	<div class="row">
+		<div class="col-md-8">
+		<div class="col-md-12">
+
+		<h6 class="mb-0">Set up your Template</h6>
+			<p class="fs-xs">
+				Choose the category that best describes your message template. Then, select the type of message that you want to send.
+				<a href="#" class="blue-link">Learn more about categories.</a>
+			</p>
+		</div>
+			<div class="voice-reports-container">
+			<ul class="nav nav-tabs mb-3" id="templateCategoryTabs" role="tablist">
+					<li class="nav-item" role="presentation">
+						<button class="nav-link active" id="marketing-tab" data-bs-toggle="tab" data-bs-target="#marketing" type="button" data-category="104">📢 Marketing</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="utility-tab" data-bs-toggle="tab" data-bs-target="#utility" type="button" data-category="101">🔔 Utility</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="authentication-tab" data-bs-toggle="tab" data-bs-target="#authentication" type="button" data-category="103">🛡️ Authentication</button>
+					</li>
+				</ul>
+
+				<!-- Tab Content -->
+				<div class="tab-content" id="templateTabContent">
+					<!-- Marketing -->
+					<div class="tab-pane fade show active" id="marketing" role="tabpanel">
+						<div class="row">
+							<div class="col-md-12">
+								<div class="form-checks mb-2">
+									<input class="form-check-input mt-2" type="radio" name="TemplateType" id="DefaultMarketing" value="Default">
+									<label class="form-check-label" for="DefaultMarketing">
+										<strong>Default</strong> <br>
+										<span class="fs-xs">Send messages with media and customised buttons to engage your customers.</span>
+									</label>
+								</div>
+								<div class="form-checks mb-2">
+									<input class="form-check-input mt-2" type="radio" name="TemplateType" id="Catalogue" value="Catalogue">
+									<label class="form-check-label" for="Catalogue">
+										<strong>Catalogue</strong> <br>
+										<span class="fs-xs">
+
+											Send messages that drive sales by connecting your product catalogue.
+										</span>
+									</label>
+								</div>
+								<div class="form-checks mb-2">
+									<input class="form-check-input mt-2" type="radio" name="TemplateType" id="FlowsMarketing" value="Flows">
+									<label class="form-check-label" for="FlowsMarketing">
+										<strong>Flows</strong> <br>
+										<span class="fs-xs">
+
+											Send a form to capture customer interests, appointment requests or run surveys.
+										</span>
+									</label>
+								</div>
+								<div class="form-checks mb-2">
+									<input class="form-check-input mt-2" type="radio" name="TemplateType" id="OrderDetailsMarketing" value="OrderDetails">
+									<label class="form-check-label" for="OrderDetailsMarketing">
+										<strong>Order details</strong> <br>
+										<span class="fs-xs">
+
+											Send messages through which customers can pay you.
+										</span>
+									</label>
+								</div>
+								<div class="form-checks mb-2">
+									<input class="form-check-input mt-2" type="radio" name="TemplateType" id="CallingPermissionMarketing" value="CallingPermissionRequest">
+									<label class="form-check-label" for="CallingPermissionMarketing">
+										<strong>Calling permissions request</strong> <br>
+										<span class="fs-xs">
+
+											Ask customers if you can call them on WhatsApp.
+										</span>
+									</label>
+								</div>
+								<div class="form-checks mb-2">
+									<input class="form-check-input mt-2" type="radio" name="TemplateType" id="LtoMarketing" value="LimitedTimeOffer">
+									<label class="form-check-label" for="LtoMarketing">
+										<strong>Limited Time Offer (LTO)</strong> <br>
+										<span class="fs-xs">Send urgent promotional messages that expire soon to boost engagement and conversions.</span>
+									</label>
+								</div>
+								<div class="form-checks mb-2">
+									<input class="form-check-input mt-2" type="radio" name="TemplateType" id="CarouselMarketing" value="Carousel">
+									<label class="form-check-label" for="CarouselMarketing">
+										<strong>Carousel</strong> <br>
+										<span class="fs-xs">
+											Send interactive carousel messages to showcase multiple products, services, or offers in a swipeable format.
+										</span>
+									</label>
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+					<!-- Utility -->
+					<div class="tab-pane fade" id="utility" role="tabpanel">
+						<div class="row">
+							<div class="col-md-12">
+								<div class="form-checks mb-2">
+									<input class="form-check-input  mt-2" type="radio" name="TemplateType" id="DefaultUtility" value="Default">
+									<label class="form-check-label" for="DefaultUtility">
+										<strong>Default</strong> <br>
+										<span class="fs-xs">
+
+											Send messages about an existing order or account.
+										</span>
+									</label>
+								</div>
+								<div class="form-checks mb-2">
+									<input class="form-check-input mt-2" type="radio" name="TemplateType" id="FlowsUtility" value="Flows">
+									<label class="form-check-label" for="FlowsUtility">
+										<strong>Flows</strong> <br>
+										<span class="fs-xs">
+
+											Send a form to collect feedback, send reminders or manage orders.
+										</span>
+									</label>
+								</div>
+								<div class="form-checks mb-2">
+									<input class="form-check-input mt-2" type="radio" name="TemplateType" id="OrderStatus" value="OrderStatus">
+									<label class="form-check-label" for="OrderStatus">
+										<strong>Order status</strong> <br>
+										<span class="fs-xs">
+
+											Send messages to tell customers about the progress of their orders.
+										</span>
+									</label>
+								</div>
+								<div class="form-checks mb-2">
+									<input class="form-check-input mt-2" type="radio" name="TemplateType" id="OrderDetailsUtility" value="OrderDetails">
+									<label class="form-check-label" for="OrderDetailsUtility">
+										<strong>Order details</strong> <br>
+										<span class="fs-xs">
+
+											Send messages through which customers can pay you.
+										</span>
+									</label>
+								</div>
+								<div class="form-checks mb-2">
+									<input class="form-check-input mt-2" type="radio" name="TemplateType" id="CallingPermissionUtility" value="CallingPermissionRequest">
+									<label class="form-check-label" for="CallingPermissionUtility">
+										<strong>Calling permissions request</strong> <br>
+										<span class="fs-xs">
+
+											Ask customers if you can call them on WhatsApp.
+										</span>
+									</label>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Authentication -->
+					<div class="tab-pane fade" id="authentication" role="tabpanel">
+						<div class="row">
+							<div class="col-md-12">
+								<div class="form-checks mb-2">
+									<input class="form-check-input mt-2" type="radio" name="TemplateType" id="OTP" value="OneTimePasscode">
+									<label class="form-check-label" for="OTP">
+										<strong>One-time passcode</strong> <br>
+										<span class="fs-xs">
+
+											Send codes to verify a transaction or login.
+										</span>
+									</label>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+				<div class="d-flex bg-secondary px-1" style="box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;align-items:center;">
+					<div>
+						<img style="width: 200px;" src="~/images/image-storeSetup.png" alt="">
+					</div>
+					<div class="p-1">
+						<h6>
+							Start With Pre-approved Templates
+						</h6>
+						<p class="fs-sm">
+							Save time by using pre-approved templates for your WhatsApp messages. These templates are designed to meet WhatsApp's guidelines and can be used immediately without the need for additional review.
+						</p>
+						<div>
+							<a class="btn btn-outline-info float-end btn-sm" href="@Url.Action("Index", "Templatelibrary")">Go to Templatet library &nbsp; <i class="fa-solid fa-mobile-screen-button"></i></a>
+						</div>
+					</div>
+				</div>
+		</div>
+		<div class="col-md-4">
+					<div class=" mx-auto mobile-images"><br>
+			<div class="" >
+				<div class="d-flex justify-content-between px-2" style="font-size: 12px;background: #00816a;border-radius: 27px 25px 0px 0px;margin-top: 0px;width: 306px;margin-left: 22px;">
+					<div class="status-time d-flex gap-1" style="color: #ffffff;align-items: center;" id="status-time"><span>11:20</span>  <i class="fa-brands fa-whatsapp px-1"></i> <i class="fa-brands fa-instagram"></i></div>
+					<div>
+						<img style="margin-top: -7px;margin-left: -6px;" src="~/image/ProductImages/Wp-notch-image.png" alt="">
+					</div>
+					<div class="status-icons" style="margin-top: -2px;">
+						<svg class="wifi-icon" width="24" height="24" viewBox="0 0 24 24">
+							<path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z" fill="#fff" />
+						</svg>
+						<svg class="network-icon" width="24" height="24" viewBox="0 0 24 24">
+							<path d="M2 22h20V2L2 22z" fill="#ffffff" />
+						</svg>
+						<svg class="battery-icon" width="24" height="24" viewBox="0 0 24 24">
+							<path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z" fill="#fff" />
+							<path d="M7 10.5h10v3H7z" fill="#ffffff" />
+						</svg>
+					</div>
+				</div>
+
+				<div class="header d-flex justify-content-between" style="font-size: 12px; background: #00816a; color: rgb(0, 0, 0);width: 308px;margin-left: 21px;">
+					<div class="">
+						<div class="chat-title">
+							<i class="fa-solid fa-arrow-left"></i>
+							<img class="border border-white rounded-circle color-border" src="/image/ProductImages/Whatsappicon.png" width="48" alt="Isabella Bocouse">
+							&nbsp;
+							<div class="d-flex flex-column justify-content-center">
+								<span class="fw-bold" id=""> Template Preview</span>
+								<span class="" style="font-size: 10px; " id="">Bussiness Account</span>
+							</div>
+							
+						</div>
+					</div>
+					<div class="pt-1">
+						<div class="actions">
+							<span class="action-icon">
+								<i class="fa-solid fa-shop text-light"></i>
+							</span>
+							<span class="action-icon">
+							<i class="fa-solid fa-ellipsis-vertical text-light"></i>
+							</span>
+						</div>
+					</div>
+				</div>
+
+				<div class="mobile-body">
+							
+					<div class="message-container">
+					
+					</div>
+					<div class="d-flex justify-content-around">
+
+					
+					<div class="d-flex justify-content-between align-items-center px-3 py-3 bg-light gap-3 mb-1 mx-1" style=" border-radius:15px;width:82%;">
+						<div class="d-flex gap-2">
+							<i class="fa-regular fa-face-smile"></i>
+							<span>Enter your message</span>
+						</div>
+						<div class="gap-2 d-flex">
+							<i class="fa-solid fa-paperclip"></i>
+							<i class="fa-solid fa-camera"></i>
+						</div>
+					</div>
+					<div class="bg-primary text-white rounded-circle justify-content-center align-items-center d-flex mt-2" style="width: 37px; height: 37px;margin-left
+					-11px">
+						<i class="fa-solid fa-microphone"></i>
+					</div>
+					</div>
+				
+				</div>
+
+			</div>
+			<br>
+		</div>
+	<div class="d-flex justify-content-center  mt-2 gap-2">
+		<a class="btn btn-danger" href="@Url.Action("Index", "WATemplate")">Discard &nbsp; <i class="fa-solid fa-recycle"></i></a>
+		<a class="btn btn-primary" id="nextBtn" href="@Url.Action("AddEditTemplate", "WATemplate")" disabled>Next &nbsp;<i class="fa-solid fa-forward-step"></i></a>
+	</div>
+		</div>
+	</div>
+	
+
+
+</div>
+<script src="~/projectlibs/whatsapp/watemplate.js"></script>
+<script>
+	document.addEventListener('DOMContentLoaded', function () {
+		const radios = document.querySelectorAll('input[name="TemplateType"]');
+		const formChecks = document.querySelectorAll('.form-checks');
+		const nextBtn = document.getElementById('nextBtn');
+		const radioItems = document.querySelectorAll('.template-radio-item');
+		// Default selection: Marketing tab's Default radio
+		selectRadioById("DefaultMarketing");
+
+		function selectRadioById(id) {
+			const radio = document.getElementById(id);
+			if (radio) {
+				radio.checked = true;
+				formChecks.forEach(fc => fc.classList.remove('active-radio'));
+				radio.closest('.form-checks').classList.add('active-radio');
+				nextBtn.removeAttribute('disabled');
+			}
+		}
+
+		// FIXED selector: Bootstrap tab logic (data-bs-toggle="tab")
+		const tabTriggers = document.querySelectorAll('button[data-bs-toggle="tab"]');
+		tabTriggers.forEach(btn => {
+			btn.addEventListener('shown.bs.tab', function (e) {
+				const tabId = e.target.getAttribute('data-bs-target');
+
+				if (tabId === '#marketing') {
+					selectRadioById("DefaultMarketing");
+				} else if (tabId === '#utility') {
+					selectRadioById("DefaultUtility");
+				} else if (tabId === '#authentication') {
+					selectRadioById("OTP");
+				}
+			});
+		});
+
+		// Manual radio change highlighting
+		radios.forEach((radio) => {
+			radio.addEventListener('change', function () {
+				formChecks.forEach((formCheck) => formCheck.classList.remove('active-radio'));
+				if (this.checked) {
+					this.closest('.form-checks').classList.add('active-radio');
+					nextBtn.removeAttribute('disabled');
+				}
+			});
+		});
+
+		// Handle template setup vs edit toggle highlighting
+		radioItems.forEach(item => {
+			const radioInput = item.querySelector('.template-radio-input');
+			radioInput.addEventListener('change', () => {
+				radioItems.forEach(i => i.classList.remove('active'));
+				if (radioInput.checked) {
+					item.classList.add('active');
+				}
+			});
+		});
+		nextBtn.addEventListener("click", redirectToEditTemplate);
+	});
+
+	function redirectToEditTemplate() {
+		const selectedType = document.querySelector('input[name="TemplateType"]:checked');
+		const activeTab = document.querySelector('.nav-link.active');
+		const category = activeTab?.getAttribute("data-category");
+
+		if (selectedType && category) {
+			const typeId = selectedType.value;
+
+			$.ajax({
+				url: '@Url.Action("ProcessTemplateSelection", "WATemplate")',
+				type: 'POST',
+				contentType: 'application/json',
+				data: JSON.stringify({
+					Category: parseInt(category),
+					TemplateType: typeId
+				}),
+				success: function () {
+					window.location.href = '@Url.Action("AddEditTemplate", "WATemplate")';
+				},
+				error: function (error) {
+					console.error("Error passing data:", error);
+					alert("Something went wrong while processing template.");
+				}
+			});
+		} else {
+			alert("Please select a template type before editing.");
+			document.getElementById("setUpTemplate").checked = true;
+			document.querySelectorAll('.template-radio-item').forEach(i => i.classList.remove('active'));
+			document.getElementById("setUpTemplate").closest('.template-radio-item').classList.add('active');
+		}
+	}
+
+</script>
+<script>
+  // Map values to image URLs
+  const imageMap = {
+	 Marketing: {
+    Default: "https://res.cloudinary.com/dukqjncca/image/upload/v1755075358/v8ib9s0JOMo_le4d2d.png",
+    Catalogue: "https://res.cloudinary.com/dukqjncca/image/upload/v1755075366/xJdfTT0gV68_hapzuh.gif",
+    Flows: "https://res.cloudinary.com/dukqjncca/image/upload/v1755075383/4H6zSr_9q2A_orc3sy.gif",
+    OrderDetails: "https://res.cloudinary.com/dukqjncca/image/upload/v1755075392/9CaRl7XcB_Z_pqg5ez.png",
+    CallingPermissionRequest: "https://res.cloudinary.com/dukqjncca/image/upload/v1755075395/AFxa-VnYtBc_xdr76u.gif",
+    LimitedTimeOffer: "https://res.cloudinary.com/dukqjncca/image/upload/v1755598776/321a0fad-046d-469e-a0f8-8f56d4fda797.png"
+  },
+   Utility: {
+    Default: "https://res.cloudinary.com/dukqjncca/image/upload/v1755076140/Czm3vxesN-O_fm9awu.png",
+    Flows: "https://res.cloudinary.com/dukqjncca/image/upload/v1755076188/kQTcoVBAOiV_q0lqs4.gif",
+    OrderStatus: "https://res.cloudinary.com/dukqjncca/image/upload/v1755076266/yOb0ocTbOUq_oobmmi.png",
+    OrderDetails: "https://res.cloudinary.com/dukqjncca/image/upload/v1755076284/qIhNJs3JZwV_in8glx.png",
+    CallingPermissionRequest: "https://res.cloudinary.com/dukqjncca/image/upload/v1755076302/AFxa-VnYtBc_zrlnfp.gif"
+  },
+  Authentication: {
+    OneTimePasscode: "https://res.cloudinary.com/dukqjncca/image/upload/v1755076320/vwkjuR20nRH_ikzcpk.png"
+  }
+};
+ function updateBackgroundImage() {
+    const activeTab = document.querySelector('#templateCategoryTabs .nav-link.active');
+    const category = activeTab ? activeTab.textContent.trim().split(' ')[1] : null;
+
+    const selectedRadio = document.querySelector('input[name="TemplateType"]:checked');
+    const templateType = selectedRadio ? selectedRadio.value : 'Default';
+
+    let imageUrl = 'https://res.cloudinary.com/dukqjncca/image/upload/v1755076320/vwkjuR20nRH_ikzcpk.png'; // fallback
+
+    if (category && imageMap[category] && imageMap[category][templateType]) {
+      imageUrl = imageMap[category][templateType];
+    }
+
+    document.querySelector('.mobile-body').style.backgroundImage = `url('${imageUrl}')`;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    // On load
+    updateBackgroundImage();
+
+    // On radio button change
+    document.querySelectorAll('input[name="TemplateType"]').forEach((radio) => {
+      radio.addEventListener("change", updateBackgroundImage);
+    });
+
+    // On tab click
+    document.querySelectorAll('#templateCategoryTabs .nav-link').forEach((tab) => {
+      tab.addEventListener("click", function () {
+        setTimeout(updateBackgroundImage, 100); // delay to allow tab activation
+      });
+    });
+  });
+  tab.addEventListener("click", function () {
+  setTimeout(updateBackgroundImage, 10); // Increase delay a bit
+});
+
+</script>

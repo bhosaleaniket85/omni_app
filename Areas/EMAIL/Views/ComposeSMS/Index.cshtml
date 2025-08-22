@@ -1,0 +1,1331 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons;
+@model OmniApp.UI.Areas.SMS.Models.SmsFailOverDataViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+@{
+    ViewData["Title"] = "ComposeSMS Index";
+    Layout = "~/Views/Shared/themes/default/_Layout.cshtml";
+
+    bool isOpenSenderId = ViewBag.IsOpenSenderId;
+}
+<link id="transliterationcss" rel="stylesheet" type="text/css" href="/gtrans/transliteration.css">
+<script src="https://www.google.com/jsapi"></script>
+<script src="~/gtrans/transliteration.js"></script>
+<script src="~/gtrans/jsapi.js"></script>
+
+<style>
+    .phone__indicators {
+        display: flex;
+        justify-content: space-between;
+        padding: 22px 38px 0px 38px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    
+    .phone__icons {
+        display: flex;
+        gap: 10px;
+    }
+
+    .my-custom-scrollbar {
+        position: relative;
+        overflow-y: auto;
+        height: 311px;
+    }
+
+     @* product navigation styles *@
+      @@media(max-width: 576px){
+        .block-title::after{
+            display: none;
+        }
+        .board-channel{
+            width: 100% !important;
+            text-align: center;
+        }
+    }
+ 
+@* card  *@
+ 
+    .card-description{
+        font-size: 13px;
+    }
+ 
+    .card-list{
+        padding: 20px;
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        text-align: center;
+        transition: 0.3s ease-in-out;
+        @* border-radius: 60px; *@
+    }
+    .card-list:hover{
+        transform: translateY(-5px);
+    }
+ 
+    .block-title{
+        position: relative;
+    }
+    .block-title::after{
+           content: "";
+            position: absolute;
+            height: 2px;
+            background: lightgray;
+            top: 43%;
+            background-repeat: no-repeat;
+            z-index: 1;
+            left: 25%;
+            width: 73%;
+    }
+
+    .mobileStyle::-webkit-scrollbar {
+        width: 3px;
+        /* Adjust this to change the scrollbar width */
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background-color: #5c5c5c;
+        border-radius: 6px;
+    }
+
+    .sendnowbtn:hover .text-wrapper {
+        animation: none;
+    }
+
+    @@media(max-width: 576px){
+        .block-title::after{
+            display: none;
+        }
+        .board-channel{
+            width: 100% !important;
+            text-align: center;
+        }
+    }
+ 
+</style>
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">Compose New Message</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Compose SMS</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+    </div>
+</div>
+<hr>
+    <div class="row" id="contentHolder">
+    <div class="col-lg-9 col-md-12 row col-12">
+        <div class="mb-2 col-md-6">
+            <label class="form-label">CHANNEL</label>
+            <select class="form-select" onchange="renderDataOnSelectChange(this);">
+                <option value="0">Select Channel Type</option>
+                @foreach (var SmsType in Enum.GetValues(typeof(SmsSenderIdType)))
+                {
+                    <option value="@((int)SmsType)">@SmsType</option>
+                }
+            </select>
+        </div>
+        <div class="mb-2 col-md-6">
+            <label class="form-label">SENDERID</label>
+            @if (isOpenSenderId)
+            {
+                <input type="text" id="txtSenderId" placeholder="Only Alphabets Allowed Eg. SMARTC, SMSTST"
+                       onkeypress="return onlyAlphabets(event,this);" minlength="6" maxlength="6" class="form-control" onkeyup="updateSenderId()" />
+            }
+            else
+            {
+                <select id="selectSenderId" class="form-select form-control" onchange="updateSelectedOption()">
+                    <option value="0">Select SenderId</option>
+                    @if (ViewBag.SenderIds != null)
+                    {
+                        foreach (var sender in ViewBag.SenderIds)
+                        {
+                            <option value="@sender.Value">@sender.Text</option>
+                        }
+                    }
+                </select>
+            }
+        </div>
+        <div class="mb-2 col-md-6">
+            <label class="form-label">ROUTE</label>
+            <select id="selectRoute" class="form-select form-control" required>
+                <option value="0">Select Route</option>
+                @if (ViewBag.Routes != null)
+                {
+                    foreach (var route in ViewBag.Routes)
+                    {
+                        <option value="@route.Value">@route.Text</option>
+                    }
+                }
+            </select>
+
+        </div>
+        <div class="mb-2 col-md-6">
+            <label class="form-label">CAMPAIGN NAME</label>
+            <input id="txtCampaignName" class="form-control" type="text" value="@DateTime.Now" placeholder=" " required>
+        </div>
+        <div class="col-md-6">
+            <div class="mb-2">
+                <label class="form-label">DLT TEMPLATE ID </label>
+                <input id="DLTTemplateIdInput" class="form-control" type="text" placeholder="Enter DLT Template Id" required>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <br>
+            <div class="mt-1">
+                <a class="btn btn-primary" href="#selecttemplate" data-bs-toggle="modal">
+                    <i class="fa fa-table-cells"></i> &nbsp; Templates
+                </a>
+                <a class="btn btn-primary" href="#selectgroup" data-bs-toggle="modal">
+                    <i class="fa fa-users"></i>
+                    &nbsp; Groups
+                </a>
+             @*    <button type="button" class="btn btn-primary" data-bs-toggle="modal" id="addSenderId"
+                        data-bs-target="#mdlAddEditSenderId">
+                    <i class="fa fa-upload pe-lg-2"></i> Upload
+                </button> *@
+            </div>
+        </div>
+        <!-- file upload section-->
+        <div class="d-flex mb-1">
+            <div class="form-check form-switch mt-2">
+                <input type="checkbox" class="form-check-input" id="fileUploadSwitch">
+                <label class="form-check-label" for="fileUploadSwitch">SMS From File</label>
+            </div>
+        </div>
+        <div id="fileUploadSection" class="row" style="display: none;">
+                    <hr />
+
+            <div class="col-md-6 mb-3">
+                <label class="form-label">Upload File</label>
+                <input id="fileUpload" class="form-control" type="file" accept=".xls,.xlsx">
+                <span id="fileError" class="text-danger d-none"></span>
+                <a href="~/uploads/Number.xlsx/Number.xlsx" download class="samplebtn btn-link">Sample File</a><br />
+                 <label class="form-label">File Type:</label><br />
+                   One To Many File
+            <input type="radio" name="IsOneToManyFile" value="OneToManyFile" checked />
+             Many To Many File
+            <input type="radio" name="IsOneToManyFile" value="ManyToManyFile" />
+             <label>
+            <input type="checkbox" id="hasDLTTemplate" />
+            My file has the DLT TEMPLATE ID column
+        </label>
+        <div id="fileSizeExceeded" class="alert alert-danger mt-3 d-none">File size exceeded. Maximum allowed size is 5 MB.</div>
+        <div id="fileTypeInvalid" class="alert alert-danger mt-3 d-none">Invalid file type. Only .xls, .xlsx, and .csv are allowed.</div>
+
+            </div>
+
+            <div class="col-md-2 mb-3">
+                <br />
+                <button type="button" id="btnShowData" class="btn btn-primary mt-2 d-none" onclick="readFileAndPreview()">Show Data <i class="fa fa-eye"></i></button>
+            </div>
+
+            <div class="col-md-2 mb-3">
+                <br />
+                <button id="uploadFileBtn" class="btn btn-success mt-2 d-none" onclick="uploadFileToServer()">Upload <i class="fa fa-upload"></i></button>
+            </div>
+
+            <div class="col-md mb-3">
+                <br />
+                <button id="clearFile" class="btn btn-light border d-none">
+                    <i class="fa fa-trash text-danger"></i>Clear
+                </button>
+            </div>
+                    <hr />
+
+        </div>
+
+
+
+        <!-- file upload section-->
+        <!--see to file upload data-->
+      <div class="modal fade" id="uploadedFileModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Uploaded File Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-bordered" id="fileDataTable">
+                    <thead><tr></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+        <!--see to file upload data-->
+
+
+
+        <div class="col-md-12 mb-2">
+            <label class="form-label">NUMBERS (<span id="CountNumbers">0</span>) </label>
+            <div class="box-body no-padding">
+                <ul class="nav nav-pills nav-stacked" id="groupList">
+                </ul>
+                <ul class="nav nav-pills nav-stacked" id="fileList">
+                </ul>
+            </div>
+            <div class="form-floating">
+                <textarea class="form-control" id="textNumbers" style="height: 68px;" placeholder="Enter number in comma separated, e.g. 919999999999,918888888888" required></textarea>
+            </div>
+        </div>
+        <div class="col-md-12 mb-2">
+            <label class="form-label">MESSAGE TEXT </label>
+            <div class="row">
+                <div class="col-md-6">
+                    <select class="form-select form-conrtrol" id="divMessageText" onchange="ReLoadLangControl(this);">
+                        @* <option>Select Language </option> *@
+                        <option value="en" selected>ENGLISH</option>
+                        <option value="hi">HINDI</option>
+                        <option value="bn">BENGALI</option>
+                        <option value="gu">GUJARATI</option>
+                        <option value="kn">KANNADA</option>
+                        <option value="ml">MALAYALAM</option>
+                        <option value="mr">MARATHI</option>
+                        <option value="ne">NEPALI</option>
+                        <option value="or">ORIYA</option>
+                        <option value="pa">PUNJABI</option>
+                        <option value="sa">SANSKRIT</option>
+                        <option value="si">SINHALESE</option>
+                        <option value="ta">TAMIL</option>
+                        <option value="te">TELUGU</option>
+                        <option value="ur">URDU</option>
+                    </select>
+                </div>
+                <div class="align-content-end col-md-6 text-end">
+                    <label id="lblCounterInfo"> <span id="charCount"> 0</span> Characters Used AND Count <span id="wordCount">0</span></label>
+                </div>
+            </div>
+            <div class="mt-1">
+                <textarea class="form-control" id="textInput" style="height: 120px;" maxlength="1683" onkeyup="copyText()"
+                          placeholder="Your message" required></textarea>
+            </div>
+        </div>
+        <div class="col-md-2 col-5">
+            <div class="dropdown">
+                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                   aria-expanded="false">
+                    Settings
+                </a>
+                <ul class="dropdown-menu" style="padding-left: 9px;" role="menu">
+                    <li>
+                        <label>
+                            <input type="checkbox" class="form-check-input" checked="checked" />
+                            Flash SMS
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox" class="form-check-input" checked="checked" />
+                            Remove Duplicate
+                        </label>
+                    </li>
+                    <li>
+                        <label>
+                            <input type="checkbox" class="form-check-input" checked="checked" />
+                            Remove BlackList
+                        </label>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="d-flex">
+                <div class=" form-check form-switch  mt-2">
+                    <input type="checkbox" class="form-check-input" id="Schedulefor">
+                    <label class="form-check-label" for="Schedulefor">Schedule Now </label>
+                </div>
+                <div class="col-md-8">
+                    <div class="" id="ScheduleDiv" style="display:none;">
+                        <div class="d-flex">
+                            &nbsp; <input class="form-control" style="width: 40%;" placeholder="Choose date" tabindex="0"
+                                          type="date"> &nbsp;
+                            <input class="form-control" style="width: 40%;" placeholder="Choose date" tabindex="0"
+                                   type="time">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="d-flex">
+                <div class=" form-check form-switch  mt-2">
+                    <input type="hidden" id="hfTinyUrl" Value="" />
+                    <input type="checkbox" class="form-check-input" id="TinyUrl">
+                    <label class="form-check-label" for="TinyUrl">Tiny URL </label>
+                </div>
+            </div>
+
+        </div>
+        <div class="col-12 d-flex justify-content-end">
+            <div>
+                <a class="btn btn-primary" href="#mdlFailOver" data-bs-toggle="modal">
+                    <i class="fa fa-table-cells"></i> &nbsp; Failed Over
+                </a>
+            </div>
+
+            <div class="ms-2">
+                <button class="btn btn-primary sendnowbtn" id="btnComposeSMS" onmouseover="changeText()"
+                    onmouseout="resetText()" type="submit" onclick="ValidateControlsBeforSend(); ">
+                    <span class="text-wrapper">
+                        <span class="text"><i class="fa fa-paper-plane"></i>&nbsp; Send Now</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    @* <div class="col-md-12 col-lg-3  col-12">
+        <div style="background-image:url(https://www.smppsmshub.in/NewSiteTheme/assets/img/layouts/mobile.png);
+             background-repeat: round; background-size: contain; width:305px;height:553px;">
+            <div class="phone__indicators">
+                <div id="current-time"></div>
+                <div class="phone__icons">
+                    <div class="signal">
+                        <i class="fa-solid fa-bell" aria-hidden="true"></i>
+                    </div>
+                    <div class="signal">
+                        <i class="fa-solid fa-wifi" aria-hidden="true"></i>
+                    </div>
+                    <div class="battery">
+                        <i class="fa-solid fa-battery-full" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="p-0" style="margin-top: 1px;display: flex;justify-content: center;">
+                <div>
+                    <header style="background: darkgray;">
+                        <div class="d-flex ">
+                            <div class="p-2">
+                                <img src="/themes/default/assets/img/avatar/01.jpg" alt=""
+                                    class="border rounded-circle " style="width: 45%;">
+                            </div>
+                            <div style="margin-top: 19px;margin-left: -20px;">
+                                <h6 id="selectedOption" style="font-weight:800;">VM-XXXX</h6>
+
+                            </div>
+                        </div>
+                    </header>
+                    <div style="border-radius: 0 0 26px 26px;">
+                        <div style="margin-top: 17px;">
+                            <textarea id="outputTextArea" readonly name="preview" rows="5" cols="6"
+                                class="from-control mobileStyle text-black"></textarea>
+                        </div>
+                        <div class="d-flex justify-content-around">
+                            <button class="btn btn-primary sendnowbtn" id="btnComposeSMS" onmouseover="changeText()"
+                                onmouseout="resetText()" type="submit" onclick="ValidateControlsBeforSend(); ">
+                                <span class="text-wrapper">
+                                    <span class="text"><i class="fa fa-paper-plane"></i>&nbsp; Send Now</span>
+                                </span>
+                            </button>
+                        </div>
+
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div> *@
+
+    <div class="col-md-12 col-lg-3  col-12">
+        <div style="background-image:
+            url('/image/ProductImages/mobile-preview.png');
+            height: 570px;
+            width: 350px;
+            background-repeat: no-repeat;
+            background-size: contain;">
+
+            <br>
+            <!-- Body -->
+            <div class="body" style="background-image: url('/image/ProductImages/mobile-preview-bg.jpeg');
+                                height: 91%;background-size: cover;
+                                width: 262px;
+                                border-radius: 20px;
+                                margin-left: 15px;">
+                <div class="d-flex justify-content-between mx-2 " style="font-size: 11px;">
+
+                    <div class="status-time " style="color: #000000;" id="status-time"></div>
+
+                    <div class="status-icons">
+                        <!-- WiFi Icon -->
+                        <svg class="wifi-icon" width="14" height="14" viewBox="0 0 24 24">
+                            <path
+                                d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"
+                                fill="#555" />
+                        </svg>
+
+                        <!-- Network Signal Icon -->
+                        <svg class="network-icon" width="14" height="14" viewBox="0 0 24 24">
+                            <path d="M2 22h20V2L2 22z" fill="#555" />
+                        </svg>
+
+                        <!-- Battery Icon -->
+                        <svg class="battery-icon" width="18" height="14" viewBox="0 0 24 24">
+                            <path
+                                d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"
+                                fill="#555" />
+                            <path d="M7 10.5h10v3H7z" fill="#555" />
+                        </svg>
+                    </div>
+
+                </div>
+                <div class="header d-flex justify-content-between py-1 px-2" style="
+                    font-size: 12px;
+                    background: #ebebeb;color:rgb(0, 0, 0);
+                ">
+                    <div class="">
+
+                        <div class="chat-title">
+                            <i class="fa-solid fa-arrow-left"></i> <img class="border rounded-circle color-border"
+                                src="/image/ProductImages/cleaver-tap.png" width="48" alt="Isabella Bocouse">
+                            <span id="selectedOption">VM-XXXX</span>
+
+                        </div>
+                    </div>
+                    <div class="pt-1">
+                        <div class="actions">
+                            <span class="action-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" class="lucide lucide-shield-check-icon lucide-shield-check">
+                                    <path
+                                        d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+                                    <path d="m9 12 2 2 4-4" />
+                                </svg>
+                            </span>
+                            <span class="action-icon">
+                                <svg width="18" height="18" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"
+                                        fill="#555"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="border-radius: 0 0 26px 26px;">
+
+                    <div style="text-align: center;margin-top: 15px; ">
+                        <img class=" color-border" style="width: 48px;height: 48px; border-radius: 50%;border: 2px solid #a4a2a2;padding: 2px;" src="/Image/ProfilePic/Admin.jpg"  alt="Isabella Bocouse">
+                        <p style="font-size: 11px; color: #474040">Agent Description</p>
+                    </div>
+
+                    <div>
+                        <textarea id="outputTextArea" readonly name="preview" rows="5" cols="6"
+                            class="from-control mobileStyle text-black" style="width:100%; min-width: 263px; border:none; padding:0 25px 20px;font-size: 13px;color: #576071 !important;background: none; min-height: 310px;"></textarea>
+                    </div>
+
+                </div>
+
+
+                <!-- Vertical Card -->
+                <div class="vertical-card" style="display: none;">
+                    <div class="media-container"></div>
+                    <div class="card-text"></div>
+                    <div class="card-buttons"></div>
+                </div>
+
+                <!-- Horizontal Card -->
+                <div class="horizontal-card" style="display: none;">
+                    <div class="card-inner" style="overflow-y: auto;height:100%;">
+                        <div class="media-container"></div>
+                        <div class="content-container">
+                            <div class="card-text"></div>
+                            <div class="card-buttons"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cards dynamically inserted here -->
+                <div class="allcard-container" style="display: none;"></div>
+
+            </div>
+
+        </div>
+    </div>
+
+    
+</div>
+<hr class="mt-4 mb-4">
+ 
+<div class="row">
+    <div class="block-title mt-4 mb-4">
+        <h5 class="mb-0 board-channel" style="width:23%;">Onboarded channels !</h5>
+    </div>
+</div>
+ 
+  <div class="row">
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
+            <a href="/SMS/ComposeSMS/Index">
+                <div class="card-list">
+                            <div class="card-icon">
+                                <i class="fa-regular fa-message fs-2"></i>
+                            </div>
+                            <div class="card-title mb-1 mt-1 d-flex justify-content-center align-items-center">
+                                <h6 class="mb-0 me-1">SMS</h6><i class="fa-solid fa-circle-check text-info" style="font-size: 13px;"></i>
+                            </div>
+                            <div class="card-description text-muted">Instant, reliable messaging to any <br> phone !</div>
+                 </div>
+              </a>
+         </div>
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
+            <a href="/Dashboard/Index?product=voice">
+                <div class="card-list">
+                            <div class="card-icon">
+                                <i class="fa-solid fa-microphone-lines fs-2"></i>
+                            </div>
+                            <div class="card-title mb-1 mt-1 d-flex justify-content-center align-items-center">
+                                <h6 class="mb-0 me-1">Voice</h6><i class="fa-solid fa-circle-check text-info" style="font-size: 13px;"></i>
+                            </div>
+                            <div class="card-description text-muted">Rich, interactive messaging with media <br> support !</div>
+                 </div>
+              </a>
+         </div>
+ 
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
+            <a href="/Dashboard/Index?product=ivr">
+                <div class="card-list">
+                            <div class="card-icon">
+                                <i class="fa-solid fa-phone-volume fs-3"></i>
+                            </div>
+                            <div class="card-title mb-1 mt-1 d-flex justify-content-center align-items-center">
+                                <h6 class="mb-0 me-1">IVR</h6><i class="fa-solid fa-circle-check text-info" style="font-size: 13px;"></i>
+                            </div>
+                            <div class="card-description text-muted">Connect customers instantly through high-quality voice !</div>
+                 </div>
+              </a>
+         </div>
+ 
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
+            <a href="/RCSMessage/RCSSendMessage/Index">
+                <div class="card-list">
+                            <div class="card-icon">
+                                <i class="fa-solid fa-comments fs-2"></i>
+                            </div>
+                            <div class="card-title mb-1 mt-1 d-flex justify-content-center align-items-center">
+                                <h6 class="mb-0 me-1">RCS</h6><i class="fa-solid fa-circle-check text-info" style="font-size: 13px;"></i>
+                            </div>
+                            <div class="card-description text-muted">Smart call routing with voice <br> menus !</div>
+                 </div>
+              </a>
+         </div>
+ 
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
+            <a href="">
+                <div class="card-list">
+                            <div class="card-icon">
+                                <i class="fab fa-whatsapp fs-2"></i>
+                            </div>
+                            <div class="card-title mb-1 mt-1 d-flex justify-content-center align-items-center">
+                                <h6 class="mb-0 me-1">WhatsApp</h6><i class="fa-solid fa-circle-check text-info" style="font-size: 13px;"></i>
+                            </div>
+                            <div class="card-description text-muted">Secure, trusted messaging on WhatsApp <br> Business !</div>
+                 </div>
+              </a>
+         </div>
+ 
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
+            <a href="/Voice/OriginateTtsCall/Index">
+                <div class="card-list">
+                            <div class="card-icon">
+                                <i class="fa-solid fa-headset fs-2"></i>
+                            </div>
+                            <div class="card-title mb-1 mt-1 d-flex justify-content-center align-items-center">
+                                <h6 class="mb-0 me-1">Text-to-Speech</h6><i class="fa-solid fa-circle-check text-info" style="font-size: 13px;"></i>
+                            </div>
+                            <div class="card-description text-muted">Convert text into natural-sounding <br> voice !</div>
+                 </div>
+              </a>
+         </div>
+ 
+        <div class="col-lg-3 col-md-4 col-sm-6 mb-3">
+            <a href="/Voice/OriginateClickToCall/Index">
+                <div class="card-list">
+                            <div class="card-icon">
+                                <i class="fa-solid fa-mobile-screen-button fs-2"></i>
+                            </div>
+                            <div class="card-title mb-1 mt-1 d-flex justify-content-center align-items-center">
+                                <h6 class="mb-0 me-1">ClickToCall</h6><i class="fa-solid fa-circle-check text-info" style="font-size: 13px;"></i>
+                            </div>
+                            <div class="card-description text-muted">Simplify customer outreach with <br> click-to-call !</div>
+                 </div>
+              </a>
+         </div>
+ 
+       
+</div>
+<!-- Modal For Template -->
+<div class="modal fade" id="selecttemplate" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title" style="width:40%;">Select DLT Template</h6>
+                <input id="GridSearch" class="form-control" value="" placeholder="Search Here for TemplateName and DLTTemplateId" />
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="text-bg-secondary">
+                <span id="setSenderId">-</span>
+            </div>
+            <div id="divTemplate">
+                @Html.AjaxGrid(Url.Action("TemplateList", "ComposeSMS", new { area = "SMS" }))
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal For Group -->
+<div class="modal fade" id="selectgroup" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title">Select Group</h6>
+                <input type="text" class="form-control" id="FilterGroupName" value="" style="width: 70%;" placeholder="Enter GroupName" />
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="divGroup">
+                @Html.AjaxGrid(Url.Action("GroupList", "ComposeSMS", new { area = "SMS" }))
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="mdlAddEditSenderId" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel"> </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditSenderId">
+                @await Html.PartialAsync("_FileUpload")
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal For Template -->
+<div class="modal fade" id="mdlFailOver" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title" style="width:40%;">Select DLT Template</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="divFailOverdata">
+                @*                 @Html.AjaxGrid(Url.Action("FailOverDataList", "ComposeSMS", new { area = "SMS" }))
+                *@
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="mdlSendnow" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Message Preview</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th scope="row" style="width: 30%;">Campaign Name</th>
+                            <td><span id="campaignNamePreview"></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Sender Id</th>
+                            <td><span id="senderIdPreview"></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Route</th>
+                            <td><span id="routePreview"></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Channel</th>
+                            <td><span id="channelPreview"></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Template Id</th>
+                            <td><span id="dltTemplatePreview"></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Language</th>
+                            <td><span id="languagePreview"></span></td>
+                        </tr>                       
+                        <tr>
+                            <th scope="row">Total Numbers</th>
+                            <td><span id="extractedNumbersPreview"></span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Message</th>
+                            <td><span id="messagePreview"></span></td>
+                        </tr> 
+                        <tr>
+                            <th scope="row">EntityId</th>
+                            <td><span id="entityIdPreview"></span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary me-3" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" onclick="submitSendForm()">
+                    <i class="bi bi-check-circle me-2"></i>Confirm Send
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+
+
+
+<script>
+    $(document).ready(function () {
+        $('#fileUploadSwitch').on('change', function () {
+            if ($(this).is(':checked')) {
+                $('#fileUploadSection').slideDown();
+            } else {
+                $('#fileUploadSection').slideUp();
+                resetFileUploadSection();
+            }
+        });
+
+       $('#fileUpload').on('change', function () {
+    const file = this.files[0];
+    const maxSize = 5 * 1024 * 1024; // 5MB
+    const validTypes = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/csv'];
+
+    $('#fileSizeExceeded, #fileTypeInvalid').addClass('d-none');
+
+    if (file) {
+        const isValidSize = file.size <= maxSize;
+        const isValidType = validTypes.includes(file.type);
+
+        if (!isValidSize) {
+            $('#fileSizeExceeded').removeClass('d-none');
+        }
+        if (!isValidType) {
+            $('#fileTypeInvalid').removeClass('d-none');
+        }
+
+        if (isValidSize && isValidType) {
+            $('#uploadFileBtn, #btnShowData, #clearFile').removeClass('d-none');
+        } else {
+            $('#uploadFileBtn, #btnShowData, #clearFile').addClass('d-none');
+        }
+    } else {
+        $('#uploadFileBtn, #btnShowData, #clearFile').addClass('d-none');
+    }
+});
+
+
+        $('#clearFile').on('click', function (e) {
+            e.preventDefault();
+            resetFileUploadSection();
+        });
+    });
+
+    function resetFileUploadSection() {
+        $('#fileUpload').val('');
+        $('#uploadFileBtn, #btnShowData, #clearFile').addClass('d-none');
+        $('#fileError').addClass('d-none').text('');
+    }
+
+function readFileAndPreview() {
+    const file = document.getElementById("fileUpload").files[0];
+    if (!file) {
+        Swal.fire({ icon: 'warning', title: 'No File Selected' });
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function (e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: "array" });
+        const sheetName = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[sheetName];
+        const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+        const headers = jsonData[0];
+        const rows = jsonData.slice(1);
+
+        if (!headers || headers.length === 0 || rows.length === 0) {
+            Swal.fire({ icon: 'info', title: 'No Data Found', text: 'The selected file is empty or has no rows.' });
+            return;
+        }
+
+        // Clear previous content
+        $('#fileDataTable thead tr').empty();
+        $('#fileDataTable tbody').empty();
+
+        // Add headers dynamically
+        headers.forEach(header => {
+            $('#fileDataTable thead tr').append(`<th>${header}</th>`);
+        });
+
+        // Add rows dynamically
+        rows.forEach(row => {
+            let rowHtml = '<tr>';
+            headers.forEach((_, colIndex) => {
+                rowHtml += `<td>${row[colIndex] || ''}</td>`;
+            });
+            rowHtml += '</tr>';
+            $('#fileDataTable tbody').append(rowHtml);
+        });
+
+        $('#uploadedFileModal').modal('show');
+    };
+
+    reader.readAsArrayBuffer(file);
+}
+
+    function uploadFileToServer() {
+        var file = document.getElementById("fileUpload").files[0];
+        if (!file) {
+            Swal.fire({ icon: 'warning', title: 'No File Selected' });
+            return;
+        }
+
+        var formData = new FormData();
+        formData.append("file", file);
+
+        $.ajax({
+            url: '/SMS/ComposeSMS/UploadFiles', // Replace with your route
+            type: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function () {
+                Swal.fire({ icon: 'success', title: 'Upload Successful' });
+                resetFileUploadSection();
+            },
+            error: function () {
+                Swal.fire({ icon: 'error', title: 'Upload Failed' });
+            }
+        });
+    }
+</script>
+
+
+<script>
+ 
+
+    // $('#btnComposeSMS').click(function () {
+    //               const fileInput = document.getElementById('fileUpload');
+    //     const file = fileInput?.files[0];
+    //          let excelJsonData = [];
+
+    // document.getElementById("btnReadExcel").addEventListener("click", async function () {
+    //     const fileInput = document.getElementById("fileUpload");
+    //     const file = fileInput.files[0];
+    //     if (!file) {
+    //         alert("No file selected.");
+    //         return;
+    //     }
+
+    //     try {
+    //         const data = await file.arrayBuffer();
+    //         const workbook = XLSX.read(data, { type: "array" });
+    //         const firstSheet = workbook.SheetNames[0];
+    //         const worksheet = workbook.Sheets[firstSheet];
+
+    //         // ✅ Read as objects assuming first row = headers
+    //         excelJsonData = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+
+    //         document.getElementById("excelOutput").textContent =
+    //             excelJsonData.length > 0
+    //                 ? JSON.stringify(excelJsonData, null, 2)
+    //                 : "No data found in the Excel sheet.";
+
+    //         console.log("Parsed Excel Data:", excelJsonData);
+    //     } catch (error) {
+    //         console.error("Excel parsing failed:", error);
+    //         alert("Failed to read Excel file.");
+    //     }
+    // });
+    //        var formData = {
+    //            channel: $('select[onchange="renderDataOnSelectChange(this);"]').val(),
+    //            senderId: $('#txtSenderId').length ? $('#txtSenderId').val() : $('#selectSenderId option:selected').text(),
+    //            route: $('#selectRoute').val(),
+    //            campaignName: $('#txtCampaignName').val(),
+    //            dltTemplateId: $('#DLTTemplateIdInput').val(),
+    //            numbers: $('#textNumbers').val(),
+    //            messageText: $('#textInput').val(),
+    //            language: $('#divMessageText').val(),
+    //            flashSms: $('.dropdown-menu input[type="checkbox"]').eq(0).is(':checked'),
+    //            removeDuplicate: $('.dropdown-menu input[type="checkbox"]').eq(1).is(':checked'),
+    //            removeBlackList: $('.dropdown-menu input[type="checkbox"]').eq(2).is(':checked'),
+    //            isScheduleSms: $('#Schedulefor').is(':checked'),
+    //            scheduleDate: $('#ScheduleDiv input[type="date"]').val(),
+    //            scheduleTime: $('#ScheduleDiv input[type="time"]').val(),
+    //            tinyUrl: $('#TinyUrl').is(':checked'),
+    //             excelFileData: excelJsonData,
+    //     preferredColumns: excelJsonData.length > 0 ? Object.keys(excelJsonData[0]) : []
+    //        };
+
+    //        $.ajax({
+    //            url: '/SMS/ComposeSMS/SaveMessage',
+    //            method: 'POST',
+    //            data: formData,
+    //            success: function (response) {
+    //                  if (response.success && response.data) {
+    //        const data = response.data;
+    //    $('#campaignNamePreview').text(data.campaignName || '-');
+    //    $('#senderIdPreview').text(data.senderId || '-');
+    //    $('#routePreview').text(data.routeName || '-');
+    //    $('#channelPreview').text(data.channel || '-');
+    //    $('#dltTemplatePreview').text(data.dltTemplateId || '-');
+    //    $('#languagePreview').text(data.language || '-');
+    //    $('#numbersCountPreview').text(`${data.totalNumbers} number(s)` || '0');
+    //    $('#messagePreview').text(data.messageText || '-');
+
+    //    // Optional: Show extracted numbers directly in a list or separate area
+    //    $('#extractedNumbersPreview').text(data.numbersFormatted || '-');
+    //    $('#entityIdPreview').text(data.entityId || '-');
+
+
+    //        const modal = new bootstrap.Modal(document.getElementById('mdlSendnow'));
+    //        modal.show();
+    //    }
+    //     else {
+    //                    showNotification('danger', response.message || 'Validation failed.');
+    //                }
+    //            },
+    //            error: function (xhr, status, error) {
+    //                showNotification('danger', 'An error occurred: ' + error);
+    //            }
+    //        });
+    //    });
+
+        $('#btnComposeSMS').click(async function () {
+        const formElement = $('form')[0];
+        if (!formElement) {
+            console.error("Form element not found.");
+            return;
+        }
+
+        const formData = new FormData(formElement);
+        const fileInput = document.getElementById('fileUpload');
+        const file = fileInput?.files[0];
+
+        let excelJsonData = [];
+
+        if (file) {
+            try {
+                const data = await file.arrayBuffer();
+                const workbook = XLSX.read(data, { type: "array" });
+                const worksheet = workbook.Sheets[workbook.SheetNames[0]];
+                excelJsonData = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+
+                if (excelJsonData.length === 0) {
+                    Swal.fire({ icon: 'info', title: 'Empty Excel File', text: 'No data found in the uploaded Excel file.' });
+                    return;
+                }
+            } catch (error) {
+                Swal.fire({ icon: 'error', title: 'Excel Read Failed', text: error.message });
+                return;
+            }
+        }
+
+        // Append Excel data as JSON string to FormData
+        // formData.append("ExcelFileData", JSON.stringify(excelJsonData));
+
+        // if (excelJsonData.length > 0) {
+        //     formData.append("PreferredColumns", JSON.stringify(Object.keys(excelJsonData[0])));
+        // }
+            formData.append("ExcelFileData", JSON.stringify(excelJsonData));
+    formData.append("PreferredColumns", JSON.stringify(Object.keys(excelJsonData[0])));
+
+
+        // Add any additional fields manually if not inside <form>
+        formData.append("SenderId", $('#txtSenderId').val() || $('#selectSenderId option:selected').text());
+        formData.append("CampaignName", $('#txtCampaignName').val());
+        formData.append("Numbers", $('#textNumbers').val());
+        formData.append("DltTemplateId", $('#DLTTemplateIdInput').val());
+        formData.append("TinyUrl", $('#TinyUrl').is(':checked'));
+            formData.append("Channel", $('select[onchange="renderDataOnSelectChange(this);"]').val());
+    formData.append("Route", $('#selectRoute').val());
+    formData.append("MessageText", $('#textInput').val());
+        formData.append("Language", $('#divMessageText').val());
+
+    formData.append("TinyUrl", $('#TinyUrl').is(':checked'));
+    formData.append("FlashSms", $('.dropdown-menu input[type="checkbox"]').eq(0).is(':checked'));
+    formData.append("RemoveDuplicate", $('.dropdown-menu input[type="checkbox"]').eq(1).is(':checked'));
+    formData.append("RemoveBlackList", $('.dropdown-menu input[type="checkbox"]').eq(2).is(':checked'));
+
+
+        // AJAX Call
+        $.ajax({
+            url: '/SMS/ComposeSMS/SaveMessage',
+            method: 'POST',
+            data: formData,
+            contentType: false,
+            processData: false,
+            success: function (response) {
+                debugger;
+                if (response.success && response.data) {
+                    const data = response.data;
+                    $('#campaignNamePreview').text(data.campaignName || '-');
+                    $('#senderIdPreview').text(data.senderId || '-');
+                    $('#routePreview').text(data.routeName || '-');
+                    $('#channelPreview').text(data.channel || '-');
+                   $('#dltTemplatePreview').text(data.dltTemplateId || '-');
+                    $('#languagePreview').text(data.language || '-');
+                    $('#numbersCountPreview').text(`${data.totalNumbers} number(s)` || '0');
+                    $('#messagePreview').text(data.messageText || '-');
+                    $('#extractedNumbersPreview').text(data.numbersFormatted || '-');
+                    $('#entityIdPreview').text(data.entityId || '-');
+
+                    const modal = new bootstrap.Modal(document.getElementById('mdlSendnow'));
+                    modal.show();
+                } else {
+                    alert('Validation failed', response.message || '');
+                }
+            },
+            error: function (xhr) {
+                alert('danger', 'An error occurred: ' + xhr.statusText);
+            }
+        });
+    });
+
+
+
+
+</script>
+
+<script>
+    function setupFailOverEvents() {
+        // Load templates when Sender ID changes
+        $(document).off("change", "#SenderId").on("change", "#SenderId", function () {
+            let peid = $("#SenderId option:selected").data("peid") || "";
+            $("#DltPeId").val(peid);
+
+            // Load templates
+            let senderIdText = $("#SenderId option:selected").  ();
+
+            if (!senderIdText) return;
+
+            $.get("/SMS/ComposeSMS/GetTemplatesBySenderId", { senderId: senderIdText }, function (data) {
+                let $templateDropdown = $("#TemplateId");
+                $templateDropdown.empty().append('<option value="">Select Template</option>');
+
+                $.each(data, function (i, template) {
+                    const cleanTemplate = template.templateText ? template.templateText.replace(/"/g, '&quot;') : '';
+                    $templateDropdown.append(
+                        '<option value="' + template.dltTemplateId +
+                        '" data-template="' + cleanTemplate +
+                        '" data-dltid="' + template.dltTemplateId + '">' +
+                        (template.templateText || 'Untitled Template') + '</option>'
+                    );
+                });
+
+
+                $("#SelectedTemplateText").val('');
+                $("#DltTemplateId").val('');
+            });
+        });
+
+        // Update template text and DLT ID
+        $(document).off("change", "#TemplateId").on("change", "#TemplateId", function () {
+            const templateText = $("#TemplateId option:selected").data("template") || "";
+            const dltId = $("#TemplateId option:selected").data("dltid") || "";
+            // const peid = $("#TemplateId option:selected").data("peid") || "";  // New: fetch PEID
+
+            $("#SelectedTemplateText").val(templateText);
+            $("#DltTemplateId").val(dltId);
+        });
+
+        // Insert Excel column placeholder into textarea
+        $(document).off("change", "#ExcelColumnSelector").on("change", "#ExcelColumnSelector", function () {
+            const selectedColumn = $(this).val();
+            if (!selectedColumn) return;
+
+            const $textarea = $("#SelectedTemplateText")[0];
+            const start = $textarea.selectionStart;
+            const end = $textarea.selectionEnd;
+            const originalText = $textarea.value;
+            const replacement = `#${selectedColumn}#`;
+
+            const updatedText = originalText.substring(0, start) + replacement + originalText.substring(end);
+            $textarea.value = updatedText;
+            $textarea.selectionStart = $textarea.selectionEnd = start + replacement.length;
+            $($textarea).trigger("input");
+
+            $(this).val('');
+        });
+
+        // Save button click
+        $(document).off("click", "#btnSaveFailOver").on("click", "#btnSaveFailOver", function () {
+            const senderText = $("#SenderId option:selected").text();
+            const peid = $("#SenderId option:selected").data("peid") || "";
+            const dltTemplateId = $("#DltTemplateId").val();
+            const templateText = $("#SelectedTemplateText").val();
+            const peidStr = peid ? peid.toString() : "";
+
+
+            console.log(peidStr);
+            if (templateText.includes("{#var#}")) {
+                alert("Please replace all {#var#} placeholders.");
+                return;
+            }
+            var formData = JSON.stringify({
+                SenderText: senderText,
+                DltTemplateId: dltTemplateId,
+                TemplateText: templateText,
+                PeId: peid
+            });
+
+            console.log(formData);
+
+            $.ajax({
+                url: "/SMS/ComposeSMS/SaveFailOverData",
+                method: "POST",
+                contentType: "application/json", // send JSON!
+                data: formData,
+                success: function (response) {
+                    alert("Saved successfully:\n" + JSON.stringify(response));
+                },
+                error: function (err) {
+                    alert("Failed to save: " + err.responseText);
+                }
+            });
+
+        });
+    }
+
+    $(document).ready(function () {
+        $('#mdlFailOver').on('shown.bs.modal', function () {
+            $.get("/SMS/ComposeSMS/LoadFailOverData", function (data) {
+                $("#divFailOverdata").html(data);
+                setupFailOverEvents();
+            });
+        });
+    });
+
+</script>
+
+ <script>
+           $(document).ready(function () {
+               $('#mdlFailOver').on('shown.bs.modal', function () {
+                   $.get("/SMS/ComposeSMS/LoadFailOverData", function (data) {
+                       $("#divFailOverdata").html(data);
+                       setupFailOverEvents();
+                   });
+               });
+
+               function setupFailOverEvents() {
+                   let excelData = [];
+
+                   // Try to get parsed Excel data
+                   try {
+                       let rawJson = $("#ExcelFileDataJson").val();
+                       if (rawJson) {
+                           excelData = JSON.parse(rawJson);
+                       }
+                   } catch (e) {
+                       console.warn("Failed to parse Excel JSON data.");
+                   }
+
+                   // Save button logic placeholder
+                   $(document).off("click", "#btnSaveFailOver").on("click", "#btnSaveFailOver", function () {
+                       alert("Save button clicked! Implement AJAX save logic here.");
+                   });
+
+                   // On Sender ID dropdown change
+                   $(document).off("change", "#SenderId").on("change", "#SenderId", function () {
+                       var senderIdText = $("#SenderId option:selected").text();
+
+                       if (senderIdText) {
+                           $.get("/SMS/ComposeSMS/GetTemplatesBySenderId", { senderId: senderIdText }, function (data) {
+                               var $templateDropdown = $("#TemplateId");
+                               $templateDropdown.empty().append('<option value="">Select Template</option>');
+
+                               $.each(data, function (i, template) {
+              $templateDropdown.append('<option value="' + template.dltTemplateId + '" data-template="' + template.templateText.replace(/"/g, '&quot;') + '">' + template.templateText + '</option>');
+                                   // $templateDropdown.append('<option value="' + template.value + '" data-template="' + template.text.replace(/"/g, '&quot;') + '">' + template.text + '</option>');
+                               });
+
+                               $("#SelectedTemplateText").val('');
+                           });
+                       } else {
+                           $("#TemplateId").empty().append('<option value="">Select Template</option>');
+                           $("#SelectedTemplateText").val('');
+                       }
+                   });
+
+                   // On Template dropdown change -> update textarea with replaced var
+                   // $(document).off("change", "#TemplateId").on("change", "#TemplateId", function () {
+                   //     let templateText = $("#TemplateId option:selected").data("template") || "";
+                   //     let selectedColumn = $("#ExcelColumnSelector").val();
+
+                   //     if (templateText.includes("{#var#}") && selectedColumn && excelData.length > 0) {
+                   //         let firstValue = excelData[0][selectedColumn] || "";
+                   //         templateText = templateText.replace("{#var#}", firstValue);
+                   //     }
+
+                   //     $("#SelectedTemplateText").val(templateText);
+                   // });
+    // On Template dropdown change -> update DLT ID and textarea with replaced var
+    $(document).off("change", "#TemplateId").on("change", "#TemplateId", function () {
+        let $selected = $("#TemplateId option:selected");
+
+        let templateText = $selected.data("template") || "";
+        let dltTemplateId = $selected.val() || "";
+
+        // Update DLT Template ID input
+        $("#DltTemplateId").val(dltTemplateId);
+
+        // Replace variable in template if applicable
+        let selectedColumn = $("#ExcelColumnSelector").val();
+        if (templateText.includes("{#var#}") && selectedColumn && excelData.length > 0) {
+            let firstValue = excelData[0][selectedColumn] || "";
+            templateText = templateText.replace("{#var#}", firstValue);
+        }
+
+        // Update textarea
+        $("#SelectedTemplateText").val(templateText);
+    });
+
+
+                   // When user changes column selector
+                   $(document).off("change", "#ExcelColumnSelector").on("change", function () {
+                       $("#TemplateId").trigger("change");
+                   });
+               }
+           });
+       </script>
+
+
+<script>
+    var isOpenSenderId = @Json.Serialize(ViewBag.IsOpenSenderId);
+</script>
+
+<!-- Include JavaScript files  -->
+<script src="~/projectlibs/SMS/ComposeSMS.js"></script>
+
+
+<script>
+    function updateTime() {
+        const now = new Date();
+        const hours = now.getHours();
+        const minutes = now.getMinutes();
+        const formattedTime =
+            (hours < 10 ? '0' : '') + hours + ':' +
+            (minutes < 10 ? '0' : '') + minutes;
+        document.getElementById('status-time').textContent = formattedTime;
+    }
+
+    updateTime();
+    setInterval(updateTime, 60000); // update every 60 seconds
+</script>

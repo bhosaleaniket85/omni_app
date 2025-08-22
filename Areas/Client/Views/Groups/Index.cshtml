@@ -1,0 +1,123 @@
+﻿@model OmniApp.Domain.GroupContactModels.GroupViewModel;
+@using NonFactors.Mvc.Grid
+@{
+    ViewData["Title"] = "Group Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">Group List</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Group List</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+    </div>
+</div>
+<hr>
+
+<button type="button" class="btn btn-outline-info btn-sm" data-bs-toggle="modal" id="addGroup" data-bs-target="#mdlAddEditGroup">
+    <i class="fa fa-plus me-2"></i>  Add Group
+</button>
+<br />
+
+<!-- Button trigger modal -->
+<div class="accordion mt-2" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse hide" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row">
+                    <div class="col-md-4 mt-2">
+                        <label for="validationDefault01" class="form-label">Group Name</label>
+                        <input type="text" class="form-control" id="FilterGroupName" value="" placeholder="Enter GroupName" required>
+                    </div>
+                    <div class="col-md-4 mt-0 mt-md-2">
+                        <br>
+                        <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                        <button class="btn btn-outline-info mb-1" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+
+@Html.AjaxGrid(Url.Action("GroupList", "Groups", new { area = "Client" }))
+
+<!-- Modal -->
+<div class="modal fade" id="myModel" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modal-title"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditGroup">
+                @await Html.PartialAsync("_AddEditGroup")
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Include JavaScript files  -->
+<script src="~/projectlibs/Client/Groups.js"></script>
+
+<script>
+
+    function exportData(groupId, fileType) {
+        // Define the URL based on the selected file type
+        var url = `/Client/ExportContacts/Export${fileType}?groupId=${groupId}`;
+        // Create a hidden iframe to trigger the file download
+        // var iframe = document.createElement('iframe');
+        // iframe.style.display = 'none';
+        // iframe.src = url;
+        // document.body.appendChild(iframe);
+        // // Remove the iframe after a short delay (allowing time for the download)
+        // setTimeout(function () {
+        //     document.body.removeChild(iframe);
+        // }, 1000);
+          $.ajax({
+        url: url,
+        type: 'GET',
+        success: function (response) {
+            if (typeof response === "object" && response.success === false) {
+                showNotification('danger', response.message);
+            } else {
+                // File response - trigger download
+                window.location.href = url;
+                showNotification('success', 'File downloaded successfully.');
+            }
+        },
+        error: function () {
+            showNotification('danger', 'Export failed. Please try again later.');
+        }
+    });
+    }
+
+    function ExportTextData(groupId) {
+        exportData(groupId, 'Text');
+        //window.location.href = '/Client/ExportContacts/ExportText/' + groupId;
+    }
+
+    function ExportExcelData(groupId) {
+        exportData(groupId, 'Excel');
+    }
+
+    function ExportCsvData(groupId) {
+        exportData(groupId, 'Csv');
+    }
+</script>

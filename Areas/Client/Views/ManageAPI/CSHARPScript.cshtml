@@ -1,0 +1,83 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "CSHARP Script";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<div >
+    <div class="col-lg-12">
+        <div class="">
+            <div class="">
+           
+         
+                      <div class="d-flex justify-content-between">
+                <div>
+                    <h5 class="mb-0">C# Scriptt</h5>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#">SMS</a></li>
+                            <li class="breadcrumb-item"><a href="#">C# Scriptt</a></li>
+                        </ol>
+                    </nav>
+                </div>              
+            </div>
+            <hr>
+            </div>
+               @*  <div class="">
+                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" OnClick="DownloadPdf()">  <i class="fa fa-download"></i> &nbsp; Download Sample Code </button>
+                </div> *@
+            <div class="">
+                <div class="container" id="content">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div style="width: 100%;">
+                                <h5 style="text-align: center;">@ViewBag.DomainName</h5>
+                            </div>
+                            <div>
+                                <h6>
+                                    using System.IO<br />
+                                    using System.Net<br />
+                                    using System.Text<br />
+                                    using System.Web<br />
+                                    string sAPIKey= "APIKEY";<br />
+                                    string sNumber = Session["Mobile"].ToString();<br />
+                                    string sMessage = "Test SMS From Our Company";<br />
+                                    string sSenderID = "WEBSMS";<br />
+                                    string sChannel="promo";<br />
+                                    string sRoute="15";<br />
+                                    string sURL = "http://@ViewBag.DomainName/api/mt/SendSMS?APIKEY="+sAPIKey+"&senderid="+sSenderID+"&channel="+sChannel+"&DCS=0&flashsms=0&number="+sNumber+"&text="+sMessage+"&route="+sRoute+";"<br />
+                                    string sResponse = GetResponse(sURL);<br />
+                                    Response.Write(sResponse);<br />
+                                    public static string GetResponse(string sURL)<br />
+                                    {<br />
+                                    HttpWebRequest request =
+                                    (HttpWebRequest)WebRequest.Create(sURL);<br />
+                                    request.MaximumAutomaticRedirections = 4;<br />
+                                    request.Credentials = CredentialCache.DefaultCredentials;<br />
+                                    try<br />
+                                    {<br />
+                                    HttpWebResponse response = (HttpWebResponse)request
+                                    .GetResponse();<br />
+                                    Stream receiveStream = response.GetResponseStream(<br />
+                                    );<br />
+                                    StreamReader readStream = new StreamReader(receiveStream, Encoding.UTF8);<br />
+                                    string sResponse = readStream.ReadToEnd();<br />
+                                    response.Close();<br />
+                                    readStream.Close();<br />
+                                    return sResponse;<br />
+                                    }<br />
+                                    catch(Exception ex)<br />
+                                    {<br />
+                                    return ex.tostring();<br />
+                                    }<br />
+                                    }<br />
+
+                                </h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

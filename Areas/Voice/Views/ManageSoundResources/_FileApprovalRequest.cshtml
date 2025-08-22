@@ -1,0 +1,63 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.UserModels
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+<div class="d-flex justify-content-between mb-2">
+    <div>
+        <h5 class="mb-0">Voice File Request</h5>
+    </div>
+
+</div>
+<hr>
+<div>
+    @if (workContext.CurrentUser.RoleId == (int)EnumUserRoles.Admin)
+    {
+        <button type="button" class="btn btn-danger btn-sm" id="file-delete-selected">
+            <i class="fa fa-trash-can"></i> &nbsp;
+            Delete Selected
+        </button>
+      
+    }
+</div>
+<div class="accordion mt-2" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row mt-2">
+                    <div class="col-md-3">
+                        <label for="UserName" class="form-label">User Name</label>
+                        <select class="form-control form-select" id="FilterFileUserName" style="border-radius:5px;">
+                            <option value="" selected>Please Select</option>
+                            @if (ViewBag.UserNames != null)
+                            {
+                                foreach (var userName in ViewBag.UserNames)
+                                {
+                                    <option value="@userName.UserName">@userName.UserName</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="SoundFileName" class="form-label">SoundFile Name</label>
+                        <input type="text" class="form-control" id="FilterSoundFileName" value="" required>
+                    </div>
+                    <div class="col-md-4 mt-3 mt-md-4">
+                        @* <br> *@
+                        <button class="btn btn-outline-primary mb-1 mb-md-0" id="btnFileFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                        <button class="btn btn-outline-info mb-1 mb-md-0" id="btnFileClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="FileApprovalGrid">
+    @Html.AjaxGrid(Url.Action("SoundFilesList", "ManageSoundResources", new { area = "Voice" }), new { id = "file-grid" })
+</div>
+

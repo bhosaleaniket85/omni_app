@@ -1,0 +1,53 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model OmniApp.Domain.RCSModels.ViewMarginRulesWithData
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form id="AddOrEditUserRateForm" method="post" asp-area="Admin" asp-controller="ManageUserRates" asp-action="AddOrEditUserRates">
+    <div class="modal-body pb-3">
+        <input type="hidden" asp-for="MarginRuleId" />
+        <input type="hidden" asp-for="UserId" />
+        <div class="mb-2 mt-2">
+            <label class="form-label">User Name </label>
+            <select placeholder="" asp-items="ViewBag.UserNames" class="form-control form-select" asp-for="UserId" data-errormessage="Select User name." required>
+                <option value="">Select User</option>
+            </select>
+            @Html.ValidationMessageFor(model => model.UserId, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-2">
+            <label class="form-label">Channel Type  </label>
+            <select placeholder="" class="form-control form-select" asp-for="ChannelType" data-errormessage="Select Credit Type." required>
+                <option value="">Select Channel Type</option>
+                @foreach (var channelType in Enum.GetValues(typeof(EnumChannelType)))
+                {
+                    <option value="@((int)channelType)">@channelType</option>
+                }
+            </select>
+        </div>
+        <div class="mb-2">
+            <label class="form-label">Margin Type  </label>
+            <select placeholder="" class="form-control form-select" asp-for="MarginType" data-errormessage="Select Credit Type." required>
+                <option value="">Select Margin Type</option>
+                @foreach (var margineType in Enum.GetValues(typeof(EnumMarginType)))
+                {
+                    <option value="@margineType">@margineType</option>
+                }
+            </select>
+        </div>
+        <div class="mb-2">
+            <label class="form-label">Margin On Value </label>
+            <input asp-for="MarginValue" class="form-control" data-errormessage="value can not be blank" required />
+        </div>
+        <div class="mb-2">
+            <label class="form-label">Country  </label>
+            <select placeholder="" asp-items="ViewBag.Countries" class="form-control form-select" asp-for="CountryCode" data-errormessage="Select Country." required>
+                <option value="">Select Country</option>
+            </select>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <input type="submit" class="btn btn-primary" value="Save" />&nbsp;
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>

@@ -1,0 +1,90 @@
+﻿@model IEnumerable<OmniApp.Domain.WhatsAppModels.WAChatbotFlowModels>
+@using NonFactors.Mvc.Grid
+@using static OmniApp.Services.RepoServices.WAChatBotNodeFlowService
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(m => m.BotName)
+            .Titled("Name")
+            .Sortable(true);
+
+        columns.Add(m => m.WABANumber)
+            .Titled("WABANumber")
+            .Sortable(true);
+
+        columns.Add(m => m.ModifiedOn)
+            .Titled("Modify On")
+            .Formatted("{0:yyyy-MM-dd HH:mm:ss}")
+            .Sortable(true);
+
+        // Toggle Status
+        columns.Add(m => m.Status)
+            .Titled("Active")
+            .Encoded(false)
+            .RenderedAs(m =>
+                $"<div class='form-check form-switch d-flex justify-content-center align-items-center' style = 'height: 100%;'>" +
+                $"<input class='form-check-input' type='checkbox' role='switch' id='toggle_{m.WAChatbotFlowId}' " +
+                (m.Status == 1 ? "checked " : "") +
+                $"onchange='OnStatusToggle({m.WAChatbotFlowId}, this.checked)' />" +
+                $"</div>"
+            )
+            .Sortable(false);
+
+        // Design Flow link
+        columns.Add(m => m.WAChatbotFlowId)
+     .Titled("Design Flow")
+     .Encoded(false)
+     .RenderedAs(model =>
+         $"<a href='/WAMessage/WAChatBotFlowBuilder/Index?id={model.WAChatbotFlowId}' class='text-info'>" +
+         $"<i class='fa-solid fa-project-diagram'></i> Design Flow</a>");
+     @*     columns.Add(m => m.WAChatbotFlowId)
+     .Titled("Design Flow")
+     .Encoded(false)
+   .RenderedAs(model =>
+{
+    string dataToEncrypt = $"{model.WAChatbotFlowId}|{model.UserId}";
+    string token = UrlEncryptor.Encrypt(dataToEncrypt);
+    return $"<a href='/WAMessage/WAChatBotFlowBuilder/Index?token={token}' class='text-info'><i class='fa-solid fa-project-diagram'></i> Design Flow</a>";
+}); *@
+
+
+        columns.Add(m => m.WAChatbotFlowId)
+            .Titled("Re-Launch")
+            .Encoded(false)
+            .RenderedAs(id => $@"
+        <a href='javascript:void(0);' onclick='OnReLaunchClicked({id})' class='text-success'>
+            <i class='fa-solid fa-arrows-rotate'></i> Re-Launch
+        </a>");
+
+        // Edit + Delete
+        columns.Add(m => $@"
+            <button type='button' class='btn btn-link p-0 me-2' title='Edit' onclick='OnEditFlowClicked({m.WAChatbotFlowId})'>
+                <i class='fa-solid fa-pen-to-square text-info'></i>
+            </button>
+            <button type='button' class='btn btn-link p-0' title='Delete' onclick='OnDeleteFlowClicked({m.WAChatbotFlowId})'>
+                <i class='fa-solid fa-trash text-danger'></i>
+            </button>")
+           .Titled("Actions")
+           .Encoded(false)
+           .Sortable(false);
+            
+    })
+    .Using(GridProcessingMode.Manual)
+    .Empty("No chatbot flows found.")
+    .Pageable(pager =>
+    {
+        pager.TotalRows = ViewBag.TotalRows ?? 0;
+        pager.ShowPageSizes = true;
+        pager.RowsPerPage = 10;
+        pager.PageSizes = new Dictionary<int, string>
+        {
+            { 10, "10" },
+            { 20, "20" },
+            { 50, "50" },
+            { 100, "100" }
+        };
+        pager.PagesToDisplay = 5;
+    })
+    .Sortable()
+)

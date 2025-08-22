@@ -1,0 +1,40 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels;
+@model IQueryable<ViewUserRouteByUserName>;         
+
+
+@(
+Html.Grid(Model)
+.Named("grid")
+    .Build(columns =>
+    {
+        columns.Add(model => Html.CheckBox("Check_" + model.UserId + "_" + model.RouteId, false, new { @class = "row-checkbox form-check-input", @value = model.UserId + "_" + model.RouteId, onchange = "toggleDeleteButton()" }))
+        .Titled(Html.CheckBox("CheckAll", false, new { @onchange = "toggleAll(this)", @class = "row-checkbox form-check-input" })).Sortable(false).Css("text-center");
+        columns.Add(model => model.UserId).Titled("UserId").Hidden();
+        columns.Add(model => model.UserName)
+               .Titled("User Name")
+               .RenderedAs(model => "<span ><b>" + model.UserName + "</b></span>")
+               .Encoded(false);
+        columns.Add(model => model.RouteName).Titled("Route Name");
+        columns.Add(model => model.RouteId).Titled("RouteId").Hidden();//function EditData(username)
+        columns.Add(model => "").Titled("Action").Encoded(false).RenderedAs(model => $@"
+          <button class='btn btn-outline-info btn-icon' title='Change Route' onclick='EditData(""{model.UserName}"")'><i class='fa-solid fa-right-left'></i></button>"
+         );
+
+
+    })
+    .UsingUrl(Url.Action("UsernameByRouteList", "ManageUserRoute", new { area = "Admin", RouteId = ViewBag.RouteId }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+    .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes clear-both")
+    .Attributed("myGrid")
+)

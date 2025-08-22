@@ -1,0 +1,551 @@
+﻿@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@model OmniApp.Domain.OutboundModel.CtcModel.ClickToCallModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+    var agents = ViewBag.AgentList as IEnumerable<dynamic>;
+}
+
+
+<style>
+      .form-text {
+
+        color: #646464;
+    }
+    .code-box {
+        background: #f4f4f4;
+        padding: 10px;
+        border-radius: 5px;
+        word-wrap: break-word;
+    }
+
+    .form-container {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .mb-3 {
+        margin-bottom: 15px;
+    }
+
+    .form-label {
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .form-control {
+        padding: 10px;
+        width: 100%;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 10px;
+    }
+@* 
+    .text-green {
+        color: #37715d;
+    } *@
+
+    .nav-tabs .nav-link {
+    border-radius: 0px;
+    font-weight: 500;
+}
+
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-latest.js" integrity="sha512-2AL/VEauKkZqQU9BHgnv48OhXcJPx9vdzxN1JrKDVc4FPU/MEE/BZ6d9l0mP7VmvLsjtYwqiYQpDskK9dG8KBA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/knockout-validation/2.0.4/knockout.validation.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.0/xlsx.full.min.js"></script>
+
+@* <div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">Originate Click To Call</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="#">Voice</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Originate Click To Call</li>
+            </ol>
+        </nav>
+    </div>
+</div> *@
+<hr>
+
+<div class="">
+    <ul class="nav nav-tabs" id="callTabs">
+        <li class="nav-item">
+            <a class="nav-link active" id="originateCallTab" data-bs-toggle="tab" href="#originateCall"><h6><i class="fas fa-bullhorn text-green"></i> Originate Call</h6></a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" id="importTab" data-bs-toggle="tab" href="#importFile"><h6><i class="fas fa-users text-green"></i> Bulk ClickToCall</h6></a>
+        </li>
+    </ul>
+
+    <div class="tab-content mt-3">
+        <!-- originate Call Tab -->
+        <div class="tab-pane fade show active" id="originateCall">
+            <div class="alert alert-info d-flex mb-0" role="alert">
+                <i class="ai-circle-info lead me-2 me-sm-3"></i>
+                <div class="text-break">
+                    <p class="fs-sm mb-1"> <span class="fw-semibold">APIKey : </span> c642858c15e341f9a44a7c63b9bbe227 </p>
+                    <p class="fs-sm mb-0"> <span class="fw-semibold">API : </span> http://LOCALHOST:8992/api/ClickToCall?apiKey=c642858c15e341f9a44a7c63b9bbe227&receiver=receivernumber&agent=agentnumber</p>
+                </div>
+            </div>
+
+            <form id="campaignForm" method="post" enctype="multipart/form-data">
+                <div class="mt-1">
+                    <div class="card mb-3 shadow-sm">
+                        <div class="card-body">
+                            <h6 class="card-title text-green"><i class="fas fa-bullhorn text-green"></i> Single ClickToCall</h6>
+                            <hr />
+                            <input type="hidden" name="CampaignType" value="single" />
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                <label class="form-label">Agent Name <code>*</code></label>
+                                    <select id="AgentNumber" data-bind="options: agents,
+                                         optionsText: 'agentName',
+                                         optionsValue: 'agentNumber',
+                                         value: agentNumber,
+                                         optionsCaption: 'Select Agent'"
+                                            class="form-control  form-select">
+                                    </select>
+                                    <small class="form-text">Select the phone number assigned to the agent handling the call.</small>
+                                </div>
+                                <div class="col-md-6">
+                                <label class="form-label">Receiver Number <code>*</code></label>
+                                    <input class="form-control" asp-for="CallerNumber" type="text" placeholder="Enter Receiver Number" data-bind="value: callerNumber">
+                                    <small class="form-text">Enter the phone number of the person you want to call.</small>
+                                </div>
+   <div class="col-md-12 pt-2">
+                              <br>
+      <hr>
+                        <div class="text-center">
+                            <button class="btn btn-outline-primary btn-sm text-center" data-bind="click: submitOriginateCall"><i class="fas fa-phone"></i>&nbsp; Originate Call</button>
+                        </div>
+                    </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+
+                 
+                </div>
+            </form>
+        </div>
+
+        <!-- Import From File Tab -->
+        <div class="tab-pane fade" id="importFile">
+            <div class="alert alert-info d-flex" role="alert">
+                <i class="ai-circle-info lead me-2 me-sm-3"></i>
+                <div class="text-break">
+                    <p class="mb-1 fs-sm"> <span class="fw-semibold">APIKey : </span> c642858c15e341f9a44a7c63b9bbe227 </p>
+                    <p class="mb-1 fs-sm"> <span class="fw-semibold">API : </span> http://LOCALHOST:8992/api/ClickToCall?apiKey=c642858c15e341f9a44a7c63b9bbe227&receiver=receivernumber&agent=agentnumber</p>
+                    <p class="fs-sm mb-0"> <span class="fw-semibold">API Ex. : </span> http://LOCALHOST:8992/api/BulkClickToCall?apiKey=c642858c15e341f9a44a7c63b9bbe227&receiver=09712726868,09712726868&agent=09712726868,09712726868</p>
+                </div>
+            </div>
+            <form id="bulkCampaignForm" method="post" enctype="multipart/form-data">
+                <div class="mt-1">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h6 class="card-title text-green"><i class="fas fa-bullhorn text-green"></i> Campaign Details</h6>
+                            <hr />
+                            <input type="hidden" name="CampaignType" value="bulk" />
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                <label class="form-label">Campaign Name <code>*</code></label>
+                                    <input class="form-control" asp-for="CampaignName" type="text" placeholder="Enter Campaign Name" data-bind="value: campaignName">
+                                    <small class="form-text">The user-defined campaign name.</small>
+                                </div>
+                                   <div class="col-md-6">
+                                <label class="form-label">Next CallDelay <code>*</code></label>
+                                    <select class="form-control form-select" data-bind="value: callDelay">
+                                        <option value="0">0 seconds</option>
+                                        <option value="2">2 seconds</option>
+                                        <option value="4">4 seconds</option>
+                                        <option value="6">6 seconds</option>
+                                    </select>
+                                    <small class="form-text">Delay time (in seconds) before the next call is initiated.</small>
+                                </div>
+                            <div class="col-md-6 mt-2">
+                                <label class="form-label">Is AgentCallFirst <code>*</code></label>
+                                    <input type="checkbox" asp-for="IsAgentCallFirst" class="form-check-input">
+                                    <small class="form-text">Check this if the call should first connect to the agent before dialing the receiver.</small>
+                                </div>
+
+                             <div class="col-md-6 mt-2">
+                                <label class="form-label">Is CallRecording <code>*</code></label>
+                                    <input type="checkbox" asp-for="IsCallRecording" class="form-check-input">
+                                    <small class="form-text">Enable this if the call should be recorded.</small>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-3 mt-1 shadow-sm">
+                        <div class="card-body" data-bind="with: viewModel">
+                            <div class="d-flex justify-content-between">
+
+                            <h6 class="card-title text-green"><i class="fas fa-users text-green"></i> File Upload</h6>
+                              <div class="">
+                                    <span class="bg-info text-light  border rounded px-2 py-1 fs-xs">Total Counts : <span data-bind="text: count"></span></span>
+                                </div>
+                            </div>
+
+                            <hr />
+
+                            <div class="row mb-3">
+                                <div class="col-md-6 mb-2">
+                                            <label class="form-label">Agent Name <code>*</code></label>
+                                                <select id="AgentNumber" data-bind="options: agents,
+                                                    optionsText: 'agentName',
+                                                    optionsValue: 'agentNumber',
+                                                    value: agentNumber,
+                                                    optionsCaption: 'Select Agent'"
+                                                        class="form-control form-select">
+                                                </select>
+                                                <small class="form-text">Select the phone number assigned to the agent handling the call.</small>
+                                </div>
+                                <div class="col-md-6 mb-2">
+                                        <label class="form-label">File</label>
+                                            <input class="form-control" type="file" id="fileUpload"
+                                                data-bind="event: { change: uploadFile }"
+                                                accept=".xlsx, .xls, .csv">
+                                            <small class="form-text"> <a class="text-info" href="~/doc/Number.xlsx" download>Sample Number</a> Upload a CSV or Excel file containing receiver phone numbers.</small>
+                                
+                                        <div class=""  data-bind="visible: progressVisible">
+                                            <div class="progress">
+                                                <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar"
+                                                    data-bind="style: { width: progressValue() + '%' }, attr: { 'aria-valuenow': progressValue }"></div>
+                                            </div>
+                                        </div> 
+                                
+                                </div>
+                                <div class="row mb-3  col-md-12">
+                              
+                                <div class="col-md-3">
+                                    <input type="checkbox" asp-for="RemoveDuplicate" class="form-check-input">
+                                    <small class=""><strong>Removes duplicate numbers.</strong></small>
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="checkbox" asp-for="RemoveBlacklist" class="form-check-input">
+                                    <small class=""><strong>Removes blacklisted numbers.</strong></small>
+                                </div>
+                            </div>
+
+                <div class="row pt-2">
+                    <br><hr>
+                    <div class="text-center ">
+                        <button class="btn btn-outline-primary btn-sm" type="button" data-bind="click: submitBulkCall"><i class="fas fa-phone"></i>&nbsp; Originate Bulk Call</button>&nbsp; OR &nbsp;
+                         <button class="btn btn-outline-info btn-sm" type="button" data-bind="click: submitScheduledBulkCall"><i class="fas fa-clock"></i>&nbsp;Schedule Later</button> 
+                    </div>
+                </div>
+
+                            </div>
+                           
+                           
+                         
+
+                            
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+</div>
+
+<div class="modal fade" id="mdlScheduleVoice" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Schedule Voice</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvScheduleVoice">
+                <form id="ScheduleClickToCallCampaign" enctype="multipart/form-data">
+                    <div class="modal-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="mb-3">
+                                    <label asp-for="ScheduleDate" class="form-label">Schedule Date:</label>
+                                    <input type="date" id="ScheduleDate" class="form-control"
+                                           data-bind="value: scheduleDate"
+                                           data-errormessage="Schedule date cannot be blank">
+                                </div>
+                                <div class="mb-3">
+                                    <label asp-for="ScheduleTime" class="form-label">Schedule Time:</label>
+                                    <input type="time" id="ScheduleTime" class="form-control"
+                                           data-bind="value: scheduleTime"
+                                           data-errormessage="Schedule time cannot be blank">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button class="btn btn-primary" data-bind="click: SaveScheduleBulkCall">
+                            <i class="fa fa-calendar"></i>&nbsp;&nbsp;Schedule Later
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    // Custom binding for select2
+    ko.bindingHandlers.select2 = {
+        init: function (element, valueAccessor, allBindings) {
+            $(element).select2({
+                placeholder: allBindings.get('placeholder') || 'Select...',
+                width: '100%'
+            });
+
+            $(element).on('change', function () {
+                const value = valueAccessor();
+                const selected = $(element).val();
+                if (ko.isObservable(value)) {
+                    value(selected);
+                }
+            });
+
+            ko.utils.domNodeDisposal.addDisposeCallback(element, function () {
+                $(element).select2('destroy');
+            });
+        },
+        update: function (element, valueAccessor) {
+            const value = ko.unwrap(valueAccessor());
+            $(element).val(value).trigger('change');
+        }
+    };
+
+    function ViewModel() {
+        var self = this;
+        self.agents = ko.observableArray([]);
+        self.selectedAgents = ko.observableArray([]);
+        self.progressVisible = ko.observable(false);
+        self.progressValue = ko.observable(0);
+        self.uploadedNumbers = ko.observableArray([]);
+        self.totalNumbers = ko.observable(0);
+
+        // Originate Call form
+        self.agentNumber = ko.observable("");
+        self.callerNumber = ko.observable("");
+
+        // Bulk Call form
+        self.campaignName = ko.observable("");
+        self.callDelay = ko.observable("0");
+        self.selectedAgentId = ko.observable("");
+        self.scheduleDate = ko.observable("");
+        self.scheduleTime = ko.observable("");
+        self.file = ko.observable(null);
+        self.count = ko.observable(0);
+
+        self.updateCount = function () {
+            self.totalNumbers(self.uploadedNumbers().length);
+        };
+
+        self.uploadFile = function (data, event) {
+            var file = event.target.files[0];
+            if (!file) return;
+
+            var allowedTypes = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/csv'];
+            var fileName = file.name.toLowerCase();
+            var fileExtensionValid = fileName.endsWith('.xls') || fileName.endsWith('.xlsx') || fileName.endsWith('.csv');
+
+            if (!fileExtensionValid) {
+                alert("Only Excel (.xls, .xlsx) or CSV (.csv) files are allowed.");
+                event.target.value = ''; // Clear the input
+                return;
+            }
+            self.file(file);
+            self.progressVisible(true);
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                var data = new Uint8Array(e.target.result);
+                var workbook = XLSX.read(data, { type: 'array' });
+
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+                var numbers = [];
+
+                jsonData.forEach(function (row) {
+                    if (row[0]) {
+                        numbers.push(row[0]);
+                    }
+                });
+
+                self.uploadedNumbers(numbers);
+                self.count(numbers.length);
+                self.progressValue(100);
+                setTimeout(function () {
+                    self.progressVisible(false);
+                    self.progressValue(0);
+                }, 1000);
+            };
+
+            reader.onprogress = function (event) {
+                if (event.lengthComputable) {
+                    var percentComplete = Math.round((event.loaded / event.total) * 100);
+                    self.progressValue(percentComplete);
+                }
+            };
+
+            reader.readAsArrayBuffer(file);
+
+        };
+
+        self.LoadAgent = function () {
+            $.ajax({
+                url: '/Voice/OriginateClickToCall/GetAgentsList',
+                type: 'GET',
+                success: function (data) {
+                    debugger;
+                    self.agents(data);
+                },
+                error: function (error) {
+                    showNotification('danger', 'Error fetching groups:', error);
+                }
+            });
+        };
+
+        self.submitOriginateCall = function () {
+
+            var formData = new FormData();
+            formData.append("AgentNumber", self.agentNumber());
+            formData.append("CallerNumber", self.callerNumber());
+            formData.append("CampaignType", "single");
+
+            $.ajax({
+                url: '/Voice/OriginateClickToCall/HandleCampaignUnified',
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    debugger;
+                    if (response.success) {
+                        window.location.href = response.redirectUrl;
+                    } else {
+                        showNotification('danger', response.message);
+                    }
+                },
+                error: function (error) {
+                    showNotification('danger', 'Error submitting campaign:', error);
+                }
+            });
+        };
+
+        self.submitBulkCall = function () {
+            debugger;
+
+            if (!self.campaignName()) {
+                showNotification('danger', "Please enter Campaign Name.");
+                return;
+            }
+
+            if (!self.agentNumber()) {
+                showNotification('danger', "Please select an Agent.");
+                return;
+            }
+
+            if (!self.file()) {
+                showNotification('danger', "Please upload a file.");
+                return;
+            }
+
+            var formData = new FormData(document.getElementById('bulkCampaignForm'));
+            formData.append("CampaignName", self.campaignName());
+            formData.append("CallDelay", self.callDelay());
+            formData.append("AgentNumber", self.agentNumber());
+            formData.append("File", self.file());
+            formData.append("CampaignType", "bulk");
+
+            $.ajax({
+                url: '/Voice/OriginateClickToCall/HandleCampaignUnified',
+                type: 'POST',
+                processData: false,
+                contentType: false,
+                data: formData,
+                success: function (response) {
+                    if (response.success) {
+                        window.location.href = response.redirectUrl;
+                    }
+                    else {
+                        showNotification('danger', response.message);
+                    }
+                },
+                error: function () {
+                    showNotification('danger', "Error in bulk call.");
+                }
+            });
+        };
+
+        self.submitScheduledBulkCall = function () {
+            $('#mdlScheduleVoice').modal('show');
+        };
+
+        self.SaveScheduleBulkCall = function () {
+            if (!self.scheduleDate() || !self.scheduleTime()) {
+                showNotification('danger', "Schedule Date and Time are required.");
+                return;
+            }
+
+            var scheduleDateTime = self.scheduleDate() + 'T' + self.scheduleTime();
+
+            // Create FormData object
+            var formData = new FormData(document.getElementById('bulkCampaignForm'));
+            formData.append("CampaignName", self.campaignName());
+            formData.append("CallDelay", self.callDelay());
+            formData.append("File", self.file());
+            formData.append("ScheduleDateTime", scheduleDateTime);
+            formData.append("IsScheduleCall", true);
+            formData.append("CampaignType", "scheduled");
+
+            // Append campaign form fields
+            $('#ScheduleClickToCallCampaign').serializeArray().forEach(function (field) {
+                formData.append(field.name, field.value);
+            });
+
+            $.ajax({
+                url: '/Voice/OriginateClickToCall/HandleCampaignUnified',
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                success: function (response) {
+                    debugger;
+                    $('#mdlScheduleVoice').modal('hide');
+                    if (response.success) {
+                        window.location.href = response.redirectUrl;
+                    } else {
+                        showNotification('danger', response.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    showNotification('danger', "Error: " + error);
+                },
+                complete: function () {
+                    location.reload(true);
+                }
+            });
+        };
+
+        self.LoadAgent();
+    }
+
+    var viewModel = new ViewModel();
+    ko.applyBindings(viewModel);
+
+</script>
+
+

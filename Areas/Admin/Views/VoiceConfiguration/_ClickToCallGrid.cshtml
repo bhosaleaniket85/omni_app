@@ -1,0 +1,116 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Services.RepoServices
+@using OmniApp.Domain.Commons
+@model IQueryable<Viewctcusercampaign>
+@using OmniApp.Domain.UserModels
+@using Microsoft.AspNetCore.Html
+
+@{
+    var currentDate = DateTime.Now;
+    var activeCampaigns = Model.Where(c => !c.IsSoftDeleted);
+
+}
+
+@functions {
+    public string FormatEndDateWithDaysCount(DateTime endDate, DateTime currentDate)
+    {
+        var timeSpan = endDate - currentDate;
+        var daysCount = timeSpan.Days;
+        var hoursCount = timeSpan.Hours;
+        var color = endDate > currentDate ? "green" : "red";
+        var formattedEndDate = endDate.ToString("dd MMMM yyyy");
+
+        if (Math.Abs(daysCount) == 0)
+        {
+            var hoursText = endDate > currentDate
+                ? $"{Math.Abs(hoursCount)} hour(s) left"
+                : $"validity expired {Math.Abs(hoursCount)} hour(s) ago";
+            return $"{formattedEndDate} <span style=\"color:{color};\">({hoursText})</span>";
+        }
+
+        var daysText = endDate > currentDate
+            ? $"due in {Math.Abs(daysCount)} day(s)"
+            : $"validity expired {Math.Abs(daysCount)} day(s) ago";
+
+        return $"{formattedEndDate} <span style=\"color:{color};\">({daysText})</span>";
+    }
+}
+@* 
+@if (activeCampaigns.Any())
+{ *@
+    @(Html.Grid(activeCampaigns)
+                .Build(columns =>
+                {
+                    columns.Add(model => model.CampaignName)
+                        .Titled("Campaign Name")
+                        .Sortable(true);
+
+                    columns.Add(model => model.ChannelNumber)
+                        .Titled("Channel Number")
+                        .Sortable(true);
+
+                    columns.Add(model => model.AgentAllowed)
+                        .Titled("Agent Allowed")
+                        .Sortable(true);
+
+                    columns.Add(model =>
+                        new HtmlString(FormatEndDateWithDaysCount(model.EndDate, currentDate))
+                    ).Titled("End Date")
+                     .Encoded(false)
+                     .Sortable(true);
+
+                    columns.Add(model =>
+                        new HtmlString(
+                            "<div class='d-flex align-items-center'>" +
+                                "<h4>" +
+                                (model.Status == 1
+                                    ? "<span class='badge bg-opacity-10 text-primary fs-sm'>Running</span>"
+                                    : model.Status == 2
+                                        ? "<span class='badge bg-opacity-10 text-danger fs-sm'>Stopped</span>"
+                                        : "<span class='badge bg-opacity-10 text-dark fs-sm'>Blocked</span>") +
+                                "</h4>" +
+                                "<div class='btn-group ms-2'>" +
+                                (model.Status == 1
+                                    ? $"<button type='button' class='btn btn-outline-secondary btn-icon' onclick='OnChangeCTCCampStatus({model.CTCUserCampaignId}, 2);' title='Stop'><i class='fa-solid' style='color: red;'>&#xf04d;</i></button>"
+                                    : $"<button type='button' class='btn btn-outline-secondary btn-icon' onclick='OnChangeCTCCampStatus({model.CTCUserCampaignId}, 1);' title='Run'><i class='fa-solid fa-play' style='color: green;'></i></button>") +
+                                "</div>" +
+                            "</div>"
+                        )).Titled("Status");
+
+                    columns.Add(model =>
+                $@"
+                    <button type='button' class='btn btn-outline-primary' onclick='OnCTCEditActionClicked({model.CTCUserCampaignId})' title='Edit' style='height: 33px; width: 61px;'>
+                        <i class='bi bi-pencil-square'></i>
+                    </button>
+                    <button type='button' class='btn btn-outline-danger' onclick='OnCTCDeleteActionClicked({model.CTCUserCampaignId})' title='Delete' style='height: 33px; width: 61px;'>
+                        <i class='bi bi-trash'></i>
+                    </button>
+                ")
+                        .Encoded(false)
+                        .Titled("Action");
+                })
+                .UsingUrl(Url.Action("ClickToCallList", "VoiceConfiguration"))
+                .Empty("No data found")
+                .Using(GridProcessingMode.Manual)
+                .Pageable(pager =>
+                {
+                    pager.PageSizes = new Dictionary<int, string> {
+                { int.MaxValue, "All" },
+                { 10, "10" },
+                { 20, "20" },
+                { 50, "50" },
+                { 100, "100" }
+            };
+                    pager.TotalRows = ViewBag.TotalRows;
+                    pager.ShowPageSizes = true;
+                    pager.PagesToDisplay = 5;
+                    pager.RowsPerPage = 2;
+                })
+                .Sortable()
+            )
+@* }
+else
+{
+    <p>No active campaigns.</p>
+} *@

@@ -1,0 +1,236 @@
+﻿@using OmniApp.Data.DBModels
+@model ViewVoiceCdr
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using OmniApp.Common;
+@using OmniApp.Common.Infrastructure;
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@using OmniApp.Domain.UserModels;
+
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+
+    int role = workContext.CurrentUser.RoleId;
+    string currentUsername = workContext.CurrentUser.UserName;
+
+    ViewData["Title"] = "UserWise Report";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<div class="">
+    <div class="col-lg-12">
+        <div class="">
+            @if (role == (int)EnumUserRoles.Admin || role == (int)EnumUserRoles.Reseller)
+            {
+
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="mb-0">UserWise Report</h5>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="#">Voice</a></li>
+                                <li class="breadcrumb-item"><a href="#">UserWise Report</a></li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                </div>
+            }
+            else
+            {
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="mb-0">CDR Report</h5>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="#">Voice</a></li>
+                                <li class="breadcrumb-item"><a href="#">CDR Report</a></li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                </div>
+            }
+            <hr>
+            <div class="container">
+                <div class="">
+                    <div class="mb-1 row">
+                        <div class=" col-md-3">
+                            <label id="lblFromDate" class="form-label">From Date:</label>
+                            <input type="date" id="FromDate" class="form-control" required
+                                data-errormessage="FromDate can not be blank">
+                        </div>
+                        <div class=" col-md-3">
+                            <label id="lblToDate" class="form-label">To Date:</label>
+                            <input type="date" id="ToDate" class="form-control" required
+                                data-errormessage="ToDate can not be blank">
+                        </div>
+                        @if (role == (int)EnumUserRoles.Admin || role == (int)EnumUserRoles.Reseller)
+                        {
+                            <div class="widget-content  col-md-3">
+                                <br>
+                                <div data-url="People" data-multi="False" data-title="People" data-for="Autocomplete"
+                                    class="mvc-lookup mvc-lookup-browseless">
+                                    <div class="mvc-lookup-values" data-for="Autocomplete">
+                                        <input autocomplete="off" class="mvc-lookup-value" id="Autocomplete"
+                                            name="Autocomplete" type="hidden" value="" />
+                                    </div>
+                                    <div class="mvc-lookup-control"  data-for="Autocomplete">
+                                        <input placeholder="Enter UserName" required id="UserName" value="" autocomplete="off"class="form-control mvc-lookup-input" />
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {   
+                            <input type="hidden" id="UserName" name="UserName"  value="@currentUsername" />
+                        }
+                        <div class="col-md-3">
+                            <br>
+                            <button class="btn btn-outline-info" id="btnSearch" onclick="OnSearchClicked();"
+                                type="button"><i class="fa-solid fa-magnifying-glass"></i>&nbsp; Search</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-3" id="Export" style="display:none;">
+    <div class="col-12">
+        <button type="button" class="btn btn-outline-info float-end pull-right btn-sm" id="btnDownload"
+            onclick="OnDownloadClicked()">
+            <i class="fa-solid fa-download"></i>&nbsp;Export
+        </button>
+    </div>
+</div>
+
+<div class="accordion" id="DataFilter" style="display:none;">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+                aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i> Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
+            data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row mt-2">
+                    <div class="col-md-3">
+                        <label for="lblFilterCallingNumber" class="form-label">CallingNumber</label>
+                        <input type="text" class="form-control" placeholder="Enter CallingNumber"
+                            id="FilterCallingNumber" rows="4"
+                            data-errormessage="CallingNumber can not be blank"></input>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="lblFilterCallerId" class="form-label">CallerId</label>
+                        <input type="text" class="form-control" placeholder="Enter CallerId" id="FilterCallerId"
+                            rows="4" data-errormessage="CallerId can not be blank"></input>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="lblFilterCallStatus" class="form-label">CallStatus</label>
+                        <input type="text" class="form-control" placeholder="Enter CallStatus" id="FilterCallStatus"
+                            rows="4" data-errormessage="CallStatus can not be blank"></input>
+                    </div>
+                    <div class="col-md-3">
+                        <br>
+                        <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button">Filter</button>
+                        <button class="btn btn-outline-info mb-1" id="btnClear" type="button">Clear Filter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="gridContainer">
+    @Html.AjaxGrid(Url.Action("UserWiseReportList", "UserWiseReport"))
+</div>
+@section Scripts
+{
+    <script>
+        const btnFilter = document.getElementById('btnFilter');
+        const btnClear = document.getElementById('btnClear');
+        const FilterCallerNumber = document.getElementById('FilterCallerNumber');
+        const FilterCallerId = document.getElementById('FilterCallerId');
+        const FilterCallStatus = document.getElementById('FilterCallStatus');
+
+        function OnSearchClicked() {
+            debugger;
+            var FromDate = $('#FromDate').val();
+            var ToDate = $('#ToDate').val();
+            var username = $('#UserName').val();
+            if (FromDate !== '' && ToDate !== '' && username !== '') {
+                $.ajax({
+                    url: '@Url.Action("Search", "UserWiseReport", new { area = "Voice" })',
+                    type: 'POST',
+                    data: {
+                        FromDate: FromDate,
+                        ToDate: ToDate,
+                        UserName: username
+                    },
+                    success: function (response) {
+                        // Show table_Container on Search click if FromDate is not empty
+                        $('#gridContainer').html(response);
+                        $('#DataFilter').show();
+                        $('#Export').show();
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(error);
+                    }
+                });
+            } else {
+                $('#toastData').text("Please fill in all fields.");
+                $('.toast').toast('show');
+            }
+        }
+
+        btnFilter.addEventListener('click', e => {
+            debugger;
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.url.searchParams.set("Number", FilterCallingNumber.value);
+            grid.url.searchParams.set("CallerId", FilterCallerId.value);
+            grid.url.searchParams.set("CallStatus", FilterCallStatus.value);
+            grid.reload();
+        })
+        btnClear.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            FilterCallingNumber.value = "";
+            FilterCallerId.value = "";
+            FilterCallStatus.value = "";
+            grid.url.searchParams.set("Number", FilterCallingNumber.value);
+            grid.url.searchParams.set("CallerId", FilterCallerId.value);
+            grid.url.searchParams.set("CallStatus", FilterCallStatus.value);
+            grid.reload();
+        });
+        function OnDownloadClicked() {
+            var VoiceCampaignId = parseInt('@TempData["VoiceCampaignId"]', 10);
+            //var UserId = parseInt('@TempData["UserId"]', 10);
+
+            if (VoiceCampaignId !== null && VoiceCampaignId !== 0) {
+                exportData('VoiceCampaignId', VoiceCampaignId);
+            } else {
+                console.error("VoiceCampaignId is not available. No ID found.");
+            }
+        }
+
+        function exportData(idType, idValue) {
+            debugger;
+            var username = $('#UserName').val();
+            var FromDate = $('#FromDate').val();
+            var ToDate = $('#ToDate').val();
+            if (idValue !== null && idValue !== 0) {
+                var url = `/Voice/UserWiseReport/ExportReport?${idType}=${idValue}&Fromdate=${FromDate}&Todate=${ToDate}&UserName=${username}`;
+
+                // Trigger the download by navigating to the URL
+                window.location.href = url;
+            } else {
+                console.error(`${idType} is null or 0. No ID found.`);
+            }
+        }
+    </script>
+}

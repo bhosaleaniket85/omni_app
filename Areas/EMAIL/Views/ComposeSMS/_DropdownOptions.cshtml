@@ -1,0 +1,20 @@
+﻿@model OmniApp.UI.Areas.SMS.Models.DropdownOptionsViewModel
+
+<select id="selectSenderId" class="form-select form-control">
+    <option>Select SenderId</option>
+    @foreach (var sender in Model.SenderIdList)
+    {
+        <option value="@sender.Value" @(sender.Selected ? "selected" : "")>@sender.Text</option>
+    }
+</select>
+
+<select id="selectRoute" class="form-select form-control">
+    <option>Select Route</option>
+    @foreach (var route in Model.RouteList)
+    {
+        @* <option value="@route.Value">@route.Text</option> *@
+        <option value="@route.Value" @(route.Selected ? "selected" : "")>@route.Text</option>
+    }
+</select>
+
+

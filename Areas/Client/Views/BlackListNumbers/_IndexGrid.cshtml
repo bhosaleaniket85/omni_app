@@ -1,0 +1,36 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+
+@model IQueryable<BlacklistNumbers>
+
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+
+        columns.Add(model => Html.CheckBox("Check_" + model.BlackListNumberId, false, new { @class = "row-checkbox form-check-input", @value = model.BlackListNumberId }))
+      .Titled(Html.CheckBox("CheckAll", false, new { @class = "check-all form-check-input", @id = "CheckAll" }));
+        columns.Add(model => model.Number).Titled("Number").Sortable(true);
+        columns.Add(model => model.CreatedDate).Titled("CreatedDate").Sortable(true);
+@*         columns.Add(model => $"<button class=\"btn btn-outline-danger btn-icon\" data-id=\"{model.BlackListNumberId}\" onclick=\"if (confirm('Are you sure you want to delete this?')) OnDeleteActionClicked({model.BlackListNumberId}); \" ><i class=\"fa fa-trash-can\"></i></button>").Encoded(false);
+ *@    })
+         .UsingUrl(Url.Action("BlackListNumbersList", "BlackListNumbers", new { area = "Client" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+)
+<script>
+    document.getElementById("CheckAll").addEventListener("change", function () {
+        document.querySelectorAll("[id^='Check_'").forEach(checkbox => checkbox.checked = this.checked);
+    });
+</script>

@@ -1,0 +1,167 @@
+﻿@model OmniApp.Domain.DashboardModels.NavbarDashboardModel
+
+<style>
+    .card-wrapper {
+        transition: transform 0.4s ease;
+        transform-style: preserve-3d;
+        border-radius: 20px;
+    }
+
+    .card-button {
+        color: white;
+        border: none;
+        border-radius: 20px;
+        padding: 10px;
+        width: 190px;
+        height: 190px;
+        cursor: pointer;
+        text-align: center;
+        transform-style: preserve-3d;
+        transition: all 0.3s ease-in-out;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2), 0 6px 10px rgba(0, 0, 0, 0.1);
+
+    }
+
+        .card-button .title {
+            font-size: 1rem;
+            font-weight: 600;
+            transform: translateZ(20px);
+            line-height: 23px;
+        }
+
+    .card-wrapper:hover {
+        transform: rotateX(12deg) rotateY(-12deg);
+    }
+
+    .card-button:active {
+        transform: scale(0.97) translateY(2px);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .icon img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .shadow {
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
+    }
+</style>
+@* <div>
+	<div class="d-flex justify-content-between">
+		<div>
+			<h5 class="mb-0">@Model.Product @Model.Section</h5>
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="#">Home</a></li>
+					<li class="breadcrumb-item"><a href="#">@Model.Product @Model.Section</a></li>
+				</ol>
+			</nav>
+		</div>
+	</div>
+	<hr>
+</div> *@
+@* @if (Model.Section == "Admin")
+{
+	<div class="alert alert-info d-flex mb-4" role="alert">
+		<i class="ai-circle-info lead me-2 me-sm-3"></i>
+		<div class="text-break">
+			<p class="mb-1">Welcome to the Admin Dashboard. Use the options above to <span class="fw-semibold">manage users, branding, credits, and alerts.</span></p>
+			<ul>
+				<li>Note : <span class="fw-semibold">Administrative actions are critical and may impact all users. Ensure proper review before proceeding.</span></li>
+			</ul>
+		</div>
+	</div>
+} *@
+
+@* @if (Model.Section == "Report")
+{
+	<div class="alert alert-info d-flex mb-4" role="alert">
+		<i class="ai-circle-info lead me-2 me-sm-3"></i>
+		<div class="text-break">
+			<p class="mb-1">
+				Welcome to the <span class="fw-semibold">SMS Report Center</span>. Use the tools below to analyze campaign performance, delivery insights, and system traffic.
+			</p>
+			<ul class="mb-0">
+				<li><span class="fw-semibold">Campaigns Report:</span> Review overall SMS campaign results and metrics.</li>
+				<li><span class="fw-semibold">System Traffic:</span> Monitor platform-wide traffic usage and trends.</li>
+				<li><span class="fw-semibold">Archive Reports:</span> Access historical data for compliance and analysis.</li>
+				<li><span class="fw-semibold">Delivery Statistics:</span> Inspect delivery breakdowns by operator, region, or time.</li>
+			</ul>
+		</div>
+	</div>
+} *@
+
+@* @if (Model.Section == "Campaign")
+{
+	<div class="alert alert-info d-flex mb-4" role="alert">
+		<i class="ai-circle-info lead me-2 me-sm-3"></i>
+		<div class="text-break">
+			<p class="mb-1">Welcome to the Campaign Section. Use the options below to <span class="fw-semibold">create, schedule, and monitor campaigns effectively.</span></p>
+			<ul>
+				<li>Note: <span class="fw-semibold">Ensure your target lists, sender IDs, and message content are compliant before sending a campaign to avoid delivery issues.</span></li>
+			</ul>
+		</div>
+	</div>
+} *@
+@*
+@if (Model.Section == "Approval")
+{
+	<div class="alert alert-info d-flex mb-4" role="alert">
+		<i class="ai-circle-info lead me-2 me-sm-3"></i>
+		<div class="text-break">
+			<p class="mb-1">Welcome to the Approval Section. Use this panel to <span class="fw-semibold">review, approve, or reject campaigns and content submissions.</span></p>
+			<ul>
+				<li>Note: <span class="fw-semibold">Only approved content can be sent. Please ensure all compliance checks are completed before approval.</span></li>
+			</ul>
+		</div>
+	</div>
+} *@
+
+@* @if (Model.Section == "Config")
+{
+	<div class="alert alert-info d-flex mb-4" role="alert">
+		<i class="ai-circle-info lead me-2 me-sm-3"></i>
+		<div class="text-break">
+			<p class="mb-1">Welcome to the Configuration Panel. Use these tools to <span class="fw-semibold">manage technical and account settings such as sender IDs, routing, and templates.</span></p>
+			<ul>
+				<li>Note: <span class="fw-semibold">Changes in configuration may impact message delivery and system behavior. Review carefully before saving updates.</span></li>
+			</ul>
+		</div>
+	</div>
+} *@
+
+
+<div class="">
+    @foreach (var group in Model.GroupedNavbarItems)
+    {
+        <div class="card mb-4 shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title text-green">
+                    <i class="fas fa-bullhorn text-green"></i> @group.SectionGroup
+                </h6>
+                <hr />
+                <div class="row">
+                    @foreach (var item in group.Items)
+                    {
+                        <div class="col-md-3 col-xl-2 text-center mb-4" >
+                            <a asp-area="@item.Area" asp-controller="@item.Controller" asp-action="@item.Action">
+                                <div class="card-wrapper">
+                                    <button class="card-button  shadow w-100 bg-light">
+                                        <div class="icon mb-2">
+                                            <img src="@item.ImageClass" alt="@item.NameOption" />
+                                        </div>
+                                        <div class="title text-dark">@item.NameOption</div>
+                                        <p class="text-dark mt-1" style="font-size: 13px;">@item.Description.</p>
+                                    </button>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+

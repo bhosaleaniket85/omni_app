@@ -1,0 +1,248 @@
+﻿@using OmniApp.Data.DBModels
+@model ViewVoiceCdr
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using OmniApp.Common;
+@using OmniApp.Common.Infrastructure;
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@using OmniApp.Domain.UserModels;
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+
+    int roleid = workContext.CurrentUser.RoleId;
+    int userid = workContext.CurrentUser.UserId;
+    string currentUsername = workContext.CurrentUser.UserName;
+
+    ViewData["Title"] = "RESEND VOICE";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<div class="">
+    <div class="col-lg-12">
+        <div class="">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="mb-0">Resend Voice</h5>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="#">Voice</a></li>
+                                <li class="breadcrumb-item"><a href="#">Resend voice</a></li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                </div>
+            <hr>
+            <div class="">
+                <div class="">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label id="lblFromDate" class="form-label">From Date</label>
+                            <input type="date" id="FromDate" class="form-control" required
+                                   data-errormessage="FromDate can not be blank">
+                        </div>
+                        <div class="col-md-3">
+                            <label id="lblToDate" class="form-label">To Date</label>
+                            <input type="date" id="ToDate" class="form-control" required
+                                   data-errormessage="ToDate can not be blank">
+                        </div>
+                        @if (roleid == (int)EnumUserRoles.Admin || roleid == (int)EnumUserRoles.Reseller)
+                        {
+                            <div class="widget-content col-md-3">
+                            <label class="form-label">UserName</label>
+
+                                <div data-url="People" data-multi="False" data-title="People" data-for="Autocomplete"
+                                     class="mvc-lookup mvc-lookup-browseless">
+                                    <div class="mvc-lookup-values" data-for="Autocomplete">
+                                        <input autocomplete="off" class="mvc-lookup-value" id="Autocomplete" name="Autocomplete" type="hidden" value="" />
+                                    </div>
+                                    <div class=" mvc-lookup-control" data-for="Autocomplete">
+                                        <input placeholder="Enter UserName" required id="UserName" value="" autocomplete="off" class="form-control mvc-lookup-input" />
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <input type="hidden" id="UserName" name="UserName" value="@currentUsername" />
+                        }
+                        <div class="col-md-3">
+                            <br>
+                            <button class="btn btn-outline-info" id="btnSearch" onclick="OnSearchClicked();"
+                                    type="button"> <i class="fa-solid fa-magnifying-glass"></i> &nbsp;
+                                Get Campaign
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<br>
+<div class="row" id="divCampaign">
+    <input type="hidden" id="selectedVoiceChannel" name="selectedVoiceChannel" value="" />
+    <div id="campaignList">
+        @await Html.PartialAsync("_CampaignList")
+    </div>
+
+</div>
+@* <br /> *@
+<div id="gridContainer" style=" display: none;" class="mt-2">
+        @await Html.PartialAsync("_VoiceStatisticsData")
+</div>
+@section Scripts
+{
+    <script>
+        const btnFilter = document.getElementById('btnFilter');
+        const btnClear = document.getElementById('btnClear');
+        const FilterCallerNumber = document.getElementById('FilterCallerNumber');
+        const FilterCallerId = document.getElementById('FilterCallerId');
+        const FilterCallStatus = document.getElementById('FilterCallStatus');
+
+        function OnSearchClicked() {
+            
+            var FromDate = $('#FromDate').val();
+            var ToDate = $('#ToDate').val();
+            var username = $('#UserName').val();
+                $.ajax({
+                    url: '@Url.Action("Search", "ResendVoiceManager", new { area = "Voice" })',
+                    type: 'POST',
+                    data: {
+                     
+                        FromDate: FromDate,
+                        ToDate: ToDate,
+                        UserName: username
+                    },
+                        success: function (response) {
+                        $('#divCampaign').html(response);
+                         $('#divCampaign').show();
+                    if (response.success === false) {
+                        location.reload();
+                    }
+                            },
+                            error: function (xhr, status, error) {
+                                console.error(error);
+                            }
+                           
+                    // success: function (response) {
+                    //     // $('#divCampaign').html(response);
+                    //     // $('#divCampaign').show();
+                    //     //location.reload();
+                    //     if (response.success) {
+                    //         alert(response);
+                    //         $('#divCampaign').html(response);
+                    //         $('#divCampaign').show();
+                    //     } else {
+                    //         location.reload(); // Reload the page on failure
+                    //     }
+                    // },
+                    // error: function (xhr, status, error) {
+                    //     console.error(error);
+                    //     location.reload(); // Reload the page on AJAX error
+                    // }
+                 });
+ 
+                    // else if (FromDate !== '' && ToDate !== '' && username == '') {
+                    //     $.ajax({
+                    //         url: '@Url.Action("GetStatisticsData", "ResendVoiceManager")',
+                    //         type: 'POST',
+                    //         data: {
+
+                    //             FromDate: FromDate,
+                    //             ToDate: ToDate,
+                    //         },
+                    //         success: function (response) {
+                    //             $('#gridContainer').html(response);
+                    //             $('#gridContainer').show();
+                    //             location.reload();
+                    //         },
+                    //         error: function (xhr, status, error) {
+                    //             console.error(error);
+                    //         }
+                    //        // complete: function () {
+                    //        //      location.reload(true);
+                    //        //  }
+                    //     });
+                    // }
+           
+        }
+     
+        function onVoiceChannelChange() {
+            debugger;
+            var selectedVoiceChannel = $('#VoiceChannel').val();
+            var fromDate = $('#FromDate').val();
+            var toDate = $('#ToDate').val();
+            var username = $('#UserName').val().trim();
+            
+
+            if (fromDate !== '' && toDate !== '' ) {
+                $.ajax({
+                    url: '@Url.Action("GetStatisticsData", "ResendVoiceManager")',
+                    type: 'POST',
+                    data: {
+                        VoiceChannel: selectedVoiceChannel,
+                        FromDate: fromDate,
+                        ToDate: toDate,
+                        UserName: username
+                    },
+                    success: function (response) {
+                        $('#gridContainer').html(response);
+                        $('#gridContainer').show();
+
+                    },
+                    error: function (xhr, status, error) {
+                        console.error(error);
+                    }
+                });
+            } else {
+                $('#toastData').text("Please fill in all fields.");
+                $('.toast').toast('show');
+            }
+        }
+        // btnFilter.addEventListener('click', e => {
+        //     debugger;
+        //     const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        //     grid.url.searchParams.set("Number", FilterCallingNumber.value);
+        //     grid.url.searchParams.set("CallerId", FilterCallerId.value);
+        //     grid.url.searchParams.set("CallStatus", FilterCallStatus.value);
+        //     grid.reload();
+        // })
+        // btnClear.addEventListener('click', e => {
+        //     const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        //     FilterCallingNumber.value = "";
+        //     FilterCallerId.value = "";
+        //     FilterCallStatus.value = "";
+        //     grid.url.searchParams.set("Number", FilterCallingNumber.value);
+        //     grid.url.searchParams.set("CallerId", FilterCallerId.value);
+        //     grid.url.searchParams.set("CallStatus", FilterCallStatus.value);
+        //     grid.reload();
+        // });
+
+        function OnResendvoiceClicked() {
+            debugger;
+            var Url = '@Url.Action("ResendVoiceCallList", "ResendVoiceManager")';
+            var FromDate = $('#FromDate').val();
+            var ToDate = $('#ToDate').val();
+            var username = $('#UserName').val();
+            var VoiceCampaignId = $('#VoiceChannel').val();
+            var resendStatus = [];
+
+            $('#modal-body input[type=checkbox]').each(function () {
+                if ($(this).is(":checked")) {
+                    resendStatus.push($(this).attr("id"));
+                }
+            });
+
+            var dataToBeSent = { username: username, FromDate: FromDate, ToDate: ToDate, VoiceCampaignId: VoiceCampaignId, resendStatus: resendStatus };
+            $.post(Url, dataToBeSent, function (response) {
+                $('#gridContainer').html(response);
+                $('#gridContainer').show();
+                location.reload();
+            });
+        }
+    </script>
+}

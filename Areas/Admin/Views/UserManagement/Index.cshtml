@@ -1,0 +1,504 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.UserModels
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext;
+@{
+    ViewData["Title"] = "User Management";
+    @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+
+    var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+    var userName = ViewBag.UserName;
+    var userId = ViewBag.UserId;
+
+    int roleId = workContext.CurrentUser.RoleId;
+}
+<script src="~/js/site.js"></script>
+
+<style>
+    .info-icon {
+        position: relative;
+        display: inline-block;
+        cursor: pointer; /* Add a cursor pointer for better UX */
+    }
+
+    .info-content {
+        display: none;
+        position: absolute;
+        background-color: var(--ar-card-bg);
+        border: 1px solid #ccc;
+        padding: 6px;
+        width: max-content;
+        left: 0px;
+        top: -33px;
+        z-index: 1;
+        border-radius: 6px;
+        box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+        height: fit-content;
+    }
+
+    .info-icon:hover .info-content {
+        display: block;
+    }
+::-webkit-scrollbar {
+  width: 3px !important; /* Adjust this to change the scrollbar width */
+  height: 1px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #5c5c5c;
+  border-radius: 6px;
+}
+</style>
+<div>
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="">Manage User</h5>
+            @* <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Manage User</a></li>
+                </ol>
+            </nav> *@
+        </div>
+    </div>
+    <hr>
+</div>
+<!-- Button trigger modal -->
+<div class="row">
+    <div class="col-md-8 col-12">
+        <div class="row">
+            <div data-url="People" data-multi="False" data-title="People" data-for="Autocomplete" class="mvc-lookup mvc-lookup-browseless col-md-6 col-8">
+                <div class="mvc-lookup-values" data-for="Autocomplete">
+                    <input autocomplete="off" class="mvc-lookup-value" id="Autocomplete" name="Autocomplete" type="hidden" value="@userId" />
+                </div>
+                <div class="mvc-lookup-control" data-for="Autocomplete">
+                    <input id="Username" type="text" value="@userName" class="mvc-lookup-input form-control" autocomplete="off" data-errormessage="User Name can not be blank" required />
+                </div>
+            </div>
+            <div class="col-md-6 col-4">
+                <button type="button" class="btn btn-outline-info" value="Search" onclick="userSearchBtn();">
+                    <i class="fa fa-search me-2"></i>Search
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mt-2 mt-md-0 d-flex">
+        <button type="button" class="btn btn-outline-primary float-end" data-bs-toggle="modal" id="addUser" data-bs-target="#mdlAddUser" data-bs-title="Add New User">
+            <i class="fa fa-plus me-2"></i>Add User
+        </button>
+    </div>
+</div>
+<!-- Modal Add new User-->
+<div class="modal fade" id="myModel" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modal-title"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditUser">
+                @await Html.PartialAsync("_AddUser")
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--End Modal-->
+<div class="" id="divCard" style="display:none;margin-top:25px;">
+    <div class="col-lg-12">
+        <div class="">
+            <hr>
+            <div class="">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+
+                    <li id="liProfile" class="nav-item" style="display:none;">
+                        <a href="#tabProfile" id="Profile-tab" class="nav-link active" data-toggle="tab" role="tab" aria-selected="true" onclick="return DisplayPanel('Profile');">
+                            <i class="fa fa-user me-2"></i>
+                            <span class="hidden-xs">Profile</span>
+                        </a>
+                    </li>
+                    <li id="liSMS" class="nav-item" style="display:none;">
+                        <a href="#tabSMS" id="SMS-tab" class="nav-link" data-toggle="tab" role="tab" aria-controls="tabSMS" aria-selected="false" onclick="return DisplayPanel('SMS');">
+                            <i class="fa-solid fa-message  me-2"></i>
+                            <span class="hidden-xs">SMS</span>
+                        </a>
+                    </li>
+                    @*   <li id="liMO" class="nav-item">
+                        <a href="#tabMO" id="MO-tab" class="nav-link" data-toggle="tab" role="tab" aria-controls="tabMO" aria-selected="false" onclick="return DisplayPanel('MO');">
+                            <i class="fa fa-sliders-h me-2"></i>
+                            <span class="hidden-xs">MO (Pending)</span>
+                        </a>
+                    </li> *@
+
+                    @* <li id="liMissCall" class="nav-item">
+                        <a href="#tabMissCall" id="MissCall-tab" class="nav-link" data-toggle="tab" role="tab" aria-controls="tabMissCall" aria-selected="false" onclick="return DisplayPanel('MissCall');">
+                            <i class="fa fa-phone-slash me-2"></i>
+                            <span class="hidden-xs">MissCall(Pending)</span>
+                        </a>
+                    </li> *@
+                    <li id="liVoice" class="nav-item" style="display:none;">
+                        <a href="#tabVoice" id="Voice-tab" class="nav-link" data-toggle="tab" role="tab" aria-controls="tabVoice" aria-selected="false" onclick="return DisplayPanel('Voice');">
+                            <i class="fa fa-phone-volume me-2"></i>
+                            <span class="hidden-xs">Voice</span>
+                        </a>
+                    </li>
+                    <li id="liRCS" class="nav-item" style="display:none;">
+                        <a href="#tabRCS" id="RCS-tab" class="nav-link d-flex align-items-center" data-toggle="tab" role="tab" aria-controls="tabRCS" aria-selected="false" onclick="return DisplayPanel('RCS');">
+                            <i class="fa-solid fa-registered me-2"></i>
+                            <span class="hidden-xs">RCS</span>
+                        </a>
+                    </li>
+
+
+                    <li id="liFunds" class="nav-item" style="display:none;">
+                        <a href="#tabFunds" id="Credits-tab" class="nav-link" data-toggle="tab" role="tab" aria-controls="tabFunds" aria-selected="false" onclick="return DisplayPanel('Credits');">
+                            <i class="fa fa-credit-card me-2"></i>
+                            <span class="hidden-xs">Funds</span>
+                        </a>
+                    </li>
+
+                    <li id="liProducts" class="nav-item" style="display:none;">
+                        <a href="#tabProducts" id="Products-tab" class="nav-link" data-toggle="tab" role="tab" aria-controls="tabProducts" aria-selected="false" onclick="return DisplayPanel('Products');">
+                            <i class="fa fa-box me-2"></i>
+                            <span class="hidden-xs">Products</span>
+                        </a>
+                    </li>
+                    <li id="liEmails" class="nav-item" style="display:none;">
+                        <a href="#tabOther" id="Other-tab" class="nav-link" data-toggle="tab" role="tab" aria-controls="tabEmails" aria-selected="false" onclick="return DisplayPanel('Emails');">
+                            <i class="fa-solid fa-envelope-circle-check me-2"></i>
+                            <span class="hidden-xs">Email Setting</span>
+                        </a>
+                    </li>
+                    <li id="liOther" class="nav-item" style="display:none;">
+                        <a href="#tabOther" id="Other-tab" class="nav-link" data-toggle="tab" role="tab" aria-controls="tabOther" aria-selected="false" onclick="return DisplayPanel('Other');">
+                            <i class="fa ai-user-check me-2"></i>
+                            <span class="hidden-xs">See More</span>
+                        </a>
+                    </li>
+                </ul>
+                <hr>
+            </div>
+            <!--Card body start-->
+            <div class="tab-content " id="myTabContent">
+                <div class="tab-pane fade show active" role="tabpanel" id="">
+                    @*  <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div> *@
+                     <div id="loader" class="text-center my-5" style="display: none;">
+                        <div class="spinner-border text-info" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                    </div>
+               
+                    <div id="DivContent">
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<script>
+          $(document).ready(function () {
+        // Initialize form when page loads
+        initializeForm();
+
+        // Form submission
+        $(document).on("submit", "#AddForm", function (e) {
+            e.preventDefault();
+            submitForm($(this));
+        });
+
+        // Clear form when modal is closed/hidden
+        $('#myModel').on('hidden.bs.modal', function (e) {
+            resetForm();
+            clearValidationErrors();
+        });
+
+        // clear when modal is being opened
+        $('#myModel').on('shown.bs.modal', function (e) {
+            resetForm();
+            clearValidationErrors();
+            initializeForm();
+        });
+
+        // Re-initialize when modal is shown
+        $('#myModel').on('shown.bs.modal', function (e) {
+            initializeForm();
+        });
+    });
+
+    function resetForm() {
+        var form = $('#AddForm');
+        if (form.length) {
+            // Clear all form inputs at once
+            form[0].reset();
+
+            form.find('select').prop('selectedIndex', 0);
+
+            // Reset Select2 dropdowns specifically
+            if ($("#ddlProducts").hasClass("select2-hidden-accessible")) {
+                $("#ddlProducts").val(null).trigger('change');
+            }
+
+            form.find('select').each(function () {
+                $(this).val('').trigger('change');
+            });
+
+            form.find('.is-invalid').removeClass('is-invalid');
+            form.find('.text-danger').text('');
+
+            const passwordInput = document.getElementById('NewPassword');
+            if (passwordInput) {
+                passwordInput.type = 'password';
+                passwordInput.value = '';
+            }
+
+            const passwordIcon = document.querySelector('.password-indicator i');
+            if (passwordIcon) {
+                passwordIcon.classList.remove('fa-eye-slash');
+                passwordIcon.classList.add('fa-eye');
+            }
+
+            const passwordToggleCheck = document.querySelector('.password-toggle-check');
+            if (passwordToggleCheck) {
+                passwordToggleCheck.checked = false;
+            }
+
+            // Force clear any remaining field values
+            $('#AddForm input[type="text"]').val('');
+            $('#AddForm input[type="email"]').val('');
+            $('#AddForm input[type="tel"]').val('');
+            $('#AddForm input[type="password"]').val('');
+            $('#AddForm input[type="datetime-local"]').val('');
+            $('#AddForm select').val('').trigger('change');
+        }
+    }
+
+    function initializeForm() {
+        // Initialize Select2
+        if ($("#ddlProducts").length && !$("#ddlProducts").hasClass("select2-hidden-accessible")) {
+            $("#ddlProducts").select2({
+                placeholder: "Select products",
+                allowClear: true
+            });
+        }
+
+        // Initialize password toggle
+        bindPasswordToggle();
+    }
+
+    function bindPasswordToggle() {
+        const passwordInput = document.getElementById('NewPassword');
+        const passwordToggleBtn = document.querySelector('.password-toggle-btn');
+        const passwordToggleCheck = document.querySelector('.password-toggle-check');
+        const passwordIndicator = document.querySelector('.password-indicator i');
+
+        if (passwordToggleBtn && passwordInput && passwordIndicator && passwordToggleCheck) {
+            // Remove existing event listeners by cloning elements
+            const newPasswordToggleBtn = passwordToggleBtn.cloneNode(true);
+            passwordToggleBtn.parentNode.replaceChild(newPasswordToggleBtn, passwordToggleBtn);
+
+            // Add single event listener to the button
+            newPasswordToggleBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const toggleCheck = document.querySelector('.password-toggle-check');
+                const icon = document.querySelector('.password-indicator i');
+
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    icon.classList.remove('fa-eye');
+                    icon.classList.add('fa-eye-slash');
+                    toggleCheck.checked = true;
+                } else {
+                    passwordInput.type = 'password';
+                    icon.classList.remove('fa-eye-slash');
+                    icon.classList.add('fa-eye');
+                    toggleCheck.checked = false;
+                }
+            });
+        }
+    }
+
+    function clearValidationErrors() {
+        // Clear server-side validation errors
+        $('.field-validation-error').empty().removeClass('field-validation-error').addClass('field-validation-valid');
+        $('.validation-summary-errors').empty().removeClass('validation-summary-errors').addClass('validation-summary-valid');
+        $('.input-validation-error').removeClass('input-validation-error');
+        $('.text-danger').text('');
+        $('.is-invalid').removeClass('is-invalid');
+
+        // Clear any custom error spans
+        $('#CellNumberError').text('');
+    }
+
+    function submitForm(form) {
+        // Clear previous errors before submitting
+        clearValidationErrors();
+
+        $.ajax({
+            url: form.attr("action"),
+            type: "POST",
+            data: form.serialize(),
+            success: function (res) {
+                if (res.success !== undefined) {
+                    if (res.success) {
+                        $("#myModel").modal("hide");
+                        showNotification('success', res.message);
+                        // location.reload();
+                    } else {
+                        showNotification('danger', res.message);
+                    }
+                } else {
+                    // Form validation failed, update the partial view
+                    $("#dvAddEditUser").html(res);
+                    // Re-initialize form components after partial view update
+                    setTimeout(function () {
+                        initializeForm();
+                    }, 100);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error:", error);
+                showNotification('danger', 'Failed to submit form: " + error', error);
+            }
+        });
+    }
+
+
+    $(document).ready(function () {
+        $('#myTab a').on('click', function (e) {
+            e.preventDefault();
+            $(this).tab('show');
+        })
+        $('#myTab li:first-child a').tab('show');
+    });
+
+    function userSearchBtn() {
+        var userName = $('#Username').val();
+        if (userName != "") {
+            var url = '/Admin/UserManagement/GetSearchedUserName';
+            $.post(url,
+                { userName: userName },
+                function (response) {
+                    if (response.userName == "" || response.userName == null || response.userName == undefined) {
+                        $('#divCard').hide();
+                        alert("User " + response.userName + " not found.");
+                        window.location.href = '/signIn';
+                    }
+                    else {
+                        var card = $('#divCard').show();
+                        const tabIdMap = {
+                            "Profile": "liProfile",
+                            "SMS": "liSMS",
+                            "Voice": "liVoice",
+                            "RCSMessage": "liRCS",
+                            "Funds": "liFunds",
+                            "Products": "liProducts",
+                            "Other": "liOther",
+                            "WhatsApp": "liWhatsApp",
+                            "Emails":"liEmails"
+                        };
+
+                        if (response.allowedTabs) {
+                            const allowedTabs = response.allowedTabs;
+                            $('#myTab .nav-item').hide();
+
+                            allowedTabs.forEach(tabName => {
+                                const tabId = tabIdMap[tabName];
+                                if (tabId) {
+                                    $('#' + tabId).show();
+                                }
+                                // else {
+                                //     console.warn("No tab mapping found for:", tabName);
+                                // }
+                            });
+                        }
+
+                        DisplayPanel('Profile');
+                        $('.nav-tabs a').removeClass('show active');
+                        $('#Profile-tab').addClass('active');
+                    }
+                }
+            );
+        }
+        else {
+            $('#divCard').hide();
+            alert("User not found.");
+        }
+    }
+
+
+
+    function DisplayPanel(tabName) {
+        var url = '/Admin/UserManagement/ChangePanel';
+        let formData = {
+            tabName: tabName
+        };
+          // Show loader before AJAX starts
+            $('#loader').show();
+            $('#DivContent').empty(); // Optional: clear content while loading
+        $.get(url, formData, function (data) {
+            $('#DivContent').html(data);
+            const existingGrid = document.querySelector(".mvc-grid");
+            if (existingGrid) {
+                existingGrid.innerHTML = '';
+                const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                grid.reload();
+            }
+        }).fail(function (error) {
+            alert('Error : ' + error.responseText)
+        }) .always(function () {
+        // Hide loader after completion
+        $('#loader').hide();
+    });
+        return false;
+    }
+
+    $('#addUser').click(function () {
+        $.ajax({
+            type: "GET",
+            url: '/Admin/UserManagement/CheckIsSiteBrandingInfoExist',
+            contentType: "application/json",
+            success: function (response) {
+                if (response.success) {
+                    resetForm();
+                    clearValidationErrors();
+                    $('#myModel').modal('show');
+                    $('#modal-title').text('Create User');
+                } else {
+                    showNotification('danger', response.message)
+                }
+            },
+            error: function (xhr) {
+                showNotification('danger', xhr.responseText);
+            }
+        });
+
+    });
+
+    function clearForm($form) {
+        $form.find(':input:not(:submit)').val('');
+        $form.find(':checkbox, :radio').prop('checked', false);
+    }
+
+
+    // Browser history prevention script (keep as is)
+    if (@roleId != @((int)EnumUserRoles.Admin)) {
+        window.history.forward();
+        function noBack() {
+            window.history.forward();
+        }
+        function preventBack() {
+            window.history.forward();
+        }
+        setTimeout("preventBack()", 0);
+        window.onunload = function () {
+            null
+        };
+    }
+</script>

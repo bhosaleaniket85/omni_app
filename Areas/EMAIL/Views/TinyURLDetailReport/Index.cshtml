@@ -1,0 +1,167 @@
+﻿@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@model OmniApp.Data.DBModels.ViewTinyUrlLinkCampaign
+
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+    var TinyUrlLinkId = (int?)Context.Session.GetInt32("TinyUrlLinkId");
+}
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5>TinyURL Detail Report</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">SMS</a></li>
+                <li class="breadcrumb-item"><a href="#">Reports</a></li>
+                <li class="breadcrumb-item active" aria-current="page">TinyURLDetail Report</li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+    </div>
+</div>
+<hr>
+
+<div>
+    <button type="button" class="btn btn-outline-info float-end btn-sm" id="btnDownload" style="margin-right:35px;;" onclick="OnDownloadClicked()">
+        <i class="fa-solid fa-download"></i>&nbsp;To CSV
+    </button>
+</div>
+<div class="">
+    <div class="accordion" id="DataFilter">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                <div class="accordion-body">
+                    <form id="frmFilter" class="row mt-2">
+                        <div class="col-md-3">
+                            <label for="validationDefault01" class="form-label">number:</label>
+                            <input type="text" class="form-control" id="Filternumber" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="validationDefault01" class="form-label">SenderId </label>
+                            <input type="text" class="form-control" id="FilterSenderId" required>
+                        </div>
+                        <div class="col-md-3 mt-1">
+                            <br>
+                            <button class="btn btn-outline-primary" id="btnFilter" type="button"> <i class="fa fa-filter"></i> &nbsp; Filter</button>
+                            <button class="btn btn-outline-info" id="btnClear" type="button"><i class="fa-solid fa-rotate-left"></i> &nbsp; Clear Filter</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="campaignGridContainer">
+        @Html.AjaxGrid(Url.Action("TinyCampaignDetailsList", "TinyURLDetailReport", new { area = "SMS" }))
+    </div>
+</div>
+<script>
+
+    btnFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("Number", Filternumber.value);
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        grid.reload();
+    })
+    //filter button
+
+    //clear button
+    btnClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        Filternumber.value = "";
+        FilterSenderId.value = "";
+
+        grid.url.searchParams.set("Number", Filternumber.value);
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        grid.reload();
+    });
+
+    function OnDownloadClicked() {
+        debugger;
+        var TinyUrlLinkId = @Json.Serialize(TinyUrlLinkId);
+
+        if (TinyUrlLinkId !== null && TinyUrlLinkId !== 0) {
+            exportData('TinyUrlLinkId', TinyUrlLinkId);
+        } else {
+            console.error("TinyUrlLinkId is not available. No ID found.");
+        }
+    }
+
+    function exportData(idType, idValue) {
+        if (idValue !== null && idValue !== 0) {
+            var url = `/SMS/TinyURLDetailReport/ExportReport?${idType}=${idValue}`;
+
+            // Show loader and disable download button
+            $('#loader-wrapper').css('display', 'block');
+            $('#progressPercentage').text('10%');
+            $('#DeliveryGridContainer').css('filter', 'blur(2px)');
+            $('#btnDownload').prop('disabled', true);
+
+            var xhr = new XMLHttpRequest();
+
+            // Progress event listener
+            xhr.addEventListener('progress', function (e) {
+                if (e.lengthComputable) {
+                    var percentage = Math.floor((e.loaded / e.total) * 100);
+                    $('#progressPercentage').text(percentage + '%');
+                    $('.progress-bar').css('width', percentage + '%');
+                    $('.progress-bar').attr('aria-valuenow', percentage);
+                }
+            });
+
+            // Load event listener
+            xhr.addEventListener('load', function () {
+                if (xhr.status === 200) {
+                    var contentType = xhr.getResponseHeader('Content-Type');
+
+                    if (contentType === 'application/zip') {
+                        var blob = new Blob([xhr.response], { type: 'application/zip' });
+                        var link = document.createElement('a');
+                        link.href = window.URL.createObjectURL(blob);
+                        link.download = 'TinyURLDetailReport.zip';
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                    } else {
+                        console.error("Unexpected response content type:", contentType);
+                        alert("Unexpected response format.");
+                    }
+                } else {
+                    console.error("Error exporting report:", xhr.statusText);
+                    alert("Error occurred while exporting the report.");
+                }
+
+                // Hide loader and enable download button
+                $('#loader-wrapper').css('display', 'none');
+                $('#DeliveryGridContainer').css('filter', 'none');
+                $('#btnDownload').prop('disabled', false);
+            });
+
+            // Error event listener
+            xhr.addEventListener('error', function () {
+                console.error("Request failed.");
+                alert("Error occurred while exporting the report.");
+                $('#loader-wrapper').css('display', 'none');
+                $('#DeliveryGridContainer').css('filter', 'none');
+                $('#btnDownload').prop('disabled', false);
+            });
+
+            // Open and send AJAX request
+            xhr.open('GET', url);
+            xhr.responseType = 'blob'; // Expect a binary response
+            xhr.send();
+        } else {
+            console.error(`${idType} is null or 0. No ID found.`);
+        }
+    }
+</script>

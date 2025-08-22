@@ -1,0 +1,102 @@
+﻿@model OmniApp.Domain.EmailTemplateModels.ForgotPassEmailModel
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Password Reset</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 6px;
+            color: #333333;
+        }
+
+        .table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+        }
+
+            .table td {
+                padding: 8px 4px;
+            }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #777777;
+        }
+
+        .warning {
+            color: #d9534f;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        a.button-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: #fff !important;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p><strong>Dear @Model.UserName,</strong></p>
+
+        <p>We received a request to reset the password for your account. To proceed, please click the link below section:</p>
+
+
+        <p>Your account details are as follows:</p>
+
+        <table class="table">
+            <tr>
+                <td><b>User Name</b></td>
+                <td>::</td>
+                <td>@Model.UserName</td>
+            </tr>
+            <tr>
+                <td><b>Email ID</b></td>
+                <td>::</td>
+                <td>@Model.UserEmail</td>
+            </tr>
+            <tr>
+                <td><b>Reset Password Link</b></td>
+                <td>::</td>
+                <td>
+                    <a href="@Model.BaseUrl/reset-password?token=@Model.Token" class="">
+                        Reset Password
+                    </a>
+                </td>
+            </tr>
+        </table>
+
+        <div class="warning">
+            ⚠️ This link is valid only for 15 minutes and can be used only once.
+        </div>
+
+        <p>If you experience any problem, please contact us at <strong>@Model.SupportEmail</strong>.</p>
+
+        <p>Best Regards, <br /><strong>@Model.CompanyName</strong></p>
+
+        <div class="footer">
+            This is an automated message. Please do not reply.
+        </div>
+    </div>
+</body>
+</html>

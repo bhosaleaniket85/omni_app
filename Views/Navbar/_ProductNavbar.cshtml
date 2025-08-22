@@ -1,0 +1,73 @@
+﻿@* @model OmniApp.Domain.DashboardModels.NavbarDashboardModel
+
+<ul class="navbar-nav">
+    @if (Model.NavbarItems != null && Model.NavbarItems.Count > 0)
+    {
+        @foreach (var parent in Model.NavbarItems.Where(n => n.ParentId == null || n.ParentId == 0))
+        {
+            @if (parent.IsDropdown)
+            {
+                <li class="nav-item dropdown">
+                    <a class="nav-link" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside">
+                        <div class="nav-link-icon">
+                            @if (!string.IsNullOrEmpty(parent.ImageClass))
+                            {
+                                <i class="@parent.ImageClass"></i>
+                            }
+                            &nbsp; @parent.NameOption
+                        </div>
+                        <i class="fa-solid fa-angle-right pl-3 rotate-icon "></i>
+                    </a>
+                    <ul class="dropdown-menu main-menu mt-1">
+                        @foreach (var child in Model.NavbarItems.Where(n => n.ParentId == parent.Id))
+                        {
+                            if (child.IsDropdown)
+                            {
+                                <li class="dropdown">
+                                    <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown">
+                                        @child.NameOption &nbsp; <i class="fa-solid fa-angle-right pl-3 rotate-icon float-end"></i>
+                                    </a>
+                                    <ul class="dropdown-menu sub-menu">
+                                        @foreach (var subChild in Model.NavbarItems.Where(n => n.ParentId == child.Id))
+                                        {
+                                            <li>
+                                                <a class="dropdown-item ActiveSideBar" asp-controller="@subChild.Controller"
+                                                   asp-action="@subChild.Action" asp-area="@subChild.Area">
+                                                <i class="@child.ImageClass"></i> &nbsp;@subChild.NameOption
+                                                </a>
+                                            </li>
+                                        }
+                                    </ul>
+                                </li>
+                            }
+                            else
+                            {
+                                <li>
+                                    <a class="dropdown-item ActiveSideBar" title="@child.NameOption" asp-controller="@child.Controller"
+                                       asp-action="@child.Action" asp-area="@child.Area">
+                                         <i class="@child.ImageClass"></i> &nbsp;@child.NameOption
+                                    </a>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </li>
+            }
+            else
+            {
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="@parent.Controller" asp-action="@parent.Action" target="@(parent.OpenInNewTab ? "_blank" : "_self")" asp-area="@parent.Area">
+                        <div class="nav-link-icon">
+                            @if (!string.IsNullOrEmpty(parent.ImageClass))
+                            {
+                                <i class="@parent.ImageClass"></i>
+                            }
+                            &nbsp; @parent.NameOption
+                        </div>
+                    </a>
+                </li>
+            }
+        }
+    }
+</ul>
+ *@

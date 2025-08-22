@@ -1,0 +1,22 @@
+﻿@using NonFactors.Mvc.Grid
+@{
+    var CampaignId = ViewBag.CommonVoiceCampaignId ?? 0;
+}
+<div id="scheduleGridContainer">
+    @Html.AjaxGrid(Url.Action("VoiceScheduleReportList", "VoiceSchedule", new { area = "Voice", voiceCampaignId = CampaignId }), new { id = "schedule-grid" })
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlRescheduleVoice" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">ReSchedule Voice</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvRescheduleVoice">
+                @await Html.PartialAsync("~/Areas/Voice/Views/VoiceSchedule/_ReScheduleVoice.cshtml")
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,78 @@
+﻿@model OmniApp.Domain.WhatsAppModels.WAChatBotModel.BotQuestionMessageModel
+<form id="frmAskAQuestion">
+    @if (Model != null)
+    {
+        @Html.HiddenFor(a => a.QuestionMessageData)
+        @Html.HiddenFor(a => a.NodeId)
+        @Html.HiddenFor(a => a.FlowType)
+        @Html.HiddenFor(a => a.WAFlowChatBotId)
+        @Html.HiddenFor(a => a.ParentNodeId)
+
+        @Html.HiddenFor(a => a.FromNodeId)
+        @Html.HiddenFor(a => a.ToNodeId)
+        @Html.HiddenFor(a => a.FromOptionId)
+        @Html.HiddenFor(a => a.ToOptionId)
+    }
+    <!-- Node Info -->
+    <div class="alert alert-info d-flex" role="alert" style="font-size: xx-small;">
+        <i class="fa-solid fa-circle-info lead me-2 me-sm-3" style=" margin-right: 15px;"></i>
+        <div class="text-break">
+            <p class="mb-2" style="text-align: justify;">This node allows the chatbot to pose a <span class="fw-semibold">question to the user and receive their input</span>, enhancing user engagement and providing a dynamic experience.</p>
+        </div>
+    </div>
+
+  
+    <div id="divFlowTypeAction">
+        <div class="mb-3 mt-3">
+            <label>
+                Question To Ask :
+            </label>
+            <select id="ddlVeriables" name="ddlVeriables" class="custom-select" onchange="SetVariableToControl(this.options[this.selectedIndex].text)"></select>
+            @Html.TextAreaFor(a => Model.QuestionText, new { @class = "form-control", @required = "required", @name = "MessageText" })
+            <div class="form-text">Please Enter Question Text.</div>
+        </div>
+    </div>
+
+
+    <div class="mb-3 mt-3">
+        <label>
+            Save answer in a variable :
+        </label>
+        <div style="margin-bottom:7px;" class="input-group">
+            <span class="input-group-text remove">
+                VAR
+            </span>
+            @Html.TextBoxFor(a => Model.VariableName, new { @class = "form-control", @name = "VariableName" })
+        </div>
+        <div class="form-text">Please enter the VariableName.</div>
+    </div>
+    <div class="mb-3 mt-3">
+        <label>
+            Variable validator  :
+        </label>
+        <select id="ddlVariableValidationType" class="form-select" onchange="" aria-label="Default select example">
+            <option value="1">Text</option>
+            <option value="2">Number</option>
+            <option value="3">Email</option>
+            <option value="4">Phone</option>
+            <option value="5">URL</option>
+            <option value="6">First name</option>
+            <option value="7">Last name</option>
+            <option value="11">Custom Range</option>
+        </select>
+        <div class="form-text">Please select the Variable Validate Type.</div>
+    </div>
+    <div class="mb-3 mt-3">
+        <label>
+            Error Message  :
+        </label>
+        @Html.TextBoxFor(a => Model.VariableErrorMessage, new { @class = "form-control", @name = "VariableErrorMessage" })
+        <div class="form-text">Please Enter the Variable ErrorMessage.</div>
+    </div>
+    <div class="clearfix"></div>
+    <footer class="stickyFooter">
+        <button class="btn btn-success" data-bind='click: saveQuetionOption.bind($data)'>Save</button>
+    </footer>
+</form>
+
+<script src="~/projectlibs/WhatsApp/ChatBot/BotQuestionMessage.js"></script>

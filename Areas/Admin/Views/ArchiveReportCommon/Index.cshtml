@@ -1,0 +1,304 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Common.Infrastructure
+@using OmniApp.Domain.Commons
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject IWorkContext workContext
+
+<script src="~/js/site.js"></script>
+@{
+    var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+    var allowedProducts = await workContext.GetAllowedProductIdsAsync();
+}
+
+<style>
+    /* From Uiverse.io by shah1345 */
+    .button2 {
+        display: inline-block;
+        transition: all 0.2s ease-in !important;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        color: #090909;
+        padding: 0.7em 1.7em;
+        cursor: pointer !important;
+        font-size: 18px;
+        border-radius: 13px !important;
+        background: #e8e8e8;
+        border: 1px solid #e8e8e8;
+        box-shadow: 1px 4px 14px #c5c5c5, 3px 2px 4px #ffffff !important;
+    }
+
+        .button2:active {
+            color: #666;
+            box-shadow: inset 4px 4px 12px #c5c5c5, inset -4px -4px 12px #ffffff;
+        }
+
+        .button2:before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%) scaleY(1) scaleX(1.25);
+            top: 100%;
+            width: 140%;
+            height: 180%;
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 50%;
+            display: block;
+            transition: all 0.5s 0.1s cubic-bezier(0.55, 0, 0.1, 1);
+            z-index: -1;
+        }
+
+        .button2:after {
+            content: "";
+            position: absolute;
+            left: 55%;
+            transform: translateX(-50%) scaleY(1) scaleX(1.45);
+            top: 180%;
+            width: 160%;
+            height: 190%;
+            background-color: rgb(120, 238, 230);
+            border-radius: 50%;
+            display: block;
+            transition: all 0.5s 0.1s cubic-bezier(0.55, 0, 0.1, 1);
+            z-index: -1;
+        }
+
+        .button2:hover {
+            color: #ffffff;
+            border: 1px solid #009087;
+        }
+
+            .button2:hover:before {
+                top: -35%;
+                background-color: #009087;
+                transform: translateX(-50%) scaleY(1.3) scaleX(0.8);
+            }
+
+            .button2:hover:after {
+                top: -45%;
+                background-color: #009087;
+                transform: translateX(-50%) scaleY(1.3) scaleX(0.8);
+            }
+
+    .nav-link.active {
+        border-bottom: none !important;
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    }
+
+    .nav-tabs {
+        gap: 8px;
+    }
+
+    .offcanvas.offcanvas-end {
+        max-width: 400px;
+    }
+
+    .archive-reports-container .nav-tabs {
+        border-bottom: none;
+        display: flex;
+        width: 100%;
+        gap: 2px;
+    }
+
+        .archive-reports-container .nav-tabs .nav-item {
+            flex: 1;
+            margin-right: 0 !important;
+        }
+
+        .archive-reports-container .nav-tabs .nav-link {
+            width: 100%;
+            background-color: #e0e0e0;
+            color: #333;
+            transition: background-color 1s ease, color 1s ease;
+            justify-content: center;
+        }
+
+            .archive-reports-container .nav-tabs .nav-link.active {
+                background-color: #37715d !important;
+                color: #fff !important;
+                border-radius: 5px;
+            }
+
+    .nav-tabs .nav-link {
+        border-radius: 5px;
+    }
+
+    .tab-content-area {
+        padding: 20px;
+        min-height: 500px;
+    }
+
+    .loading-spinner {
+        text-align: center;
+        padding: 50px;
+        font-size: 18px;
+        color: #666;
+    }
+
+    .error-message {
+        color: red;
+        text-align: center;
+        padding: 20px;
+        background-color: #f8f9fa;
+        border: 1px solid #dee2e6;
+        border-radius: 5px;
+        margin: 10px;
+    }
+</style>
+
+<div class="archive-reports-container">
+    <ul class="nav nav-tabs pt-2" id="productTabs" role="tablist">
+        @if (allowedProducts.Contains((int)EnumProducts.SMS))
+        {
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-tab="sms" data-controller="SmsArchiveReport" data-area="SMS" onclick="activateTab(this, 'sms')" type="button" role="tab">
+                    <i class="fa-regular fa-message"></i> &nbsp; SMS Archive Report
+                </button>
+            </li>
+        }
+       @*  @if (allowedProducts.Contains((int)EnumProducts.RCSMessage))
+        {
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-tab="rcs" data-controller="" data-area="RCSMessage" onclick="activateTab(this, 'rcs')" type="button" role="tab">
+                    <i class="fa-brands fa-google"></i> &nbsp; RCS Archive Report
+                </button>
+            </li>
+        }
+        @if (allowedProducts.Contains((int)EnumProducts.Voice))
+        {
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-tab="voice" data-controller="" data-area="Voice" onclick="activateTab(this, 'voice')" type="button" role="tab">
+                    <i class="fa-solid fa-voicemail"></i> &nbsp; Voice Archive Report
+                </button>
+            </li>
+        }
+        @if (allowedProducts.Contains((int)EnumProducts.IVR))
+        {
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-tab="ivr" data-controller="" data-area="IVR" onclick="activateTab(this, 'ivr')" type="button" role="tab">
+                    <i class="fa-solid fa-chart-bar"></i> &nbsp; IVR Archive Report
+                </button>
+            </li>
+        }
+        @if (allowedProducts.Contains((int)EnumProducts.ClickToCall))
+        {
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-tab="ctc" data-controller="" data-area="Voice" onclick="activateTab(this, 'ctc')" type="button" role="tab">
+                    <i class="fa-solid fa-chart-bar"></i> &nbsp; CTC Archive Report
+                </button>
+            </li>
+        }
+        @if (allowedProducts.Contains((int)EnumProducts.TextToSpeech))
+        {
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" data-tab="tts" data-controller="" data-area="Voice" onclick="activateTab(this, 'tts')" type="button" role="tab">
+                    <i class="fa-solid fa-chart-line"></i> &nbsp; TTS Archive Report
+                </button>
+            </li>
+        } *@
+    </ul>
+    <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+    <!-- Tab Content Area -->
+    <div class="tab-content-area" id="tabContentArea">
+        <div class="loading-spinner">Please select a tab to view content</div>
+    </div>
+</div>
+<script src="~/lib/mvc-lookup/js/mvc-lookup.min.js"></script>
+
+<script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const firstTab = document.querySelector('#productTabs .nav-link');
+        if (firstTab) {
+            activateTab(firstTab, firstTab.dataset.tab);
+        } else {
+            document.getElementById("tabContentArea").innerHTML =
+                "<div class='alert alert-warning'>No product access available.</div>";
+        }
+    });
+    const loadedTabs = {};
+    let activeTabId = null;
+    function activateTab(element, tabId) {
+        const $button = $(element);
+        const controller = $button.data('controller');
+        const area = $button.data('area');
+
+        $('.nav-link').removeClass('active');
+        $button.addClass('active');
+
+        if (!loadedTabs[tabId] || activeTabId !== tabId) {
+            loadTabContent(tabId, controller, area);
+            activeTabId = tabId;
+        }
+    }
+
+    function loadTabContent(tabId, controller, area) {
+        const $contentArea = $('#tabContentArea');
+        $contentArea.html('<div class="loading-spinner"><i class="fa fa-spinner fa-spin"></i> Loading ' + controller + ' content...</div>');
+
+        const fullUrl = '/' + area + '/' + controller + '/Index';
+
+        $.ajax({
+            url: fullUrl,
+            type: 'GET',
+            headers: {
+                'X-Requested-With': 'ArchiveReportXMLHttpRequest'
+            },
+            success: function (data) {
+                $contentArea.html(data);
+                loadedTabs[tabId] = true;
+                $(document).trigger('tabContentLoaded', [tabId, controller]);
+                if (controller === 'SmsArchiveReport') {
+                     setTimeout(function() {
+                      initializeMvcLookup();
+                     }, 200);
+                }
+            },
+            error: function (xhr, status, error) {
+                let errorMessage = 'Error loading ' + controller + ' content: ' + error;
+                if (xhr.status === 404) {
+                    errorMessage = 'URL "' + fullUrl + '" not found.';
+                } else if (xhr.status === 500) {
+                    errorMessage = 'Server error while loading ' + controller + ' content.';
+                }
+                $contentArea.html('<div class="error-message"><i class="fa fa-exclamation-triangle"></i> ' + errorMessage + '</div>');
+            }
+        });
+    }
+   
+    function initializeMvcLookup() {
+        if (typeof MvcLookup !== 'undefined') {
+            // Destroy existing lookup instances if they exist
+            $('.mvc-lookup').each(function() {
+                if (this.mvcLookup) {
+                    this.mvcLookup.destroy();
+                }
+            });
+
+            // Reinitialize all lookup components
+            $('.mvc-lookup').each(function() {
+                if (!this.mvcLookup) {
+                    new MvcLookup(this);
+                }
+            });
+
+        } else {
+            console.warn('MvcLookup is not loaded. Make sure mvc-lookup.min.js is included.');
+        }
+    }
+
+    function refreshCurrentTab() {
+        if (activeTabId) {
+            const $activeButton = $('.nav-link.active');
+            const controller = $activeButton.data('controller');
+            const area = $activeButton.data('area');
+            loadedTabs[activeTabId] = false;
+            loadTabContent(activeTabId, controller, area);
+        }
+    }
+
+    function getCurrentActiveTab() {
+        return activeTabId;
+    }
+</script>

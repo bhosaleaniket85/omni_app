@@ -1,0 +1,34 @@
+﻿ @using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+
+@model IQueryable<SpamKeywords>
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Keyword).Titled("Keyword").Sortable(true);
+        columns.Add(model => model.IsActive).Titled("IsActive").RenderedAs(model => model.IsActive == true ? "<span class='text-primary fs-xs'><i class='fa-solid fa-circle-check'></i> Active</span>" : "<span class=' text-danger fs-xs'><i class='fa-solid fa-circle-xmark'></i> InActive</span>").Encoded(false);
+        columns.Add(model => model.NotifyEnabled).Titled("Notify Enabled").RenderedAs(model => model.NotifyEnabled == true ? "<span><i class='fa-solid fa-circle-check text-success fs-xs'></i></span>  <span class=\"text-dark  fs-sm\">Yes</span>" : "<span><i class='fa-solid fa-circle-xmark text-danger fs-xs'></i></span><span class=\" text-dark fs-sm\"> No</span>").Encoded(false);
+  columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-info btn-icon mb-1 me-0 me-md-1\" aria-label=\"Bookmark\" onclick=\"OnEditActoinClicked({model.SpamKeywordId})\"> <i class=\"fa fa-pencil\"></i></button> <button type=\"button\" class=\"btn btn-outline-danger btn-icon mb-1\" aria-label=\"Bookmark\" onclick=\"OnDeleteActionClicked({model.SpamKeywordId}); \"> <i class=\"fa fa-trash-can\"></i></button>").Encoded(false).Titled("Action");    })
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<int, string> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.ShowPageSizes = true;
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 10;
+    })
+    //.Filterable()
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)
+
+<script>
+    document.getElementById("CheckAll").addEventListener("change", function () {
+        document.querySelectorAll("[id^='Check_'").forEach(checkbox => checkbox.checked = this.checked);
+    });
+</script>

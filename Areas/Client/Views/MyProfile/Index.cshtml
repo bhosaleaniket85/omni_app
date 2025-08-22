@@ -1,0 +1,224 @@
+﻿@model OmniApp.UI.Areas.Client.Models.UserProfileViewModel;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "My Profile Index";
+    @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+           var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="~/js/site.js"></script>
+<style>
+    .main-profile-img {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        border-style: solid;
+        border-color: #FFFFFF;
+        /* box-shadow: 0 0 8px 3px #B8B8B8; */
+        position: relative;
+    }
+
+    .wrap {
+        position: relative;
+    }
+
+        .wrap button {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid grey;
+            top: 98px;
+            left: 98px;
+            background: white;
+            /* color: blue; */
+            color: cornflowerblue;
+        }
+</style>
+
+@* <div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">My Profile</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">My Profile</a></li>
+            </ol>
+        </nav>
+    </div>
+</div> *@
+@* <hr> *@
+
+       
+            <div class="">
+                <ul class="nav nav-tabs" id="myTab" role="tablist">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="myProfile-tab" data-toggle="tab" href="#myProfile" role="tab" aria-controls="myProfile" aria-selected="true"><i class="fa fa-user"></i>&nbsp; My Profile</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" id="mySetting-tab" data-toggle="tab" href="#mySetting" role="tab" aria-controls="mySetting" aria-selected="false"><i class="fa fa-cogs"></i>&nbsp; Setting</a>
+                    </li>
+                </ul>
+            </div>
+            <hr>
+            <div class="p-2 tab-content" id="myTabContent" style="text-align:justify;">
+                <!-- Profile Tab Panel-->
+                <div class="tab-pane fade show active" id="myProfile" role="tabpanel" aria-labelledby="myProfile-tab">
+                    @* Profile Picture Div *@
+                    <div class="row">
+                        <div class="col-md-12" style="padding-left: 45px;">
+                            <div class="d-flex align-items-center">
+                                <div class="dropdown">
+                                    <a class="d-flex flex-column justify-content-end position-relative overflow-hidden rounded-circle bg-size-cover bg-position-center flex-shrink-0" href="#" data-bs-toggle="dropdown"
+                                       aria-expanded="false" style="width: 80px; height: 80px; background-image: url('/Image/ProfilePic/@Model.UserProfiles?.ProfilePic');background-position: center;background-size: cover;" id="ProfilePic" aria-label="Upload picture">
+
+                                        <span class="d-block text-light text-center lh-1 pb-1" style="background-color: rgba(0,0,0,.5)">
+                                            <i class="fa fa-camera"></i>
+                                        </span>
+                                    </a>
+                                    <div class="dropdown-menu my-1" style="">
+                                        <input type="file" id="myFile" name="filename" class="form-control" accept="image/png, image/jpeg" hidden>
+                                        <a class="dropdown-item fw-normal" href="#" onclick="document.getElementById('myFile').click();">
+                                            <i class="fa fa-camera fs-base opacity-70 me-2"></i>
+                                            Upload new photo
+                                        </a>
+                                        <a class="dropdown-item text-danger fw-normal" href="#" onclick="RemoveProfilePic();">
+                                            <i class="fa fa-trash fs-base me-2"></i>
+                                            Delete photo
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="ps-3">
+                                    <h3 class="h6 mb-1">@Model.Users?.UserName</h3>
+                                    <p class="fs-sm  mb-0 text-info"><i class="fa fa-circle-info p-2"></i>Only PNG or JPG formats are allowed, with a maximum size of 150 KB and dimensions of 150x150 pixels</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form method="post" enctype="multipart/form-data" asp-area="client" asp-controller="MyProfile" asp-action="CreateUserProfile" class="container needs-validation" id="profileForm" novalidate>
+                        @Html.HiddenFor(model => model.Users.UserId)
+                        @Html.HiddenFor(model => model.Usersettings.UserSettingId)
+                        @Html.HiddenFor(model => model.Usersettings.UserId)
+                        @Html.HiddenFor(model => model.UserProfiles.UserProfileId)
+                        @Html.HiddenFor(model => model.UserProfiles.UserId)
+                        <div class="row g-3 g-sm-4 mt-0 mt-lg-2">
+                            <div class="col-6">
+                                <label class="form-label" asp-for="Users.UserName">User Name</label>
+                                <input class="form-control" value="@Model.Users?.UserName" id="UserName" disabled />
+                                <span id="UserName-error" class="text-danger"></span>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" asp-for="Users.MobileNumber">Mobile Number</label>
+                                <input class="form-control mobileNumber" type="tel" value="@Model.Users?.MobileNumber" asp-for="Users.MobileNumber" data-errormessage="Mobile number cannot be blank" pattern="[0-9]{10}" required />
+                                <span id="CellNumberError" class="text-danger" style="display: none;"></span>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" asp-for="UserProfiles.Address">Address</label>
+                                <textarea class="form-control" rows="2" type="text" asp-for="UserProfiles.Address" data-errormessage="Address cannot be blank" required>@Model.UserProfiles?.Address</textarea>
+                                <span id="Address-error" class="text-danger"></span>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" asp-for="Users.EmailId">Email Address</label>
+                                <input class="form-control" type="email" value="@Model.Users?.EmailId" asp-for="Users.EmailId" data-errormessage="Email Address cannot be blank" required />
+                                <span id="EmailId-error" class="text-danger"></span>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" asp-for="UserProfiles.City">City</label>
+                                <input class="form-control" type="text" value="@Model.UserProfiles?.City" asp-for="UserProfiles.City" data-errormessage="City cannot be blank" required />
+                                <span id="City-error" class="text-danger"></span>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" asp-for="UserProfiles.State">State</label>
+                                <input class="form-control" type="text" value="@Model.UserProfiles?.State" asp-for="UserProfiles.State" data-errormessage="State cannot be blank" required>
+                                <span id="State-error" class="text-danger"></span>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" asp-for="UserProfiles.PinCode">PinCode</label>
+                                <input class="form-control" type="number" value="@Model.UserProfiles?.PinCode" asp-for="UserProfiles.PinCode" data-errormessage="Pin-code cannot be blank" required>
+                                <span id="PinCode-error" class="text-danger"></span>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" asp-for="Users.RegistrationDate">Registration Date</label>
+                                <input class="form-control" value="@Model.Users?.RegistrationDate" id="RegistrationDate" disabled />
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label" asp-for="Users.AccountExpiryDate">Account Expiry Date </label>
+                                <input class="form-control" value="@Model.Users?.AccountExpiryDate" id="AccountExpiryDate" disabled />
+                            </div>
+                            <div class="col-6">
+                                <div class="form-check form-switch">
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           asp-for="UserProfiles.IsLoginNotificationSent"/>
+
+                                    <label class="form-check-label fw-bold" asp-for="UserProfiles.IsLoginNotificationSent">
+                                        Is Login Notification Sent
+                                    </label>
+                                </div>
+
+
+                            </div>
+                            
+
+                        </div>
+                        <div class="col-12  pt-3">
+                            <button class="btn btn-outline-primary" type="submit"><i class="fa fa-save me-2"></i>Save</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Seting Tab Panel-->
+                <div class="tab-pane fade" id="mySetting" role="tabpanel" aria-labelledby="mySetting-tab">
+                    <form method="post" enctype="multipart/form-data" asp-area="client" asp-controller="MyProfile" asp-action="CreateUserSetting" class="container needs-validation" novalidate>
+                        @Html.HiddenFor(model => model.Users.UserId)
+                        @Html.HiddenFor(model => model.Usersettings.UserSettingId)
+                        @Html.HiddenFor(model => model.Usersettings.UserId)
+                        @Html.HiddenFor(model => model.UserProfiles.UserProfileId)
+                        @Html.HiddenFor(model => model.UserProfiles.UserId)
+                        @Html.HiddenFor(model => model.SmsUsersettings.SmsUserSettingId)
+                        @Html.HiddenFor(model => model.SmsUsersettings.UserId)
+                        <div class="row ">
+                            <div class="col-12 form-check">
+                                @Html.CheckBoxFor(model => model.Usersettings.IpValidateForLogin, new { @class = "form-check-input", id = "Usersettings_IpValidateForLogin" })
+                                <label class=" round"> IP Validation</label>
+                            </div>
+                            <div class="col-12">
+                                <div class="input-group" id="iPValidationDiv" style="display:none;">
+                                    <label class="input-group-text">IP Address |</label>
+                                    <input id="Usersettings_IPAddress" name="UserSettings.IPAddress" value="@Model.Usersettings?.IPAddress" type="text" class="form-control" placeholder="e.g 127.0.0.1, 192.168.1.1, 192.168.1.2" />
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row ">
+                            <div class="col-12 form-check">
+                                @Html.CheckBoxFor(model => model.SmsUsersettings.WebPushDeliveryEnabled, new { @class = "form-check-input", id = "SmsUsersettings_WebPushDeliveryEnabled" })
+                                <label class=" round" for="SmsUsersettings.WebPushDeliveryEnabled">Web Push Delivery</label>
+                            </div>
+                            <div class="col-12">
+                                <div class="input-group" id="webPushUrlDiv" style="display:none;">
+                                    <label class="input-group-text">Web Url |</label>
+                                    <input id="SmsUsersettings_WebPushUrl" placeholder="http://www.mydomain.com/dlrhandler.cs" name="SmsUsersettings.WebPushUrl" value="@Model.SmsUsersettings?.WebPushUrl" type="text" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                        <br />
+                        <div class="row">
+                         
+                            <div class="col-md-6">
+                                <span class="input-group-btn">
+                                    <button type="submit" id="Save" class="btn btn-outline-primary " onclick="SaveData();"><i class="fa fa-save me-2"></i>Save</button>
+                                </span>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+       
+ 
+
+<!-- Include JavaScript files  -->
+<script src="~/projectlibs/Client/MyProfile.js"></script>

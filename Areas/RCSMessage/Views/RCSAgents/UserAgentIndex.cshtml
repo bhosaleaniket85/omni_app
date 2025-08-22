@@ -1,0 +1,16 @@
+﻿@model OmniApp.Data.DBModels.RCSAgents
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+@await Html.PartialAsync("_RCSAgentRequest");
+
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<script src="~/projectlibs/approval/rcsagentsapprovaljs.js"></script>
+

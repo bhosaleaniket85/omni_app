@@ -1,0 +1,225 @@
+﻿@using NonFactors.Mvc.Grid
+@model IQueryable<OmniApp.Data.DBModels.BlacklistNumbers>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "BlackListNumbers";
+    // // var registerUrl = Url.RouteUrl("Register", new { returnUrl = Context.Request.Query["returnUrl"] });
+    // // Layout = "~/Views/Shared/_Layout.cshtml";
+    // Layout = "~/Views/Shared/themes/default/_Layout.cshtml";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+
+}
+<style>
+    .nav-tabs .nav-link {
+    border-radius: 0;
+}
+</style>
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">BlackList Numbers</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">BlackList Numbers</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+    </div>
+</div>
+<hr>
+<div class="mb-3">
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-outline-info btn-sm" data-bs-toggle="modal" data-bs-target="#mdlAddEditBlackListNumbers">
+        <i class="fa fa-plus pe-2"></i> BlackList Numbers
+    </button>
+    <button type="button" class="btn btn-outline-danger btn-sm float-end" id="deleteSelected">
+        <i class="fa fa-trash-can"></i>
+        &nbsp; Delete Selected
+    </button>
+</div>
+
+
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row align-items-center">
+                    <div class="col-md-4">
+                        <label for="validationDefault01" class="form-label">Number</label>
+                        <input type="text" class="form-control" id="filterNumber" value="" required>
+                    </div>
+                      <div class="col-md-4 mt-0 mt-md-2">
+                        <br>
+                        <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                        <button class="btn btn-outline-info mb-1" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+@Html.AjaxGrid(Url.Action("BlackListNumbersList", "BlackListNumbers", new { area = "Client" }))
+
+<div class="modal fade" id="mdlAddEditBlackListNumbers" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">BlacklistNumbers Info</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditClient">
+                @await Html.PartialAsync("_AddEditBlackListNumbers")
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+
+    <script>
+        const btnFilter = document.getElementById('btnFilter');
+        const btnClear = document.getElementById('btnClear');
+        const filterNumber = document.getElementById('filterNumber');
+
+        btnFilter.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.url.searchParams.set("BlackListNumber", filterNumber.value);
+            grid.reload();
+        })
+
+        btnClear.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            filterNumber.value = "";
+            grid.url.searchParams.set("BlackListNumber", filterNumber.value);
+            grid.reload();
+        });
+
+         
+        function OnEditActoinClicked(id) {
+            var PlaceHolderElement = $('#dvAddEditClient');
+            var url = "@Url.Action("GetBlackListNumbers", "BlackListNumbers")";
+            PlaceHolderElement.empty();
+            let formData = {
+                BlackListNumberId: id,
+            };
+            $.get(url, formData, function (data) {
+                PlaceHolderElement.html(data);
+                var data = document.getElementById('mdlAddEditBlackListNumbers');
+                $('#mdlAddEditBlackListNumbers').modal('show')
+            });
+        }
+        function OnDeleteActionClicked(BlackListNumberId) {
+            var url = "@Url.Action("DeleteBlackListNUmber", "BlackListNumbers")";
+            let formData = {
+                BlackListNumberId: BlackListNumberId,
+            };
+
+
+            $.get(url, formData, function (data, status) {//Sent get request to backend controller
+                alert("Deleted...");
+                const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                grid.reload();
+            }).fail(function (error) {//catch the error and display response text
+                alert('Error : ' + error.responseText) // or whatever
+            });
+        }
+
+        // $('#deleteSelected').on('click', function () {
+        //     debugger;
+        //     var selectedIds = $('.row-checkbox:checked').map(function () {
+        //         return $(this).val();
+        //     }).get();
+
+        //     if (selectedIds.length > 0 && confirm('Are you sure you want to delete selected items?')) {
+        //         var url = "@Url.Action("DeleteBlackListNUmber", "BlackListNumbers")";
+        //         $.ajax({
+        //             url: url,
+        //             type: "DELETE",
+        //             data: { BlackListNumberId: selectedIds },
+        //             success: function (data, status) {
+        //                 alert("Deleted...");
+        //                 const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        //                 grid.reload();
+        //             },
+        //             error: function (xhr, textStatus, errorThrown) {
+        //                 alert('Error : ' + xhr.responseText);
+        //             }
+        //         });
+        //     }
+        // });
+
+                 $(document).ready(function () {
+            const deleteButton = $('#deleteSelected');
+
+        $(document).on('change', '#CheckAll', function () {
+            $('.row-checkbox').prop('checked', this.checked);
+            // toggleDeleteButtonVisibility();
+        });
+
+               deleteButton.on('click', function () {
+                const selectedIds = $('.row-checkbox:checked').map(function () {
+                    return $(this).val();
+                }).get();
+
+                if (selectedIds.length === 0) return Swal.fire("Warning","Please select checkbox to delete.","warning");
+
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "Do you want to delete Black Listed Numbers?",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: 'var(--ar-primary)',
+                    cancelButtonColor: 'var(--ar-danger)',
+                    confirmButtonText: 'Yes, delete them!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        DeleteSelectedIds(selectedIds.join(','));
+                    }
+                });
+            });
+
+            function DeleteSelectedIds(selectedIdsString) {
+                $.ajax({
+                    url: '/Client/BlackListNumbers/DeleteSelected',
+                    type: 'POST',
+                    data: { numbers: selectedIdsString },
+                    traditional: true,
+                    success: function (data) {
+                        showNotification('success', data.message);
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                    },
+                    error: function (xhr) {
+                         showNotification('danger', xhr.responseText);
+                    }
+                });
+            }
+        });
+
+        // function Callback() {
+        //     const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        //     grid.reload();
+        // }
+
+        // document.addEventListener("DOMContentLoaded", function () {
+        //     var callbackFlag = '@ViewBag.Callback';
+        //     if (callbackFlag === 'True') {
+        //         Callback();
+        //     }
+        // });
+    </script>
+}
+
+

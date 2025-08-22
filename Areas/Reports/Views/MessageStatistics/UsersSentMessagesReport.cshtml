@@ -1,0 +1,77 @@
+﻿@using NonFactors.Mvc.Grid
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    Layout = "~/Views/Shared/_PartialViewLayout.cshtml";
+}
+@{
+    var deliveryStatus = ViewBag.DeliveryStatus;
+    var UserId = ViewBag.UserId;
+    var FromDate = ViewBag.FromDate;
+    var ToDate = ViewBag.ToDate;
+}
+
+<div class="p-3">
+    <div class="col-lg-12">
+        <div class="">
+            <div class="row">
+                <div class="col-6">
+                    
+                </div>
+            </div>
+            <!--Filter Data-->
+            <div class="accordion" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse "></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row">
+                                <div class="col-md-4">
+                                    <label class="form-label">Sender Id</label>
+                                    <input type="text" class="form-control" id="FilterSenderId" value="" placeholder="Enter Sender-Id">
+                                </div>
+                               @*  <div class="col-md-4">
+                                    <label class="form-label">Delivery Status</label>
+                                    <input type="text" class="form-control" id="FilterDeliveryStatus" value="" placeholder="Enter Delivery Status">
+                                </div> *@
+                                <div class="col-md-4 py-4">
+                                    <button class="btn btn-outline-primary" id="btnFilter" type="button">Filter</button>
+                                    <button class="btn btn-outline-info" id="btnClear" type="button">Clear Filter</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                @Html.AjaxGrid(Url.Action("GetUserMessageList", "MessageStatistics", new { area = "Reports", deliveryStatus = deliveryStatus, userId = UserId, fromDate = FromDate, toDate = ToDate }))
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const btnFilter = document.getElementById('btnFilter');
+    const btnClear = document.getElementById('btnClear');
+    const FilterSenderId = document.getElementById('FilterSenderId');
+    // const FilterDeliveryStatus = document.getElementById('FilterDeliveryStatus');
+
+    btnFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        // grid.url.searchParams.set("DeliveryStatus", FilterDeliveryStatus.value);
+        grid.reload();
+    })
+
+    btnClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        FilterSenderId.value = "";
+        // FilterDeliveryStatus.value = "";
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        // grid.url.searchParams.set("DeliveryStatus", FilterDeliveryStatus.value);
+        grid.reload();
+    });
+</script>

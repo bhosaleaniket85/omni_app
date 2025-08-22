@@ -1,0 +1,385 @@
+﻿@using NonFactors.Mvc.Grid
+
+@{
+	var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+	Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<style>
+	::-webkit-scrollbar {
+		width: 3px; /* Adjust this to change the scrollbar width */
+	}
+
+	::-webkit-scrollbar-thumb {
+		background-color: #5c5c5c;
+		border-radius: 6px;
+	}
+
+	.AutoReplyPreview {
+		box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+		border-radius: 5px;
+		padding: 15px;
+		font-size: 13px;
+		font-family: fangsong;
+		height: 167px;
+		overflow-y: auto;
+	}
+</style>
+
+<div class="d-flex justify-content-between align-items-center">
+	<div>
+		<h5>Agent List</h5>
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="#">WhatsApp</a></li>
+				<li class="breadcrumb-item active" aria-current="page">Agent List</li>
+			</ol>
+		</nav>
+	</div>
+
+	<!-- Right-side buttons -->
+	<div class="d-flex gap-2">
+		<a href="javascript:void(0);" class="btn btn-primary" onclick="OpenAddAgentModal()">
+			<i class="fa fa-plus" style="margin-left:3px;"></i>&nbsp; Add Agent
+		</a>
+	</div>
+</div>
+
+<hr />
+
+<!-- Filter buttons -->
+<div class="accordion" id="DataFilter">
+	<div class="accordion-item">
+		<h2 class="accordion-header" id="headingOne">
+			<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+				<i class="ai-collapse pe-lg-3"></i> Filter Records
+			</button>
+		</h2>
+		<div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+			<div class="accordion-body">
+				<form id="frmFilter" class="row mt-2">
+					<div class="col-md-4">
+						<label for="FilterAgentName" class="form-label">Agent Name:</label>
+						<input type="text" class="form-control" id="FilterAgentName" placeholder="Enter Agent Name" />
+					</div>
+					<div class="col-md-4">
+						<label for="FilterAgentNumber" class="form-label">Agent Number:</label>
+						<input type="text" class="form-control" id="FilterAgentNumber" placeholder="Enter Agent Number" />
+					</div>
+					<div class="col-md-4 mt-4">
+						<button class="btn btn-outline-primary mt-2" id="btnFilter" type="button">
+							<i class="fa fa-filter"></i> Filter
+						</button>
+						<button class="btn btn-outline-info mt-2" id="btnClear" type="button">
+							<i class="fa-solid fa-rotate-left"></i> Clear Filter
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Ajax Grid -->
+<div id="gridContainer">
+	@Html.AjaxGrid(Url.Action("AgentGridList", "AgentList", new { area = "WAMessage" }))
+</div>
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Add or Edit Agent Modal -->
+<div class="modal fade" id="addEditAgentModal" tabindex="-1" aria-labelledby="addAgentModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="addAgentModalLabel"></h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+
+			<div id="dvAddEditAgent">
+				@await Html.PartialAsync("_AddOrEditAgent")
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Agent Chat Configuration Modal -->
+<div class="modal fade" id="agentConfigModal" tabindex="-1" role="dialog" aria-labelledby="agentConfigLabel" aria-hidden="true">
+	<div class="modal-dialog modal-xl" role="document">
+		<div class="modal-content">
+
+			<div class="modal-header">
+				<h5 class="modal-title" id="agentConfigLabel">Agent Chat Configurations</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+
+			<div class="modal-body">
+				<input type="hidden" id="hfUserId" />
+				<input type="hidden" id="hfAgentId" />
+
+				<ul class="nav nav-pills mb-3" id="agentTab" role="tablist">
+					<li class="nav-item">
+						<a class="nav-link active" id="channel-tab" data-bs-toggle="pill" href="#tabChannel" role="tab" aria-controls="tabChannel" aria-selected="false">Channel & TimeSlot</a>
+					</li>
+					<li class="nav-item">
+						<a class="nav-link" id="attribute-tab" data-bs-toggle="pill" href="#tabUserAttribute" role="tab" aria-controls="tabUserAttribute" aria-selected="true">Attributes</a>
+					</li>
+				</ul>
+				<hr />
+				<div class="tab-content" id="agentTabContent">
+					<!-- Tab 1: Channel -->
+					<div class="tab-pane fade show active" id="tabChannel" role="tabpanel" aria-labelledby="channel-tab">
+						<a class="btn btn-primary btn-sm my-2" id="btnNewChannel"><i class="fa fa-plus"></i> &nbsp; Add Channel</a>
+
+						<!-- 🔻 ADD newChannelForm here -->
+						<div id="newChannelForm" class="card p-3 mb-3" style="display: none;">
+							<h6 class="bg-secondary text-center py-2">WhatsApp Channel & TimeSlot</h6>
+
+							<div class="row">
+								<div class="col-md-8">
+									<!-- Channel Dropdown -->
+									<div class="row mb-3 align-items-center">
+										<label class="col-md-4 col-form-label">Channel</label>
+										<div class="col-md-8">
+											<select id="ddlChannels" class="form-control form-select">
+												<!-- Options will be loaded dynamically -->
+											</select>
+											<div id="channel-error" class="error-message text-danger" style="display: block;font-size: 11px;"></div>
+										</div>
+									</div>
+
+									<!-- AutoReply Template Text -->
+									<div class="row mb-3 align-items-center">
+										<label class="col-md-4 col-form-label">AutoReply TemplateText</label>
+										<div class="col-md-8">
+											<textarea id="agentTemplateText" class="form-control" rows="3" placeholder="Template Text"></textarea>
+										</div>
+									</div>
+
+									<!-- Assign Chats -->
+									<div class="row">
+										<label class="col-md-4 col-form-label">Assign Chats</label>
+										<div class="col-md-8 form-check form-switch pt-3">
+											<input type="checkbox" id="chkIsAssignAllChats" class="form-check-input" />
+										</div>
+									</div>
+								</div>
+								<div class="col-md-4">
+									<div>
+										<img src="~/images/whatsapp-image.png" style="width: 27px;translate: -10px 13px;" alt="">
+										<p class="AutoReplyPreview">
+										</p>
+									</div>
+								</div>
+							</div>
+
+							<!-- Header -->
+							<h6 class="bg-secondary text-center py-2">Open & Close TimeSlot</h6>
+
+							<!-- Daywise Time Slots -->
+							<div class="row g-3">
+								<!-- Repeat for each day -->
+								<div class="col-12">
+									<div class="row mb-2 align-items-center">
+
+										<!-- Sunday -->
+										<div class="row mb-2 align-items-center">
+											<!-- Day checkbox & label -->
+											<div class="col-sm-2">
+												<div class="form-check">
+													<input class="form-check-input" type="checkbox" id="chkSunday">
+													<label class="form-check-label" for="chkSunday">Sunday</label>
+												</div>
+											</div>
+											<!-- Start and End Time -->
+											<div class="col-sm-5">
+												<input type="time" id="txtSunStartTime" class="form-control" value="00:00" />
+											</div>
+											<div class="col-sm-1 text-center">TO</div>
+											<div class="col-sm-4">
+												<input type="time" id="txtSunEndTime" class="form-control" value="00:00" />
+											</div>
+										</div>
+
+										<!-- Monday -->
+										<div class="row mb-2 align-items-center">
+											<div class="col-sm-2">
+												<div class="form-check">
+													<input class="form-check-input" type="checkbox" id="chkMonday">
+													<label class="form-check-label" for="chkMonday">Monday</label>
+												</div>
+											</div>
+											<div class="col-sm-5">
+												<input type="time" id="txtMonStartTime" class="form-control" value="00:00" />
+											</div>
+											<div class="col-sm-1 text-center">TO</div>
+											<div class="col-sm-4">
+												<input type="time" id="txtMonEndTime" class="form-control" value="00:00" />
+											</div>
+										</div>
+
+										<!-- Tuesday -->
+										<div class="row mb-2 align-items-center">
+											<div class="col-sm-2">
+												<div class="form-check">
+													<input class="form-check-input" type="checkbox" id="chkTuesday">
+													<label class="form-check-label" for="chkTuesday">Tuesday</label>
+												</div>
+											</div>
+											<div class="col-sm-5">
+												<input type="time" id="txtTueStartTime" class="form-control" value="00:00" />
+											</div>
+											<div class="col-sm-1 text-center">TO</div>
+											<div class="col-sm-4">
+												<input type="time" id="txtTueEndTime" class="form-control" value="00:00" />
+											</div>
+										</div>
+
+										<!-- Wednesday -->
+										<div class="row mb-2 align-items-center">
+											<div class="col-sm-2">
+												<div class="form-check">
+													<input class="form-check-input" type="checkbox" id="chkWednesday">
+													<label class="form-check-label" for="chkWednesday">Wednesday</label>
+												</div>
+											</div>
+											<div class="col-sm-5">
+												<input type="time" id="txtWedStartTime" class="form-control" value="00:00" />
+											</div>
+											<div class="col-sm-1 text-center">TO</div>
+											<div class="col-sm-4">
+												<input type="time" id="txtWedEndTime" class="form-control" value="00:00" />
+											</div>
+										</div>
+
+										<!-- Thursday -->
+										<div class="row mb-2 align-items-center">
+											<div class="col-sm-2">
+												<div class="form-check">
+													<input class="form-check-input" type="checkbox" id="chkThursday">
+													<label class="form-check-label" for="chkThursday">Thursday</label>
+												</div>
+											</div>
+											<div class="col-sm-5">
+												<input type="time" id="txtThuStartTime" class="form-control" value="00:00" />
+											</div>
+											<div class="col-sm-1 text-center">TO</div>
+											<div class="col-sm-4">
+												<input type="time" id="txtThuEndTime" class="form-control" value="00:00" />
+											</div>
+										</div>
+
+										<!-- Friday -->
+										<div class="row mb-2 align-items-center">
+											<div class="col-sm-2">
+												<div class="form-check">
+													<input class="form-check-input" type="checkbox" id="chkFriday">
+													<label class="form-check-label" for="chkFriday">Friday</label>
+												</div>
+											</div>
+											<div class="col-sm-5">
+												<input type="time" id="txtFriStartTime" class="form-control" value="00:00" />
+											</div>
+											<div class="col-sm-1 text-center">TO</div>
+											<div class="col-sm-4">
+												<input type="time" id="txtFriEndTime" class="form-control" value="00:00" />
+											</div>
+										</div>
+
+										<!-- Saturday -->
+										<div class="row mb-2 align-items-center">
+											<div class="col-sm-2">
+												<div class="form-check">
+													<input class="form-check-input" type="checkbox" id="chkSaturday">
+													<label class="form-check-label" for="chkSaturday">Saturday</label>
+												</div>
+											</div>
+											<div class="col-sm-5">
+												<input type="time" id="txtSatStartTime" class="form-control" value="00:00" />
+											</div>
+											<div class="col-sm-1 text-center">TO</div>
+											<div class="col-sm-4">
+												<input type="time" id="txtSatEndTime" class="form-control" value="00:00" />
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<!-- Action Buttons -->
+							<div class="text-end mt-4">
+								<button class="btn btn-primary" id="channelSaveBtn" onclick="saveChannel()"><i class="fa fa-save"></i>&nbsp;Save</button>
+							</div>
+						</div>
+
+						<div id="channelListContainer">
+							<!-- Channel Partial view will be injected here -->
+						</div>
+					</div>
+
+					<!-- Tab 2: Attribute -->
+					<div class="tab-pane fade" id="tabUserAttribute" role="tabpanel" aria-labelledby="attribute-tab">
+						<a class="btn btn-primary btn-sm mb-2" id="btnNewAttribute"><i class="fa fa-plus"> </i> &nbsp; Add Attribute</a>
+
+						<!-- 🔻 ADD newAttributeForm here -->
+						<div id="newAttributeForm" class="card p-3 mb-3" style="display: none;">
+							<h6 class="bg-secondary text-uppercase text-center py-2">User Attributes</h6>
+
+							<input type="hidden" id="hfAgentId" />
+
+							<!-- Channel Dropdown -->
+							<div class="row mb-3 align-items-center">
+								<label class="col-md-3 col-form-label">Channel</label>
+								<div class="col-md-9">
+										<!-- Options will be loaded dynamically -->
+									<select id="ddlAgentChannels" class="form-control form-select">
+										<option value="0">Select Channel</option>
+									</select>
+									<div id="ddlAgentchannel-error" class="error-message text-danger" style="display: block;font-size: 11px;"></div>
+								</div>
+							</div>
+
+							<!-- Attributes -->
+							<div class="row mb-1 align-items-center">
+								<label class="col-md-3 col-form-label">Attribute</label>
+								<div class="col-md-9">
+									<input type="text" id="agentAttributes" class="form-control" placeholder="var1.." />
+								</div>
+							</div>
+
+							<!-- Status Chats -->
+							<div class="row">
+								<label class="col-md-3 col-form-label">Status</label>
+								<div class="col-md-9 form-check form-switch pt-3">
+									<input type="checkbox" id="chkStatus" class="form-check-input" />
+								</div>
+							</div>
+
+							<!-- Action Buttons -->
+							<div class="text-end mt-4">
+								<button class="btn btn-primary" id="attributeSaveBtn" onclick="saveAttribute(this)"><i class="fa fa-save"></i>&nbsp; Save</button>
+							</div>
+						</div>
+
+						<div id="attributeListContainer">
+							<!-- Attribute Partial view will be injected here -->
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+@section Scripts {
+	<script src="~/projectlibs/WhatsApp/AgentList.js"></script>
+	<script>
+		const textarea = document.getElementById('agentTemplateText');
+		const preview = document.querySelector('.AutoReplyPreview');
+		textarea.addEventListener('input', function() {
+
+		  preview.innerHTML = textarea.value.replace(/\n/g, '<br>');
+		});
+	</script>
+	}

@@ -1,0 +1,12 @@
+﻿@* @using NonFactors.Mvc.Grid
+@model OmniApp.UI.Areas.Admin.Controllers.SystemCreditHistoryController.CombinedData
+
+@if (Model.ToUserData != null)
+{
+    @Html.Partial("_IndexGridTO", Model.ToUserData, new ViewDataDictionary(ViewData) { { "TotalRows", ViewBag.TotalRowsToUserData } })
+}
+@if (Model.FromUserData != null)
+{
+    @Html.Partial("_IndexGrid", Model.FromUserData, new ViewDataDictionary(ViewData) { { "TotalRows", ViewBag.TotalRowsFromUserData } })
+}
+ *@

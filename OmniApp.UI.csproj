@@ -1,0 +1,239 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+	  <PreserveCompilationContext>true</PreserveCompilationContext>
+	  <CopyRefAssembliesToPublishDirectory>true</CopyRefAssembliesToPublishDirectory>
+	  <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>7070c6be-0c77-4322-aafb-26b72e589240</UserSecretsId>
+    <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;1703</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <NoWarn>1701;1702;1703</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Areas\IVR\Views\IVRStatistics\ManageCampaign\**" />
+    <Compile Remove="Areas\Reports\Data\**" />
+    <Compile Remove="Areas\WhatsAppMessage\**" />
+    <Compile Remove="bin\**" />
+    <Compile Remove="TempRecordFile\**" />
+    <Compile Remove="wwwroot\TempRecordFile\Admin\**" />
+    <Content Remove="Areas\IVR\Views\IVRStatistics\ManageCampaign\**" />
+    <Content Remove="Areas\Reports\Data\**" />
+    <Content Remove="Areas\WhatsAppMessage\**" />
+    <Content Remove="bin\**" />
+    <Content Remove="TempRecordFile\**" />
+    <Content Remove="wwwroot\TempRecordFile\Admin\**" />
+    <EmbeddedResource Remove="Areas\IVR\Views\IVRStatistics\ManageCampaign\**" />
+    <EmbeddedResource Remove="Areas\Reports\Data\**" />
+    <EmbeddedResource Remove="Areas\WhatsAppMessage\**" />
+    <EmbeddedResource Remove="bin\**" />
+    <EmbeddedResource Remove="TempRecordFile\**" />
+    <EmbeddedResource Remove="wwwroot\TempRecordFile\Admin\**" />
+    <None Remove="Areas\IVR\Views\IVRStatistics\ManageCampaign\**" />
+    <None Remove="Areas\Reports\Data\**" />
+    <None Remove="Areas\WhatsAppMessage\**" />
+    <None Remove="bin\**" />
+    <None Remove="TempRecordFile\**" />
+    <None Remove="wwwroot\TempRecordFile\Admin\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Areas\Admin\Controllers\ComposeSMSController.cs" />
+    <Compile Remove="Areas\Exchange\Models\AsteriskServersModel.cs" />
+    <Compile Remove="Areas\Voice\Models\VoiceStatisticReportModel.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="appsettings.Development.json" />
+    <Content Remove="appsettings.json" />
+    <Content Remove="Areas\Voice\Views\VoiceStatistics\_ShowStatistic.cshtml" />
+    <Content Remove="wwwroot\css\showpasswordicon.css" />
+    <Content Remove="wwwroot\images\time.png" />
+    <Content Remove="wwwroot\projectlibs\IVR\Agents.js" />
+    <Content Remove="wwwroot\projectlibs\IVR\ClickToCallCampaign.js" />
+    <Content Remove="wwwroot\projectlibs\IVR\IVRStatistics.js" />
+    <Content Remove="wwwroot\projectlibs\Voice\FileGallery.js" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Areas\Admin\Views\SiteBranding\Index.cshtml~RFf81aa.TMP" />
+    <None Remove="Areas\Admin\Views\SmsConfiguration\_AddOrEditSMPPClient.cshtml~RF1eb0b1d7.TMP" />
+    <None Remove="Areas\Admin\Views\VoiceConfiguration\yob3lsu1.q5i~" />
+    <None Remove="Areas\IVR\Views\CampaignInfo\Index.cshtml~RF373c1b3.TMP" />
+    <None Remove="Areas\SMS\Views\ManageSenderId\_AddEditSenderId.cshtml~RF14992f6c.TMP" />
+    <None Remove="Areas\Voice\Controllers\TTSCampaignReportController.cs~RF23f7ae13.TMP" />
+    <None Remove="Areas\Voice\Views\CampaignReport\_ViewCampaignReport.cshtml~RF1b0ae569.TMP" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <_ContentIncludedByDefault Remove="wwwroot\projectlibs\IVR\Agents.js" />
+    <_ContentIncludedByDefault Remove="wwwroot\projectlibs\IVR\ClickToCallCampaign.js" />
+    <_ContentIncludedByDefault Remove="wwwroot\projectlibs\IVR\IVRStatistics.js" />
+    <_ContentIncludedByDefault Remove="wwwroot\projectlibs\Voice\FileGallery.js" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Akka" Version="1.5.40" />
+    <PackageReference Include="Akka.Analyzers" Version="0.3.2" />
+    <PackageReference Include="Akka.DependencyInjection" Version="1.5.40" />
+    <PackageReference Include="Akka.DI.Extensions.DependencyInjection" Version="1.4.22" />
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="9.0.0" />
+    <PackageReference Include="Dapper" Version="2.1.15" />
+    <PackageReference Include="DNTCaptcha.Core" Version="4.9.2" />
+    <PackageReference Include="DotNetZip" Version="1.16.0" />
+    <PackageReference Include="EPPlus" Version="7.7.0" />
+    <PackageReference Include="ExcelDataReader" Version="3.6.0" />
+    <PackageReference Include="ExcelDataReader.DataSet" Version="3.6.0" />
+    <PackageReference Include="Hangfire" Version="1.8.20" />
+    <PackageReference Include="Hangfire.MySqlStorage" Version="2.0.3" />
+    <PackageReference Include="MailChimp.Net.V3" Version="5.5.0" />
+    <PackageReference Include="Mailchimp.NetCore" Version="1.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid.EntityFrameworkAdapter" Version="8.0.2" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Core" Version="1.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="9.0.3" />
+    <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.19.5" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.7" />
+    <PackageReference Include="MySqlConnector" Version="2.4.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="NonFactors.Grid.Core.Mvc6" Version="7.2.0" />
+    <PackageReference Include="NonFactors.Lookup.Mvc6" Version="6.1.0" />
+    <PackageReference Include="SendGrid" Version="9.29.3" />
+    <PackageReference Include="SendGrid.Extensions.DependencyInjection" Version="1.0.1" />
+    <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+    <PackageReference Include="Serilog.Enrichers.Thread" Version="4.0.0" />
+    <PackageReference Include="Serilog.Sinks.Async" Version="2.1.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="8.1.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="9.0.3" />
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+    <PackageReference Include="UAParser" Version="3.1.47" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\JioCXRcs.CloudAPI\JioCXRcs.CloudApi.csproj" />
+    <ProjectReference Include="..\OmniApp.BackgroundServices\OmniApp.BackgroundServices.csproj" />
+    <ProjectReference Include="..\OmniApp.Common\OmniApp.Common.csproj" />
+    <ProjectReference Include="..\OmniApp.Logging\OmniApp.Logging.csproj" />
+    <ProjectReference Include="..\OmniApp.Services\OmniApp.Services.csproj" />
+    <ProjectReference Include="..\WhatsappBusiness.CloudApi\WhatsappBusiness.CloudApi.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+	  <Folder Include="ApiControllers\WhatsApp\" />
+	  <Folder Include="App_Data\DataProtectionKeys\" />
+	  <Folder Include="Areas\Admin\Data\" />
+	  <Folder Include="Areas\Client\Views\BlackListNumbers\" />
+    <Folder Include="Areas\Exchange\Data\" />
+    <Folder Include="Areas\Exchange\Models\" />
+    <Folder Include="Areas\RCSMessage\Data\" />
+    <Folder Include="Areas\SmppConfig\Data\" />
+    <Folder Include="Areas\SMS\Data\" />
+    <Folder Include="Areas\Voice\Models\" />
+    <Folder Include="Areas\Voice\Views\TTSCampaignReport\" />
+    <Folder Include="Areas\Voice\Views\TTSSchedule\" />
+    <Folder Include="Areas\WAMessage\Data\" />
+    <Folder Include="wwwroot\fonts\" />
+    <Folder Include="wwwroot\JobUpload\" />
+    <Folder Include="wwwroot\lib\bootstrap\" />
+    <Folder Include="wwwroot\lib\bootstrap\dist\css\" />
+    <Folder Include="wwwroot\lib\bootstrap\dist\js\" />
+    <Folder Include="wwwroot\lib\jquery-validation-unobtrusive\" />
+    <Folder Include="wwwroot\lib\jquery-validation\" />
+    <Folder Include="wwwroot\lib\jquery-validation\dist\" />
+    <Folder Include="wwwroot\lib\jquery\" />
+    <Folder Include="wwwroot\lib\jquery\dist\" />
+   <Folder Include="wwwroot\Logo\" />
+  <Folder Include="wwwroot\TempRecordFile\" />
+  <Folder Include="wwwroot\TempSoundFiles\" />
+  </ItemGroup>
+
+  <ItemGroup>
+
+    <None Include="Areas\Admin\Views\SpamKeywords\Index.cshtml" />
+    <None Include="Areas\Admin\Views\SpamKeywords\_AddEditKeywords.cshtml" />
+    <None Include="Areas\Admin\Views\SpamKeywords\_IndexGrid.cshtml" />
+    <None Include="Areas\IVR\Views\IVRCDRReport\Index.cshtml" />
+    <None Include="Areas\IVR\Views\IVRCDRReport\_AddRemarks.cshtml" />
+    <None Include="Areas\IVR\Views\IVRCDRReport\_IndexGrid.cshtml" />
+    <None Include="Areas\IVR\Views\ManageCampaign\Index.cshtml" />
+
+    <None Include="Areas\SMS\Views\DeliveryStatisticsInfo\Index.cshtml" />
+    <None Include="Areas\SMS\Views\DeliveryStatisticsInfo\_DateRangeReport.cshtml" />
+    <None Include="Areas\SMS\Views\DeliveryStatisticsInfo\_DeliveryGrid.cshtml" />
+    <None Include="Areas\SMS\Views\DeliveryStatisticsInfo\_DeliveryIndex.cshtml" />
+
+    <None Include="Areas\SMS\Views\ManageTemplate\Index.cshtml" />
+    <None Include="Areas\SMS\Views\ManageTemplate\_AddEditTemplate.cshtml" />
+    <None Include="Areas\SMS\Views\ManageTemplate\_ColumnDropdown.cshtml" />
+    <None Include="Areas\SMS\Views\ManageTemplate\_IndexGrid.cshtml" />
+    <None Include="Areas\SMS\Views\ScheduleCampaign\Index.cshtml" />
+
+    <None Include="Areas\SMS\Views\ScheduleCampaign\_IndexGrid.cshtml" />
+
+    <None Include="Areas\Voice\Views\ResendVoiceManager\Index.cshtml" />
+
+    <None Include="Areas\Voice\Views\ResendVoiceManager\_CampaignList.cshtml" />
+
+    <None Include="Areas\Voice\Views\ResendVoiceManager\_VoiceStatisticsData.cshtml" />
+    <None Include="Areas\Voice\Views\UserWiseReport\Index.cshtml" />
+    <None Include="Areas\Voice\Views\UserWiseReport\_IndexGrid.cshtml" />
+    <None Include="Areas\Voice\Views\VoiceSystemTraffic\Index.cshtml" />
+    <None Include="Areas\Voice\Views\VoiceSystemTraffic\_IndexGrid.cshtml" />
+    <None Include="Areas\Voice\Views\VoiceSystemTraffic\_VoiceStatisticsData.cshtml" />
+    <None Include="MailTemplates\CreditActionTemplate.cshtml" />    <None Include="Views\Shared\MvcGrid\_Grid.cshtml" />
+
+    <None Include="Areas\SMS\Views\ScheduleCampaign\_IndexGrid.cshtml" />    <None Include="Views\Shared\MvcGrid\_Grid.cshtml" />
+
+    <None Include="Areas\SMS\Views\ScheduleCampaign\_IndexGrid.cshtml" />
+    <None Include="Views\Shared\Components\ErrorWiseStatus\default.cshtml" />    <None Include="Views\Shared\MvcGrid\_Grid.cshtml" />
+
+    <None Include="Views\Shared\MvcGrid\_Pager.cshtml" />
+    <None Include="Views\Shared\themes\default\_DefaultLayout.cshtml" />
+	  <None Include="Views\Shared\_Layout.cshtml" />
+	  <None Include="Views\Shared\themes\default\_Layout.cshtml" />
+    <None Include="wwwroot\css\showpasswordicon.css" />
+    <None Include="wwwroot\jquey\Drawflow\dist\dist.rar" />
+    <None Include="wwwroot\jquey\Drawflow\dist\drawflow-waba.js" />
+    <None Include="wwwroot\jquey\Drawflow\dist\drawflow.js" />
+    <None Include="wwwroot\jquey\Drawflow\dist\drawflow.min.js" />
+    <None Include="wwwroot\jquey\Drawflow\dist\drawflow.style.js" />
+    <None Include="wwwroot\jquey\Drawflow\drawflow-builder.js" />
+    <None Include="wwwroot\jquey\Drawflow\drawflow-element.js" />
+    <None Include="wwwroot\jquey\Drawflow\drawflow-waba.js" />
+    <None Include="wwwroot\jquey\Drawflow\drawflow.js" />
+    <None Include="wwwroot\jquey\Drawflow\minimap-drawflow.js" />
+    <None Include="wwwroot\js\mvc-grid\mvc-grid.js" />
+    <None Include="wwwroot\projectlibs\IVR\Agents.js" />
+    <None Include="wwwroot\projectlibs\IVR\ClickToCallCampaign.js" />
+    <None Include="wwwroot\projectlibs\IVR\IVRStatistics.js" />
+    <None Include="wwwroot\projectlibs\smppconfig.js" />
+    <None Include="wwwroot\projectlibs\SmppConfig\gatewayerrorcode.js" />
+    <None Include="wwwroot\projectlibs\SMS\AddEditTemplate.js" />
+    <None Include="wwwroot\projectlibs\SMS\MyRoute.js" />
+    <None Include="wwwroot\projectlibs\SMS\SenderId.js" />
+    <None Include="wwwroot\projectlibs\SMS\SenderIdBulkUpload.js" />
+    <None Include="wwwroot\projectlibs\SMS\Template.js" />
+    <None Include="wwwroot\projectlibs\SMS\TemplateBulkUpload.js" />
+    <None Include="wwwroot\projectlibs\Voice\FileGallery.js" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="ExcelDataReader">
+      <HintPath>C:\Users\DhirajGiri\Downloads\net8.0\ExcelDataReader.dll</HintPath>
+      <HintPath>C:\Users\Mayuri\Desktop\net8.0\ExcelDataReader.dll</HintPath>
+ <HintPath>C:\Users\ZeniP\Pictures\ExcelDataReader.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelDataReader.DataSet">
+      <HintPath>C:\Users\DhirajGiri\Downloads\net8.0\ExcelDataReader.DataSet.dll</HintPath>
+<HintPath>C:\Users\ZeniP\Pictures\ExcelDataReader.DataSet.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

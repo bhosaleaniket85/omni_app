@@ -1,0 +1,232 @@
+﻿@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using Microsoft.AspNetCore.Html
+@using OmniApp.Common.Infrastructure;
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">My Click To Call</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="#">ClickToCall</a></li>
+                <li class="breadcrumb-item active" aria-current="page">My Click To Call</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<hr>
+<div class="">
+    <div class="accordion" id="DataFilter">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    @* <i class="ai-collapse pe-lg-3"></i>  Filter Records *@
+                </button>
+            </h2>
+
+        </div>
+    </div>
+
+    <div id="campaignGridContainer">
+
+        @Html.AjaxGrid(Url.Action("MyClickToCallList", "MyClickToCall", new { area = "Voice" }))
+    </div>
+</div>
+
+<div class="modal fade" id="editCtcModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content" style="width: 700px;">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modaltitle"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="editCTCModalContent">
+                @await Html.PartialAsync("_EditCTCConfiguration")
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    function OnMyCTCDeleteActionClicked(cTCUserCampaignId) {
+        const url = '/Voice/MyClickToCall/DeleteMyCTCCampaign';
+
+        let formData = {
+            CTCUserCampaignId: cTCUserCampaignId,
+        };
+
+        $.post(url, formData, function (data) {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.reload();
+        }).fail(function (error) {
+            alert("Error: " + error.responseText || error.statusText);
+        }).done(function () {
+            location.reload(true);
+        });
+    }
+    function collectNotifyOnCallStatus() {
+        const selectedStatuses = [];
+        if ($('#statusBusy').is(':checked')) selectedStatuses.push('1');
+        if ($('#statusNoAnswer').is(':checked')) selectedStatuses.push('2');
+        if ($('#statusCancel').is(':checked')) selectedStatuses.push('3');
+        if ($('#statusAnswer').is(':checked')) selectedStatuses.push('4');
+
+        $('input[name="NotifyOnCallStatus"]').val(selectedStatuses.join(','));
+    }
+
+    function OnMyCTCEditActionClicked(ctcUserCampaignId, event) {
+        if (event) event.preventDefault();
+
+        $('#editCtcModal form')[0].reset(); // resets all inputs
+        $('#statusBusy, #statusNoAnswer, #statusCancel, #statusAnswer').prop('checked', false);
+
+        $.ajax({
+            url: '/Voice/MyClickToCall/GetCTCCampaignData?cTCUserCampaignId=' + ctcUserCampaignId,
+            type: 'GET',
+            success: function (data) {
+                // ✅ Populate form values as you're doing...
+                $('input[name="CTCUserCampaignId"]').val(data.ctcUserCampaignId ?? '');
+                $('input[name="CampaignName"]').val(data.campaignName ?? '');
+                $('input[name="PriNumberId"]').val(data.priNumberId ?? '');
+                $('input[name="UserId"]').val(data.userId ?? '');
+                $('input[name="ChannelNumber"]').val(data.channelNumber ?? '');
+                $('input[name="AgentAllowed"]').val(data.agentAllowed ?? '');
+
+                $('#CampaignName').val(data.campaignName ?? '');
+                $('#Status').val(data.status ?? '');
+                $('#PriNumberId').val(data.priNumberId ?? '');
+                $('#UserId').val(data.userId ?? '');
+                $('#ChannelNumber').val(data.channelNumber ?? '');
+                $('#AgentAllowed').val(data.agentAllowed ?? '');
+
+                $('#StartDate').val(data.startDate ? data.startDate.split('T')[0] : '');
+                $('#EndDate').val(data.endDate ? data.endDate.split('T')[0] : '');
+
+                // ✅ Checkboxes
+
+                $('#webhookUrl').val(data.webHookUrl ?? '');
+
+                // Format date fields (if needed)
+                $('#StartDate').val(data.startDate?.split('T')[0] ?? '');
+                $('#EndDate').val(data.endDate?.split('T')[0] ?? '');
+
+                // Special case checkboxes
+                $('#IsNotificationEnableCheckbox').prop('checked', data.isNotificationEnable === true || data.isNotificationEnable === "true");
+                $('#IsWebHookEnableCheckbox').prop('checked', data.isWebHookEnable === true || data.isWebHookEnable === "true");
+                $('#receiverApi').val(data.ctcAutoReplyApi?.replace(/"/g, '') ?? '');
+                $('#messageText').val(data.ctcAutoReplyMessage ?? '');
+                const channelNumber = data.channelNumber ?? ''; // The actual "number to send message"
+                const message = data.ctcAutoReplyMessage ?? ''; // The actual "message to send"
+
+                // Dynamically update the placeholders in the modal
+                $('.mt-3.small').html(`
+                    <strong>${channelNumber}</strong> : Number to send message<br>
+                    <strong>${message}</strong> : Message to send
+                `);
+                // NotifyOnCallStatus
+                const statusMap = {
+                    '1': 'statusBusy',
+                    '2': 'statusNoAnswer',
+                    '3': 'statusCancel',
+                    '4': 'statusAnswer'
+                };
+                const statuses = (data.notifyOnCallStatus ?? '').split(',');
+                statuses.forEach(status => {
+                    const checkboxId = statusMap[status.trim()];
+                    if (checkboxId) {
+                        $('#' + checkboxId).prop('checked', true);
+                    }
+                });
+
+                $('#editCtcModal').modal('show');
+            },
+            error: function () {
+                alert("Failed to load campaign data.");
+            }
+        });
+    }
+
+
+    $('#EditCTCForm').on('submit', function (e) {
+        e.preventDefault();
+        collectNotifyOnCallStatus();
+        // Manually handle checkbox values
+        if ($('#IsNotificationEnableCheckbox').is(':checked')) {
+            $('input[name="IsNotificationEnable"]').val('true');
+        } else {
+            $('input[name="IsNotificationEnable"]').val('false');
+        }
+
+        if ($('#IsWebHookEnableCheckbox').is(':checked')) {
+            $('input[name="IsWebHookEnable"]').val('true');
+        } else {
+            $('input[name="IsWebHookEnable"]').val('false');
+        }
+        var form = $(this);
+
+        $.ajax({
+            type: 'POST',
+            url: '/Voice/MyClickToCall/EditMyCTCCampaign',
+            data: form.serialize(),
+            success: function (response) {
+                if (response.success) {
+                    // Hide the modal
+                    $('#editCtcModal').modal('hide');
+
+                    // Reset the form
+                    form.trigger('reset');
+                    location.reload();
+                    // Show success notification
+                    showNotification('success', response.message);
+
+                    // Optional: refresh part of the page
+                    // reloadCampaignGrid(); or location.reload();
+                } else {
+                    // Show error notification
+                    showNotification('danger', response.message);
+                }
+            },
+            error: function (xhr, status, error) {
+                // Show server error
+                showNotification('danger', 'Something went wrong while processing your request.');
+            }
+        });
+    });
+
+
+    function openEditCTCModal(cTCUserCampaignId) {
+        $.get('/Voice/MyClickToCall/GetCTCCampaignData', { cTCUserCampaignId: cTCUserCampaignId }, function (data) {
+            if (!data) {
+                alert("No data found.");
+                return;
+            }
+
+            $('#sendNotification').prop('checked', data.sendNotification);
+            $('#receiverApi').val(data.receiverApi || '');
+            $('#messageText').val(data.message || '');
+
+            $('#statusBusy').prop('checked', data.notifyOnBusy);
+            $('#statusNoAnswer').prop('checked', data.notifyOnNoAnswer);
+            $('#statusCancel').prop('checked', data.notifyOnCancel);
+            $('#statusAnswer').prop('checked', data.notifyOnAnswer);
+
+            $('#isWebhook').prop('checked', data.isWebhook);
+            $('#webhookUrl').val(data.webhookUrl || '');
+
+            // Show the modal after populating
+            $('#editCtcModal').modal('show');
+        });
+    }
+
+
+</script>

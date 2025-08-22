@@ -1,0 +1,872 @@
+﻿@using NonFactors.Mvc.Grid
+@using Newtonsoft.Json
+@using OmniApp.Domain.Commons;
+@model OmniApp.Domain.WhatsAppModels.WATemplatesModel
+
+@{
+    // Theme/Layout setup
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+
+    var returnPage = !string.IsNullOrEmpty(Context.Request.Query["page"].ToString())
+    ? Context.Request.Query["page"].ToString()
+    : "1";
+
+    // Determine if edit or add
+    bool isEdit = Model?.WATemplateId != null && Model.WATemplateId > 0;
+    string pageTitle = isEdit ? "Edit Template" : "Add Template";
+    ViewData["Title"] = pageTitle;
+
+    // Category info
+    EnumChannelType? categoryEnum = (Enum.IsDefined(typeof(EnumChannelType), Model.Category) && Model.Category != 0)
+        ? (EnumChannelType?)Model.Category
+        : null;
+    string categoryName = categoryEnum?.ToString();
+    string categoryIcon = categoryEnum switch
+    {
+        EnumChannelType.Marketing => "📢",
+        EnumChannelType.Utility => "🔔",
+        EnumChannelType.Authentication => "🛡️",
+        _ => "❓"
+    };
+}
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">@pageTitle</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/WAMessage/WATemplate/Index?page=@returnPage">WA Template List</a></li>
+                <li class="breadcrumb-item"><a href="#">@pageTitle</a></li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<link href="~/projectlibs/whatsapp/watemplate.css" rel="stylesheet" />
+<script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1.0.0/index.js"></script>
+<style>
+    #emoji-container {
+    position: relative;
+    display: inline-block;
+    }
+
+    #emoji-picker {
+    position: absolute;
+    bottom: calc(9% + 26px);
+    left: -51px;
+    display: none;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    }
+
+    #emoji-button {
+    cursor: pointer;
+    }
+    .form-label{
+        font-size: 12.50px;
+    }
+    footer{
+        display: none;
+    }
+</style>
+<form id="myForm" method="post">
+<div class="">
+    <div class="row">
+        <!-- Left side (main form) -->
+        <div class="col-lg-9"
+         style="max-height: 79vh;overflow-y: auto;"
+         >
+            @* Radio Buttons *@
+            <div class="template-header-radio-group">
+                <div class="template-radio-item">
+                    <input class="template-radio-input" type="radio" id="setUpTemplate" name="templateStatus" value="setup">
+                    <label class="template-radio-label" for="setUpTemplate">Set up template</label>
+                </div>
+                <div class="template-radio-item active">
+                    <input class="template-radio-input" type="radio" id="editTemplate" name="templateStatus" value="edit" checked>
+                    <label class="template-radio-label" for="editTemplate">Edit template</label>
+                </div>
+                <div class="template-radio-item">
+                    <input class="template-radio-input" type="radio" id="submitForReview" name="templateStatus" value="submit" disabled>
+                    <label class="template-radio-label disabled-label" for="submitForReview">Submit for Review</label>
+                </div>
+            </div>
+
+            @* Header *@
+            <div class="template-header">
+                <div class="template-icon">@categoryIcon</div>
+                <div class="template-info">
+                    <div class="template-title fs-sm">your_template_name • English</div>
+                        <div class="template-subtext fs-xs">@categoryName • @Model.TemplateType</div>
+                </div>
+            </div>
+                <!-- Hidden Fields -->
+                <input type="hidden" id="TemplateType" name="TemplateType" value="@Model.TemplateType" />
+                <input type="hidden" id="Category" name="Category" value="@Model.Category" />
+                <input type="hidden" id="uploadedMediaPath" name="UploadedMediaPath" />
+                <input type="hidden" id="Categorytext" name="Categorytext" value="@categoryName" />
+                <input type="hidden" id="WATemplateId" name="WATemplateId" value="@Model.WATemplateId" />
+                <input type="hidden" id="ComponentData" value='@Model.Component' />
+                <input type="hidden" id="MediaURL" value='@Model.MediaURL' />
+                <input type="hidden" id="ExistWABABusinessId" value='@Model.WABABusinessId' />
+                @* Template name and language *@
+                <div class="template-section pt-2">
+                    @* <h5 class="mb-3">Template name and language</h5>
+                    <hr> *@
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="form-group mb-3">
+                                <label class="form-label d-flex justify-content-between align-items-center">
+                                    <span> Template Name </span>
+                                    <span class="character-count">
+                                        <span id="templateNameChar">0</span>/512
+                                        <span id="templateWarningIcon" class="warning-icon ms-1">⚠️</span>
+                                    </span>
+                                </label>
+                                <input type="text"
+                                       id="TemplateName"
+                                       name="WATemplateName"
+                                       class="form-control @(string.IsNullOrWhiteSpace(Model.WATemplateName) ? "invalid" : "")"
+                                       maxlength="512"
+                                       placeholder="Enter a template name"
+                                       value="@Model.WATemplateName"
+                                @(Model.WATemplateId > 0 ? "disabled" : "")
+                                       required />
+                                <div class="form-error fs-xs mt-1 text-danger" id="TemplateNameError">
+                                    You need to enter a name for your template.
+                                </div>
+                            </div>
+                        </div>
+                     <div class="col-md-4">
+                            <div class="form-group mb-3">
+                                <span class="form-label">Select language</span>
+                                <!-- Language Dropdown -->
+                                    @Html.DropDownListFor(model => model.LanguageCode,
+                                             new SelectList(ViewBag.LanguageList, "Value", "Text",
+                                             string.IsNullOrEmpty(Model.LanguageCode) ? "en" : Model.LanguageCode),
+                                             new { @class = "form-select form-control", id = "languageDropdown" })
+                            </div>
+
+                         
+                        </div>
+                        <div class="col-md-4">
+                               @if (ViewBag.HideWABADropdown == false)
+                            {
+                                <div class="form-group mb-3">
+                                    <label for="WABABusinessId" class="form-label">WABA Account</label>
+                                    <select id="WABABusinessId" name="WABABusinessId" class="form-control form-select" @(Model.WATemplateId > 0 ? "disabled" : "")>
+                                        <option value="">Select WABA Account</option>
+                                        @foreach (var item in ViewBag.WABABusinessList as List<SelectListItem>)
+                                        {
+                                            <option value="@item.Value" @(item.Value == Model.WABABusinessId ? "selected" : "")>@item.Text</option>
+                                        }
+                                    </select>
+
+                                </div>
+                            }
+                            else
+                            {
+                                <input type="hidden" id="WABABusinessId" name="WABABusinessId" value="@ViewBag.SingleWABAValue" />
+                            }
+                        </div>
+                        <div class="row">
+                            <div class="col-md-2 col-10">
+                                <label class="form-label" for="AllowCategoryChange">
+                                    Allow Category Change 
+                                </label>
+                            </div>
+                            <div class="col-md-1 col-2">
+                                <input class="form-check-input" type="checkbox" id="AllowCategoryChange" name="AllowCategoryChange" @(Model.AllowCategoryChange ? "checked" : "") />
+                            </div>                          
+                        </div>
+                    </div>
+                </div>
+
+                @if (@Model.TemplateType == "Catalogue")
+            {
+                <div class="border rounded p-3 mb-4 bg-white">
+                    <h6 class="fw-semibold mb-3">Catalogue format</h6>
+                    <p class="text-muted mb-3">Choose the message format that best fits your needs.</p>
+                    <div class="form-check mb-2">
+                        <input class="form-check-input" type="radio" name="CatalogueFormat" id="catalogueMessage" checked>
+                        <label class="form-check-label" for="catalogueMessage">
+                            <strong>Catalogue message</strong><br />
+                            <span class="text-muted small">
+                                Include the entire catalogue to give your users a comprehensive view of all of your products.
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="CatalogueFormat" id="multiProductMessage">
+                        <label class="form-check-label" for="multiProductMessage">
+                            <strong>Multi-product message</strong><br />
+                            <span class="text-muted small">
+                                Include up to 30 products from the catalogue. Useful for showcasing new collection or a specific product category.
+                                You will need to specify which products via the API.
+                            </span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="border rounded p-3 bg-white">
+                    <h6 class="fw-semibold mb-3">Catalogue setup</h6>
+                    <p class="text-muted small">
+                        Connecting a catalogue will allow customers to view, message and send carts containing your products and services via WhatsApp.
+                        <a href="#" class="text-decoration-none">Learn more</a>
+                    </p>
+
+                    <div class="alert alert-light d-flex align-items-start gap-2 py-2 px-3 small mb-3">
+                        <i class="fa fa-info-circle text-muted mt-1"></i>
+                        <span>
+                            Please note that you cannot add media to this template. Instead, you can link your catalogue to showcase your products.
+                        </span>
+                    </div>
+
+                    <button class="btn btn-sm btn-primary">Connect catalogue</button>
+                </div>
+            }
+                else if (@Model.TemplateType == "OneTimePasscode")
+            {
+                 <!-- Code Delivery Setup -->
+                    <div class="mb-4 border rounded p-3 bg-light">
+                        <h5 class="fw-semibold mb-3">Code delivery setup</h5>
+                        <p class="text-muted mb-3">
+                            Choose how customers send the code from WhatsApp to your app.
+                            Edits to this section won’t require review or count towards edit limits.
+                            Learn how to send <a href="#" class="text-decoration-none">authentication message templates</a>.
+                        </p>
+
+                        <!-- Zero-tap auto-fill -->
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="codeDeliveryMethod" id="zeroTap">
+                            <label class="form-check-label fw-semibold" for="zeroTap">Zero-tap auto-fill</label>
+                            <div class="text-muted ms-4 small">
+                                This is recommended as the easiest option for your customers. Zero-tap will automatically send code without requiring your customer to tap a button. An auto-fill or copy code message will be sent if zero-tap and auto-fill aren't possible.
+                            </div>
+                        </div>
+                    <!-- Zero-tap Agreement Info Box with Checkbox -->
+                        <div id="zeroTapDetails" class="ms-4" style="display: none;">
+                    <div class="border rounded p-3 bg-light ms-4 mt-2">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="zeroTapAgreement" />
+                            <label class="form-check-label small text-muted" for="zeroTapAgreement">
+                                By selecting zero-tap, I understand that SMPPSMSHub's use of zero-tap authentication is subject to the
+                                <a href="#" class="text-decoration-none">WhatsApp Business Terms of Service</a>.
+                                It’s SMPPSMSHub’s responsibility to ensure that its customers expect that the code will be automatically
+                                filled in on their behalf when they choose to receive the zero-tap code through WhatsApp.
+                            </label>
+                        </div>
+                        <a href="#" class="text-decoration-none small">Learn more and review best practices.</a>
+                    </div>
+
+                    <!-- Red Error Message -->
+                    <div class="bg-danger-subtle text-danger border border-danger small mt-2 ms-4 rounded p-2 d-flex align-items-center">
+                        <i class="fa fa-warning me-2"></i>
+                        This box must be ticked to submit this template.
+                    </div>
+                    </div>
+                        <!-- One-tap auto-fill -->
+                        <div class="form-check mt-3">
+                            <input class="form-check-input" type="radio" name="codeDeliveryMethod" id="oneTap" required>
+                            <label class="form-check-label fw-semibold" for="oneTap">One-tap auto-fill</label>
+                            <div class="text-muted ms-4 small">
+                                The code sends to your app when customers tap the button. A copy code message will be sent if auto-fill isn’t possible.
+                            </div>
+                        </div>
+
+                        <!-- Copy code -->
+                        <div class="form-check mt-2">
+                            <input class="form-check-input" type="radio" name="codeDeliveryMethod" id="copyCode" checked>
+                            <label class="form-check-label fw-semibold" for="copyCode">Copy code</label>
+                            <div class="text-muted ms-4 small">
+                                Basic authentication with quick setup. Your customers copy and paste the code into your app.
+                            </div>
+                        </div>
+                    </div>
+
+                <!-- App Setup -->
+                <div class="mb-4 border rounded p-3 bg-light" id="appSetup">
+                    <h5 class="fw-semibold mb-3">App setup</h5>
+                    <p class="text-muted">You can add up to 5 apps.</p>
+
+                    <div class="row g-3">
+                        <!-- Package Name -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Package name</label>
+                            <div class="position-relative">
+                                <input type="text"
+                                       class="form-control border-danger"
+                                       placeholder="Enter text (com.example.myapplication)"
+                                       maxlength="224"
+                                       value=""
+                                       oninput="document.getElementById('packageChar').textContent = this.value.length + '/224';" required/>
+                                <span id="packageChar"
+                                      class="position-absolute end-0 bottom-0 translate-middle-y text-danger small me-2 mb-1">0/224</span>
+                            </div>
+                        </div>
+
+                        <!-- App Signature Hash -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">App signature hash</label>
+                            <div class="position-relative">
+                                <input type="text"
+                                       class="form-control border-danger"
+                                       placeholder="Enter text"
+                                       maxlength="11"
+                                       value=""
+                                       oninput="document.getElementById('signatureChar').textContent = this.value.length + '/11';" required/>
+                                <span id="signatureChar"
+                                      class="position-absolute end-0 bottom-0 translate-middle-y text-danger small me-2 mb-1">0/11</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Validation Error Message Box -->
+                    <div class="bg-danger-subtle text-danger border border-danger rounded mt-3 p-3 small">
+                        <ul class="mb-0 ps-3">
+                            <li>Your signature hash must be 11 characters long.</li>
+                            <li>Add text in all required fields to publish your message template.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Add another app button -->
+                    <div class="mt-3">
+                        <button class="btn btn-sm btn-outline-primary">
+                            <i class="fa fa-plus me-1"></i> Add another app
+                        </button>
+                    </div>
+                </div>
+
+
+                    <!-- Content -->
+                    <div class="mb-4 border rounded p-3 bg-light">
+                        <h5 class="fw-semibold mb-3">Content</h5>
+                        <p class="text-muted">
+                            Content for authentication message templates can’t be edited.
+                            You can add additional content from the options below.
+                        </p>
+
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="securityRecommendation" checked>
+                            <label class="form-check-label" for="securityRecommendation">
+                                Add security recommendation
+                            </label>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="expiryCheckbox">
+                            <label class="form-check-label" for="expiryTime">
+                                Add expiry time for the code
+                            </label>
+                            <div class="text-muted ms-4 small">
+                                After the code has expired, the auto-fill button will be disabled.
+                            </div>
+                        </div>
+                        <!-- Expires in section -->
+                        <div id="expiryTimeWrapper" class="border rounded bg-light p-3 mt-2" style="display:none;">
+                            <label class="form-label fw-semibold">Expires in</label>
+                            <div class="d-flex gap-2">
+                                <input type="number" class="form-control w-auto" value="10" min="1" required>
+                                <select class="form-select w-auto">
+                                    <option value="minutes" selected>minutes</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                
+            }
+
+            @* Content section *@
+           
+            <div class="template-section py-2" id="ContentWrapper">
+                <div class="form-group" style="display:none">
+                    <label class="form-label fw-bold">Type of variable</label>
+                    <div class="dropdown" style="width: 300px;">
+                        <button class="form-select text-start" type="button" id="variableTypeDropdown" data-bs-toggle="dropdown" aria-expanded="false">Number</button>
+                        <ul class="dropdown-menu" aria-labelledby="variableTypeDropdown">
+                            <li><label class="dropdown-item"><input type="radio" class="me-2" name="VariableType" value="Number" checked> Number</label></li>
+                                <li><label class="dropdown-item"><input type="radio" class="me-2" name="VariableType" value="Name" disabled> Name</label></li>
+                        </ul>
+                    </div>
+                </div>
+
+                @* Media Sample Dropdown *@
+                <div class="row">
+
+             <div class="col-auto">
+                    <div class="form-group my-1" id="MediaSampleWrapper">
+                        <label class="mb-2 fw-semibold badge bg-danger text-danger bg-opacity-10  rounded">Media sample <span class="text-dark">• Optional</span></label>
+                        <div class="dropdown" style="width: 300px;" id="dropdownMedia">
+                            <button class="form-select text-start" type="button" id="mediaSampleDropdown" data-bs-toggle="dropdown" aria-expanded="false">None</button>
+                            <ul class="dropdown-menu" aria-labelledby="mediaSampleDropdown" style="box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;width: 168px;">
+                                <li class="bg-secondary"><label class="dropdown-item"><input type="radio" class="me-2" name="MediaSample" value="None" checked> None</label></li>
+                                <li class="bg-light"><label class="dropdown-item"><input type="radio" class="me-2" name="MediaSample" value="Image"> 📷 Image</label></li>
+                                <li class="bg-secondary"><label class="dropdown-item"><input type="radio" class="me-2" name="MediaSample" value="Video"> 🎥 Video</label></li>
+                                <li class="bg-light"><label class="dropdown-item"><input type="radio" class="me-2" name="MediaSample" value="Document"> 📄 Document</label></li>
+                                <li class="bg-secondary"><label class="dropdown-item"><input type="radio" class="me-2" name="MediaSample" value="Location"> 📍 Location</label></li>
+                            </ul>
+                        </div>
+                        <!-- LTO Radio Layout -->
+                        <div class="d-flex gap-4 align-items-center mt-2 d-none" id="ltoMediaRadio" style="display:none">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="MediaSample" value="Image" id="ltoImage">
+                                <label class="form-check-label" for="ltoImage">Image</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="MediaSample" value="Video" id="ltoVideo">
+                                <label class="form-check-label" for="ltoVideo">Video</label>
+                            </div>
+                        </div>
+                        </div>
+                        </div>
+                 <div class="col">
+                        <!-- Media Upload Container -->
+                        <div class="row">
+                       
+                         <div id="mediaUploadContainer" class="col-md-12 mt-1 d-none ">
+                            <label class="mb-2 fw-semibold badge bg-danger text-danger bg-opacity-10  rounded">Upload Media</label>
+                           
+                            <div id="uploadLabel" class="border border-secondary-subtle rounded  text-center bg-secondary " style="padding: 12px;">
+                                <label class="text-primary" style="cursor: pointer;"> choose <input type="file" name="mediaFile" class="d-none" accept="image/*" required>
+                                </label>
+                            </div> 
+                                              
+                       
+                        </div>
+                        <div class="col-md-12">
+                            <label class="form-label fw-semibold">&nbsp;</label>
+
+                        <div id="mediaPreview" class="mt-3"></div>
+                        <span id="fileError" style="color: red; display: none;"></span>
+                        
+                        </div>
+
+                        </div>
+
+                          </div> 
+                    </div>
+
+
+                    <!-- HEADER -->
+                    <div class="form-group position-relative mb-0 mt-1" id="HeaderWrapper">
+                        <label class="mb-2 fw-semibold badge bg-danger text-danger bg-opacity-10  rounded">
+                            Header <span class="text-dark"> • Optional <span id="headerChar" class="position-absolute end-0  text-muted small me-2" style="translate: 0px 15px;">0/60</span></span>
+                        </label>
+                        <div class="position-relative">
+                            <input type="text"
+                                   id="headerInput"
+                                   class="form-control"
+                                   placeholder="Add a short line of text to the header of your message in English"
+                                   maxlength="60"
+                                   oninput="document.getElementById('headerChar').textContent = this.value.length + '/60';"/>
+                 
+                        </div>
+                        <div class="justify-content-end d-flex">
+                            <a class="variable-button text-info" title="Add variable" onclick="templateManager.addHeaderVariable()">
+                                <i class="fa fa-plus"></i> Add Variable
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- LTO -->
+                    <div class="mb-1 border rounded p-3 bg-light" id="LimitedTimeOfferWrapper" style="display:none">
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label for="limitedOfferInput" class="mb-2 fw-semibold badge bg-danger text-danger bg-opacity-10 rounded">Limited Time Offer Text</label>
+                                <span id="limitedOfferCharCount"
+                                          class="end-0 text-muted small me-2 float-end">
+                                        0/16
+                                    </span>
+                                <div class="position-relative">
+                                    <input type="text"
+                                           id="limitedOfferInput"
+                                           class="form-control"
+                                           maxlength="16"
+                                           placeholder="Enter your limited time offer text here..."
+                                           oninput="document.getElementById('limitedOfferCharCount').textContent = this.value.length + '/16';" />
+                                    
+                                </div>
+                            </div>
+
+
+                          @*   <!-- Coupon Code Input -->
+                            <div class="col-md-6">
+                                <label for="couponCodeInput" class="form-label fw-semibold mb-2">Coupon Code</label>
+                                <div class="position-relative">
+                                    <input type="text"
+                                           id="couponCodeInput"
+                                           class="form-control form-control-sm pe-5"
+                                           maxlength="15"
+                                           placeholder="Coupon Code"
+                                           oninput="document.getElementById('couponCharCount').textContent = this.value.length + '/15';" />
+                                    <span id="couponCharCount"
+                                          class="position-absolute end-0 bottom-0 translate-middle-y text-muted small me-2 mb-1">
+                                        0/15
+                                    </span>
+                                </div>
+                            </div> *@
+                        </div>
+
+                        <div class="d-flex align-items-center mb-2 mt-3">
+                            <div class="form-check small me-2">
+                                <input class="form-check-input" type="checkbox" id="offerExpiresCheckbox" checked
+                                       onchange="document.getElementById('couponCodeInput').disabled = !this.checked;" />
+                                <label class="form-check-label" for="offerExpiresCheckbox">Offer Expires</label>
+                            </div>
+                        </div>
+                    </div>
+
+
+                <!-- BODY -->
+                <div class="form-group position-relative">
+                        <label class="mb-2 fw-semibold badge bg-danger text-danger bg-opacity-10  rounded">Body  
+
+                        <span id="bodyCount" class="position-absolute end-0  text-muted small me-2"  style="translate: 0px 15px;"> 5/1024 </span> </label>
+                        
+                
+                        <div class="position-relative">
+                            <textarea class="form-control with-char-counter" name="bodyTextarea"
+                                      id="bodyTextarea"
+                                      name="WATemplateText"
+                                      rows="4"
+                                      maxlength="1024"
+                                      placeholder="E.g :- Hello {{1}}, your code will expire in {{2}} mins."
+                                      oninput="document.getElementById('bodyCount').textContent = this.value.length + '/' + this.maxLength;" required>Hello</textarea>
+                          
+                        </div>
+                      
+                        <div class="">
+                        <div class="justify-content-end d-flex">
+                            <div class="btn-toolbar" role="toolbar" aria-label="Settings toolbar">
+                                <div class="btn-group me-2 mb-2" role="group" aria-label="Settings group">
+                                 
+                                     <emoji-picker id="emoji-picker" style="display: none;"></emoji-picker>
+                                     <button type="button"  id="emoji-button" class="btn btn-secondary btn-icon fs-base" >😊</button>
+                                     <button type="button" class="btn btn-secondary btn-icon fs-base text-decoration-line-through" onclick="insertText('~')">A</button>
+                                     <button type="button" class="btn btn-secondary btn-icon" onclick="insertText('*')">
+                                         <i class="fa-solid fa-bold"></i> 
+                                    </button>
+                                    <button type="button" class="btn btn-secondary btn-icon" onclick="insertText('_')">
+                                        <i class="fa-solid fa-italic"></i> 
+                                    </button>
+                                    <button type="button" class="btn btn-secondary btn-icon" onclick="insertText('`')">
+                                        <i class="fa-solid fa-code"></i> 
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="justify-content-end d-flex">
+                                <a class="variable-button text-info" title="Add variable" onclick="templateManager.addBodyVariable()">
+                                    <i class="fa fa-plus"></i> Add Variable
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- VARIABLE SAMPLE WRAPPER -->
+                    <div id="VariableSample" class="mt-1" style="display: none;">
+
+                        <!-- HEADER SAMPLE (for {{1}}) -->
+                        <div id="headerVariableSample" class="p-3 border rounded mb-3" style="display: none;">
+                        <label class="form-label fw-semibold">Header Variable samples</label>
+                      
+                            <div class="d-flex align-items-start gap-2">
+                                <input type="text" class="form-control form-control-sm w-auto" value="{{1}}" readonly style="width: 100px;" disabled />
+                                <div class="w-100">
+
+                                <input type="text" class="form-control form-control-sm" id="sampleHeaderValue" placeholder="Enter content for {{1}}" required/>
+                                <small id="headerSampleError" class="text-danger mt-1 d-block invalid-feedback" style="display: none;">Add sample text</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BODY SAMPLE (for {{x}}) -->
+                        
+                        <div id="BodyVariableSample" class="p-3 border rounded">
+                        <label class="form-label fw-semibold">Body Variable samples</label>
+
+                            <div id="bodyVariableSamples" class="d-flex flex-column gap-2">
+
+                                <!-- Dynamic body variables go here -->
+                            </div>
+                        </div>
+                    </div>
+
+                        <!-- FOOTER -->
+                        <div class="form-group position-relative mt-1" id="FooterWrapper">
+                            <label class="mb-2 fw-semibold badge bg-danger text-danger bg-opacity-10  rounded">Footer <span class="text-dark"> • Optional</span><span id="footerChar"
+                                      class="position-absolute end-0 text-muted small me-2 " style="translate: 0px 15px;">0/60</span></label>
+                            <div class="position-relative">
+                                <input type="text"
+                                       id="footerInput"
+                                       class="form-control"
+                                       placeholder="Enter footer text"
+                                       maxlength="60"
+                                       oninput="document.getElementById('footerChar').textContent = this.value.length + '/60';" />
+                                
+                            </div>
+                        </div>
+
+                </div>
+            </div>
+                <!-- Button -->
+            @{
+                    bool isFixedType = @Model.TemplateType == "Catalogue" || @Model.TemplateType == "OrderDetails" || @Model.TemplateType == "CallingPermissionRequest";
+            }
+
+            <div class="template-section pt-2" id="ButtonWrapper">
+                <div class="form-group position-relative">
+                    <label class="mb-2 fw-semibold badge bg-danger text-danger bg-opacity-10  rounded">Button <span class="text-dark"> • Optional</span></label>
+
+                    @if (isFixedType)
+                    {
+                        <div class="border p-3 bg-light rounded">
+                            <div class="text-muted small mb-2">
+                                <i class="fa fa-info-circle me-1"></i>
+                                Only one button is supported for this type of template and the button text is not editable.
+                            </div>
+
+                                @if (@Model.TemplateType == "Catalogue")
+                            {
+                                <label class="form-label fw-semibold mb-1">Button text</label>
+                                <div class="position-relative" style="width: 200px;">
+                                    <input type="text" class="form-control form-control-sm pe-5 bg-light text-muted"
+                                           value="View catalog" maxlength="25" readonly disabled />
+                                    <span class="position-absolute end-0 top-50 translate-middle-y me-2 text-muted small">12/25</span>
+                                </div>
+                            }
+                                else if (@Model.TemplateType == "OrderDetails")
+                            {
+                                <div class="row align-items-end g-3">
+                                    <div class="col-md-auto">
+                                        <label class="form-label fw-semibold mb-1">Type of action</label>
+                                        <select class="form-select form-control bg-light text-muted" disabled>
+                                            <option selected>Open order details</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-auto">
+                                        <label class="form-label fw-semibold mb-1">Button text</label>
+                                        <div class="position-relative" style="width: 200px;">
+                                            <input type="text" class="form-control  pe-5 bg-light text-muted"
+                                                   value="Review and Pay" maxlength="25" readonly disabled />
+                                            <span class="position-absolute end-0 top-50 translate-middle-y me-2 text-muted small">14/25</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                        else if (@Model.TemplateType == "OneTimePasscode")
+                    {
+                        <div class="text-muted small mb-3">
+                            You can customise the button text for both auto-fill and copy code. Even when zero-tap is turned on, buttons are still needed for the backup code delivery method.
+                        </div>
+
+                        <div class="row g-3">
+                            <!-- Auto-fill -->
+                                <div class="col-md-6" id="copyCodeSection">
+                                <label class="form-label fw-semibold">Auto-fill</label>
+                                <div class="position-relative">
+                                    <input type="text"
+                                           class="form-control form-control-sm pe-5"
+                                           id="autoFillInput"
+                                           value="Autofill"
+                                           maxlength="25"
+                                           oninput="document.getElementById('autoFillCharCount').textContent = this.value.length + '/25';" required/>
+                                    <span id="autoFillCharCount"
+                                          class="position-absolute end-0 top-50 translate-middle-y me-2 text-muted small">8/25</span>
+                                </div>
+                            </div>
+
+                            <!-- Copy code -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold">Copy code</label>
+                                <div class="position-relative">
+                                    <input type="text"
+                                           class="form-control form-control-sm pe-5"
+                                           id="copyCodeInput"
+                                           value="Copy code"
+                                           maxlength="25"
+                                           oninput="document.getElementById('copyCodeCharCount').textContent = this.value.length + '/25';" required/>
+                                    <span id="copyCodeCharCount"
+                                          class="position-absolute end-0 top-50 translate-middle-y me-2 text-muted small">9/25</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    else
+                    {
+                        <!-- Editable buttons UI -->
+                        <p class="fs-xs">Create buttons that let customers respond to your message or take action. You can add up to ten buttons. If you add more than three buttons, they will appear in a list.</p>
+
+                        <div class="dropdown mb-3">
+                            <button class="btn btn-sm btn-secondary dropdown-toggle"
+                                    type="button"
+                                    id="addButtonDropdown"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false">
+                                <i class="fa fa-add"></i>&nbsp;&nbsp; Add button
+                            </button>
+
+                            <ul class="dropdown-menu" aria-labelledby="addButtonDropdown" style="box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;width: 200px;">
+                                <li class="bg-secondary"><a class="dropdown-item load-partial" href="#" data-view="Custom" data-url="/Templates/CustomPartial"><i class="fa-solid fa-reply"></i> Custom</a></li>
+                                <li class="bg-light"><a class="dropdown-item load-partial" href="#" data-view="VisitWebsite" data-url="/Templates/VisitWebsitePartial"><i class="fa-solid fa-up-right-from-square"></i> Visit website</a></li>
+                                <li class="bg-secondary"><a class="dropdown-item load-partial" href="#" data-view="CallWhatsApp" data-url="/Templates/CallWhatsAppPartial"><i class="fa-brands fa-whatsapp"></i> Call on WhatsApp</a></li>
+                                <li class="bg-light"><a class="dropdown-item load-partial" href="#" data-view="CallPhone" data-url="/Templates/CallPhonePartial"><i class="fa-solid fa-phone"></i> Call Phone Number</a></li>
+                                <li class="bg-secondary"><a class="dropdown-item load-partial" href="#" data-view="CompleteFlow" data-url="/Templates/CompleteFlowPartial"><i class="fa-solid fa-clipboard-check"></i> Complete flow</a></li>
+                                <li class="bg-light"><a class="dropdown-item load-partial" href="#" data-view="CopyCode" data-url="/Templates/CopyCodePartial"><i class="fa-solid fa-copy"></i> Copy offer code</a></li>
+                            </ul>
+                        </div>
+                    }
+                </div>
+
+                @* Button Containers (only shown for editable types) *@
+                @if (!isFixedType)
+                {
+                    <div id="quickReplySection" class="d-none">
+                        <label class="mb-2 fw-semibold badge bg-danger text-danger bg-opacity-10  rounded">Quick reply <span class="text-dark">• Optional</span></label>
+                        <div id="quickReplyContainer" class="mb-3"></div>
+                    </div>
+
+                    <div id="callToActionSection" class="d-none">
+                        <label class="mb-2 fw-semibold badge bg-danger text-danger bg-opacity-10  rounded">Call to action <span class="text-dark">• Optional</span></label>
+                        <div id="callToActionContainer" class="mb-3"></div>
+                    </div>
+                }
+
+                <!-- Toast Notification Container -->
+                <div id="ErrorContainerId" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;"></div>
+            </div>
+                <div id="carouselComponent" style="display:none">
+                    @Html.Partial("_CarouselComponent")
+                </div>
+        </div>
+
+        <!-- Right side (preview partial view) -->
+        <div class="col-lg-3">
+
+            <div class="">
+                @Html.Partial("_TemplatePreview", Model)
+            </div>
+
+        <!-- Bottom actions -->
+            <div class="d-flex justify-content-center align-items-center">
+                <a class="btn btn-secondary btn-sm" id="previousBtn" href="#">Previous</a>
+                <button id="submitReviewBtn" type="button" class="btn btn-primary btn-sm float-end" disabled>Submit for Review</button>
+            </div>
+        </div>
+
+
+        </div>
+    </div>
+    <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Bootstrap Confirmation Modal -->
+<div class="modal fade" id="confirmRedirectModal" tabindex="-1" aria-labelledby="confirmRedirectModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="confirmRedirectModalLabel">Change will be lost if you go back</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body pb-0">
+        <p class="pt-1 fs-xs">
+
+            You start editing this template but haven't submitted it yet. If you Discard now,allow of your changes will be lost.
+        </p>
+      </div>
+      <div class="modal-footer gap-2 py-1">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Continue</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirmRedirectBtn">Go Back</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</form>
+<script src="~/projectlibs/whatsapp/watemplate.js"></script>
+<script>
+    let redirectUrl = "";
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const setUpTemplateRadio = document.getElementById("setUpTemplate");
+        const editTemplate = document.getElementById("editTemplate");
+        const previousBtn = document.getElementById("previousBtn");
+
+    
+        setUpTemplateRadio.addEventListener("change", function () {
+            if (setUpTemplateRadio.checked) {
+                redirectUrl = "@Url.Action("SetupTemplate", "WATemplate")";
+                const confirmModal = new bootstrap.Modal(document.getElementById('confirmRedirectModal'));
+                confirmModal.show();
+            }
+        });
+
+      
+        previousBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            redirectUrl = "@Url.Action("SetupTemplate", "WATemplate")";
+            const confirmModal = new bootstrap.Modal(document.getElementById('confirmRedirectModal'));
+            confirmModal.show();
+        });
+
+      
+        document.getElementById("confirmRedirectBtn").onclick = function () {
+            if (redirectUrl) {
+                window.location.href = redirectUrl;
+            }
+        };
+
+          // Continue button logic - cancel navigation, re-check Edit
+        document.querySelector('#confirmRedirectModal .btn-secondary').addEventListener("click", function () {
+            editTemplate.checked = true;
+        });
+    });
+</script>
+
+
+   <script>
+                document.addEventListener('DOMContentLoaded', () => {
+                    const button = document.getElementById('emoji-button');
+                    const picker = document.getElementById('emoji-picker');
+                    const textarea = document.getElementById('bodyTextarea');
+
+                    button.addEventListener('click', (event) => {
+                        picker.style.display = picker.style.display === 'none' ? 'block' : 'none';
+                    });
+
+                    picker.addEventListener('emoji-click', event => {
+                        const emoji = event.detail.unicode;
+                        textarea.value += emoji;
+                        picker.style.display = 'none';
+                    });
+                    
+
+                    // Close the picker when clicking outside of it
+                    document.addEventListener('click', (event) => {
+                        if (!button.contains(event.target) && !picker.contains(event.target)) {
+                            picker.style.display = 'none';
+                        }
+                    });
+                });
+                function insertText(specialChar) {
+                const textarea = document.getElementById('bodyTextarea');
+                const startPos = textarea.selectionStart;
+                const endPos = textarea.selectionEnd;
+                const currentText = textarea.value;
+                const newText = currentText.substring(0, startPos) + specialChar + currentText.substring(startPos, endPos) + specialChar + currentText.substring(endPos);
+                textarea.value = newText;
+                textarea.focus();
+                textarea.selectionStart = textarea.selectionEnd = startPos + specialChar.length;
+                textarea.dispatchEvent(new Event('input'));
+}
+ </script>
+<script>
+    window.typeName = "@Model.TemplateType";
+</script>

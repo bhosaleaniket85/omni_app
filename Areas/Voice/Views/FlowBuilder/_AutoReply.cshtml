@@ -1,0 +1,449 @@
+﻿@model OmniApp.Domain.OutboundModel.BotModels.AutoReplyModel
+
+<form id="frmAutoReplyBot">
+    @if (Model != null)
+    {
+        @Html.HiddenFor(a => a.NotificationsData)
+        @Html.HiddenFor(a => a.NodeId)
+        @Html.HiddenFor(a => a.FlowType)
+        @Html.HiddenFor(a => a.FlowChatBotId)
+        @Html.HiddenFor(a => a.FromNodeId)
+        @Html.HiddenFor(a => a.ToNodeId)
+        @Html.HiddenFor(a => a.FromOptionId)
+        @Html.HiddenFor(a => a.ToOptionId)
+    }
+
+    <!-- Node Info -->
+    <div class="alert alert-info d-flex" role="alert">
+        <i class="fa-solid fa-circle-info lead me-2 me-sm-3"></i>
+        <div class="text-break">
+            <p class="mb-2" style="text-align: justify;">
+                When certain events occur, <span class="fw-semibold">a message is sent</span>, to the specified number based on<span class="fw-semibold"> specific call statuses </span>using <span class="fw-semibold"> third-party API.</span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Node Text Title -->
+    <div class="mb-3 mt-3">
+        <label>Node Text Title To Be Display :<code>*</code></label>
+        @Html.TextBoxFor(m => m.BotTitle, new { @class = "form-control", @required = "required" })
+        <div class="form-text">the header name of the node.</div>
+    </div>
+
+    <!-- ThirdPartyApi -->
+    <div class="mb-3 mt-3">
+        <label>ThirdPartyApi :<code>*</code></label>
+        @Html.TextAreaFor(m => m.ThirdPartyApi, new { @class = "form-control", @required = "required" })
+        <div class="form-text">the header name of the node.</div>
+    </div>
+    <hr />
+    <section class="border-0 mb-4" id="accordion-default">
+        <div class="accordion" id="accordionDefault">
+            <!-- Caller Notification -->
+            <div class="accordion-item">
+                <h3 class="accordion-header" id="headingOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        Caller Notification
+                    </button>
+                </h3>
+                <div class="accordion-collapse collapse show" id="collapseOne" aria-labelledby="headingOne" data-bs-parent="#accordionDefault">
+                    <div class="accordion-body fs-sm" style="margin-top:15px">
+                        <!-- Notification Switch -->
+                        <div class="d-flex mb-3">
+                            <label>Is NotifyCaller</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CallerNotification.IsNotifyCaller, new { @class = "form-check-input" })
+                            </div>
+                        </div>
+                        <div class="form-text">By enabling, you can send SMS auto-reply on caller number.</div>
+
+                        <!-- Caller Message -->
+                        <div class="mb-3 mt-3">
+                            <label>Caller Message:</label> &nbsp;
+                            @Html.TextAreaFor(m => m.CallerNotification.CallerMessage, new { @class = "form-control" })
+                            <div class="form-text">The caller message content sent on caller number on certain events.</div>
+                        </div>
+
+                        <!-- Call Status Switches -->
+                        <div class="mb-3 d-flex">
+                            <label>Answered</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CallerNotification.Answered, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>No Answer</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CallerNotification.NoAnswer, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>Cancel</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CallerNotification.Cancel, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>Busy</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CallerNotification.Busy, new { @class = "form-check-input" })
+                            </div>
+                        </div>
+
+                        <!-- Additional Status Switches -->
+                        <div class="mb-3 d-flex">
+                            <label>A-Answered</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CallerNotification.AAnswered, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>Abandon</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CallerNotification.Abandon, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>Calling</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CallerNotification.Calling, new { @class = "form-check-input" })
+                            </div>
+                        </div>
+                        <div class="form-text">on specific call statuses, a message is sent to the caller's number during certain events.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Called Notification -->
+            <div class="accordion-item">
+                <h3 class="accordion-header" id="headingTwo">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+                        Called Notification
+                    </button>
+                </h3>
+                <div class="accordion-collapse collapse" id="collapseTwo" aria-labelledby="headingTwo" data-bs-parent="#accordionDefault">
+                    <div class="accordion-body fs-sm" style="margin-top:15px">
+                        <!-- Notification Switch -->
+                        <div class="d-flex mb-3">
+                            <label>Is NotifyCalled</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CalledNotification.IsNotifyCalled, new { @class = "form-check-input" })
+                            </div>
+                        </div>
+                        <div class="form-text">By enabling, you can send SMS auto-reply on called number.(Ex. on user registered mobilenumber)</div>
+
+                        <!-- Called Message -->
+                        <div class="mb-3 mt-3">
+                            <label>Called Message:</label> &nbsp;
+                            @Html.TextAreaFor(m => m.CalledNotification.CalledMessage, new { @class = "form-control" })
+                            <div class="form-text">The called message content sent on called number on certain events.</div>
+                        </div>
+
+                        <!-- Call Status Switches -->
+                        <div class="mb-3 d-flex">
+                            <label>Answered</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CalledNotification.Answered, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>No Answer</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CalledNotification.NoAnswer, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>Cancel</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CalledNotification.Cancel, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>Busy</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CalledNotification.Busy, new { @class = "form-check-input" })
+                            </div>
+                        </div>
+
+                        <!-- Additional Status Switches -->
+                        <div class="mb-3 d-flex">
+                            <label>A-Answered</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CalledNotification.AAnswered, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>Abandon</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CalledNotification.Abandon, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>Calling</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.CalledNotification.Calling, new { @class = "form-check-input" })
+                            </div>
+                        </div>
+                        <div class="form-text">on selected call status, message sent on called number on certain events.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Notification -->
+            <div class="accordion-item">
+                <h3 class="accordion-header" id="headingThree">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">
+                        Agent Notification
+                    </button>
+                </h3>
+                <div class="accordion-collapse collapse" id="collapseThree" aria-labelledby="headingThree" data-bs-parent="#accordionDefault">
+                    <div class="accordion-body fs-sm" style="margin-top:15px">
+                        <!-- Notification Switch -->
+                        <div class="d-flex mb-3">
+                            <label>Is NotifyAgent</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.AgentNotification.IsNotifyAgent, new { @class = "form-check-input" })
+                            </div>
+                        </div>
+                        <div class="form-text">By enabling, you can send SMS auto-reply on agent number.</div>
+
+                        <!-- Agent Message -->
+                        <div class="mb-3 mt-3">
+                            <label>Agent Message:</label> &nbsp;
+                            @Html.TextAreaFor(m => m.AgentNotification.AgentMessage, new { @class = "form-control" })
+                            <div class="form-text">The agent message content sent on agent number on certain events.</div>
+                        </div>
+
+                        <!-- Call Status Switches -->
+                        <div class="mb-3 d-flex">
+                            <label>Answered</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.AgentNotification.Answered, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>No Answer</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.AgentNotification.NoAnswer, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>Cancel</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.AgentNotification.Cancel, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>Busy</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.AgentNotification.Busy, new { @class = "form-check-input" })
+                            </div>
+                        </div>
+
+                        <!-- Additional Status Switches -->
+                        <div class="mb-3 d-flex">
+                            <label>A-Answered</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.AgentNotification.AAnswered, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>Abandon</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.AgentNotification.Abandon, new { @class = "form-check-input" })
+                            </div>&nbsp;&nbsp;
+                            <label>Calling</label> &nbsp;&nbsp;
+                            <div class="form-check form-switch mt-1">
+                                @Html.CheckBoxFor(m => m.AgentNotification.Calling, new { @class = "form-check-input" })
+                            </div>
+                        </div>
+                        <div class="form-text">on selected call status, message sent on agent number on certain events.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="clearfix"></div>
+    <footer class="stickyFooter border-top">
+        <button class="btn btn-primary" data-bind='click: saveAutoReplyNode.bind($data)'>Save</button>
+    </footer>
+</form>
+
+<script>
+
+    // Region: FontFaceSetLoadEvent
+    var dvBoxId = $('#NodeId').val();
+    var notificatioData = $('#NotificationsData').val();
+    // End Region: FontFaceSetLoadEvent
+
+    // Region: saveAutoReply
+    function AutoReplyViewModel() {
+        var self = this;
+        // Observable to track the checkbox state
+        self.Id = ko.observable(''); // Assuming Id() returns a unique identifier
+
+        self.saveAutoReplyNode = function () {
+            var flowChatBotId = getUrlVars()["id"].replace('#', '');
+            var FromNodeId = $('#FromNodeId').val();
+            var ToNodeId = $('#ToNodeId').val();
+            var FromOptionId = $('#FromOptionId').val();
+            var ToOptionId = $('#ToOptionId').val();
+            var ParentNodeId = $('#parentId_' + dvBoxId).val();
+            var BotTitle = $('#BotTitle').val();
+            var FlowType = $('#FlowType').val();
+            var ThirdPartyApi = $('#ThirdPartyApi').val();
+            var CallerNotification = {
+                IsNotifyCaller: $('#CallerNotification_IsNotifyCaller').prop('checked'),
+                CallerMessage: $('#CallerNotification_CallerMessage').val(),
+                Answered: $('#CallerNotification_Answered').prop('checked'),
+                NoAnswer: $('#CallerNotification_NoAnswer').prop('checked'),
+                Cancel: $('#CallerNotification_Cancel').prop('checked'),
+                Abandon: $('#CallerNotification_Abandon').prop('checked'),
+                AAnswered: $('#CallerNotification_AAnswered').prop('checked'),
+                Calling: $('#CallerNotification_Calling').prop('checked'),
+                Busy: $('#CallerNotification_Busy').prop('checked'),
+            };
+
+            // field with validation
+            if (BotTitle == null || BotTitle == "") {
+                Swal.fire({ title: 'Data Missing', html: 'Enter Bot Title Name.' });
+                return;
+            }
+            if (ThirdPartyApi == null || ThirdPartyApi == "") {
+                Swal.fire({ title: 'Data Missing', html: 'Enter ThirdPartyApi.' });
+                return;
+            }
+
+            var CalledNotification = {
+                IsNotifyCalled: $('#CalledNotification_IsNotifyCaller').prop('checked'),
+                CalledMessage: $('#CalledNotification_CallerMessage').val(),
+                Answered: $('#CalledNotification_Answered').prop('checked'),
+                NoAnswer: $('#CalledNotification_NoAnswer').prop('checked'),
+                Cancel: $('#CalledNotification_Cancel').prop('checked'),
+                Abandon: $('#CalledNotification_Abandon').prop('checked'),
+                AAnswered: $('#CalledNotification_AAnswered').prop('checked'),
+                Calling: $('#CalledNotification_Calling').prop('checked'),
+                Busy: $('#CalledNotification_Busy').prop('checked'),
+            };
+
+            var AgentNotification = {
+                IsNotifyAgent: $('#AgentNotification_IsNotifyAgent').prop('checked'),
+                AgentMessage: $('#AgentNotification_AgentMessage').val(),
+                Answered: $('#AgentNotification_Answered').prop('checked'),
+                NoAnswer: $('#AgentNotification_NoAnswer').prop('checked'),
+                Cancel: $('#AgentNotification_Cancel').prop('checked'),
+                Abandon: $('#AgentNotification_Abandon').prop('checked'),
+                AAnswered: $('#AgentNotification_AAnswered').prop('checked'),
+                Calling: $('#AgentNotification_Calling').prop('checked'),
+                Busy: $('#AgentNotification_Busy').prop('checked'),
+            };
+
+            // Combine all notifications into a single object
+            var combinedNotifications = {
+                ThirdPartyApi: ThirdPartyApi,
+                CallerNotification: CallerNotification,
+                CalledNotification: CalledNotification,
+                AgentNotification: AgentNotification
+            };
+
+            // Convert combinedNotifications object to JSON string
+            var notificationsJson = JSON.stringify(combinedNotifications);
+
+            var modelToPass = {
+                FlowChatBotId: flowChatBotId,
+                NodeId: dvBoxId,
+                ParentNodeId: ParentNodeId,
+                BotTitle: BotTitle,
+                FlowType: FlowType,
+                FromNodeId: FromNodeId,
+                ToNodeId: ToNodeId,
+                FromOptionId: FromOptionId,
+                ToOptionId: ToOptionId,
+                //CallerNotification: CallerNotification, 
+                //CalledNotification: CalledNotification,
+                //AgentNotification: AgentNotification,
+                NotificationsData: notificationsJson
+            };
+
+            $.ajax({
+                url: '@Url.Action("SaveAutoReplyNodeData", "FlowBuilder")',
+                type: "POST",
+                data: JSON.stringify(modelToPass),
+                contentType: "application/json",
+                success: function (data) {
+                    var _dvBoxItems = document.getElementById('dvAutoReplyBoxItems_' + dvBoxId);
+                    _dvBoxItems.innerHTML = "";
+
+                    // Step 1: Create the parent <div> element
+                    const parentDiv = document.createElement('div');
+                    parentDiv.classList.add('pt-2', 'mt-1');
+
+                    // Step 1a: Add inline styles to the parent <div>
+                    parentDiv.style.textAlign = 'center';
+
+                    // Step 2: Create the <h3> element
+                    const heading = document.createElement('h3');
+                    heading.classList.add('h5', 'mb-1');
+                    heading.textContent = BotTitle;
+
+                    // Step 3: Create the <p> element
+                    const paragraph = document.createElement('p');
+                    paragraph.classList.add('fs-sm', 'text-body-secondary', 'mb-0');
+                    paragraph.textContent = 'Call Transfer to Selected AgentNumbers';
+
+                    // Step 4: Append the <h3> and <p> elements to the parent <div>
+                    parentDiv.appendChild(heading);
+                    parentDiv.appendChild(paragraph);
+
+                    // Step 5: Append the parent <div> to the DOM
+                    _dvBoxItems.appendChild(parentDiv);
+
+                    editor.drawflow.drawflow.Home.data[dvBoxId].html = '<div id="dvAutoReplyBox_' + dvBoxId + '">' + document.getElementById('dvAutoReplyBox_' + dvBoxId).innerHTML + '</div>';
+                    flowChat.UpdateFlowData();
+                    Swal.fire({ title: 'Auto Reply', html: data.message });
+                },
+                failure: function (response) {
+                    Swal.fire({ title: 'Auto Reply Failure', html: response.responseText });
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    Swal.fire({ title: 'Auto Reply Error', html: xhr.status });
+                }
+            });
+        };
+
+        if (notificatioData != null && notificatioData != "") {
+            // Parse the JSON string into JavaScript objects
+            var notificationsData = JSON.parse(notificatioData);
+
+            // Set value in UI element for ThirdPartyApi
+            $('#ThirdPartyApi').val(notificationsData.ThirdPartyApi)
+
+            // Set values in UI elements for CallerNotification
+            $('#CallerNotification_IsNotifyCaller').prop('checked', notificationsData.CallerNotification.IsNotifyCaller);
+            $('#CallerNotification_CallerMessage').val(notificationsData.CallerNotification.CallerMessage);
+            $('#CallerNotification_Answered').prop('checked', notificationsData.CallerNotification.Answered);
+            $('#CallerNotification_NoAnswer').prop('checked', notificationsData.CallerNotification.NoAnswer);
+            $('#CallerNotification_Cancel').prop('checked', notificationsData.CallerNotification.Cancel);
+            $('#CallerNotification_Abandon').prop('checked', notificationsData.CallerNotification.Abandon);
+            $('#CallerNotification_AAnswered').prop('checked', notificationsData.CallerNotification.AAnswered);
+            $('#CallerNotification_Calling').prop('checked', notificationsData.CallerNotification.Calling);
+            $('#CallerNotification_Busy').prop('checked', notificationsData.CallerNotification.Busy);
+
+            // Set values in UI elements for CalledNotification
+            $('#CalledNotification_IsNotifyCalled').prop('checked', notificationsData.CalledNotification.IsNotifyCalled);
+            $('#CalledNotification_CallerMessage').val(notificationsData.CalledNotification.CalledMessage);
+            $('#CalledNotification_Answered').prop('checked', notificationsData.CalledNotification.Answered);
+            $('#CalledNotification_NoAnswer').prop('checked', notificationsData.CalledNotification.NoAnswer);
+            $('#CalledNotification_Cancel').prop('checked', notificationsData.CalledNotification.Cancel);
+            $('#CalledNotification_Abandon').prop('checked', notificationsData.CalledNotification.Abandon);
+            $('#CalledNotification_AAnswered').prop('checked', notificationsData.CalledNotification.AAnswered);
+            $('#CalledNotification_Calling').prop('checked', notificationsData.CalledNotification.Calling);
+            $('#CalledNotification_Busy').prop('checked', notificationsData.CalledNotification.Busy);
+
+            // Set values in UI elements for AgentNotification
+            $('#AgentNotification_IsNotifyAgent').prop('checked', notificationsData.AgentNotification.IsNotifyAgent);
+            $('#AgentNotification_AgentMessage').val(notificationsData.AgentNotification.AgentMessage);
+            $('#AgentNotification_Answered').prop('checked', notificationsData.AgentNotification.Answered);
+            $('#AgentNotification_NoAnswer').prop('checked', notificationsData.AgentNotification.NoAnswer);
+            $('#AgentNotification_Cancel').prop('checked', notificationsData.AgentNotification.Cancel);
+            $('#AgentNotification_Abandon').prop('checked', notificationsData.AgentNotification.Abandon);
+            $('#AgentNotification_AAnswered').prop('checked', notificationsData.AgentNotification.AAnswered);
+            $('#AgentNotification_Calling').prop('checked', notificationsData.AgentNotification.Calling);
+            $('#AgentNotification_Busy').prop('checked', notificationsData.AgentNotification.Busy);
+        }
+
+        self.updateConnectionNodeLine = function () {
+            try {
+                editor.updateConnectionNodes('node-' + dvBoxId);
+            } catch (e) {
+                console.error('Error updating connection node line:', e);
+            }
+        };
+    }
+    // End Region: saveAutoReply
+
+    // Region: Apply Binding
+    var viewModel = new AutoReplyViewModel();
+    var domElement = document.getElementById('frmAutoReplyBot');
+    ko.cleanNode(domElement);
+    ko.applyBindings(viewModel, domElement);
+    var dvBoxItemsElement = document.getElementById('dvAutoReplyBoxItems_' + dvBoxId);
+    if (dvBoxItemsElement != null) {
+        ko.applyBindings(viewModel, dvBoxItemsElement);
+    }
+
+    viewModel.updateConnectionNodeLine();
+    // End Region: Apply Binding
+</script>

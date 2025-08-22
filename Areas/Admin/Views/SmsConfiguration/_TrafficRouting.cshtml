@@ -1,0 +1,111 @@
+﻿@using NonFactors.Mvc.Grid;
+@* @model OmniApp.Data.DBModels.Routing; *@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<script src="~/js/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="tab-content">
+    <div id="tabTrafficRouting" class="tab-pane active">
+        <div class="row">
+            <div class="col-md-4 form-control-sm">
+                <select id="RouteId" class="form-control form-select">
+                    <option value="">Select Route</option>
+                    @{
+                        var routingList = ViewBag.RoutingList as IEnumerable<dynamic>;
+                        // var routingList = ViewBag.RoutingList as SelectList;
+                        if (routingList != null)
+                        {
+                            foreach (var route in routingList)
+                            {
+                                <option value="@route.Value">@route.Text</option>
+                            }
+                        }
+                    }
+                </select>
+            </div>
+            <br />
+            <div class="col-md-1 form-control-sm">
+                <input type="submit" id="Save" class="btn btn-outline-info w-100 w-sm-auto" value="Add" onclick="AddRoute();" />
+            </div>
+        </div>
+        <div>
+            @Html.AjaxGrid(Url.Action("RouteList", "SmsConfiguration", new { area = "Admin" }))
+        </div>
+        <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+    </div>
+</div>
+
+
+<script>
+    //Add route
+    function AddRoute() {
+        var RouteId = document.getElementById('RouteId').value;
+        var UserName = document.getElementById('Username').value;
+        if (!RouteId) {
+            alert("Pelease select Route.");
+            $('#RouteId').focus();
+            return false;
+        }
+        var url = "@Url.Action("AddUserInRoute", "SmsConfiguration", new { area = "Admin" })";
+        $.post(url, { routeId: RouteId, userName: UserName }, function (response) {
+            if (response.success) {
+                // $('#divTrafficRoutingContent').html(response.content);
+                const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                grid.reload();
+                updateDropdown();
+                showNotification('success', response.message);
+            }
+            else {
+                showNotification('danger', response.message);
+            }
+        }).fail(function (error) {
+            alert("Error: " + error);
+        }).done(function () {
+            // location.reload(true);
+        });
+    }
+
+    //Delete route
+    function DeleteRoute(UserInRouteId) {
+        Swal.fire({
+            title: 'Are you sure you want to delete this record ?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var Url = "@Url.Action("DeleteRoute", "SmsConfiguration", new { area = "Admin" })";
+                $.post(Url, { userInRouteId: UserInRouteId }, function (response) {
+                    if (response.success) {
+                        $('#divTrafficRoutingContent').html(response.content);
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                        updateDropdown();
+                        showNotification('success', response.message);
+                    }
+                    else {
+                        showNotification('danger', response.message);
+                    }
+                });
+            }
+        });
+    }
+
+    function updateDropdown() {
+        var UserName = document.getElementById('Username').value;
+        var url = "@Url.Action("GetRoutingList", "SmsConfiguration", new { area = "Admin" })";
+        $.get(url, { UserName: UserName }, function (data) {
+            var $dropdown = $('#RouteId');
+            $dropdown.empty();
+            $dropdown.append('<option value="">Select Route</option>');
+            $.each(data, function (key, value) {
+                debugger;
+                $dropdown.append('<option value="' + value.routeId + '">' + value.routeName + '</option>');
+            });
+        });
+    }
+
+</script>

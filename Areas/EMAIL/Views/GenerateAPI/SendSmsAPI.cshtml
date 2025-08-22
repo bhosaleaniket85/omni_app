@@ -1,0 +1,497 @@
+﻿@model OmniApp.Data.DBModels.Users
+
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+
+
+<script>
+    $(document).ready(function () {
+        $("#openModalBtn").click(function () {
+            $("#myModal").modal("show"); // Show the modal
+        });
+    });
+    $(document).ready(function () {
+
+        $("#btnGenerateAPI").click(function (event) {
+            event.preventDefault(); // prevent form submission to avoid page refresh
+
+            // alert("Inside btn generate");
+
+            var hostUrl = window.location.host;
+            var domainname = hostUrl;
+            var apiType = $("input[name='rdbAPIUsing']:checked").val().trim();
+
+            // Log a message to check if this code is being executed
+            console.log("Clearing #lblBalAPI");
+
+            // Clear the value of #lblBalAPI before setting a new one
+            $("#lblBalAPI").val("");
+
+            if (apiType === "2") {
+                var userName = $("#UserName").val();
+                var password = $("#Password").val().trim();
+                // var senderid = $("#ddlSenderId").val();
+                // string senderId = ddlSenderId.Items[ddlSenderId.SelectedIndex].Text.Trim();
+                $("#lblBalAPI").val("http://" + domainname + "/api/mt/GetBalance?User=" + userName + "&Password=" + password);
+            } else if (apiType === "1") {
+                var apiKey = $("#SecurityKey").val();
+                $("#lblBalAPI").val("http://" + domainname + "/api/mt/GetBalance?APIKey=" + apiKey);
+            }
+
+
+            $("#dvAPI").show();
+        });
+
+
+        // $("#btnGenerateAPI").click(function (event) {
+        //     event.preventDefault(); // prevent form submission to avoid page refresh
+
+        //     var hostUrl = window.location.host;
+        //     var domainname = hostUrl;
+        //     var apiType = $("#hfSelectedRdb").val().trim();
+
+        //     // Check if ddlUserRouting is available in the DOM
+        //     var ddlUserRouting = $("#ddlUserRouting").length ? $("#ddlUserRouting").val() : null;
+
+        //     var routeId = ddlUserRouting ? parseInt(ddlUserRouting) : 0;
+        //     var senderId = $("#ddlSenderId option:selected").text().trim();
+        //     var message = $("#txtMessageText").val().trim();
+        //     var smsType = ($("#ddSmsType option:selected").text().trim() === "Transactional") ? "Trans" : "Promo";
+        //     var flashSms = $("#chkFlashSms").prop("checked");
+        //     var dCS = $("#txtDCS").val().trim();
+        //     var number = $("#txtNumber").val().trim();
+        //     var password = $("#txtPassword").val().trim(); // Added this line
+        //     var user = $("#hdnUserIdentity").val();
+        //     var dltTemplateId = $("#txtDltTemplateId").val().trim();
+        //     var peId = $("#txtPeId").val().trim();
+
+        //     if (apiType === "2") {
+        //         var userName = $("#UserName").val(); // Added this line
+        //         $("#lblBalAPI").text("http://" + domainname + "/api/mt/SendSMS?user=" + userName + "&password=" + password + "&senderid=" + senderId + "&channel=" + smsType + "&DCS=" + dCS + "&flashsms=" + flashSms + "&number=" + number + "&text=" + message + "&route=" + routeId);
+
+        //         if (dltTemplateId) {
+        //             $("#lblBalAPI").text($("#lblBalAPI").text() + "&DLTTemplateId=" + dltTemplateId);
+        //         }
+
+        //         if (peId) {
+        //             $("#lblBalAPI").text($("#lblBalAPI").text() + "&PEID=" + peId);
+        //         }
+        //     } else if (apiType === "1") {
+        //         var apiKey = $("#lblAPIKey").text();
+
+        //         if (!dltTemplateId && !peId) {
+        //             $("#lblBalAPI").text("http://" + domainname + "/api/mt/GetBalance?APIKey=" + apiKey + "&senderid=" + senderId + "&channel=" + smsType + "&DCS=" + dCS + "&flashsms=" + flashSms + "&number=" + number + "&text=" + message + "&route=" + routeId);
+        //         }
+
+        //         if (dltTemplateId) {
+        //             $("#lblBalAPI").text($("#lblBalAPI").text() + "&DLTTemplateId=" + dltTemplateId);
+        //         }
+
+        //         if (peId) {
+        //             $("#lblBalAPI").text($("#lblBalAPI").text() + "&PEID=" + peId);
+        //         }
+        //     }
+
+        //     $("#dvAPI").show();
+        // });
+
+
+
+
+
+
+        $('input[type=radio][name=rdbAPIUsing]').on('change', function () {
+            switch ($(this).val()) {
+                case "1":
+                    $("#dvAPIKey").show();
+                    $("#dvNxtLbl").show();
+                    $("#dvUserPass").hide();
+                    break;
+                case "2":
+                    $("#dvUserPass").show();
+                    $("#dvAPIKey").hide();
+                    $("#dvNxtLbl").show();
+                    break;
+            }
+        });
+
+    });
+
+    function Validate() {
+        const radioButtons = document.getElementsByName('rdbAPIUsing');
+        let checkedValue = '';
+        for (let i = 0; i < radioButtons.length; i++) {
+            if (radioButtons[i].checked) {
+                checkedValue = radioButtons[i].value;
+                break;
+            }
+        }
+        $("#hfSelectedRdb").val(checkedValue);
+        return true;
+    }
+
+    // function copyToClipboard() {
+    //     var copyText = document.getElementById("lblBalAPI");
+    //     copyText.select();
+    //     copyText.setSelectionRange(0, 99999); /* For mobile devices */
+    //     document.execCommand("copy");
+    //     alert("Copied!");
+    //     //alert("Copied to clipboard: " + copyText.value);
+    // }
+
+    function copyToClipboard(button) {
+        var copyText = document.getElementById("lblBalAPI");
+        copyText.select();
+        copyText.setSelectionRange(0, 99999); /* For mobile devices */
+        document.execCommand("copy");
+
+        // Change the text of the button to "Copied"
+        button.innerHTML = "Copied";
+        button.disabled = true; // Optional: Disable the button after copying
+
+        // You can also add a timeout to reset the button text after some time
+        setTimeout(function () {
+            button.innerHTML = "Copy";
+            button.disabled = false; // Optional: Enable the button after resetting
+        }, 5000); // Reset the text after 5 seconds (adjust as needed)
+    }
+
+
+
+    // Change the type of input to password or text
+    function TogglePasswordVisibility() {
+        let temp = document.getElementById("Password");
+        if (temp.type === "password") {
+            temp.type = "text";
+        }
+        else {
+            temp.type = "password";
+        }
+    }
+</script>
+@*
+<h4>Users</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="SendSmsAPI">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="UserId" class="control-label"></label>
+                <input asp-for="UserId" class="form-control" />
+                <span asp-validation-for="UserId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UserName" class="control-label"></label>
+                <input asp-for="UserName" class="form-control" />
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Password" class="control-label"></label>
+                <input asp-for="Password" class="form-control" />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AccountStatus" class="control-label"></label>
+                <input asp-for="AccountStatus" class="form-control" />
+                <span asp-validation-for="AccountStatus" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ParentId" class="control-label"></label>
+                <input asp-for="ParentId" class="form-control" />
+                <span asp-validation-for="ParentId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TopParentId" class="control-label"></label>
+                <input asp-for="TopParentId" class="form-control" />
+                <span asp-validation-for="TopParentId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MobileNumber" class="control-label"></label>
+                <input asp-for="MobileNumber" class="form-control" />
+                <span asp-validation-for="MobileNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="EmailId" class="control-label"></label>
+                <input asp-for="EmailId" class="form-control" />
+                <span asp-validation-for="EmailId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RegistrationDate" class="control-label"></label>
+                <input asp-for="RegistrationDate" class="form-control" />
+                <span asp-validation-for="RegistrationDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AccountExpiryDate" class="control-label"></label>
+                <input asp-for="AccountExpiryDate" class="form-control" />
+                <span asp-validation-for="AccountExpiryDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SecurityKey" class="control-label"></label>
+                <input asp-for="SecurityKey" class="form-control" />
+                <span asp-validation-for="SecurityKey" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ForceFullyPasswordChange" class="control-label"></label>
+                <input asp-for="ForceFullyPasswordChange" class="form-control" />
+                <span asp-validation-for="ForceFullyPasswordChange" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RoleId" class="control-label"></label>
+                <input asp-for="RoleId" class="form-control" />
+                <span asp-validation-for="RoleId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="APIKey" class="control-label"></label>
+                <input asp-for="APIKey" class="form-control" />
+                <span asp-validation-for="APIKey" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="BillingType" class="control-label"></label>
+                <input asp-for="BillingType" class="form-control" />
+                <span asp-validation-for="BillingType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CurrencySymbol" class="control-label"></label>
+                <input asp-for="CurrencySymbol" class="form-control" />
+                <span asp-validation-for="CurrencySymbol" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AccessToken" class="control-label"></label>
+                <input asp-for="AccessToken" class="form-control" />
+                <span asp-validation-for="AccessToken" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UserTimeZone" class="control-label"></label>
+                <input asp-for="UserTimeZone" class="form-control" />
+                <span asp-validation-for="UserTimeZone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="AuthorizedIPAddress" class="control-label"></label>
+                <input asp-for="AuthorizedIPAddress" class="form-control" />
+                <span asp-validation-for="AuthorizedIPAddress" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="TwoFactorAuthentication" class="control-label"></label>
+                <input asp-for="TwoFactorAuthentication" class="form-control" />
+                <span asp-validation-for="TwoFactorAuthentication" class="text-danger"></span>
+            </div>
+            <div class="form-group form-radio">
+                <label class="form-check-label">
+                    <input class="form-check-input" asp-for="IsOnline" /> @Html.DisplayNameFor(model => model.IsOnline)
+                </label>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </form>
+
+
+    </div>
+</div> *@
+
+
+&nbsp;
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Create Send Sms API</li>
+    </ol>
+</nav>
+<div class="card border-secondary">
+    <div class="card-header">
+        <ul class="nav nav-tabs card-header-tabs">
+            <li class="nav-item">
+                <a class="nav-link" href="~/SMS/GenerateAPI/BalanceAPI">Balance API</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="~/SMS/GenerateAPI/DeliveryAPI">Delivery API</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link active" href="#">Send SMS API</a>
+            </li>
+        </ul>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <form asp-action="Index" @* method="post" onsubmit="return Validate()" *@>
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="row">
+                    <div class="col-md-1" style="font-weight:bold;">
+                        <label>1.API Type:</label>
+                    </div>
+                    <div class="col-md-10">
+                        <div class="form-check form-check-inline">
+                            <input type="radio" name="rdbAPIUsing" id="rdbUserPass" value="2" class="form-check-input">
+                            <label for="rdbUserPass" class="form-check-label" style="font-weight:bold;"> With Username & Password</label>
+                        </div>
+                        &nbsp;&nbsp;
+                        <div class="form-check form-check-inline">
+                            <input type="radio" name="rdbAPIUsing" id="rdbAPIKey" value="1" class="form-check-input">
+                            <label for="rdbAPIKey" class="form-check-label" style="font-weight:bold;">With API-Key</label>
+                        </div>
+                        <div class="form-check form-check-inline" style="display: none;">
+                            <input type="radio" name="rdbAPIUsing" id="rdbNone" value="0" class="form-check-input">
+                            <label for="rdbNone" class="form-check-label" style="font-weight:bold;">None</label>
+                        </div>
+                    </div>
+                </div>
+                <div id="dvUserPass" style="display:none;" class="row">
+                    <br />
+                    <div class="form-group col-md-4">
+                        <label asp-for="UserName" class="control-label" style="font-weight:bold;">2.Username :</label>
+                        <input asp-for="UserName" class="form-control" placeholder="Enter Username" disabled readonly value="@ViewBag.UserName" id="UserName" />
+                        <span asp-validation-for="UserName" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label asp-for="Password" class="control-label" style="font-weight:bold;">3.Password :</label>
+                        <input asp-for="Password" class="form-control" type="password" placeholder="Enter Password" disabled readonly value="@ViewBag.Password" id="Password" />
+                        &nbsp; <input type="checkbox" onclick="TogglePasswordVisibility()">
+                        <strong>&nbsp;Show Password</strong>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    <br />
+                </div>
+
+                <div id="dvAPIKey" style="display:none;">
+                    <div class="form-group col-md-4">
+                        <label asp-for="SecurityKey" class="control-label" style="font-weight:bold;">2.API-Key :</label>
+                        <input asp-for="SecurityKey" class="form-control" placeholder="Enter API-key" disabled readonly value="@ViewBag.APIKey" id="SecurityKey" />
+                        <span asp-validation-for="SecurityKey" class="text-danger"></span>
+                    </div>
+                    <br />
+                </div>
+
+                <div id="dvNxtLbl" class="row">
+                    <div class="form-group col-md-3">
+                        <label asp-for="Channel" class="control-label" style="font-weight:bold;">Channel :</label>
+                        <select asp-for="Channel" class="form-control" id="ddSmsType">
+                            <option value="" disabled selected>--Select channel--</option>
+                            @foreach (var item in ViewBag.ChannelOptions)
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+                        @* <select asp-for="Channel" class="form-control" name="ddSmsType" > *@
+                        <span asp-validation-for="Channel" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group col-md-3">
+                        <label asp-for="Route" class="control-label" style="font-weight:bold;">Route :</label>
+                        <select asp-for="Route" class="form-control" id="ddlUserRouting">
+                            <option value="" disabled selected>--Select routing--</option>
+                            @foreach (var item in ViewBag.RouteOptions)
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+                        <span asp-validation-for="Route" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label asp-for="SenderId" class="control-label" style="font-weight:bold;">Sender Id :</label>
+                        <select asp-for="SenderId" class="form-control" id="ddlSenderId">
+                            <option value="" disabled selected>--Select senderId--</option>
+                            @foreach (var item in ViewBag.SenderIdOptions)
+                            {
+                                <option value="@item.Value">@item.Text</option>
+                            }
+                        </select>
+                        <span asp-validation-for="SenderId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-3">
+                        <label asp-for="PeId" class="control-label" style="font-weight:bold;">PE Id :</label>
+                        <input asp-for="PeId" class="form-control" placeholder="Enter PeId value" />
+                        <span asp-validation-for="PeId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-3">
+                        <br />
+                        <label asp-for="SenderId" class="control-label" style="font-weight:bold;">DCS :</label>
+                        <input asp-for="SenderId" class="form-control" placeholder="Enter Data coding value " />
+                        <span asp-validation-for="SenderId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-3">
+                        <br />
+                        <label asp-for="PeId" class="control-label" style="font-weight:bold;">Mobile No :</label>
+                        <input asp-for="SenderId" class="form-control" placeholder="Enter recipient no." />
+                        <span asp-validation-for="PeId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-3">
+                        <br />
+                        <label asp-for="PeId" class="control-label" style="font-weight:bold;">DLT TemplateId :</label>
+                        <input asp-for="SenderId" class="form-control" placeholder="Enter DLT TemplateId" />
+                        <span asp-validation-for="PeId" class="text-danger"></span>
+                    </div>
+                    <div class="form-group col-md-3">
+                        <br />
+                        <br />
+                        <label asp-for="" class="control-label" style="font-weight:bold;">Message:</label>
+                        <!--Modal Trigger button -->
+                        <button id="openModalBtn" type="button" class="btn btn-outline-dark" data-toggle="modal" data-target="#myModal">
+                            Choose Template
+                        </button>
+                    </div>
+                    <div class="form-group col-md-2">
+                        <br />
+                        <label asp-for="PeId" class="control-label" style="font-weight:bold;">Flash SMS:</label>
+                        <input id="chkFlashSms" runat="server" type="checkbox">
+                        <span asp-validation-for="PeId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <br />
+                    <input type="submit" value="Generate API" class="btn btn-danger" id="btnGenerateAPI" /> &nbsp;
+                    <input type="reset" value="Reset" class="btn btn-info">
+                </div>
+                <br />
+                <div class="row" id="dvAPI">
+                    <div class="col-md-10 mb-1">
+                        <span class="col-3" style="font-weight:bold;">&nbsp;API Endpoint URL :</span>
+                        <br />
+                        <div style="position: relative;">
+                            <input class="form-control form-control-lg" type="text" readonly id="lblBalAPI" style="width: 100%; border-radius: 10px; padding-right: 40px; position: relative; box-sizing: border-box;" value="Please choose your API type & click generate API." />
+                            <div style="position: absolute; top: 50%; transform: translateY(-50%); right: 5px;">
+                                @*  <button type="button" class="btn btn-sm btn-outline-primary" title="" data-bs-original-title="Copy to clipboard" onclick="copyToClipboard()">Copy</button> *@
+                                <button type="button" class="btn btn-sm btn-outline-primary" title="" data-bs-original-title="Copy to clipboard" onclick="copyToClipboard(this)">Copy</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Modal Title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">x</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                Modal content goes here.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-info">Save</button>
+                &nbsp; <button type="button" class="btn btn-danger" data-dismiss="modal">Cancel</button>
+                &nbsp;
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

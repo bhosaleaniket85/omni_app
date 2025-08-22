@@ -1,0 +1,76 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.SmsModels
+@model DeliveryBaseRefundViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@{
+    ViewData["Title"] = "DeliveryBase User Refund";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "DeliveryUserReportXMLHttpRequest";
+    Layout = isAjax ? null : $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+    int userId = workContext.CurrentUser.UserId;
+}
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">DeliveryBase User Refund</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">DeliveryBase User Refund</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+    </div>
+</div>
+<hr>
+
+<div class="row">
+    <div class="col-md-2" id="DivUserName">
+        <div data-url="People" data-multi="False" data-title="People" data-for="Autocomplete" class="mvc-lookup mvc-lookup-browseless">
+            <div class="mvc-lookup-values" data-for="Autocomplete">
+                <input autocomplete="off" class="mvc-lookup-value" id="Autocomplete" name="Autocomplete" type="hidden" value="@userId" />
+            </div>
+            <div class="mvc-lookup-control" style="border: 0 !important" data-for="Autocomplete">
+                <label class="form-label">User Name</label>
+                <input asp-for="UserName" name="UserName" type="text" class="form-control  mvc-lookup-input" style="height:59%; width:130%;" autocomplete="off" value="@userId" placeholder="Enter User Name" data-errormessage="User Name can not be blank" required />
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2" id="DivFromDate">
+        <label class="form-label">From Date</label>
+        <input asp-for="FromDate" name="FromDate" type="date" class="form-control" value="" data-errormessage="Select FromDate" required />
+    </div>
+    <div class="col-md-2" id="DivToDate">
+        <label class="form-label">To Date</label>
+        <input asp-for="ToDate" name="ToDate" type="date" class="form-control" value="" data-errormessage="Select ToDate" required />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">SMS Type</label>
+        <select asp-for="SmsType" placeholder="" class="form-control form-select">
+            <option value="">Select SMS Type...</option>
+            @foreach (var SmsType in Enum.GetValues(typeof(EnumCallType)))
+            {
+                <option value="@((int)SmsType)">@SmsType</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2">
+        <br>
+        <button type="submit" class="btn btn-outline-primary" id="SearchBtn"><i class="fa fa-search me-2"></i>Search</button>
+    </div>
+</div>
+
+<br />
+
+@Html.AjaxGrid(Url.Action("GridList", "DeliveryBaseUserRefund", new { area = "Reports" }))
+
+<div style="text-align: right; margin-top: 10px; display:none;" id="btnUpdateUserCredit">
+    <button type="submit" class="btn btn-primary" id="UpdateUserCredit"><i class="fa fa-redo me-2"></i>Update User Credit</button>
+</div>
+
+<!-- Include JavaScript files  -->
+<script src="~/projectlibs/Reports/DeliveryBaseUserRefund.js"></script>

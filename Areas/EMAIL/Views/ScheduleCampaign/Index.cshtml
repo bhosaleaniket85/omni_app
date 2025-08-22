@@ -1,0 +1,182 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@model IQueryable<OmniApp.Data.DBModels.Schedulesmscampaigns>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Schedule Report";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<style>
+    .min-width-column {
+        min-width: 85px;
+    }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div>
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Schedule Campaign Report</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Schedule Campaign Reports</a></li>
+                </ol>
+            </nav>
+        </div>
+
+    </div>
+    <hr>
+</div>
+
+<div id="DataFilter">
+    <div>
+        <h2 id="headingOne">
+            <button type="button" class="btn btn-outline-info float-start btn-sm" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date range </button></br>
+        </h2>
+
+    </div>
+</div>
+
+@Html.AjaxGrid(Url.Action("ScheduleReportList", "ScheduleCampaign", new { area = "SMS" }))
+<!-- Modal -->
+<div class="modal fade" id="mdlRescheduleSms" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">ReSchedule SMS</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvRescheduleSms">
+                @await Html.PartialAsync("_ReScheduleSms")
+            </div>
+        </div>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<script>
+
+    function ReScheduleActoinClicked(id, date) {
+
+        debugger;
+        var selectedDate = new Date(date);
+        var localDate = new Date(selectedDate.getTime() - (selectedDate.getTimezoneOffset() * 60000)); // Convert to local time zone
+        var date = localDate.toISOString().split('T')[0];
+        var hours = selectedDate.getHours().toString().padStart(2, '0');
+        var minutes = selectedDate.getMinutes().toString().padStart(2, '0');
+        var time = hours + ':' + minutes;
+
+        $("#txtScheduleDate").val(date);
+        $("#txtScheduleTime").val(time);
+        $("#ScheduleSmsCampaignsId").val(id);
+        $('#mdlRescheduleSms').modal('show');
+    }
+
+    function ReScheduleSms() {
+        debugger;
+        var scheduleDate = $('#txtScheduleDate').val();
+        var scheduleTime = $('#txtScheduleTime').val();
+        var scheduleSmsCampaignsId = $('#ScheduleSmsCampaignsId').val();
+        var scheduleDateTime = scheduleDate + 'T' + scheduleTime;
+
+        $.ajax({
+            url: '@Url.Action("ScheduleSmsCampaign", "ScheduleCampaign", new { area = "SMS" })',
+            type: 'POST',
+            data: {
+                ScheduleSmsCampaignsId: scheduleSmsCampaignsId,
+                ScheduleDate: scheduleDateTime
+            },
+            success: function (response) {
+                if(response.success){
+                     $('#mdlRescheduleSms').modal('hide');
+                     showNotification('success', response.message);
+                    const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                    grid.reload();
+                }else{
+                         showNotification('danger', response.message);
+                }
+            },
+            error: function (xhr, status, error) {
+                showNotification('danger', error.message);
+            }
+        });
+    }
+
+       function OnDeleteActionClicked(id) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Do you want to delete this scheduled SMS?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#6c757d',
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("DeleteScheduledSms", "ScheduleCampaign", new { area = "SMS" })',
+                    data: {
+                        ScheduleSmsCampaignsId: id
+                    },
+                    success: function (data) {
+                        showNotification('success', data.message);
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                    },
+                    error: function (xhr, status, error) {
+                        showNotification('danger', 'Error: ' + xhr.responseText || error);
+                    }
+                });
+            }
+        });
+    }
+
+    $(function () {
+        var start = moment().subtract(2, 'days');
+        var end = moment();
+
+        function cb(start, end) {
+            $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY'));
+            startDate = start.format('YYYY-MM-DD'); // Assign start date to global variable
+            endDate = end.format('YYYY-MM-DD'); // Assign end date to global variable
+            updateGridData(startDate, endDate);
+        }
+
+        $('#reportrange').daterangepicker({
+            "showDropdowns": true,
+            "linkedCalendars": false,
+            startDate: start,
+            endDate: end,
+            ranges: {
+                'Today': [moment(), moment()],
+                'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                'This Month': [moment().startOf('month'), moment().endOf('month')],
+                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+            },
+            "cancelClass": "btn-warning",
+        }, cb);
+
+        cb(start, end);
+        $('#reportrange').on('apply.daterangepicker', function (ev, picker) {
+            var selectedOption = $('#reportrange').val();
+            // GetDateRange(selectedOption); // Check if this function is needed
+            updateGridData(picker.startDate.format('YYYY-MM-DD'), picker.endDate.format('YYYY-MM-DD'));
+        });
+    });
+    function updateGridData(startDate, endDate, selectedOption) {
+        // Encode the date values
+        startDate = encodeURIComponent(startDate);
+        endDate = encodeURIComponent(endDate);
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("startDate", startDate);
+        grid.url.searchParams.set("endDate", endDate);
+        grid.reload();
+    }
+
+</script>

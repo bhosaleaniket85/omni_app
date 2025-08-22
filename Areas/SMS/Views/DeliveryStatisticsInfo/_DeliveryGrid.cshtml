@@ -1,0 +1,40 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<SmsSentBox>
+@using OmniApp.Domain.Commons
+
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.ReceivedDate.ToString("dd-MM-yyyy")).Titled("Sent Date").Sortable(true);
+        columns.Add(model => model.Number).Titled("Number").Sortable(true); 
+       @*columns.Add(model => model.UserId).Titled("UserId").Sortable(true); *@
+        columns.Add(model => model.SenderId).Titled("SenderId").Sortable(true);
+        columns.Add(model => model.Message).Titled("Message").Sortable(true);
+        columns.Add(model => model.DeliveryStatus).Titled("Delivery Status").Sortable(true);
+        columns.Add(model => model.DataCoding).Titled("Data Coding").Sortable(true);
+        columns.Add(model => model.ErrorCode).Titled("Error Code").Sortable(true);
+        columns.Add(model => model.DeliveryDate.ToString("dd-MM-yyyy")).Titled("DeliveryDate").Sortable(true);
+        columns.Add(model => Enum.GetName(typeof(EnumInterfaceType), model.Interface)).Titled("Interface").Sortable(true);
+        columns.Add(model => model.DLTTemplateID).Titled("DLT_Template_Id").Sortable(true);
+        columns.Add().Titled("Entity Id").Sortable(true);
+    })
+
+    .UsingUrl(Url.Action("DeliveryInfoList", "DeliveryStatisticsInfo", new { area = "Sms" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

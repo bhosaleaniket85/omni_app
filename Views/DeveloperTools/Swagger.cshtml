@@ -1,0 +1,221 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject IWorkContext workContext
+
+@{
+    var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+    var allowedProducts = await workContext.GetAllowedProductIdsAsync();
+}
+<link href="https://unpkg.com/swagger-ui-dist/swagger-ui.css" rel="stylesheet" />
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #f8f9fa;
+    }
+
+    .swagger-container {
+        display: flex;
+        height: calc(100vh - 70px);
+        margin: 15px;
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    }
+
+    .swagger-sidebar {
+        flex: 0 0 240px;
+        background: #f1f3f5;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        border-right: 1px solid #dee2e6;
+        overflow-y: auto;
+    }
+
+    .swagger-tab {
+        background: #fff;
+        color: #333;
+        padding: 12px;
+        border-radius: 6px;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1px solid transparent;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        transition: background 0.2s, border-color 0.2s;
+    }
+
+        .swagger-tab:hover {
+            background: #e9ecef;
+            border-color: #ced4da;
+        }
+
+        .swagger-tab.active {
+            background: #37715d;
+            color: #fff;
+            border-color: #2d5e4b;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+    span {
+        font-size: 16px;
+    }
+
+    .sidebar-footer {
+        margin-top: auto;
+        padding-top: 10px;
+        border-top: 1px solid #ccc;
+    }
+
+    #swagger-ui {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        background: #fff;
+    }
+
+    @@media (max-width: 768px) {
+        .swagger-container {
+            flex-direction: column;
+        }
+
+        .swagger-sidebar {
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-right: none;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .swagger-tab {
+            flex: 1 1 auto;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="swagger-container">
+    <div class="swagger-sidebar">
+        <div class="swagger-tab" data-url="/swagger/Common/swagger.json">Omni</div>
+
+        @if (allowedProducts.Contains((int)EnumProducts.SMS))
+        {
+            <div class="swagger-tab" data-url="/swagger/SMS/swagger.json">SMS</div>
+        }
+
+        @if (allowedProducts.Contains((int)EnumProducts.Voice))
+        {
+            <div class="swagger-tab" data-url="/swagger/Voice/swagger.json">Voice</div>
+        }
+
+        @if (allowedProducts.Contains((int)EnumProducts.RCSMessage))
+        {
+            <div class="swagger-tab" data-url="/swagger/RCS/swagger.json">RCS</div>
+        }
+
+        @if (allowedProducts.Contains((int)EnumProducts.ClickToCall))
+        {
+            <div class="swagger-tab" data-url="/swagger/CTC/swagger.json">CTC</div>
+        }
+
+        <div class="sidebar-footer">
+            <button id="export-current-btn" class="btn btn-success w-100 mb-2">Export Current</button>
+            <button id="export-all-btn" class="btn btn-warning w-100 mb-2">Export All as one</button>
+
+            <div class="dropdown w-100">
+                <button class="btn btn-outline-primary dropdown-toggle w-100" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Export Individually
+                </button>
+                <ul class="dropdown-menu w-100">
+                    <li><a class="dropdown-item" href="/swagger/Common/swagger.json" download="Omni.swagger.json">Omni</a></li>
+
+                    @if (allowedProducts.Contains((int)EnumProducts.SMS))
+                    {
+                        <li><a class="dropdown-item" href="/swagger/SMS/swagger.json" download="SMS.swagger.json">SMS</a></li>
+                    }
+
+                    @if (allowedProducts.Contains((int)EnumProducts.Voice))
+                    {
+                        <li><a class="dropdown-item" href="/swagger/Voice/swagger.json" download="Voice.swagger.json">Voice</a></li>
+                    }
+
+                    @if (allowedProducts.Contains((int)EnumProducts.RCSMessage))
+                    {
+                        <li><a class="dropdown-item" href="/swagger/RCS/swagger.json" download="RCS.swagger.json">RCS</a></li>
+                    }
+
+                    @if (allowedProducts.Contains((int)EnumProducts.ClickToCall))
+                    {
+                        <li><a class="dropdown-item" href="/swagger/CTC/swagger.json" download="CTC.swagger.json">CTC</a></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="swagger-ui"></div>
+</div>
+
+<script src="https://unpkg.com/swagger-ui-dist/swagger-ui-bundle.js"></script>
+<script src="https://unpkg.com/swagger-ui-dist/swagger-ui-standalone-preset.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const tabs = [...document.querySelectorAll(".swagger-tab")];
+        const exportCurrent = document.getElementById("export-current-btn");
+        const exportAllOne = document.getElementById("export-all-btn");
+
+        function getCurrentProductFromUrl(url) {
+            // Extracts product like "SMS" from "/swagger/SMS/swagger.json"
+            const match = url.match(/\/swagger\/([^\/]+)\//);
+            return match ? match[1] : null;
+        }
+
+        function triggerDownloadFromUrl(url, filename) {
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        exportCurrent.addEventListener("click", () => {
+            const url = window.ui?.getConfigs()?.url;
+            if (!url) return alert("No Swagger JSON loaded.");
+            const product = getCurrentProductFromUrl(url);
+            if (!product) return alert("Could not determine selected API.");
+            const downloadUrl = `/DeveloperTools/DownloadSwagger?product=${encodeURIComponent(product)}`;
+            triggerDownloadFromUrl(downloadUrl, `${product}.swagger.json`);
+        });
+
+        exportAllOne.addEventListener("click", () => {
+            const downloadUrl = `/DeveloperTools/DownloadSwagger?product=ALL`;
+            triggerDownloadFromUrl(downloadUrl, `OmniApi.swagger.json`);
+        });
+
+        function loadSwagger(url, tabEl) {
+            tabs.forEach(t => t.classList.remove("active"));
+            tabEl.classList.add("active");
+            document.getElementById("swagger-ui").innerHTML = "";
+            window.ui = SwaggerUIBundle({
+                url,
+                dom_id: "#swagger-ui",
+                presets: [SwaggerUIBundle.presets.apis, SwaggerUIStandalonePreset],
+                layout: "BaseLayout"
+            });
+        }
+
+        // Initialize first tab
+        if (tabs.length) loadSwagger(tabs[0].dataset.url, tabs[0]);
+
+        tabs.forEach(tab => {
+            tab.addEventListener("click", () => loadSwagger(tab.dataset.url, tab));
+        });
+    });
+</script>
+

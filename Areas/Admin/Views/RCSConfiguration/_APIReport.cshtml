@@ -1,0 +1,261 @@
+﻿@using NonFactors.Mvc.Grid;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<script src="~/js/site.js"></script>
+
+<style>
+
+    #download {
+        display: none;
+        position: fixed;
+        right: 4%;
+        bottom: 10%;
+        animation: move .4s linear infinite;
+    }
+
+    @@keyframes move {
+        from {
+            bottom: 20%;
+            opacity: 1;
+        }
+
+        to {
+            bottom: 100%;
+            opacity: 0.2;
+        }
+    }
+
+    .actionbtn {
+        min-width: 136px !important;
+    }
+
+    .json-object {
+        list-style-type: none;
+        padding-left: 15px;
+        margin: 0;
+    }
+
+        .json-object li {
+            margin-bottom: 5px;
+        }
+
+    .json-array {
+        padding-left: 15px;
+        margin: 0;
+    }
+
+        .json-array li {
+            margin-bottom: 5px;
+        }
+
+    .key {
+        font-weight: bold;
+        color: navy; /* Example key color */
+    }
+
+    .value {
+        color: green; /* Example value color */
+    }
+</style>
+
+<div class="tab-content">
+    <div id="tabAPIReport" class="tab-pane active">
+        <div class="accordion" id="DataFilter" style="margin-top: 15px;">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                    <div class="accordion-body">
+                        <form id="frmFilter" class="row mt-2">
+                            <div class="col-md-2">
+                                <label for="FilterTemplateAPIName" class="form-label">Template Name </label>
+                                <input type="text" class="form-control" id="FilterTemplateAPIName" value="" required>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="FilterAgentName" class="form-label">Agent Name </label>
+                                <input type="text" class="form-control" id="FilterAgentName" required>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="FilterMaskId" class="form-label">Postback Data </label>
+                                <input type="text" class="form-control" id="FilterMaskId" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="FilterAPITemplateType" class="form-label">Message Type</label>
+                                <select class="form-control form-select" id="FilterAPITemplateType">
+                                    <option value="">Select Template Type</option>
+                                    <option value="RCSRichText">Rich Card</option>
+                                    <option value="2">Carousel</option>
+                                    <option value="RCSText">Text Meassage</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 mt-1">
+                                <br>
+                                <button class="btn btn-outline-primary mb-1" id="btnAPIFilter" type="button"> <i class="fa fa-filter"></i> &nbsp; Filter</button>
+                                <button class="btn btn-outline-info mb-1" id="btnAPIClear" type="button"><i class="fa-solid fa-rotate-left"></i> &nbsp; Clear Filter</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="" id="campaignGridContainer">
+            @Html.AjaxGrid(Url.Action("APIReportList", "RCSConfiguration", new { area = "Admin" }), new { id = "api-grid" })
+        </div>
+        <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+    </div>
+</div>
+
+<!-- Modal AddEditTemplate start-->
+<div class="modal fade" id="mdlPayload" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Message Payload</h5>
+                <div class="ms-auto">
+                    <button type="button" class="btn btn-sm btn-secondary me-2" id="btnCopyPayload">Copy</button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+            </div>
+            <div id="dvpayload" style="padding: 15px; overflow-wrap: break-word; font-family: monospace; white-space: pre-wrap;">
+            </div>
+        </div>
+    </div>
+</div>
+
+@* <div id="download" style="border: 3px solid gray;border-style: groove;padding: 7px;border-radius: 50px;box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;">
+    <i class="fa-solid fa-upload" style="font-size: 35px;"></i>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script> *@
+
+<script>
+   
+    //clear button
+
+    $(function () {
+        var start = moment().subtract(0, 'days');
+        var end = moment();
+
+        function cb(start, end) {
+            $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY'));
+            updateGridData(start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'));
+        }
+
+        $('#reportrange').daterangepicker({
+            "showDropdowns": true,
+            "linkedCalendars": false,
+            startDate: start,
+            endDate: end,
+            ranges: {
+                'Today': [moment(), moment()],
+                'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                'This Month': [moment().startOf('month'), moment().endOf('month')],
+                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+            },
+            "cancelClass": "btn-warning",
+        }, cb);
+
+        cb(start, end);
+        $('#reportrange').on('apply.daterangepicker', function (ev, picker) {
+            var selectedOption = $('#reportrange').val();
+            GetDateRange(selectedOption);
+        });
+    });
+
+    function updateGridData(startDate, endDate, selectedOption) {
+        // Encode the date values
+        startDate = encodeURIComponent(startDate);
+        endDate = encodeURIComponent(endDate);
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("startDate", startDate);
+        grid.url.searchParams.set("endDate", endDate);
+        grid.reload();
+    }
+
+
+
+    function fetchAndShowPayload(uniqueId) {
+        var modal = new bootstrap.Modal(document.getElementById('mdlPayload'));
+        modal.show();
+
+        const payloadDiv = document.getElementById('dvpayload');
+        const copyButton = document.getElementById('btnCopyPayload');
+
+        payloadDiv.innerHTML = 'Loading payload...';
+        copyButton.disabled = true;
+
+        fetch(`/RCSMessage/SentBoxapiReport/GetMessagePayload?uniqueId=${encodeURIComponent(uniqueId)}`)
+
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                return response.json();
+            })
+            .then(data => {
+                payloadDiv.innerHTML = formatObject(data);
+                copyButton.disabled = false;
+
+                copyButton.onclick = () => {
+                    const payloadText = JSON.stringify(data, null, 2);
+                    navigator.clipboard.writeText(payloadText)
+                        .then(() => alert('Payload copied to clipboard!'))
+                        .catch(err => {
+                            console.error('Failed to copy payload: ', err);
+                            alert('Failed to copy payload.');
+                        });
+                };
+            })
+            .catch(error => {
+                console.error('Error fetching payload:', error);
+                payloadDiv.textContent = 'Error loading payload.';
+                copyButton.disabled = true;
+            });
+    }
+
+    function formatValue(value) {
+        if (typeof value === 'object' && value !== null) {
+            return formatObject(value);
+        } else if (Array.isArray(value)) {
+            return formatArray(value);
+        } else {
+            return `<span class="value">${escapeHtml(JSON.stringify(value))}</span>`;
+        }
+    }
+
+    function formatObject(obj, level = 0) {
+        let html = '<ul class="json-object">';
+        for (const key in obj) {
+            if (obj.hasOwnProperty(key)) {
+                html += `<li><span class="key">${escapeHtml(key)}</span>: ${formatValue(obj[key])}</li>`;
+            }
+        }
+        html += '</ul>';
+        return html;
+    }
+
+    function formatArray(arr, level = 0) {
+        let html = '<ol class="json-array">';
+        arr.forEach(item => {
+            html += `<li>${formatValue(item)}</li>`;
+        });
+        html += '</ol>';
+        return html;
+    }
+
+    function escapeHtml(unsafe) {
+        return unsafe
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
+    }
+
+</script>

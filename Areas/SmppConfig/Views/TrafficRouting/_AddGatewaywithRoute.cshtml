@@ -1,0 +1,110 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+
+@{
+    var routeName = ViewBag.RouteName;
+    var routeType = ViewBag.RouteType;
+    var routeId = ViewBag.RouteId;
+    var model = ViewBag.Model;
+    var gatewayItems = ViewBag.GatewayItems as List<Gateways>;
+}
+
+<form asp-area="SmppConfig" asp-controller="TrafficRouting" asp-action="AddOrEditRouting" method="post" id="AddGatewayInRouting">
+    <div class="modal-body" style="padding-bottom:5px;padding-top: 10px;">
+        <div class="row">
+            <span style="box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;padding: 9px;border-radius: 5px;background: aliceblue;;text-align: center;">
+                Route Name : <span class="text-primary mx-2"><b>@ViewBag.RouteName</b></span>&nbsp;&nbsp;&nbsp;
+                Gateway Type : <span class="text-primary mx-2"><b>@((ViewBag.RouteType == 1) ? "Domestic" : "International")</b></span>
+            </span>
+            <div class="col-md-12">
+                <br />
+
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <label asp-for="ddlGateways" style="color: var(--ar-dark);">Gateways</label>&nbsp;
+                                <select asp-for="SelectedGatewayId" class="form-select form-control  w-100" id="ddlGateways" name="Gateways" required>
+                                    <option value="-1" class="">Choose gateways...</option>
+                                    @if (TempData["DDLGatewayList"] is List<Gateways> gatewayList)
+                                    {
+                                        foreach (var gateway in gatewayList)
+                                        {
+                                            // Check if gateway.RouteType is equal to ViewBag.RouteType
+                                            //if (gateway.RouteType == ViewBag.RouteType)
+                                            //{
+                                            // Check if gateway.GatewayId is not present in gatewayItems
+                                            if (!gatewayItems.Any(item => item.GatewayId == gateway.GatewayId))
+                                            {
+                                                <option value="@gateway.GatewayId">SMPP - @(gateway.GatewayName.ToUpper())</option>
+                                            }
+                                            //}
+                                        }
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <br>
+                                <button type="button" class="btn btn-outline-info btn-sm" id="btnAddGatewayToRoute" onclick='OnClickbtnAddGatewayToRoute(@routeId, $("#ddlGateways").val())'>
+                                    <i class="fa-solid fa-plus"></i>
+                                    &nbsp;&nbsp;Add Gateway
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @if (gatewayItems != null && gatewayItems.Any())
+            {
+                <table class="table table-bordered" id="gatewayTable" style="font-size: 15px;">
+                    <thead>
+                        <tr>
+                            <th class="d-none" style="color:var(--ar-dark) !important;background:var(--ar-secondary)">Gateway Id</th>
+                            <th style="color:var(--ar-dark) !important;background:var(--ar-secondary)">Gateway Name</th>
+                            <th style="color:var(--ar-dark) !important;background:var(--ar-secondary)">Route Type</th>
+                            <th style="color:var(--ar-dark) !important;background:var(--ar-secondary)">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var gatewayItem in gatewayItems)
+                        {
+                            <tr>
+                                <td class="d-none">@gatewayItem.GatewayId</td>
+                                <td>@gatewayItem.GatewayName</td>
+                                <td>
+                                    <span class="text-success fw-bold">Domestic</span>
+                                    @* @if (((int)gatewayItem.RouteType) == (int)EnumRouteType.Domestic)
+                                    {
+                                        <span class="text-success fw-bold">Domestic</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-danger fw-bold">International</span>
+                                    } *@
+                                </td>
+                                <td><button type='button' class='btn btn-outline-danger btn-icon' aria-label='Bookmark' ID="lnkRemoveGatewayFromRouting" onclick='RemoveGatewayFromRouting(@gatewayItem.GatewayId, @ViewBag.RouteID)'> <i class='fa fa-trash-can'></i></button></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+
+                <div class="col-md-12 text-center">
+
+
+                    <div class="alert d-flex alert-danger text-center" style="font-size: 12px;  width: fit-content;padding: 10px;" role="alert">
+                        <i class="fa fa-triangle-exclamation pe-1 me-2 mt-1"></i>
+                        <div class=""><b>No gateway is currently bound to this route.</b></div>
+                    </div>
+                </div>
+
+            }
+        </div>
+    </div>
+    <div class="modal-footer">
+        &nbsp;&nbsp;<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>

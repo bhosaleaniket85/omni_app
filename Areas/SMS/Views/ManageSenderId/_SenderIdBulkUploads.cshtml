@@ -1,0 +1,57 @@
+﻿@model OmniApp.Domain.SmsModels.DLTBulkUploadModel
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using System.Data
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<style>
+    input[type=checkbox] {
+        transform: scale(1.5);
+    }
+</style>
+<form class="" id="bulkUploadForm" enctype="multipart/form-data" method="post" asp-area="SMS" asp-controller="ManageSenderId" asp-action="UploadExcelData">
+    <div class="modal-body">
+        <div class="">
+            <div class="">
+                <div class="">
+                    <label asp-for="SenderId" class="col-form-label">SenderId:</label>
+                    <select class="form-control" asp-for="SenderId">
+                        @await Html.PartialAsync("_ColumnDropdown", "SenderId")
+                    </select>
+                </div>
+                <div class="">
+                    <label asp-for="Purpose" class="col-form-label">Purpose:</label>
+                    <select class="form-control" asp-for="Purpose">
+                        @await Html.PartialAsync("_ColumnDropdown", "Purpose")
+                    </select>
+                </div>
+                <div class="">
+                    <label asp-for="SenderIdType" class="col-form-label">SenderIdType:</label>
+                    <select class="form-control" asp-for="SenderIdType">
+                        @await Html.PartialAsync("_ColumnDropdown", "SenderIdType")
+                    </select>
+                </div>
+                <div class="">
+                    <label asp-for="EntityId" class="col-form-label">EntityId:</label>
+                    <select class="form-control" asp-for="EntityId">
+                        @await Html.PartialAsync("_ColumnDropdown", "EntityId")
+                    </select>
+                </div>
+                <b style="color: #448c74">Note: This is for Overwrite the existing Records</b>
+                &nbsp;&nbsp; &nbsp;
+                <br />
+                <br />
+                <input id="overwriteRecordsCheckbox" type="checkbox" name="overwriteRecords" />&nbsp; &nbsp;<b style="color:red">Overwrite the Records *</b>
+                <input id="overwriteRecordsValue" type="hidden" name="IsOverride" value="false" />
+               
+                <div class="modal-footer">
+
+                <input type="submit" value="Upload" class="btn btn-primary" />
+                </div>
+            </div>
+        </div>
+    </div>      
+</form>
+
+<script src="~/projectlibs/SMS/SenderIdBulkUpload.js"></script>

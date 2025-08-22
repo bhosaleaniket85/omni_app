@@ -1,0 +1,82 @@
+﻿@using NonFactors.Mvc.Grid
+@model IQueryable<OmniApp.Data.DBModels.Remarks>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+@{
+    ViewData["Title"] = "Remarks";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<div>
+      <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Manage Remark  </h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">IVR</a></li>
+
+                    <li class="breadcrumb-item"><a href="#">Manage Remark </a></li>
+                </ol>
+            </nav>
+        </div>
+    
+    </div>
+    <hr>
+</div>
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-outline-info" data-bs-toggle="modal" id="addRemark" data-bs-target="#mdlAddEditRemark">
+    <i class="fa fa-plus pe-lg-2"></i> Add New
+</button>
+
+<div class="accordion mt-2" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row align-items-center">
+                   @*  <div class="col-md-4">
+                        <label for="validationDefault01" class="form-label">UserId</label>
+                        <input type="text" class="form-control" id="FilterUserId" value="" required>
+                    </div> *@
+                    <div class="col-md-4 mt-2">
+                        <label for="RemarkName" class="form-label">RemarkName</label>
+                        <input type="text" class="form-control" id="FilterRemarkName" value="" required>
+                    </div>
+                     <div class="col-md-6 mt-0 mt-md-2">
+                        <br>
+                        <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"> <i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                        <button class="btn btn-outline-info mb-1" id="btnClear" type="button">  <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+@Html.AjaxGrid(Url.Action("RemarksList", "Remarks"))
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<div class="modal fade" id="mdlAddEditRemark" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Remark Detail</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEdit">
+                @await Html.PartialAsync("_AddOrEditRemark")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/projectlibs/IVR/Remarks.js"></script>

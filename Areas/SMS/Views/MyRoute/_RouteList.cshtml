@@ -1,0 +1,43 @@
+﻿@model IEnumerable<OmniApp.UI.Areas.Client.Models.ViewUserRoutingModel>
+
+@{
+    ViewBag.Title = "List";
+    Layout = null;
+}
+
+
+<div style="width:inherit;">
+
+    <table class="table table-bordered">
+        <thead class="bg-primary bg-opacity-10">
+            <tr>
+                <th>Route Id</th>
+                <th>Route Name</th>
+                <th>Is Default</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var it in Model)
+            {
+                <tr>
+                    <td>@it.RouteId</td>
+                    <td class="text-info fs-xs">@it.RouteName</td>
+                    <td>
+                        <span class="badge @(it.IsDefault ? " bg-opacity-10 text-primary" : " bg-opacity-10 text-danger") fs-sm">
+                            @(it.IsDefault ? "True" : "False")
+                        </span>
+                    </td>
+                    <td>
+                        <a href="#" onclick=OnMakeItDefaultClicked(@it.RouteId)><span class="badge text-info fs-sm"> <i class="fa fa-hand-point-left"></i> Make Default</span></a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+
+
+

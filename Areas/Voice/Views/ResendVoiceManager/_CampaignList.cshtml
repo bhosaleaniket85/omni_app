@@ -1,0 +1,21 @@
+﻿@model SelectList
+
+@if (Model != null && Model.Any())
+{
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <select id="VoiceChannel" class="form-control form-select" required>
+                <option value="">Select Campaign</option>
+                @foreach (var campaign in Model)
+                {
+                    <option value="@campaign.Text" id="CampaignName">@campaign.Value</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <button class="btn btn-outline-info" id="btnFilter" onclick="onVoiceChannelChange();" type="button">
+           <i class="fa-solid fa-filter"></i> &nbsp; Filter
+            </button>
+        </div>
+    </div>
+}

@@ -1,0 +1,160 @@
+﻿@using NonFactors.Mvc.Grid
+@using Newtonsoft.Json
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@{
+    Layout = "~/Views/Shared/_PartialViewLayout.cshtml";
+}
+
+@{
+    // Retrieve user ID from the injected work context
+    int userid = workContext.CurrentUser.UserId;
+    // Initialize variables for delivery status, from date, and to date
+    string deliveryStatus = null;
+    DateTime fromDate = DateTime.Now;
+    DateTime toDate = DateTime.Now;
+    // Check if delivery status is present in TempData and assign it to the variable
+    if (TempData["DeliveryStatus"] != null)
+    {
+        deliveryStatus = TempData["DeliveryStatus"] as string;
+    }
+    // Check if from date is present in TempData and parse it to DateTime
+    if (TempData["Fromdate"] != null)
+    {
+        string StrfromDate = TempData["Fromdate"] as string;
+        // Try parsing the string to DateTime, if successful, assign it to fromDate
+        if (DateTime.TryParse(StrfromDate, out DateTime tempDate))
+        {
+            fromDate = tempDate;
+            // Set toDate to the end of the selected day
+            toDate = new DateTime(fromDate.Year, fromDate.Month, fromDate.Day, 23, 59, 59, 999);
+        }
+    }
+}
+
+<style>
+    .summary-box {
+        height: 300px; 
+        overflow-y: auto;
+        overflow-x: hidden;
+        background-color: #fff;
+        padding: 10px;
+    }
+</style>
+
+<left>
+    <h3>Delivery Status List</h3>
+</left>
+
+<div class="row mt-3 mb-2">
+  
+    <div class="col-md-3">
+        <div class="summary-box">
+            <!-- Display Error Wise Status Information using View Component -->
+            @await Component.InvokeAsync("ErrorWiseStatus", new
+                {
+                    deliveryStatus = deliveryStatus,
+                    fromDate = fromDate,
+                    toDate = toDate,
+                    userId = userid
+                })
+        </div>
+    </div>
+
+</div>
+
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row mt-2">
+                    <div class="col-md-3">
+                        <label for="FilterColumnName" class="form-label">Filter By</label>
+                        <select class="form-control form-select" id="FilterColumnName">
+                            <option value="">Select Column</option>
+                            <option value="Number">Number</option>
+                            <option value="SenderId">SenderId</option>
+                            <option value="ErrorCode">Error Code</option>
+                        </select>
+                    </div>
+                    <!-- New Filter Value Input -->
+                    <div class="col-md-3">
+                        <label for="FilterValue" class="form-label">Filter Value</label>
+                        <input type="text" class="form-control" id="FilterValue" value="" placeholder="Enter value">
+                    </div>
+                    <div class="col-md-3">
+                        <br>
+                        <button class="btn btn-outline-primary" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                        <button class="btn btn-outline-info" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="gridContainer">
+<!-- Display Delivery Information Grid List -->
+@Html.AjaxGrid(Url.Action("DeliveryInfoList", "DeliveryStatisticsInfo", new { area = "Sms" }))
+</div>
+
+@section Scripts {
+  
+    <script>
+     
+        $(document).ready(function () {
+            $("#btnFilter").on("click", function () {
+                applyFilters(false);
+            });
+          
+            $("#btnClear").on("click", function () {
+                $("#FilterColumnName").val("");
+                $("#FilterValue").val("");
+               
+                applyFilters(true); // Pass true to indicate this is a clear operation
+            });
+        });
+
+        function applyFilters(isClearRequest) {
+            var filterColumnName = $("#FilterColumnName").val().trim();
+            var filterValue = $("#FilterValue").val().trim();
+            var queryParams = [];
+        
+            if (filterColumnName && filterValue) {
+                queryParams.push("FilterColumnName=" + encodeURIComponent(filterColumnName));
+                queryParams.push("FilterValue=" + encodeURIComponent(filterValue));
+            }
+
+            // If this is a clear request,  send empty values to clear the session
+            if (isClearRequest) {
+                queryParams.push("ClearFilters=true");
+                if (!queryParams.some(p => p.startsWith("FilterColumnName"))) {
+                    queryParams.push("FilterColumnName=");
+                    queryParams.push("FilterValue=");
+                }
+            }
+
+            var newUrl = "@Url.Action("DeliveryInfoList", "DeliveryStatisticsInfo", new { area = "Sms" })";
+            if (queryParams.length > 0) {
+                newUrl += "?" + queryParams.join("&");
+            }
+
+            $.ajax({
+                url: newUrl,
+                type: 'GET',
+                headers: { "X-Requested-With": "XMLHttpRequest" },
+                success: function (response) {
+                    $("#gridContainer").html(response);
+                },
+                error: function () {
+                    alert("Error loading filtered data.");
+                }
+            });
+        }
+    </script>
+}

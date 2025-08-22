@@ -1,0 +1,311 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.UserModels
+@* @model OmniApp.Data.DBModels.WhiteListNumbers; *@
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="~/js/site.js"></script>
+@{
+    int roleId = workContext.CurrentUser.RoleId;
+}
+<style>
+    @@media(max-width:535px){
+        .manageBtn{
+            margin-top: 5px;
+        }
+    }
+</style>
+
+<div class="tab-content">
+    <div id="tabOther" class="tab-pane active">
+        <div class="d-flex justify-content-around flex-wrap">
+            <button type="button" class="btn btn-outline-primary" title="Login As User" data-bs-toggle="modal" id="loginAsUser" data-bs-target="#mdlloginUser" data-bs-title="Login As User" onclick="loginAsUser();">
+                <i class="fa fa-user-check me-2"></i> Login As User
+            </button>
+            @* @if (roleId == (int)EnumUserRoles.Admin)
+            {
+                <button type="button" class="btn btn-outline-danger" title="Delete User" data-bs-toggle="modal" id="deleteUser" data-bs-target="#mdlDeleteUser" data-bs-title="Delete User">
+                    <i class="fa fa-trash-alt me-2"></i> Delete User
+                </button>
+            } *@
+            <button type="button" class="btn btn-outline-info manageBtn" title="Manage WhiteListNumber" id="ManageWhiteListNumber">
+                <i class="fa fa-edit me-2"></i> Manage WhiteListNumber
+            </button>
+        </div>
+        <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+    </div>
+</div>
+<br />
+<hr />
+
+<div class="" id="whitelistCard" style="display:none;">
+    <div class="col-lg-12">
+        <div class="">
+            <div class="d-flex">
+                <div class="">
+                    <button type="button" class="btn btn-outline-info btn-sm" data-bs-toggle="modal" id="addWhitelistNumber" data-bs-target="#mdlAddEditWhiteListNumber">
+                        <i class="fa fa-plus me-2"></i> Add Number
+                    </button>
+                </div>
+                
+                <div class="">
+                    &nbsp;
+                    <button type="button" class="btn btn-outline-danger" id="deleteSelectedNumber" title="Delete Selected Numbers" style="display:none;" onclick="DeleteSelectedNumbers();">
+                        <i class="fa fa-trash-can me-2 btn-sm"></i> Delete Numbers &nbsp; <span id="selectedCountBadge" class="badge bg-secondary"></span>
+                    </button>
+                    @* <input type="button" id="deleteSelectedNumber" class="btn btn-danger" Text="Delete Selected Numbers" style="display:none;" onclick="DeleteSelectedNumbers();" value="Delete Selected Numbers" /> *@
+                </div>
+            </div>
+
+            <!--Filter Data-->
+            <div class="accordion mt-2" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse me-3"></i> Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse hide" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row">
+                                <div class="col-md-4 mt-2">
+                                    <label for="validationDefaultNumber" class="form-label">Number</label>
+                                    <input type="text" class="form-control" id="filterNumber" value="" placeholder="Enter Number">
+                                </div>
+                                <div class="col-md-4 pt-4">
+                                    <button class="btn btn-outline-primary" id="buttonFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp;Filter</button>
+                                    <button class="btn btn-outline-info" id="buttonClear" type="button">  <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--Grid-->
+            <div>
+                @Html.AjaxGrid(Url.Action("NumbersList", "WhiteListNumber", new { area = "Admin" }))
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditWhiteListNumber" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Add WhiteList Number </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditNumber">
+                @await Html.PartialAsync("_AddWhiteListNumber")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        const existingGrid = document.querySelector(".mvc-grid");
+        if (existingGrid) {
+            existingGrid.innerHTML = ''; // Clear the existing grid HTML
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.reload();
+        }
+
+        const buttonFilter = document.getElementById('buttonFilter');
+        const buttonClear = document.getElementById('buttonClear');
+        const FilterNumber = document.getElementById('filterNumber');
+
+        buttonFilter.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.url.searchParams.set("Number", FilterNumber.value);
+            grid.reload();
+        })
+
+        buttonClear.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            FilterNumber.value = "";
+            grid.url.searchParams.set("Number", FilterNumber.value);
+            grid.reload();
+        });
+    });
+    $('#mdlAddEditWhiteListNumber').click(function () {
+        $('#mdlAddEditWhiteListNumber').modal('show');
+    });
+
+    $('#ManageWhiteListNumber').click(function () {
+        $('#whitelistCard').show();
+    });
+    //on submit form show notification
+    $(document).ready(function () {
+        $('#WhiteListNumberForm').on('submit', function (event) {
+            event.preventDefault();
+            var file = $('#UploadFile').prop('files')[0];
+            var numbers = $('#Number').val();
+            // Check if both fields are empty
+            if (!file && numbers == "") {
+                showNotification('danger', "Please enter numbers or upload a file.");
+                return;
+            } else {
+                var formData = new FormData();
+                if (file) {
+                    formData.append("file", file);
+                }
+                if (numbers != "") {
+                    formData.append("Number", numbers);
+                }
+                var url = $(this).attr('action');
+                $.ajax({
+                    type: "POST",
+                    url: url,
+                    data: formData,
+                    processData: false, // Required to send FormData object
+                    contentType: false,  // Required to send FormData object
+                    //                 processData: !file, // Set to false if sending a file
+                    //                 contentType: file ? false : "application/x-www-form-urlencoded; charset=UTF-8",
+                    success: function (response) {
+                        $('#mdlAddEditWhiteListNumber').modal('hide');
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                        showNotification('success', response.message);
+                    },
+                    error: function (response) {
+                        showNotification('danger', response.message);
+                    }
+                });
+            }
+        });
+    });
+
+    //For Delete WhiteList Number
+    function DeleteWhiteListNumber(WhiteListNumberId) {
+        Swal.fire({
+            title: 'Are you sure you want to delete this record ?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var Url = "@Url.Action("DeleteWhiteListNumber", "WhiteListNumber", new { area = "Admin" })";
+                $.post(Url, { whiteListNumberId: WhiteListNumberId }, function (response) {
+                    if (response.success) {
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                        showNotification('success', response.message);
+                    }
+                    else {
+                        showNotification('danger', response.message);
+                    }
+                });
+            }
+        });
+    }
+    //For get checked ids
+    $(document).ready(function () {
+        $(document).on('change', '.check-item', function () {
+            var currentCheckbox = $(this);
+            var itschecked = currentCheckbox.is(":checked");
+            var count = $('.check-item:checked').length;
+            $('#deleteSelectedNumber').find('span#selectedCountBadge').text(count);
+            if (count > 1) {
+                $('#deleteSelectedNumber').show();
+                $('.DeleteBtnOnGrid').prop('disabled', true);
+            } else {
+                $('#deleteSelectedNumber').hide();
+                $('.DeleteBtnOnGrid').prop('disabled', false);
+            }
+        });
+    });
+    //For delete multiple selected WhiteList Number
+    function DeleteSelectedNumbers() {
+        var checkedIds = $('.check-item:checked').map(function () {
+            return this.id;
+        }).get();
+        if (checkedIds.length === 0) {
+            alert("Please select numbers.")
+            return;
+        }
+        else {
+            Swal.fire({
+                title: 'Are you sure you want to delete this record ?',
+                text: "You won't be able to revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: 'var(--ar-primary)',
+                cancelButtonColor: 'var(--ar-danger)',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    var Url = '@Url.Action("DeleteMultipleNumbers", "WhiteListNumber", new { area = "Admin" })';
+                    $.post(Url, { whiteListNumberIds: checkedIds }, function (response) {
+                        if (response.success) {
+                            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                            grid.reload();
+                            showNotification('success', response.message);
+                        }
+                        else {
+                            showNotification('danger', response.message);
+                        }
+                        $('#deleteSelectedNumber').hide();
+                    });
+                }
+            });
+        }
+    }
+    //For searched user delete
+    $('#deleteUser').click(function () {
+        Swal.fire({
+            title: 'Are you sure you want to delete this record ?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var url='/Admin/UserManagement/DeleteSearchedUser';
+                $.post(url, {}, function (response) {
+                    if (response.success) {
+                        showNotification('success', response.message);
+                    }
+                    else {
+                        showNotification('danger', response.message);
+                    }
+                });
+            }
+        });
+    });
+    //For login as user
+    function loginAsUser() {
+        var userName = $('#Username').val();
+        if (userName != "") {
+            var url = "@Url.Action("LoginAsUser", "UserManagement", new { area = "Admin" })";
+            $.post(url, { userName: userName }, function (response) {
+                if (response.returnUrl != "") {
+                    location.href = response.returnUrl;
+                    showNotification('success', response.message);
+                }else{
+                     showNotification('warning', response.message);
+                }
+            }).fail(function (jqXHR, textStatus, errorThrown) {
+                console.error('Request failed:', textStatus, errorThrown);
+                showNotification('warning', 'An error occurred while logging in.');
+            });
+            // if (response.userName == "" || response.userName == null || response.userName == undefined) {
+            //     alert("User " + response.userName + " not found.");
+            // }
+            // else {
+            //     alert("Login Successfully.");
+            // }
+        }
+        else {
+            $('#divCard').hide();
+        }
+    }
+</script>

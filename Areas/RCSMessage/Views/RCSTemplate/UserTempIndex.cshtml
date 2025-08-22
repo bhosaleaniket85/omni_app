@@ -1,0 +1,17 @@
+﻿@model OmniApp.Domain.RCSModels.RCSTemplateModel
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+@{
+    ViewData["Title"] = "UserTempIndex";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@await Html.PartialAsync("_RCSTemplateRequest");
+
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+<script src="~/projectlibs/approval/rcstemplateapprovaljs.js"></script>

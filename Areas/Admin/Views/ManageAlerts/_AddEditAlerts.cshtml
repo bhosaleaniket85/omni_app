@@ -1,0 +1,62 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model NotificationAlertDetail
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+}
+<form asp-area="Admin" asp-controller="ManageAlerts" asp-action="AddOrEditAlerts" method="post" id="AddOrEditform" accept-charset="">
+    <div class="modal-body pb-2">
+        <div class="row">
+            <div class="col-md-12">
+                <input type="hidden" class="form-control" asp-for="NotificationAlertId" />
+                <div class="mb-2 mt-2">
+                    <label asp-for="AlertType" class="form-label">AlertType:</label>
+                    <select asp-for="AlertType" class="form-control form-select" placeholder="AlertType" style="border-radius:5px;" asp-items="Html.GetEnumSelectList<EnumAlertType>()">
+                        <option value="">Please Select</option>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label asp-for="Message" class="form-label">Message:</label>
+                    <textarea class="form-control" placeholder="Enter Message" asp-for="Message" rows="4" data-errormessage="Message can not be blank" required></textarea>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-4">
+                        <label asp-for="Status" class="form-label">Status</label>
+                        <input type="checkbox" asp-for="Status" class="form-check-input" />
+
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="NotifySpecificUser" class="form-label">Notify to specific user:</label>
+                        <input type="checkbox" asp-for="NotifySpecificUser" class="form-check-input" onchange="ShowHideUser();" value="@Model?.Status" />
+
+                    </div>
+                </div>
+                <div class="mb-3" id="divUser" style="display:none;">
+                    <label asp-for="UserId" class="form-label">Select User :</label>
+                    <select name="UserId" asp-for="UserId" class="input-field form-control form-select" style="border-radius:5px;">
+                        <option value="">Select User</option>
+                        @foreach (var user in ViewData["UserId"] as IEnumerable<SelectListItem>)
+                        {
+                            <option value="@user.Value">@user.Text</option>
+                        }
+                    </select>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Save</button>&nbsp;
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+<script src="~/projectlibs/commonjs/commonaddeditgridresolvejs.js"></script>
+<script>
+    $(document).ready(function () {
+        // Used for add edit grid reload problem
+        bindFormSubmissionGridResolve('#AddOrEditform', '#mdlAddEditAlert');
+    });
+</script>

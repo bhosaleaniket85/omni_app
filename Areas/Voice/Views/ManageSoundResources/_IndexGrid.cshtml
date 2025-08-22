@@ -1,0 +1,98 @@
+﻿@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Common
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.UserModels
+@using OmniApp.Services.RepoInterfaces
+@inject IUsersService usersService
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@model IQueryable<ViewSoundFileResources>
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        if (workContext.CurrentUser.RoleId == (int)EnumUserRoles.Admin)
+        {
+            columns.Add(model => Html.CheckBox("file_check_" + model.SoundFileResourcesId, false, new { @class = "file-row-checkbox form-check-input", @value = model.SoundFileResourcesId }))
+          .Titled(Html.CheckBox("file_check_all", false, new { @class = "file-check-all form-check-input" }));
+        }
+        columns.Add(column => column.SoundFileResourcesId).Titled("Media Id");
+        columns.Add(column => column.ParentId).Titled("Parent UserName")
+          .RenderedAs(model =>
+          {
+              if (model.ParentId == 0)
+              {
+                  return "-";
+              }
+              else
+              {
+                  var name = usersService.GetUserNameByUserIdAsync(model.ParentId).Result;
+                  return name;
+              }
+          })
+          .Encoded(false);
+
+        columns.Add(column => column.UserName).Titled("UserName").RenderedAs(model => model.UserName);
+        columns.Add(column => column.SoundFileName).Titled("File Name");
+        columns.Add(column => column.UploadDateTime.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("Date");
+        columns.Add(column => column.TotalSeconds).Titled("File Duration");
+        columns.Add(model => "").Titled("Play")
+            .RenderedAs(model =>
+            {
+                return $@"<audio controls><source src='/TempSoundFiles/{model.UserName}/{model.AliasName}' type='audio/wav'> </audio>";
+            }).Encoded(false);
+
+        columns.Add(model => model.Status)
+            .Titled("Status")
+            .RenderedAs(model =>
+            {
+                if (model.Status == 1)
+                {
+                    return new HtmlString("<span class=\"text-primary fs-xl\"><i class='fa-solid fa-circle-check'></i></span>");
+                }
+                else if (model.Status == 2)
+                {
+                    return new HtmlString("<span class=\" text-danger fs-xl\"><i class='fa-solid fa-circle-xmark'></i></span>");
+                }
+                else
+                {
+                    return new HtmlString("<span class=\" text-dark fs-xl\"><i class='fa-solid fa-clock'></i></span>");
+                }
+            });
+
+        if (workContext.CurrentUser.RoleId == (int)(EnumUserRoles.Admin))
+        {
+            columns.Add()
+         .Titled("Action")
+         .RenderedAs(model =>
+         {
+             if (model.Status == 1)
+             {
+                 return new HtmlString("<a href='javascript:void(0)' class='badge bg-danger bg-opacity-10 text-danger fs-xs' onclick='return ApproveDisapproveFile(\"" + model.SoundFileResourcesId + "\",\"" + model.UserId + "\",2);'>Disapprove</a>");
+             }
+             else if (model.Status == 2)
+             {
+                 return new HtmlString("<a href='javascript:void(0)' class='badge bg-success bg-opacity-10 text-success fs-xs' onclick='return ApproveDisapproveFile(\"" + model.SoundFileResourcesId + "\",\"" + model.UserId + "\",1);'>Approve</a>");
+             }
+             else
+             {
+                 return new HtmlString("<a href='javascript:void(0)' class='badge bg-success bg-opacity-10 text-success fs-xs' onclick='return ApproveDisapproveFile(\"" + model.SoundFileResourcesId + "\",\"" + model.UserId + "\",1);'>Approve</a>&nbsp;&nbsp;<a href='' class='badge bg-danger bg-opacity-10 text-danger fs-xm' onclick='return ApproveDisapproveFile(\"" + model.SoundFileResourcesId + "\",\"" + model.UserId + "\",2);'>Disapprove</a>");
+             }
+         });
+        }
+    })
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+    .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)
+

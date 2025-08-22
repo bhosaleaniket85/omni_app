@@ -1,0 +1,642 @@
+﻿@using NonFactors.Mvc.Grid
+@model IQueryable<OmniApp.Data.DBModels.ViewCampaign>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "PauseCampaigns";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "PushedXMLHttpRequest";
+    Layout = isAjax ? null : $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<style>
+    .minWidth {
+        min-width: 190px;
+    }
+
+    .dropdown1 {
+        position: relative;
+        display: inline-block;
+    }
+
+    .dropdown-content1 {
+        display: none;
+        position: absolute;
+        background-color: #bbbbbb;
+        min-width: 37px;
+        padding: 5px;
+        box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+        z-index: 1;
+        border-radius: 8px;
+    }
+
+        .dropdown-content1 button {
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+        }
+
+
+
+    .dropdown1:hover .dropdown-content1 {
+        display: block;
+    }
+
+    .total-row {
+        text-align: left;
+    }
+</style>
+
+<div>
+    <div class="d-flex justify-content-between">
+        <div>
+            @if (!isAjax)
+            {
+                <h6 class="mb-0">PauseCampaigns Report</h6>
+
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">PauseCampaigns Report</a></li>
+                    </ol>
+                </nav>
+            }
+            else
+            {
+                <h6>SMS Pause Campaigns Report</h6>
+            }
+        </div>
+
+    </div>
+    <hr>
+</div>
+@* <div class="alert alert-success" id="success-alert" style="display:none"> Success Message</div> *@
+<div class="mb-2">
+    <form id="frmFilter" class="row">
+
+        <div class="col-md-4">
+
+            <button type="button" class="btn btn-outline-info btn-sm" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date Range </button>
+        </div>
+        <div class="col-md-5">
+
+            <input type="text" class="form-control" id="FiltterSMSUserName" value="" placeholder="UserName" required>
+        </div>
+        <div class="col-md-3">
+
+            <button class="btn btn-outline-primary  btn-sm" id="btnSMSFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+            <button class="btn btn-outline-info btn-sm" id="btnSMSClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+        </div>
+    </form>
+</div>
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+<div id="spinner-container" class="d-flex justify-content-center align-items-center ">
+    <div id="spinner" role="status" class="mt-5">
+        <span class="visually-hidden">Loading...</span>
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
+    </div>
+</div>
+@Html.AjaxGrid(Url.Action("GetCampaign", "PauseCampaigns", new { area = "SMS" }))
+<div class="modal fade" id="mdlStatusDetails" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">DeliveryStatus Info</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <br>
+            <div class="modal-body">
+                <div class="" id="dvTable">
+                    <div class=" row">
+                        <div class="col-md-5 col-12">
+                            <table class=" table" id="tblOptionList" style="font-size: small;">
+                                <tr>
+                                    <th class="bg-secondary">Delivery Status </th>
+                                    <th class="bg-secondary">StatusCount</th>
+                                </tr>
+                                <tbody id="messagesTableCount" class="table" style="width:100%"></tbody>
+                                <tfoot>
+                                    <tr>
+                                        <td><strong>Total Count</strong></td>
+                                        <td id="totalCount" class="fw-bold"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                        <div class="col-md-7 col-12 text-center">
+                            <div class="border rounded-3 table-responsive">
+                                <div class="" style="text-align: -webkit-right;">
+                                    <canvas id="yourCanvasID" width="350" height="350"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="dvModelPopUp" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Repush StatusWise</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                <input type="hidden" class="form-control" id="hfUserId">
+                <input type="hidden" class="form-control" id="hfsmsCampaignId">
+
+                @*   <asp:HiddenField runat="server" ID="hfUserName" />
+                <asp:HiddenField runat="server" ID="hfUniqueId" />
+                <asp:HiddenField runat="server" ID="hfSmsCampaignId" />    *@        
+            </div>
+            <div class="modal-body">
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <label class="">Repush Status </label>
+                        &nbsp;
+                        @*                         <asp:HiddenField runat="server" ID="hfdeliverystatus" />
+ *@                        <select id="ddlRepushStatusList" class="form-control form-select" style="text-transform:uppercase">
+                            <option value="0">--Select Status--</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6" id="dvRoute">
+                        <label class="">Route</label>&nbsp;
+                        <asp:HiddenField runat="server" ID="hfRouteId" />
+                        <select id="ddlRouteList" class="form-control form-select" style="text-transform:uppercase">
+                            <option value="0">--Select Route--</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary pull-right" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary pull-left" id="btnSubmit">
+                    <i class="fa fa-save"></i>&nbsp;&nbsp;Save
+                </button>
+            </div>
+            <lable id="lblDeliveryStatus"></lable>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="dvUpdateDlr" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+
+                <input type="hidden" class="form-control" id="hfUpdateUserId">
+                <input type="hidden" class="form-control" id="hfUpdatesmsCampaignId">
+                <h5 class="modal-title" id="exampleModalLabel3">Change DLR</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"> </button>
+            </div>
+            <div class="modal-body">
+                <div class="row mt-3">
+                    <div class="col mb-3">
+                        <label class="">Limit</label>
+                        <input type="text" id="txtLimit" class="form-control" runat="server" placeholder="Enter Limit" />
+                    </div>
+                    <div class="col mb-3">
+                        <label class="">From Status</label>
+                        <select id="ddlFromStatus" class="form-select form-control" runat="server">
+                            <option value="0">--Select--</option>
+                            <option value="Sent">Sent</option>
+                            <option value="Expired">Expired</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="Undelivered">Undelivered</option>
+                        </select>
+                    </div>
+                    <div class="col mb-3">
+                        <label class="">To Status</label>
+                        <select id="ddlToStatus" class="form-select form-control" runat="server">
+                            <option value="0">--Select--</option>
+                            <option value="Sent">Sent</option>
+                            <option value="Expired">Expired</option>
+                            <option value="Delivered">Delivered</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="Undelivered">Undelivered</option>
+
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default pull-right" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary pull-left" onclick="ChangeDLRStatus()" id="btnUpdateSubmit">
+                        <i class="fa fa-save"></i>&nbsp;&nbsp;Save
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="toast notification" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+    <div class="toast-header bg-danger text-white">
+        <i class="ai-circle-check fs-lg me-2"></i>
+        <span class="me-auto">Error</span>
+        <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body text-danger" id="toastData">
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+      var toast = $('#toastData');
+      var btnSMSFilter = document.getElementById('btnSMSFilter');
+      var btnSMSClear = document.getElementById('btnSMSClear');
+      var FiltterSMSUsername = document.getElementById('FiltterSMSUserName');
+
+      btnSMSFilter.addEventListener('click', e => {
+          const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+          grid.url.searchParams.set("UserName", FiltterSMSUsername.value);
+          grid.reload();
+      })
+
+      btnSMSClear.addEventListener('click', e => {
+          const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+          FiltterSMSUsername.value = "";
+          grid.url.searchParams.set("UserName", FiltterSMSUsername.value);
+          grid.reload();
+      });
+      function OnReportActoinClicked(id, user) {
+          var encodedUser = btoa(user);
+          var encodedid = btoa(id);
+          window.open('/Admin/SmsConfiguration/SentSMSReport?smsCampaignId=' + encodedid + '&userName=' + encodedUser, '', 'width=1045,height=600,scrollbars=yes');
+          return false;
+      }
+    //     function ViewSentMessages() {
+    //     var user = document.getElementById('Username').value;
+    //     //var hashedUser = sha256(user);//working for encoding string
+    //     var encodedUser = btoa(user); // Base64 encoding
+    //     window.open('/Admin/SmsConfiguration/SentSMSReport?userName=' + encodedUser, '', 'width=1250,height=700,scrollbars=yes');
+    //     return false;
+    // }
+
+      function OnStatusCount(id) {
+          var tabNew = $('#messagesTableCount');
+              var url = "@Url.Action("GetDeliveryStatusCount", "PauseCampaigns", new { area = "SMS" })";
+          $.get(url, { SmsCampaignId: id })
+              .done(function (data) {
+                  var a2 = JSON.parse(data);
+                  var totalCount = 0;
+
+                  tabNew.empty();
+                  $.each(a2, function (key, value) {
+                      tabNew.append('<tr>' + '<td>' + value.DeliveryStatus + '</td>' + '<td>' + value.StatusCount + '</td></tr>');
+                      totalCount += value.StatusCount;
+                  });
+                  $("#totalCount").text(totalCount);
+                  var chartData = a2;
+                  // Assuming chartData is an array of objects with 'DeliveryStatus' and 'StatusCount' properties
+                  var labels = []; // Array to store labels for the pie chart
+                  var values = []; // Array to store values for the pie chart
+                  var backgroundColors = []; // Array to store background colors for the pie chart
+
+                  // Extracting data from chartData
+                  $.each(chartData, function (index, item) {
+                      labels.push(item.DeliveryStatus);
+                      values.push(item.StatusCount);
+                      // Generating random background colors (you may replace it with your own logic)
+                      if (item.DeliveryStatus === 'Delivered') {
+                          backgroundColors.push('#0842a0'); // Green color
+                      } else {
+                          backgroundColors.push(getRandomColor()); // Random color
+                      }
+                  });
+
+                  // Get the canvas element
+                  var canvas = document.getElementById('yourCanvasID');
+                  // Get 2d context
+                  var ctx = canvas.getContext('2d');
+                  // Clear the previous chart instance if exists
+                  if (window.myPieChart) {
+                      window.myPieChart.destroy();
+                  }
+                  // Initialize new chart instance
+                  window.myPieChart = new Chart(ctx, {
+                      type: 'pie',
+                      data: {
+                          labels: labels,
+                          datasets: [{
+                              data: values,
+                              backgroundColor: backgroundColors
+                          }]
+                      },
+                      options: {
+                          responsive: false,
+                          plugins: {
+                              legend: {
+                                  position: 'right',
+                                  labels: {
+                                      usePointStyle: true,
+                                      boxWidth: 10,
+                                      boxHeight: 10,
+                                      useBorderRadius: true,
+                                      borderRadius: 8,
+                                      padding: 20,
+                                      font: {
+                                          size: 12
+                                      }
+                                  }
+                              },
+                              chartArea: {
+                                  height: "50%",
+                                  width: "50%"
+                              }
+                          }
+                      }
+                  });
+                  if (a2.length > 0)
+                  $('#mdlStatusDetails').modal('show');
+                  else
+                      $('#mdlStatusDetails').modal('hide');
+              })
+              .fail(function (xhr, status, error) {
+                  console.error(xhr.responseText);
+              });
+      }
+      var usedColors = [];
+      function getRandomColor() {
+          var letters = '0123456789ABCDEF';
+          var color = '#';
+          var newColor;
+
+          do {
+              for (var i = 0; i < 6; i++) {
+                  color += letters[Math.floor(Math.random() * 16)];
+              }
+              newColor = color;
+          } while (usedColors.includes(newColor));
+
+          usedColors.push(newColor);
+          return newColor;
+      }
+
+      $(function () {
+          var start = moment().subtract(2, 'days');
+          var end = moment();
+
+          function cb(start, end) {
+              $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY'));
+              startDate = start.format('YYYY-MM-DD');
+              endDate = end.format('YYYY-MM-DD');
+              updateGridData(startDate, endDate);
+          }
+
+          $('#reportrange').daterangepicker({
+              "showDropdowns": true,
+              "linkedCalendars": false,
+              startDate: start,
+              endDate: end,
+              ranges: {
+                  'Today': [moment(), moment()],
+                  'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                  'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                  'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                  'This Month': [moment().startOf('month'), moment().endOf('month')],
+                  'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+              },
+              "cancelClass": "btn-warning",
+          }, cb);
+          cb(start, end);
+
+        // Optional: listen to apply event (not needed if cb is sufficient)
+        $('#reportrange').on('apply.daterangepicker', function (ev, picker) {
+            cb(picker.startDate, picker.endDate);
+        });
+      });
+      function updateGridData(startDate, endDate, selectedOption) {
+          startDate = encodeURIComponent(startDate);
+          endDate = encodeURIComponent(endDate);
+          const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+          grid.url.searchParams.set("startDate", startDate);
+          grid.url.searchParams.set("endDate", endDate);
+          grid.reload();
+
+      }
+
+      function ExportCsvData(SmsCampaignId) {
+          var url = `/SMS/PauseCampaigns/ExportCsv?SmsCampaignId=${SmsCampaignId}&Fromdate=${startDate}&Todate=${endDate}`;
+
+          var iframe = document.createElement('iframe');
+          iframe.style.display = 'none';
+          iframe.onload = function () {
+          try {
+               var doc = iframe.contentDocument || iframe.contentWindow.document;
+               if (doc.body.innerText.includes("No data found")) {
+                  swal.fire("No data found to export.");
+               }
+             } catch (e) { }
+              };
+            iframe.src = url;
+            document.body.appendChild(iframe);
+        }
+
+          function ChnageDLR(smsCampaignId, UserId) {
+              debugger
+              $("#hfUpdateUserId").val(UserId);
+              $("#hfUpdatesmsCampaignId").val(smsCampaignId);
+              $("#txtLimit").val('');
+              $("#ddlFromStatus").val('0');
+              $("#ddlToStatus").val('0');
+              $('#dvUpdateDlr').modal('show');
+          }
+      function CampaignAction(SmsCampaignId, actionId) {
+
+          var url = "@Url.Action("CampaignStatusAction", "PauseCampaigns")";
+          let formData = {
+              SmsCampaignId: SmsCampaignId,
+              actionId: actionId,
+          };
+
+           $.get(url, formData, function (data, status) {
+                  Swal.fire({
+                      icon: 'success',
+                      title: 'Success',
+                      text: 'Campaign status change successful...',
+                      confirmButtonText: 'OK'
+                  }).then((result) => {
+                      if (result.isConfirmed) {
+                          const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                          grid.reload();
+                      }
+                  });
+                      }).fail(function (error) {
+                          // alert('Error : ' + error.responseText)
+                           showNotification('danger', 'Error : ' + error.responseText);
+                          });
+
+                   //    $.get(url, formData, function (data, status) {
+                   //       alert("Campaign status change successful...");
+                  //        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                   //       grid.reload();
+                   //   }).fail(function (error) {
+                   //       alert('Error : ' + error.responseText)
+                   //   });
+      }
+      document.getElementById('btnSubmit').addEventListener('click', function () {
+          alert("btnSmt")
+
+              var status = document.getElementById('ddlRepushStatusList').value;
+          var routeId = document.getElementById('ddlRouteList').value;
+              var UserId = document.getElementById('hfUserId').value;
+          var smscampaignid = document.getElementById('hfsmsCampaignId').value;
+
+          var url = "@Url.Action("RepushCampaign", "PauseCampaigns")";
+          let formData = {
+                  UserId: UserId, smscampaignid: smscampaignid, status: status, routeId: routeId
+              };
+          $.get(url, formData, function (data, status) {
+              // alert("Repsuh cmapign successful...");
+                 $('#dvModelPopUp').modal('hide');
+                 showNotification('success','Repsuh cmapign successful...');
+              const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+              grid.reload();
+          }).fail(function (error) {
+              // alert('Error : ' + error.responseText);
+              showNotification('danger', 'Error : ' + error.responseText);
+          });
+      });
+
+          function GetMasterData(smsCampaignId, UserId) {
+                  var url = "@Url.Action("GetDataBySmsCampaignId", "PauseCampaigns")";
+              let formData = { UserId: UserId, smsCampaignId: smsCampaignId };
+
+              $.get(url, formData, function (data, status) {
+                  $("#ddlRouteList").empty();
+                  $("#ddlRepushStatusList").empty();
+
+                      var statusData = JSON.parse(data[0].deliveryStatus);
+
+                  $.each(data[0].routeDatas, function (index, item) {
+                      $("#ddlRouteList").append($("<option></option>").val(item.routeId).html(item.routeName));
+                  });
+
+                  if (Array.isArray(statusData)) {
+                      $.each(statusData, function (index, item) {
+                              $("#ddlRepushStatusList").append($("<option></option>").val(item.DeliveryStatus).html(item.DeliveryStatus));
+                      });
+                  } else {
+                      console.error('statusData is not an array:', statusData);
+                  }
+
+                  $('#dvModelPopUp').modal('show');
+                  $("#hfUserId").val(UserId);
+                  $("#hfsmsCampaignId").val(smsCampaignId);
+                  GetStatusData(smsCampaignId);
+              }).fail(function (error) {
+                  // alert('Error : ' + error.responseText);
+                   showNotification('danger', 'Error : ' + error.responseText);
+              });
+          }
+
+      //     function GetMasterData(smsCampaignId, UserId) {
+      //
+      //         var statusData = "";
+      //     var url = "@Url.Action("GetDataBySmsCampaignId", "Pushedcampaigns")";
+      //     let formData = {
+      //             UserId: UserId, smsCampaignId: smsCampaignId,
+      //     };
+      //     $.get(url, formData, function (data, status) {
+      //             $("#ddlRouteList").empty();
+      //             $("#ddlRepushStatusList").empty();
+      //             statusData = JSON.parse(data[0].deliveryStatus);
+
+      //             $.each(data[0].routeDatas, function (index, item) {
+      //             $("#ddlRouteList").append($("<option></option>").val(item.routeId).html(item.routeName));
+      //         });
+      //             // statusData = JSON.stringify(objToArray(data.deliveryStatus))
+      //             $.each(statusData, function (index, item) {
+      //                 $("#ddlRepushStatusList").append($("<option></option>").val(item.deliveryStatus));
+      //             });
+      //         $('#dvModelPopUp').modal('show');
+      //             $("#hfUserId").val(UserId);
+      //         $("#hfsmsCampaignId").val(smsCampaignId);
+      //         GetStatusData(smsCampaignId);
+      //     }).fail(function (error) {
+      //         alert('Error : ' + error.responseText)
+      //     });
+      // }
+
+
+      // function GetStatusData(smsCampaignId) {
+
+      //     $.post('<%= ResolveClientUrl("~/Web/Handlers/SmsCampaignHandler.ashx")%>', { id: smsCampaignId, '___SmsCamp___': 'status' }, function (data, status) {
+      //         if (status == 'success') {
+      //             var dlrData = data;
+      //             var spanHtml = '<marquee>';
+      //             for (var i = 0; i < dlrData.length; i++) {
+      //                 spanHtml += '<span><lable><b>Delivery Status:-</b></lable>' + dlrData[i].DeliveryStatus + '</span>&nbsp;&nbsp;<span><label><b>Count:-</b></label>' + dlrData[i].StatusCount + '</span>&nbsp;&nbsp;';
+      //             }
+      //             spanHtml += '</marquee>';
+      //             $('#lblDeliveryStatus').html(spanHtml);
+      //         }
+      //     });
+      // }
+
+          function GetStatusData(smsCampaignId) {
+        $.ajax({
+            url: '/SMS/PauseCampaigns/GetDeliveryStatusPartial', // Adjust controller/action path
+            type: 'GET',
+            data: { smsCampaignId: smsCampaignId },
+            success: function (html) {
+                $('#lblDeliveryStatus').html(html);
+            },
+            error: function (xhr) {
+                showNotification('danger', 'Failed to load delivery status. ' + xhr.responseText);
+            }
+        });
+    }
+
+     function ChangeDLRStatus() {
+        const limit = $("#txtLimit").val();
+        const fromStatus = $("#ddlFromStatus").val();
+        const toStatus = $("#ddlToStatus").val();
+          var UserId = document.getElementById('hfUpdateUserId').value;
+          var smscampaignid = document.getElementById('hfUpdatesmsCampaignId').value;
+        if (!limit || isNaN(limit) || parseInt(limit) <= 0) {
+            showNotification('danger', 'Please enter a valid numeric limit.');
+            return;
+        }
+
+        if (fromStatus === "0" || toStatus === "0") {
+            showNotification('danger', 'Please select both From and To status.');
+            return;
+        }
+
+        if (fromStatus === toStatus) {
+            showNotification('danger', 'From and To status cannot be the same.');
+            return;
+        }
+
+        const formData = {
+            limit: parseInt(limit),
+            fromStatus: fromStatus,
+            toStatus: toStatus,
+            CampaignId: smscampaignid,
+            userId: UserId
+        };
+
+        $.ajax({
+            type: "POST",
+            url:'/SMS/PauseCampaigns/UpdateCustomCampaign',
+            data: formData,
+            success: function (response) {
+                if (response.success) {
+                    showNotification('success', response.message);
+                    $('#dvUpdateDlr').modal('hide');
+                      const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                      grid.reload();
+                } else {
+                    showNotification('danger', response.message);
+                }
+            },
+            error: function (xhr) {
+                showNotification('danger', 'Something went wrong: ' + xhr.responseText);
+            }
+        });
+    }
+
+</script>
+

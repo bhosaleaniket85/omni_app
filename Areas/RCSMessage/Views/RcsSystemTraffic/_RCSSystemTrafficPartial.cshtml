@@ -1,0 +1,15 @@
+﻿@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+
+<div class="col-lg-12">
+    <h5>RCS System Traffic Analysis</h5>
+    <hr />
+</div>
+
+@Html.Partial("~/Areas/Admin/Views/SystemTraffic/_CommonSystemTrafficPartial.cshtml")
+
+<div id="rcs-grid-wrapper" style="position: relative;">
+@Html.AjaxGrid(Url.Action("SystemTrafficList", "RcsSystemTraffic", new { area = "RCSMessage" }), new { id = "rcs-grid" })
+</div>

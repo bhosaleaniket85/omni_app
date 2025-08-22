@@ -1,0 +1,188 @@
+﻿@using NonFactors.Mvc.Grid;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<script src="~/js/site.js"></script>
+<div class="tab-content">
+    <div id="tabSMPPClientAccount" class="tab-pane active">
+        <div class="row margin-bottom">
+            <!-- Button trigger modal -->
+            <div class="mb-sm-6" style="display:flex;justify-content:space-between">
+                <button type="button" class="btn btn-outline-info btn-sm" data-bs-toggle="modal" id="addSMPPClient" data-bs-target="#mdlAddEditSMPPClient">
+                    <i class="fa fa-plus me-2"></i>Add New
+                </button>
+
+
+            </div>
+
+        </div>
+        <div id="divGridContent" class="mt-3">
+            @Html.AjaxGrid(Url.Action("SMPPClientList", "SmsConfiguration", new { area = "Admin" }), new { id = "smpp-client-grid" })
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlSMPPClient" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modaltitle"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditSMPPClient">
+                @await Html.PartialAsync("_AddOrEditSMPPClient")
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Password show modal -->
+<div class="modal fade" id="mdlShowPassword" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title">Smpp Client Password</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-sm-1 ">
+                    <label class="">System Id </label>
+                    <input id="InputSystemId" class=" form-control" disabled />
+                </div>
+                <div class="mb-sm-1 ">
+                    <label class="">Pin  </label>
+                    <input id="InputPin" type="password" class=" form-control" data-errormessage="Enter Pin" required />
+                    <span class="text-info"><b>Hint</b>: Enter correct pin to show password.</span>
+                </div>
+                <div id="divSmppClientPassword">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <input type="button" class="btn btn-primary" value="Check" onclick="CheckSmppPassword()" />
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+       
+
+    $('#addSMPPClient').click(function () {
+        $('#mdlSMPPClient').modal('show');
+        $('#modaltitle').text('Create SMPP Client');
+        ClearData($("#SMPPClientForm"));
+    });
+
+    function ClearData($form) {
+        $form.find(':input:not(:submit)').val('');
+        $form.find(':checkbox, :radio').prop('checked', false);
+    }
+
+    //For edit smpp client
+    function EditSMPPClient(SmppClientId) {
+        $('#mdlSMPPClient').modal('show');
+        $('#modaltitle').text('Edit SMPP Client');
+        var PlaceHolderElement = $('#dvAddEditSMPPClient');
+        var url = "@Url.Action("GetSMPPClient", "SmsConfiguration", new { area = "Admin" })";
+        let formData = {
+            smppClientId: SmppClientId
+        };
+        $.get(url, formData, function (data) {
+            PlaceHolderElement.html(data);
+             var InputPassword = $('#InputPassword');
+        var hiddenPassword = $('#HiddenPassword').val();
+        InputPassword.val(hiddenPassword);
+            $('.password-toggle-check').on('change', function () {
+                var isChecked = $(this).is(':checked');
+                if (isChecked) {
+                    InputPassword.attr('type', 'text');
+                } else {
+                    InputPassword.attr('type', 'password');
+                }
+            });
+        });
+    }
+
+    $("input[type=checkbox]").change(function () {
+        if ($(this).prop("checked")) {
+            $(this).val(true);
+        } else {
+            $(this).val(false);
+        }
+    })
+    //Delete smpp client
+    function DeleteSMPPClient(SmppClientId) {
+        Swal.fire({
+            title: 'Are you sure, You want to delete this record ?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var Url = '@Url.Action("DeleteSMPPClient", "SmsConfiguration", new { area = "Admin" })';
+                $.post(Url, { smppClientId: SmppClientId }, function (response) {
+                    $('#divGridContent').load('@Url.Action("SMPPClientList", "SmsConfiguration", new { area = "Admin" })');
+                    if (response.success) {
+                        showNotification('success', response.message);
+                    }
+                    else { showNotification('danger', response.message); }
+                }).fail(function (error) {
+                    showNotification('danger', "Error: " + response.message);
+                });
+            }
+        });
+    }
+
+    function showPassword(SystemId) {
+        $('#InputSystemId').val(SystemId);
+        $('#mdlShowPassword').modal('show');
+    }
+
+    $(document).ready(function () {
+        $('#mdlShowPassword').on('hidden.bs.modal', function (e) {
+            $('#InputPin').val('');
+            $('#divSmppClientPassword').empty();
+        });
+    });
+
+    function CheckSmppPassword() {
+        var pin = $('#InputPin').val();
+        if (pin == null || pin == "") {
+            alert("Please Enter Pin.")
+            pin.focus();
+            return false;
+        }
+        var systemId = $('#InputSystemId').val();
+        var url = "@Url.Action("CheckSmppClientPassword", "SmsConfiguration", new { area = "Admin" })";
+        let formData = {
+            pin: pin,
+            systemId: systemId
+        };
+        $.post(url, formData, function (data) {
+            if (data.includes("Invalid pin")) {
+                // Show red alert for invalid pin
+                $('#divSmppClientPassword').html('<div class="alert d-flex alert-danger" role="alert"><i class="ai-octagon-alert fs-xl pe-1 me-2"></i>' + data + '</div>');
+            } else {
+                // Show green alert for valid pin
+                $('#divSmppClientPassword').html('<div class="alert d-flex alert-success" role="alert"><i class="ai-check-circle fs-xl pe-1 me-2"></i>Password :  <b>' + data + '</b></div>');
+            }
+        }).fail(function () {
+            // Show red alert for any failure
+            $('#divSmppClientPassword').html('<div class="alert d-flex alert-danger" role="alert"><i class="ai-octagon-alert fs-xl pe-1 me-2"></i>An error occurred. Please try again later.</div>');
+        });
+        return false;
+    }
+
+    $(document).on('change', '.password-toggle-check', function () {
+        var passwordInput = $(this).closest('.password-toggle').find('input[type="password"]');
+        if ($(this).is(':checked')) {
+            passwordInput.attr('type', 'text');
+        } else {
+            passwordInput.attr('type', 'password');
+        }
+    });
+
+</script>

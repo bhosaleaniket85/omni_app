@@ -1,0 +1,94 @@
+﻿@using OmniApp.Data.DBModels
+@model UserTemplates
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    var senderIdList = ViewBag.SenderIdList ?? new List<SelectListItem>();
+    var selectedSenderIds = (Model?.SenderId != null)
+        ? Model.SenderId.Split(',').ToList()
+        : new List<string>();
+}
+
+<style>
+    .select2-container {
+        z-index: 99999;
+    }
+
+    .select2-container--default {
+        width: 100% !important;
+    }
+</style>
+
+<form id="myForm" asp-controller="ManageTemplate" asp-action="AddOrEditTemplate" method="post">
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <input type="hidden" class="form-control" asp-for="UserTemplateId">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label asp-for="SenderId" class="form-label">SenderId<span style="color:red;">*</span></label><br>
+                        <select id="ddlSenderId" name="SenderId" class="form-control form-select select2 w-100" multiple required>
+                            @foreach (var item in senderIdList)
+                            {
+                                if (selectedSenderIds.Contains(item.Text))
+                                {
+                                    <option value="@item.Text" selected>@item.Text</option>
+                                }
+                                else
+                                {
+                                    <option value="@item.Text">@item.Text</option>
+                                }
+                            }
+
+                        </select>
+                    </div>
+
+                    <div class="col-md-6" >
+                        <br>
+                        <span style="color:red;">This field is Manadatory*</span>
+                    </div>
+                </div>
+                <div class="row ">
+                    <div class="mb-2 col-12 col-md-6">
+                        <label asp-for="TemplateType" class="form-label">Template type</label>
+                        <select class="form-control form-select" asp-for="TemplateType" value="@Model?.TemplateType" required>
+                            <option value="">Select TemplateType</option>
+                            <option value="1">Normal</option>
+                            <option value="2">Unicode</option>
+                        </select>
+                    </div>
+                    <div class="mb-2 col-12 col-md-6 px-3">
+                        <label asp-for="TemplateMode" class="form-label">Template mode</label>
+                        <div>
+                            <input type="radio" asp-for="TemplateMode" value="0" name="TemplateMode" class="template-mode-radio" />&nbsp; Implicit &nbsp;
+                            <input type="radio" asp-for="TemplateMode" value="1" name="TemplateMode" class="template-mode-radio" />&nbsp; Explicit
+                            <div id="templateModeError" class="text-danger" style="display: none;">Please select a Template Mode.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="TemplateName" class="form-label">Template name</label>
+                    <input class="form-control" placeholder="Enter Template Name.." type="text" id="TemplateName" name="TemplateName" required value="@Model?.TemplateName" />
+                </div>
+                <div class="mb-2">
+                    <label asp-for="TemplateText" class="form-label">Template text- <span class="text-info"> Eg.Dear ##Field##, your username is ##Field## and password is ##Field##.</span></label>
+                    <span>
+                        <a href="#" onclick="insertAtCursor('{#var#}','{#var#}')"> <span class=" float-end badge bg-secondary fs-xs ms-3 text-info"> <i class="fa fa-plus"></i> Add variable</span> </a>
+                    </span>
+                    <textarea class="form-control" placeholder="Enter TemplateText.." id="TemplateText" name="TemplateText" required>@Model?.TemplateText</textarea>
+                </div>
+                <div class="mb-2">
+                    <label asp-for="DLTTemplateId" class="form-label">DLT template Id</label>
+                    <input class="form-control" placeholder="Enter DLTTemplateId.." type="text" id="DLTTemplateId" name="DLTTemplateId" required value="@Model?.DLTTemplateId" />
+                    <div id="dltTemplateIdError" class="text-danger" style="display: none;">Please enter only numeric characters.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <input type="submit" id="submitButton" class="btn btn-primary w-100 w-sm-auto ms-sm-3" value="Submit" />
+        <button type="button" class="btn btn-secondary w-100 w-sm-auto mb-3 mb-sm-0" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+
+<script src="~/projectlibs/SMS/AddEditTemplate.js"></script>

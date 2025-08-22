@@ -1,0 +1,161 @@
+﻿@model OmniApp.Domain.OutboundModel.StatisticsModels.IVRStatisticReportModel
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using OmniApp.Domain.UserModels
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    int role = workContext.CurrentUser.RoleId;
+    var userName = workContext.CurrentUser.UserName;
+
+    ViewData["Title"] = "IVR Statistics";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<style>
+    .card-shadow-answer {
+        box-shadow: -8px 0 0 0 rgba(0, 128, 0, 0.7); /* Green */
+    }
+
+    .card-shadow-busy {
+        box-shadow: -8px 0 0 0 rgba(0, 255, 255, 0.7); /* Cyan */
+    }
+
+    .card-shadow-cancel {
+        box-shadow: -8px 0 0 0 rgba(255, 0, 0, 0.7); /* Red */
+    }
+
+    .card-shadow-pending {
+        box-shadow: -8px 0 0 0 rgba(255, 160, 122, 0.5); /* Light Coral */
+    }
+
+    .card-shadow-noanswer {
+        box-shadow: -8px 0 0 0 rgba(255, 165, 0, 0.7); /* Orange */
+    }
+
+    .card-shadow-rejected {
+        box-shadow: -8px 0 0 0 rgba(128, 0, 128, 0.7); /* Purple */
+    }
+
+    .card-shadow-congestion {
+        box-shadow: -8px 0 0 0 rgba(128, 128, 128, 0.7); /* Gray */
+    }
+
+    .card-shadow-dialed {
+        box-shadow: -8px 0 0 0 rgba(255, 192, 203, 0.7); /* Pink */
+    }
+
+    .card-shadow-aAnswerCount {
+        box-shadow: -8px 0 0 0 rgba(0, 128, 128, 0.7); /* Teal */
+    }
+
+    .card-shadow-blacklisted {
+        box-shadow: -8px 0 0 0 rgba(75, 0, 130, 0.7); /* Indigo */
+    }
+
+    .card-shadow-abandon {
+        box-shadow: -8px 0 0 0 rgba(210, 105, 30, 0.7); /* Chocolate */
+    }
+
+    .card-shadow-total {
+        box-shadow: -8px 0 0 0 rgba(0, 0, 255, 0.7); /* Blue */
+    }
+
+        /* Hover effect to remove shadow and scaling effect */
+        .card-shadow-answer:hover,
+        .card-shadow-busy:hover,
+        .card-shadow-cancel:hover,
+        .card-shadow-pending:hover,
+        .card-shadow-noanswer:hover,
+        .card-shadow-rejected:hover,
+        .card-shadow-congestion:hover,
+        .card-shadow-dialed:hover,
+        .card-shadow-aAnswerCount:hover,
+        .card-shadow-blacklisted:hover,
+        .card-shadow-abandon:hover,
+        .card-shadow-total:hover {
+            transform: scale(1.15);
+            box-shadow: none;
+        }
+</style>
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5>IVR Statistics Report</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">IVR</a></li>
+                <li class="breadcrumb-item active" aria-current="page">IVR Statistics Report</li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+    </div>
+</div>
+<hr>
+
+
+<div class="row">
+    <div class=" col-md-3 mb-2">
+        <label asp-for="FromDate" class="form-label">From Date:</label>
+        <input type="date" asp-for="FromDate" class="form-control" required data-errormessage="FromDate can not be blank">
+    </div>
+    <div class=" col-md-3 mb-2">
+        <label asp-for="ToDate" class="form-label">To Date:</label>
+        <input type="date" asp-for="ToDate" class="form-control" required data-errormessage="ToDate can not be blank">
+    </div>
+    @if (role != (int)EnumUserRoles.Agent)
+    {
+        <div class="col-md-3">
+            <label asp-for="UserName" class="form-label">Select UserName</label>
+            <select name="UserName"
+                    asp-for="UserName " class="form-control  form-select" required
+                    asp-items="@(new SelectList(ViewBag.UsersList,"Value","Text"))">
+                <option value="">Select All</option>
+            </select>
+        </div>
+    }
+    else
+    {
+        <input type="hidden" id="UserName" name="UserName" value="@userName" />
+    }
+    <div class="col-md-3">
+        <br>
+        <button class="btn btn-outline-primary mt-1 mb-3 mb-md-0" id="btnSearch" onclick="OnSearchClicked();" type="submit"><i class="fa-solid fa-magnifying-glass"></i> &nbsp;Search</button>
+    </div>
+</div>
+
+@* <br /> *@
+
+<input type="hidden" id="selectedIVRChannel" name="selectedIVRChannel" value="" />
+<div id="campaignList">
+    @await Html.PartialAsync("_CampaignList")
+</div>
+@* <br />
+<br /> *@
+
+<div class="row">
+    <div class="col-md-12">
+        <div id="resultsContainer">
+            <!-- This is where the partial view will be loaded -->
+        </div>
+    </div>
+</div>
+
+<!-- Error toast notification -->
+<div class="toast notification" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+    <div class="toast-header bg-danger text-white">
+        <i class="ai-circle-check fs-lg me-2"></i>
+        <span class="me-auto">Error</span>
+        <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body text-danger" id="toastData"></div>
+</div>
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<script src="~/projectlibs/IVR/IVRStatistics.js"></script>
+
+

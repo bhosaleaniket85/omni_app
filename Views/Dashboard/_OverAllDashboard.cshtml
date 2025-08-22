@@ -1,0 +1,178 @@
+﻿<div class="row">
+  <div class="col-xl-3 col-lg-6">
+    <div class="card  card-stats mb-4 mb-xl-0" style="border-bottom: 4px solid #bbbbc3;">
+      <div class="card-body">
+        <div class="row">
+          <div class="col">
+            <h5 class="card-title   text-muted mb-0">Today Register</h5>
+            <span class="h4 font-weight-bold mb-0" id="dvTodayRegister">@TempData["TodayRegister"]</span>
+
+          </div>
+          <div class="col-auto">
+            <div class="icon icon-shape bg-danger text-white rounded-circle shadow">
+              <i class="fas fa-chart-bar"></i>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 mb-0 text-muted text-sm">
+          <span class="text-success mr-2"><i class="fa fa-arrow-up"></i> 3.48%</span>
+          <span class="text-nowrap">Since last month</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-lg-6">
+    <div class="card card-stats mb-4 mb-xl-0" style="border-bottom: 4px solid #bbbbc3;">
+      <div class="card-body">
+        <div class="row">
+          <div class="col">
+            <h5 class="card-title  text-muted mb-0">7 day Register</h5>
+            <span class="h4 font-weight-bold mb-0" id="dv7DaysRegister">@TempData["SevenDaysRegister"]</span>
+
+
+          </div>
+          <div class="col-auto">
+            <div class="icon icon-shape bg-warning text-white rounded-circle shadow">
+              <i class="fas fa-chart-pie"></i>
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 mb-0 text-muted text-sm">
+          <span class="text-success mr-2"><i class="fa fa-arrow-up"></i> 3.48%</span>
+          <span class="text-nowrap">Since last week</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-lg-6">
+    <div class="card card-stats mb-4 mb-xl-0" style="border-bottom: 4px solid #bbbbc3;">
+      <div class="card-body">
+        <div class="row">
+          <div class="col">
+            <h5 class="card-title text-muted mb-0">Total Clients</h5>
+            <span class="h4 font-weight-bold mb-0" id="dvTotalClients">@TempData["TotalClients"]</span>
+          </div>
+          <div class="col-auto">
+            <div class="icon icon-shape bg-success text-light  rounded-circle shadow">
+              <i class="fa fa-users"></i>
+
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 mb-0 text-muted text-sm">
+          <span class="text-success mr-2"><i class="fa fa-arrow-up"></i> 1.10%</span>
+          <span class="text-nowrap">Since yesterday</span>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-3 col-lg-6">
+    <div class="card card-stats mb-4 mb-xl-0" style="border-bottom: 4px solid #bbbbc3;">
+      <div class="card-body">
+        <div class="row">
+          <div class="col">
+            <h5 class="card-title  text-muted mb-0">Online Clients</h5>
+            <span class="h4 font-weight-bold mb-0" id="dvOnlineCount">@TempData["OnlineClients"]</span>
+          </div>
+          <div class="col-auto">
+            <div class="icon icon-shape bg-info text-white rounded-circle shadow">
+             <i class="fa-solid fa-blog"></i>
+
+            </div>
+          </div>
+        </div>
+        <p class="mt-3 mb-0 text-muted text-sm">
+          <span class="text-success mr-2"><i class="fa fa-arrow-up"></i> 12%</span>
+          <span class="text-nowrap">Since last month</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<br />
+<hr />
+
+<p>Today SMS Report</p>
+<div class="row ">
+  <div class="col-md-5 col-lg-5 col-xl-5 text-center text-sm-start">
+    <br><br><br>
+    <div class="rounded-3 ">
+      <div class="px-sm-4 my-n4 my-sm-n5 text-center">
+        <div class="hide" id="dvSmsPieChart">
+          <div id="allSmsChart"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-7 col-lg-7 col-xl-7 text-center text-sm-start">
+    <div class="table-responsive hide" id="dvSmsTable">
+      <table class="table table-bordered table-sm">
+        <thead>
+          <tr>
+            <th class="bg-secondary">Delivery Status </th>
+            <th class="bg-secondary">Count</th>
+          </tr>
+        </thead>
+        <tbody id="tbodySMSTodayReport" class="table" style="width:100%"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+  var smsOverAllChart;
+  $(document).ready(function () {
+    const reportElement = document.getElementById("Allreportdata");
+    let reportContent = '';
+    var jsonOverAllSmsData = '@Html.Raw(TempData["jsonOverAllSmsData"])';
+ 
+    if (jsonOverAllSmsData && jsonOverAllSmsData.trim() !== "") {
+      smsOverAllChart = JSON.parse(jsonOverAllSmsData);
+     
+     smsOverAllChart.forEach(item => {
+    // Append each key-value pair as a string
+    reportContent += `<span class=" fw-bolder">|</span><span class="px-5">  ${item.DeliveryStatus} <i class="fa fa-arrow-up text-success "></i>  <span class="badge rounded-1 text-bg-secondary  mx-3 px-3" style="font-size:12px;" >${item.StatusCount}</span> </span>`;
+});
+reportElement.innerHTML = reportContent;
+       
+      BindSMSAllData();
+    }else{
+   reportElement.innerHTML='<span class="px-5 pt-4"> <i class="fa-solid fa-triangle-exclamation px-2"></i>  No Campaign Today </span>';
+    }
+  });
+
+  function BindSMSAllData() {
+    var data = new google.visualization.DataTable();
+    data.addColumn('string', 'DeliveryStatus');
+    data.addColumn('number', 'StatusCount');
+    $.each(smsOverAllChart, function (index, item) {
+      data.addRow([item.DeliveryStatus, item.StatusCount]);
+    });
+    var options = {
+      width: '100%',
+      height: '100%',
+      pieHole: 0.4,
+      backgroundColor: 'transparent',
+      legend: {
+        position: 'right',
+        textStyle: { color: '#A9A9A9' } // Set the label color to light black
+      },
+      chartArea: {
+        left: "3%",
+        top: "10%",
+        height: "100%",
+        width: "100%",
+        backgroundColor: 'transparent'
+      }
+    };
+    var allSmsChart = document.getElementById('allSmsChart');
+    var chart = new google.visualization.PieChart(allSmsChart);
+
+    var tbodySMSTodayReport = $('#tbodySMSTodayReport');
+    tbodySMSTodayReport.empty();
+    $.each(smsOverAllChart, function (key, value) {
+      tbodySMSTodayReport.append('<tr>' + '<td>' + value.DeliveryStatus + '</td>' + '<td>' + value.StatusCount + '</td></tr>');
+    });
+    chart.draw(data, options);
+  }
+</script>

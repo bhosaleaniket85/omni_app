@@ -1,0 +1,62 @@
+﻿@using NonFactors.Mvc.Grid;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<script src="~/js/site.js"></script>
+<div class="tab-content">
+    <div id="tabTextToSpeech" class="tab-pane active">
+        <div class="">
+            <div class="accordion" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="fa fa-collapse pe-lg-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row align-items-center">
+                                <div class="col-md-3">
+                                    <label for="validationDefault01" class="form-label">File Name</label>
+                                    <input type="text" class="form-control" id="FilterFileGalleryName" value="" required>
+                                </div>
+                                <div class="col-md-3 mt-1">
+                                    <br>
+                                    <button class="btn btn-outline-primary mb-1" id="btnFileFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                                    <button class="btn btn-outline-info mb-1" id="btnFileClearFilter" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div class="" id="divGridContent4">
+            @Html.AjaxGrid(Url.Action("FileGalleryList", "VoiceConfiguration", new { area = "Admin" }))
+        </div>
+        </div>
+        <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+    </div>
+</div>
+<script>
+      btnFileFilter.addEventListener('click', e => {
+          debugger;
+            const grid = new MvcGrid(document.querySelector("#divGridContent4 .mvc-grid"));
+            grid.url.searchParams.set("fileName", FilterFileGalleryName.value);
+            grid.reload();
+        })
+
+
+        btnFileClearFilter.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector("#divGridContent4 .mvc-grid"));
+            FilterFileGalleryName.value = "";
+
+            grid.url.searchParams.set("fileName", FilterFileGalleryName.value);
+            grid.reload();
+        });
+
+    $(document).ready(function () {
+        $('#divGridContent4').load('@Url.Action("FileGalleryList", "VoiceConfiguration", new { area = "Admin" })');
+
+    });
+</script>

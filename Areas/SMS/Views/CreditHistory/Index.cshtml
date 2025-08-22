@@ -1,0 +1,97 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@model IQueryable<OmniApp.Data.DBModels.CreditHistory>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "CreditHistory";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<div>
+      <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Credit History</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Credit History</a></li>
+                </ol>
+            </nav>
+        </div>
+    
+    </div>
+    <hr>
+</div>
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row">
+                    @* <div class="col-md-4">
+                        <label for="validationDefault01" class="form-label">Transferdate</label>
+                        <input type="date" class="form-control" id="filtterdate" value="" required>
+                    </div> *@
+                    <div class="col-md-3 mt-2">
+                        <label for="validationDefault03" class="form-label">From Date</label>
+                        <input type="date" aria-label="FromDate" id="FromDate" class="form-control">
+                    </div>
+                    <div class="col-md-3 mt-2">
+                        <label for="validationDefault04" class="form-label">To Date</label>
+                        <input type="date" aria-label="ToDate" id="ToDate" class="form-control">
+                    </div>
+                    <div class="col-md-3" style="margin-top: 37px;">
+                    <select class="form-control form-select" id="creditType" required>
+                        <option value="">Select Credit Type</option>
+                        @foreach (var creditType in Enum.GetValues(typeof(EnumChannelType)))
+                        {
+                            <option value="@((int)creditType)">@creditType</option>
+                        }
+                    </select>
+                    </div>
+                    <div class="col-md-3 mt-2">
+                     <br>
+                            <button class="btn btn-outline-primary" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                            <button class="btn btn-outline-info" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                       
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@Html.AjaxGrid(Url.Action("CreditHistoryList", "CreditHistory"))
+@section Scripts {
+    <script>
+    const btnFilter = document.getElementById('btnFilter');
+    const btnClear = document.getElementById('btnClear');
+    const creditType = document.getElementById('creditType');
+    const FromDate = document.getElementById('FromDate');
+    const ToDate = document.getElementById('ToDate');
+
+        btnFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+
+            grid.url.searchParams.set("FromDate", FromDate.value);
+            grid.url.searchParams.set("ToDate", ToDate.value);
+            grid.url.searchParams.set("CreditType", creditType.value);
+        grid.reload();
+    })
+
+        btnClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+
+            creditType.value = "";
+            FromDate.value = "";
+            ToDate.value = "";
+            grid.url.searchParams.set("FromDate", FromDate.value);
+            grid.url.searchParams.set("ToDate", ToDate.value);
+            grid.url.searchParams.set("CreditType", creditType.value);
+        grid.reload();
+    });
+    </script>
+   }

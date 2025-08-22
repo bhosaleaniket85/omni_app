@@ -1,0 +1,354 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+@{
+    ViewData["Title"] = "FlowBuilder";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<link href="/jquey/drawflow/dist/drawflow.min.css" rel="stylesheet" />
+<link href="/jquey/drawflow/beautiful.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+<link href="~/jquey/drawflow/micromodal.css" rel="stylesheet" />
+<link href="/jquey/drawflow/drawflow-waba.css" rel="stylesheet" />
+<script src="/jquey/drawflow/dist/drawflow.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.4/lodash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-latest.js" integrity="sha512-2AL/VEauKkZqQU9BHgnv48OhXcJPx9vdzxN1JrKDVc4FPU/MEE/BZ6d9l0mP7VmvLsjtYwqiYQpDskK9dG8KBA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/knockout-validation/2.0.4/knockout.validation.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
+
+
+<script>
+    function getUrlVars() {
+        var vars = [], hash;
+        var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+        for (var i = 0; i < hashes.length; i++) {
+            hash = hashes[i].split('=');
+            vars.push(hash[0]);
+            vars[hash[0]] = hash[1];
+        }
+        return vars;
+    }
+</script>
+
+<style>
+    .content1 img {
+        height: 26px;
+    }
+
+    .myCustomDiv img {
+        height: 140px !important;
+    }
+
+    #dvMessageAlerts {
+        display: none;
+    }
+
+    .center {
+        height: 100px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+        width: 70%;
+    }
+
+    .navbar {
+        border-bottom: none;
+    }
+</style>
+
+<div id="dvDrawFlow">
+    @Html.Hidden("_flowdata")
+    <div class="row">
+        <div class="col-md-8 col-6">
+            <div>
+                <button class="btn btn-outline-primary pe-none " type="button">
+                    <span class="spinner-grow spinner-grow-sm me-2 fs-xs" role="status" aria-hidden="true"></span>
+                    @ViewBag.CampaignName
+                </button>
+            </div>
+
+        </div>
+
+        <div class="col-md-2 col-6">
+            <div>
+
+                <button class="btn btn-sm btn-outline-info " type="button" data-bs-toggle="modal"
+                        data-bs-target="#mdlNodesInfo" id="addFile"> Nodes Info  <i class="fa-brands fa-slack"></i>
+                </button>
+            </div>
+        </div>
+        <div class="col-md-2 col-7">
+            <div class="d-flex justify-content-between mt-1">
+                <button type="button" class="btn btn-outline-primary " id="toggleButton">
+                    <i class="fa-solid fa-maximize"></i>
+                </button>&nbsp;
+                <button type="button" class="btn btn-outline-primary " onclick="editor.zoom_in()">
+                    <i class="fa-solid fa-magnifying-glass-plus"></i>
+                </button>&nbsp;
+                <button type="button" class="btn btn-outline-primary " onclick="editor.zoom_reset()">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>&nbsp;
+                <button type="button" class="btn btn-outline-primary " onclick="editor.zoom_out()">
+                    <i class="fa-solid fa-magnifying-glass-minus"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--All Nodes Info -->
+<div class="modal fade" id="mdlNodesInfo" data-bs-backdrop="false" data-bs-keyboard="false" tabindex="-1"
+     aria-labelledby="staticBackdropLabel" aria-hidden="true" aria-modal="true" role="dialog">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Actions Node Info</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body table-responsive">
+                <br />
+                <div class="alert alert-info d-flex" role="alert">
+                    <i class="fa-solid fa-circle-info lead me-2 me-sm-3"></i>
+                    <div class="text-break">
+                        <p class="mb-2" style="text-align: justify;">
+                            Perform a right-click on the start node and
+                            configure the flow according to your specific requirements.
+                        </p>
+                    </div>
+                </div>
+                <table class="table table-responsive table-bordered" style="--ar-table-bg: transparent;">
+                    <thead>
+                        <tr>
+                            <th scope="col">Nodes</th>
+                            <th scope="col">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-primary bg-opacity-10">
+                            <td>AudioFile</td>
+                            <td>
+                                When the caller reaches this prompt, they will hear the <span class="fw-semibold">
+                                    selected audio file.
+                                </span>
+                            </td>
+                        </tr>
+                        <tr class="bg-secondary">
+                            <td>AudioFile with DynamicDtmf</td>
+                            <td>
+                                <span class="fw-semibold">Plays the given file</span> and waits for the user to
+                                enter DTMF digits until he <span class="fw-semibold"> presses '#' </span> or the
+                                <span class="fw-semibold"> timeout occurs </span> or the <span class="fw-semibold">
+                                    maximum number of digits
+                                </span> has been entered. The user may interrupt the
+                                streaming by starting to enter digits.
+                            </td>
+                        </tr>
+                        <tr class="bg-success bg-opacity-10">
+                            <td>AudioFile with GatherDtmf</td>
+                            <td>
+                                When the caller reaches this prompt, they will hear the <span class="fw-semibold">
+                                    selected audio file,
+                                </span>and perform the <span class="fw-semibold">
+                                    user-selected
+                                    input DTMF
+                                </span> action.
+                            </td>
+                        </tr>
+                        <tr class="bg-info bg-opacity-10">
+                            <td>Agent Transfer</td>
+                            <td>
+                                When the caller reaches this action, they will transfer call to the <span class="fw-semibold"> configured agent numbers.</span>
+                            </td>
+                        </tr>
+                        <tr class="bg-warning bg-opacity-10">
+                            <td>MissedCall</td>
+                            <td>
+                                Once the<span class="fw-semibold"> RingingWait</span> is over, the system will <span class="fw-semibold"> play</span> the specified file and then disconnect the
+                                call.
+                            </td>
+                        </tr>
+                        <tr class="bg-danger bg-opacity-10">
+                            <td>Voice Recording</td>
+                            <td>
+                                <span class="fw-semibold">Plays the given file</span> and <span class="fw-semibold">
+                                    User
+                                    can Record voice message to a audio file after the Beep
+                                    sound
+                                </span> until he <span class="fw-semibold"> presses '#' </span> or the
+                                <span class="fw-semibold"> timeout occurs. </span>
+                            </td>
+                        </tr>
+                        <tr class="bg-primary bg-opacity-10">
+                            <td>WebHookUrl</td>
+                            <td>
+                                Enables<span class="fw-semibold"> one application </span>to send <span class="fw-semibold">real-time data</span> to <span class="fw-semibold">
+                                    another
+                                    application
+                                </span> when certain events occur.
+                            </td>
+                        </tr>
+                        <tr class="bg-secondary">
+                            <td>TimeValidation</td>
+                            <td>
+                                When the caller reaches this action, they will Validate for <span class="fw-semibold">
+                                    Day and Time
+                                </span> is Valid or not. If Valid Then Extecute
+                                Furture Action.
+                            </td>
+                        </tr>
+                        <tr class="bg-success bg-opacity-10">
+                            <td>AutoReply</td>
+                            <td>
+                                When certain events occur, <span class="fw-semibold">a message is sent</span>, to
+                                the specified number based on<span class="fw-semibold">
+                                    specific call statuses
+                                </span>using <span class="fw-semibold"> third-party API.</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal micromodal-slide" id="mdlNewEvent" aria-hidden="true">
+    <div class="modal__overlay" tabindex="-1" data-micromodal-close>
+        <div class="modal__container" role="dialog" aria-modal="true" aria-labelledby="modal-1-title">
+            <header class="modal__header">
+                <h2 class="modal__title" id="modal-1-title">
+                    <label>Start new event on...</label>
+                </h2>
+                <button class="modal__close" aria-label="Close modal" data-micromodal-close></button>
+            </header>
+            <main class="modal__content" id="modal-1-content">
+                <h4>
+                    Specific WhatsApp event that starts your automation.
+                </h4>
+            </main>
+            <footer class="modal__footer">
+                <button class="modal__btn modal__btn-primary">Continue</button>
+                <button class="modal__btn" data-micromodal-close aria-label="Close this dialog window">Close</button>
+            </footer>
+        </div>
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="true" data-bs-keyboard="true" tabindex="-1"
+     id="offCanEventAction" aria-labelledby="offcanvasScrollingLabel">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title" id="offcanvasLabel"></h5>
+        <button class="btn-close text-reset" type="button" data-bs-dismiss="offcanvas" aria-label="Close"
+                id="btnCloseOffCanvas"></button>
+        @* <button id="btnCloseOffCanvas" type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"
+        aria-label="Close"></button> *@
+    </div>
+    <div class="offcanvas-body">
+        <div id="dvControlFlow">
+        </div>
+    </div>
+</div>
+
+<div class="wrapper">
+    <div class="content1">
+        <div id="divWaitMessage">
+        </div>
+        <ul class="node-selection-menu"
+            style="display: none;border-top-left-radius: 10px;border-top-right-radius: 10px;border-bottom-right-radius: 10px;border-bottom-left-radius: 10px;">
+            <li data-action="audiofile" class="audiofile" style="background-color:#25d366;color: white;">
+                <img src="/images/audiofile.png" /><span><strong> &nbsp; PLAY AUDIO FILE</strong> </span>
+            </li>
+
+            <li data-action="agenttransfer" class="agenttransfer" style="background-color:#ee1d51;color: white;">
+                <img src="/images/phonetransfer.png" /><span> <strong>&nbsp;AGENT TRANSFER</strong></span>
+            </li>
+
+            <li data-action="audiofilewithgatherDtmf" class="audiofilewithgatherDtmf"
+                style="background-color:#00aff0;color: white;">
+                <img src="/images/gatherdtmf.png" /><span>
+                    <strong>&nbsp;AUDIO FILE WITH GATHER DTMF</strong>
+                </span>
+            </li>
+
+            <li data-action="audiofilewithdynamicDtmf" class="audiofilewithdynamicDtmf"
+                style="background-color:#F000AF;color: white;">
+                <img src="/images/fixdtmf.png" /><span>
+                    <strong>
+                        &nbsp;
+                        AUDIO FILE WITH DYNAMIC DTMF
+                    </strong>
+                </span>
+            </li>
+
+            <li data-action="setTimeValidation" class="setTimeValidation"
+                style="background-color:#AEF000;color: white;">
+                <img src="/images/setcondition.png" /><span><strong>&nbsp; TIME VALIDATION</strong></span>
+            </li>
+
+            <li data-action="setAutoReply" class="setAutoReply" style="background-color:#1d6fee;color: white;">
+                <img src="/images/multiplecondition.png" /><span> <strong>&nbsp;SET AUTOREPLY</strong></span>
+            </li>
+
+            <li data-action="setWebhook" class="setWebhook" style="background-color:#f39c12;color: white;">
+                <img src="/images/webhook.png" /><span> <strong>&nbsp;SET WEBHOOK</strong></span>
+            </li>
+
+            <li data-action="setMissedCall" class="setMissedCall" style="background-color:#6f09b0;color: white;">
+                <img src="/images/missedcall.png" /><span> <strong>&nbsp;MISSEDCALL</strong></span>
+            </li>
+
+            <li data-action="setVoiceRecording" class="setVoiceRecording"
+                style="background-color:#4AB009;color: white;">
+                <img src="/images/microphone.png" /><span>
+                    <strong>&nbsp;VOICE RECORDING</strong>
+                </span>
+            </li>
+        </ul>
+
+        <div id="drawflow" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <div class="btn-SetLive d-none" onclick="flowChat.UpdateFlowData()">Set Live</div>
+            <div class="btn-Preview d-none" onclick="flowChat.TestBot()">Preview</div>
+            @*<div class="btn-export" onclick="Swal.fire({ title: 'Export',html: '<pre><code>'
+            +JSON.stringify(editor.export(), null,4)+'</code></pre>'})">Export</div>
+            @*<div class="btn-clear" onclick="editor.clearModuleSelected()">Clear</div>*@
+            @*<div class="btn-lock">
+            <i id="lock" class="fas fa-lock" onclick="editor.editor_mode='fixed'; changeMode('lock');"></i>
+            <i id="unlock" class="fas fa-lock-open" onclick="editor.editor_mode='edit'; changeMode('unlock');"
+            style="display:none;"></i>
+            </div>*@
+            <div class="bar-zoom">
+                <i class="fa fa-search-minus" onclick="editor.zoom_out()"></i>
+                <i class="fa fa-search" onclick="editor.zoom_reset()"></i>
+                <i class="fa fa-search-plus" onclick="editor.zoom_in()"></i>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<script src="https://unpkg.com/micromodal/dist/micromodal.min.js"></script>
+<script src="~/jquey/drawflow/drawflow-waba.js"></script>
+<script src="~/jquey/drawflow/minimap-drawflow.js"></script>
+<script>
+    document.getElementById('toggleButton').addEventListener('click', function () {
+        var myBox = document.querySelector('.mycard');
+        var cardColumn = document.querySelector('.col-lg-10') || document.querySelector('.col-lg-12');
+        var drawFlow = document.getElementById('drawflow');
+
+        if (myBox.classList.contains('d-none')) {
+            myBox.classList.remove('d-none');
+            myBox.classList.add('d-block');
+            cardColumn.classList.remove('col-lg-12');
+            cardColumn.classList.add('col-lg-10');
+            drawFlow.style.width = ''; // Reset to default when visible
+        } else {
+            myBox.classList.remove('d-block');
+            myBox.classList.add('d-none');
+            cardColumn.classList.remove('col-lg-10');
+            cardColumn.classList.add('col-lg-12');
+            drawFlow.style.width = 'calc(100vw - 103px)'; // Apply specific width when hidden
+        }
+    });
+</script>

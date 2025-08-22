@@ -1,0 +1,44 @@
+﻿@using OmniApp.Data.DBModels
+@model SenderIds
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+}
+
+<form asp-controller="ManageSenderId" asp-action="AddOrEditSenderId" method="post" id="senderIdForm">
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <input type="hidden" class="form-control" asp-for="SenderUserId">
+                <div class="mb-3">
+                    <label asp-for="SenderId" class="form-label">SenderId:</label>
+                    <input class="form-control" placeholder="Enter SenderId & SenderId Must be 3-8 characters" type="text" asp-for="SenderId" minlength="3" maxlength="8" required />
+                    <div id="senderIdError" style="display: none;"> <span class="text-danger  fw-bold">SenderId must be 3-8 characters.</span></div>
+                    <span class="text-danger field-validation-valid" data-valmsg-for="SenderId" data-valmsg-replace="true"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Purpose" class="form-label">Purpose:</label>
+                    <textarea class="form-control" placeholder="Enter Purpose" type="text" asp-for="Purpose" required></textarea>
+                </div>
+                <div class="mb-3 ">
+                    <label asp-for="SenderIdType" class="form-label">SenderIdType:</label>
+                    <select class="form-control form-select" asp-for="SenderIdType" required>
+                        <option value="">Select SenderIdType</option>
+                        <option value="1">Promotional</option>
+                        <option value="2">Transactional</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="EntityId" class="form-label">EntityId:</label>
+                    <input class="form-control" placeholder="Enter EntityId & EntityId Must be Greater than 8 digits " type="text" asp-for="EntityId" minlength="8" maxlength="50" required />
+                    <div id="entityIdError" class="text-danger" style="display: none;">Please enter only numbers.</div>
+                    <span class="text-danger field-validation-valid" data-valmsg-for="EntityId" data-valmsg-replace="true"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <input type="submit" class="btn btn-primary w-100 w-sm-auto ms-sm-3" value="Submit" />
+        <button type="button" class="btn btn-secondary w-100 w-sm-auto mb-3 mb-sm-0" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+@* <script src="~/projectlibs/sms/senderid.js"></script> *@

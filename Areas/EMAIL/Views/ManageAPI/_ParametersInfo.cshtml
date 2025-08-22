@@ -1,0 +1,69 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+}
+
+<table class="table table-bordered table-condensed table-hover table-responsive" style="font-size: 13px;">
+    <tr>
+        <th style="width: 200px">Parameter Name</th>
+        <th>Description</th>
+    </tr>
+    <tr>
+        <td colspan="2"><b>Account Parameters</b></td>
+    </tr>
+    <tr>
+        <td>user</td>
+        <td>Your login username</td>
+    </tr>
+    <tr>
+        <td>password</td>
+        <td>Your login password</td>
+    </tr>
+    <tr>
+        <td>APIKey</td>
+        <td>Instead of the username and password you can use the API key for authentication of account</td>
+    </tr>
+    <tr>
+        <td colspan="2"><b>Message Parameters</b></td>
+    </tr>
+    <tr>
+        <td>senderid</td>
+        <td>Approved sender id(6 characters string only).</td>
+    </tr>
+    <tr>
+        <td>channel</td>
+        <td>Message channel promotional or transactional</td>
+    </tr>
+    <tr>
+        <td>route</td>
+        <td>Pass the route id in this parameter to route the message. <a href="/Web/MT/MyRoutes.aspx">Click Here</a> for more information regarding your routeid.</td>
+    </tr>
+    <tr>
+        <td>DCS</td>
+        <td>Data coding value (Default is 0 for normal message, Set 8 for unicode sms)</td>
+    </tr>
+    <tr>
+        <td>flashsms</td>
+        <td>Flash message immediate display (Default is 0 for normal sms, Set 1 for immediate display)</td>
+    </tr>
+    <tr>
+        <td>number</td>
+        <td>Recipient mobile number (pass with comma seprated if need to send on more then one number)</td>
+    </tr>
+    <tr>
+        <td>text</td>
+        <td>Your sms content</td>
+    </tr>
+    <tr>
+        <td colspan="2"><b>Optional Parameters</b></td>
+    </tr>
+    <tr>
+        <td>schedtime</td>
+        <td>Schedule date and time for scheduling message (DateTime formate will be 2014/10/06 20:30:00 PM yyyy/mm/dd hh:mm:ss PM)</td>
+    </tr>
+    <tr>
+        <td>groupid</td>
+        <td>group id for numbers</td>
+    </tr>
+</table>
+
+<div style="float:right;color:red;font-weight:700;font-size:13px;">Note: Only 100 mobile numbers are allowed.</div>

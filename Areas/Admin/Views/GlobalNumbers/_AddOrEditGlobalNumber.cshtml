@@ -1,0 +1,76 @@
+﻿@using OmniApp.Data.DBModels
+@model GlobalNumbers
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-controller="GlobalNumbers" asp-action="AddOrEditGlobalNumber" class="needs-validation" novalidate enctype="multipart/form-data" id="globalNumbersForm">
+    <div class="modal-body pb-4">
+        <div class="mt-2" id="numberField">
+           <label asp-for="Number" class="form-label">Number :</label>
+            <input type="tel" asp-for="Number" class="form-control" minlength="10" maxlength="10" pattern="[0-9]{10}" data-errormessage="Please enter a valid 10-digit Mobile Number" />
+
+            @* <label asp-for="Number" class="form-label">Number</label>
+            <textarea class="form-control" type="text" asp-for="Number" minlength="10" pattern="[0-9]{10}" required data-errormessage="Please enter a valid 10-digit Mobile Number" /></textarea>
+         *@
+        </div>      
+        <div class="mt-2">
+            <label asp-for="Remarks" class="form-label">Remarks :</label>
+            <input type="text" asp-for="Remarks" class="form-control" required />
+        </div>
+        <div class="mt-2">
+            <label asp-for="TypeOfNumber" class="form-label">Number Type :</label>
+            <select class="form-select" asp-for="TypeOfNumber" required>
+                <option value="">Choose option...</option>
+                <option value="1">White List</option>
+                <option value="2">Black List</option>
+            </select>
+        </div>
+        
+        <div class="mt-2" id="bulkUploadField">
+            <label class="form-label">Bulk Upload :</label>
+            <input type="file" class="form-control col-8" name="uploadfile" id="uploadfile"  onchange="validateFile()" />
+               <span id="fileError" style="color:red"></span>
+        </div>
+      
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Save</button> &nbsp;
+        <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+
+<script>
+    $(document).ready(function () {
+        $('#globalNumbersForm').on('submit', function (event) {
+            event.preventDefault();
+
+            var form = $(this)[0];
+            var formData = new FormData(form); // Handles file + text inputs
+            var url = $(this).attr('action');
+
+            $.ajax({
+                url: url,
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    if (response.success) {
+                        $('#mdlAddEditGlobalNumbers').modal('hide');
+                        $('#globalNumbersForm')[0].reset();
+
+                        showNotification('success', response.message);
+
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                    } else {
+                        showNotification('danger', response.message);
+                    }
+                },
+                error: function (error) {
+                    showNotification('danger', 'Something went wrong. Please try again.');
+                    console.error('Error:', error);
+                }
+            });
+        });
+    });
+</script>

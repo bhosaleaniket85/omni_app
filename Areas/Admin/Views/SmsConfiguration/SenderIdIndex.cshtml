@@ -1,0 +1,373 @@
+﻿@using NonFactors.Mvc.Grid
+@model OmniApp.Data.DBModels.SenderIds;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    Layout = "~/Views/Shared/_PartialViewLayout.cshtml";
+    var userName = ViewBag.UserName;
+}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+    /*  #loadUploadedContent .scrollable-table-container {
+                                max-height: 400px;
+                                overflow-y: auto;
+                            } */
+
+    .my-custom-scrollbar {
+        position: relative;
+        overflow-y: auto;
+        height: 200px;
+    }
+</style>
+<div class="px-4">
+    <div class="col-lg-12">
+        <div class="">
+            <div class="row">
+                <div class="col-6">
+                    <h4>Manage User SenderId</h4>
+                </div>
+                <div class="col-6 d-flex justify-content-end">
+                    <button type="button" class="btn btn-outline-primary btn-sm" data-bs-toggle="modal" id="addSenderId" data-bs-target="#mdlAddEditSenderId">
+                        <i class="fa fa-plus me-2"></i>Add New
+                    </button>
+                </div>
+            </div>
+
+            <!--Filter Data-->
+            <div class="accordion mt-2" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse me-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row">
+                                <div class="col-md-4">
+                                    <label class="form-label">Sender Id</label>
+                                    <input type="text" class="form-control" id="FilterSenderId" value="" placeholder="Enter Sender-Id">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Entity Id</label>
+                                    <input type="text" class="form-control" id="FilterEntityId" value="" placeholder="Enter Entity-Id">
+                                </div>
+                                <div class="col-md-4 ">
+                            <br>
+                            <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                            <button class="btn btn-outline-info mb-1" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                      
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                @Html.AjaxGrid(Url.Action("SenderList", "SmsConfiguration", new { area = "Admin", UserName = userName }))
+            </div>
+        </div>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditSenderId" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modal-title"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditSenderId">
+                @await Html.PartialAsync("_AddOrEditSenderId")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const btnFilter = document.getElementById('btnFilter');
+    const btnClear = document.getElementById('btnClear');
+    const FilterSenderId = document.getElementById('FilterSenderId');
+    const FilterEntityId = document.getElementById('FilterEntityId');
+
+    btnFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        grid.url.searchParams.set("EntityId", FilterEntityId.value);
+        grid.reload();
+    })
+
+    btnClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        FilterSenderId.value = "";
+        FilterEntityId.value = "";
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        grid.url.searchParams.set("EntityId", FilterEntityId.value);
+        grid.reload();
+    });
+
+    //On add modal show
+    $('#addSenderId').click(function () {
+        $('#mdlAddEditSenderId').modal('show');
+        $('#modal-title').text('Create SenderId');
+        ClearData($("#AddOrEditForm"));
+        $('#notifyTab').show();  // Ensure the notify tab is shown
+    });
+
+    // Author: Aamin  To reload grid after add or edit opertion 
+     $(document).on("submit", "#AddOrEditForm", function (e) {
+        e.preventDefault();
+
+        var form = $(this);
+        var formData = form.serialize();
+
+        $.ajax({
+            url: form.attr("action"),
+            type: "POST",
+            data: formData,
+            success: function (response, textStatus, xhr) {
+                var contentType = xhr.getResponseHeader('Content-Type');
+
+                if (contentType && contentType.indexOf('application/json') !== -1) {
+                    if (response.success) {
+                        $("#mdlAddEditSenderId").modal("hide");
+
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                    } else {
+                        alert("Error: " + (response.message || "Unknown error occurred"));
+                    }
+                } else {
+                    $("#dvAddEditSenderId").html(response);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error submitting form:", error);
+                alert("Failed to submit form: " + error);
+            }
+        });
+    });
+    //clear the form data
+    function ClearData($form) {
+        $form.find(':input:not(:submit)').val('');
+        //$form.find(':input').val('');
+        $form.find(':checkbox, :radio').prop('checked', false);
+    }
+    //For edit senderId
+    function EditSenderId(SenderUserId) {
+        $('#mdlAddEditSenderId').modal('show');
+        $('#modal-title').text('Edit SenderId');
+        var PlaceHolderElement = $('#dvAddEditSenderId');
+        let formData = {
+            senderUserId: SenderUserId
+        };
+        var url = '@Url.Action("GetSenderId", "SmsConfiguration", new { area = "Admin" })';
+        $.get(url, formData, function (data) {
+            PlaceHolderElement.html(data);
+            $('#mdlAddEditSenderId').modal('show');
+            $('#notifyTab').hide();
+            //$('#notifyTab').css('color', 'white');  // Change the text color to white
+        });
+    }
+    //For Delete senderId
+    function DeleteSenderId(SenderUserId) {
+        Swal.fire({
+            title: 'Are you sure you want to delete this record ?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor:"red",
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var Url = '@Url.Action("DeleteSenderId", "SmsConfiguration", new { area = "Admin" })';
+                $.post(Url, { senderUserId: SenderUserId }, function (data) {
+                    const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                    grid.reload();
+                });
+            }
+        });
+    }
+    //for approve senderId
+    function ApproveSenderId(SenderUserId) {
+        var Url = '@Url.Action("ApproveSenderId", "SmsConfiguration", new { area = "Admin" })';
+        $.post(Url, { senderUserId: SenderUserId }, function (data) {
+            showNotification('success', data.message);
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.reload();
+        }).fail(function (error) {
+             showNotification('danger', response.message);
+            // alert('Error: ' + error.responseText);
+        });
+    }
+    //For reject senderId
+    function RejectSenderId(SenderUserId) {
+        var Url = '@Url.Action("RejectSenderId", "SmsConfiguration", new { area = "Admin" })';
+        $.post(Url, { senderUserId: SenderUserId }, function (data) {
+             showNotification('success', data.message);
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.reload();
+        }).fail(function (error) {
+              showNotification('danger', response.message);
+            // alert('Error: ' + error.responseText);
+        });
+    }
+    //Tab Change
+    $(document).ready(function () {
+        $('#notifyTab a').on('click', function (e) {
+            e.preventDefault();
+            $(this).tab('show');
+        })
+        $('#notifyTab li:first-child a').tab('show'); // Select first tab
+    });
+    //validate entityId
+    document.getElementById('AddOrEditForm').addEventListener('submit', function (event) {
+        var senderId = document.getElementById('SenderId').value;
+        var entityId = document.getElementById('EntityId').value;
+        var entityIdError = document.getElementById('EntityIdError');
+        if (!senderId.includes('-') && !entityId) {
+            event.preventDefault();
+            entityIdError.textContent = 'EntityId is required.';
+        } else {
+            entityIdError.textContent = '';
+        }
+    });
+    //on input check senderid is already exist
+    $('#SenderId').on('input', function (e) {
+        var input = e.target.value;
+        var sanitizedInput = input.replace(/[^a-zA-Z]/g, ''); // Remove non-alphabetic characters
+        if (input !== sanitizedInput) {
+            e.target.value = sanitizedInput;
+            document.getElementById('SenderIdError').textContent = "Only alphabetic characters are allowed.";
+        } else {
+            document.getElementById('SenderIdError').textContent = "";
+        }
+        var senderId = document.getElementById("SenderId").value;
+        $.ajax({
+            url: '@Url.Action("CheckSenderIdAvailability", "SmsConfiguration", new { area = "Admin" })',
+            method: 'get',
+            data: { senderId: senderId },
+            success: function (data) {
+                if (data == true && senderId != null) {
+                    document.getElementById("SenderIdError").innerText = "'" + senderId + "' is already taken. Choose another.";
+                    $("#saveBtn").prop('disabled', true);
+                }
+                else if (data == false && senderId == null) {
+                    document.getElementById("SenderIdError").innerText = "SenderId must required.";
+                    $("#saveBtn").prop('disabled', true);
+                }
+                else {
+                    document.getElementById("SenderIdError").innerText = " ";
+                    $("#saveBtn").prop('disabled', false);
+                }
+            },
+            error: function (error) {
+                console.error('Error found in SenderId:', error);
+            }
+        });
+    });
+    //clear the file inputs content
+    function ClearFileData() {
+        $('#uploadfile').val(''); // Clear the file input
+        $('#loadUploadedContent').html('');
+        $('#loadBulkSenderIdbtn').prop('disabled', false)
+        $('#uploadSenderIdFooterDiv').hide();
+    }
+    //LoadExcel content into div
+    $('#loadBulkSenderIdbtn').click(function () {
+        // Get the uploaded file
+        var file = $('#uploadfile').prop('files')[0];
+        if (!file) {
+            $('#loadUploadedContent').html('<br /><div class="alert alert-danger" role="alert">Please select a file.</div>');
+            return;
+        }
+        else {
+            var fileName = file.name;
+            var validFormats = ['xls', 'xlsx'];
+            // Check if the file format is supported
+            if (!isValidFileFormat(fileName, validFormats)) {
+                $('#loadUploadedContent').html('<br /><div class="alert alert-danger" role="alert">This file format is not supported. Try with Excel.</div>');
+                return;
+            }
+            else {
+                var formData = new FormData();
+                formData.append('uploadfile', file);
+                // AJAX request to LoadExcelData Action
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("LoadExcelData", "SmsConfiguration", new { area = "Admin" })',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        // Parse JSON response if necessary
+                        // var data = typeof response === 'string' ? JSON.parse(response) : response;
+                        // if (data && data.length > 0) {
+                        //     var tableHtml = '<table class="table table-bordered"><thead><tr>';
+                        //     for (var col in data[0]) {
+                        //         tableHtml += '<th>' + col + '</th>';
+                        //     }
+                        //     tableHtml += '</tr></thead><tbody>';
+                        //     for (var i = 0; i < data.length; i++) {
+                        //         tableHtml += '<tr>';
+                        //         for (var col in data[i]) {
+                        //             tableHtml += '<td>' + data[i][col] + '</td>';
+                        //         }
+                        //         tableHtml += '</tr>';
+                        //     }
+                        //     tableHtml += '</tbody></table>';
+                        //     // Add table inside a div with scrollbar
+                        //     var containerHtml = '<div style="max-height: 400px; overflow-y: auto;">' + tableHtml + '</div>';
+                        //     $('#loadUploadedContent').html(containerHtml);
+                        // } else {
+                        //     $('#loadUploadedContent').html('<br /><div class="alert alert-warning" role="alert">No data found in the uploaded file.</div>');
+                        // }
+                        $('#loadUploadedContent').html(response);
+                        $('#loadBulkSenderIdbtn').prop('disabled', true);
+                        $('#uploadSenderIdFooterDiv').show();
+                    },
+                    error: function (xhr, textStatus, errorThrown) {
+                        console.error(xhr.responseText);
+                        alert('Error occurred while uploading data: ' + errorThrown);
+                    }
+                });
+            }
+        }
+    });
+    //upload senderIds in bulk
+    function uploadBulkSenderIdBtn() {
+        var fileInput = document.getElementById("uploadfile");
+        var file = fileInput.files[0];
+        if (file) {
+            var formData = new FormData();
+            formData.append("file", file);
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("BulkSenderIdUpload", "SmsConfiguration", new { area = "Admin" })',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (data) {
+                    const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                    grid.reload();
+                },
+                error: function (xhr, status, error) {
+                    console.log("Error :", error);
+                    alert("Error" + error);
+                },
+                complete: function () {
+                    location.reload(true);
+                }
+            });
+        }
+        else {
+            alert("Please select file");
+        }
+    }
+    // Function to validate file format
+    function isValidFileFormat(fileName, validFormats) {
+        var ext = fileName.split('.').pop().toLowerCase();
+        return validFormats.indexOf(ext) > -1;
+    }
+</script>

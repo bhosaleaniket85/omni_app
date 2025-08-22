@@ -1,0 +1,65 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+<div>
+    <div class="d-flex justify-content-between">
+        <div class="mb-2">
+            <h5 class="mb-0">RCS Agent Request</h5>
+        </div>
+    </div>
+    <hr>
+</div>
+<!-- Button trigger modal -->
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#filterRCSRecord" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="filterRCSRecord" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row ">
+                    <div class="col-md-3">
+                        <label for="validationDefault01" class="form-label">Agent Name</label>
+                        <input type="text" class="form-control" id="FilterAgentName" value="" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="FilterAgentStatus" class="form-label">Status</label>
+                        <select class="form-control form-select" id="FilterAgentStatus">
+                            <option value="">Select Status</option>
+                            @foreach (var agent in Enum.GetValues(typeof(EnumAgentStatus)).Cast<EnumAgentStatus>())
+                            {
+                                <option value="@((int)agent)">@agent</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <br>
+                        <button class="btn btn-outline-primary" id="btnRCSAgentFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                        <button class="btn btn-outline-info" id="btnRCSAgentClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="RCSAgentsGrid">
+    @Html.AjaxGrid(Url.Action("AllUserAgentList", "RCSAgents", new { area = "RCSMessage" }))
+</div>
+@* @Html.AjaxGrid(Url.Action("RCSAgentList", "RCSAgents")) *@
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditRCSAgent" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">RCS Agent</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditRCSAgent">
+                @await Html.PartialAsync("~/Areas/RCSMessage/Views/RCSAgents/_AddEditRCSAgent.cshtml")
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,42 @@
+﻿@model IEnumerable<OmniApp.Data.DBModels.WAUnsubscribedNumbers>
+@using NonFactors.Mvc.Grid
+
+@(
+    Html.Grid(Model)
+        .Build(columns =>
+        {
+            columns.Add(m => m.Number)
+                   .Titled("Number")
+                   .Sortable(true);
+
+            columns.Add(m => m.WABANumber)
+                   .Titled("WA Number")
+                   .Sortable(true);
+
+            columns.Add(m => m.UnsubscribedDate)
+                   .Titled("Unsubscribed On")
+                   .Formatted("{0:dd MMM yyyy hh:mm:ss tt}")
+                   .Sortable(true);
+
+            columns.Add(m => m.MessageReceived)
+                   .Titled("Message Text")
+                   .Sortable(true);
+        })
+        .Using(GridProcessingMode.Manual)
+        .Empty("No unsubscribed numbers found.")
+        .Pageable(pager =>
+        {
+            pager.TotalRows = ViewBag.TotalRows ?? 0;
+            pager.ShowPageSizes = true;
+            pager.RowsPerPage = 10;
+            pager.PageSizes = new Dictionary<int, string>
+            {
+                { 10, "10" },
+                { 20, "20" },
+                { 50, "50" },
+                { 100, "100" }
+            };
+            pager.PagesToDisplay = 5;
+        })
+        .Sortable()
+)

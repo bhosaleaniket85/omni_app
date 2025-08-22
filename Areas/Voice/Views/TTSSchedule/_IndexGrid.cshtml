@@ -1,0 +1,70 @@
+﻿@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model IQueryable<ScheduleTtsCampaign>
+
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.CampaignDate.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("Date").Sortable(true);
+        columns.Add(model => model.CampaignName).Titled("Name").Sortable(true).Css("width: 100px");
+        columns.Add(model => model.ScheduleDate.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("Schedule Date");
+        columns.Add(model => model.Status)
+            .Titled("Status")
+            .RenderedAs(model =>
+            {
+                var statusText = "";
+                var bgcolor = "";
+                var textcolor = "";
+                switch ((EnumScheduleCampaignStatus)model.Status)
+                {
+                    case EnumScheduleCampaignStatus.Pending:
+                        statusText = "Pending";
+                        bgcolor = "bg-dark";
+                        textcolor = "text-dark fs-xs";
+                        break;
+                    case EnumScheduleCampaignStatus.Executed:
+                        statusText = "Executed";
+                        bgcolor = "bg-success";
+                        textcolor = "text-success fs-xs";
+                        break;
+                    case EnumScheduleCampaignStatus.Failure:
+                        statusText = "Failure";
+                        bgcolor = "bg-danger";
+                        textcolor = "text-danger fs-xs";
+                        break;
+                    case EnumScheduleCampaignStatus.LowBalance:
+                        statusText = "Low Balance";
+                        bgcolor = "bg-danger";
+                        textcolor = "text-danger fs-xs";
+                        break;
+                    default:
+                        statusText = "Undefined Status";
+                        bgcolor = "bg-danger";
+                        textcolor = "text-danger fs-xs";
+                        break;
+                }
+
+                return new HtmlString($"<h4><span class='fw-bold  {textcolor} fs-sm'>{statusText}</span></h4>");
+            });
+
+        columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-info btn-icon\" aria-label=\"Bookmark\" onclick=\"ReScheduleTTSActoinClicked({model.TtsCampaignId}, '{model.ScheduleDate}')\"> <i class=\"fa fa-calendar-check\"></i></button> &nbsp; <button type=\"button\" class=\"btn btn-outline-danger btn-icon\" aria-label=\"Bookmark\" onclick=\"OnTTSDeleteActionClicked({model.TtsCampaignId}, '{model.UserId}'); \"> <i class=\"fa fa-trash-can\"></i></button>").Titled("Action").Encoded(false);
+    })
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String>
+    { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+    )

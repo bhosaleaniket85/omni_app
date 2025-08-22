@@ -1,0 +1,239 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<link href="~/projectlibs/whatsapp/Drawflow/dist/drawflow.min.css" rel="stylesheet" />
+<link href="~/projectlibs/whatsapp/Drawflow/beautiful.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@9"></script>
+<link href="~/projectlibs/whatsapp/Drawflow/micromodal.css" rel="stylesheet" />
+<link href="~/projectlibs/whatsapp/Drawflow/drawflow-waba.css" rel="stylesheet" />
+
+<script src="~/projectlibs/whatsapp/Drawflow/dist/drawflow.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.4/lodash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.4.2/knockout-min.js"></script> 
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
+@*emoji*@
+<script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1.0.0/index.js"></script>
+@*emoji*@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script> 
+@* <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script> *@
+<style>
+    .scroll-menu-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .node-selection-menu-horizontal {
+        display: inline-flex;
+        flex-wrap: nowrap;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+        .node-selection-menu-horizontal .nav-item {
+            flex: 0 0 auto;
+            margin-right: 10px;
+        }
+
+    .scroll-menu-container {
+        overflow-x: auto;
+        white-space: nowrap;
+        background: #f8f9fa;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        padding: 8px 10px;
+        scrollbar-width: thin;
+    }
+
+    .node-selection-menu-horizontal {
+        display: inline-flex;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+        .node-selection-menu-horizontal .nav-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 14px;
+            font-size: 13px;
+            color: #333;
+            background-color: #fff;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            transition: all 0.2s ease-in-out;
+            white-space: nowrap;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+            .node-selection-menu-horizontal .nav-link i {
+                margin-right: 6px;
+            }
+
+            .node-selection-menu-horizontal .nav-link:hover {
+               
+                color: #fff;
+               
+            }
+
+            
+</style>
+
+<script>
+    function getUrlVars() {
+        var vars = [], hash;
+        var hashes = window.location.href.slice(window.location.href.indexOf('?') + 1).split('&');
+        for (var i = 0; i < hashes.length; i++) {
+            hash = hashes[i].split('=');
+            vars.push(hash[0]);
+            vars[hash[0]] = hash[1];
+        }
+        return vars;
+    }
+</script>
+
+<div id="dvDrawFlow">
+    @Html.Hidden("_flowdata")
+    <div class="row align-items-center g-2 mb-2">
+        <!-- Bot Name Button -->
+        <div class="col-md-2 col-12">
+            <button class="btn btn-outline-primary pe-none" type="button">
+                <span class="spinner-grow spinner-grow-sm me-2 fs-xs" role="status" aria-hidden="true"></span>
+                @ViewBag.BotName
+            </button>
+        </div>
+
+        <!-- Scrollable Toolbar -->
+        <div class="col-md-10 col-12">
+            <div class="scroll-menu-container">
+                <ul class="nav node-selection-menu-horizontal">
+                    <li class="nav-item nav-link sendAMessage" data-action="sendAMessage"><i class="fas fa-envelope"></i> SEND A MESSAGE</li>
+                    <li class="nav-item nav-link sendWhatsappTemplate" data-action="sendWhatsappTemplate"><i class="fab fa-whatsapp"></i> WHATSAPP TEMPLATE</li>
+                    <li class="nav-item nav-link askQuestionMessage" data-action="askQuestionMessage"><i class="fas fa-question-circle"></i> Ask A QUESTION MESSAGE</li>
+                    <li class="nav-item nav-link askQuestionButton" data-action="askQuestionButton"><i class="fas fa-list-ul"></i> QUESTION BUTTON MESSAGE</li>
+                    <li class="nav-item nav-link ctaButton" data-action="ctaButton"><i class="fas fa-bolt"></i> ACTION BUTTON</li>
+                    <li class="nav-item nav-link setWebhook" data-action="setWebhook"><i class="fas fa-link"></i> SET WEBHOOK</li>
+                    <li class="nav-item nav-link setMultiList" data-action="setMultiList"><i class="fas fa-list-check"></i> MULTI LIST</li>
+                    <li class="nav-item nav-link exportToGoogleSheet" data-action="exportToGoogleSheet"><i class="fas fa-file-excel"></i> GOOGLE SHEET REPORT</li>
+                    <li class="nav-item nav-link sendAgentNotification" data-action="sendAgentNotification"><i class="fas fa-bell"></i> AGENT NOTIFICATION</li>
+                    <li class="nav-item nav-link sendFlowMessage" data-action="sendFlowMessage"><i class="fas fa-paper-plane"></i> SEND FLOW MESSAGE</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal micromodal-slide" id="mdlNewEvent" aria-hidden="true">
+        <div class="modal__overlay" tabindex="-1" data-micromodal-close>
+            <div class="modal__container" role="dialog" aria-modal="true" aria-labelledby="modal-1-title">
+                <header class="modal__header">
+                    <h2 class="modal__title" id="modal-1-title">
+                        <label>Start new event on...</label>
+                    </h2>
+                    <button class="modal__close" aria-label="Close modal" data-micromodal-close></button>
+                </header>
+                <main class="modal__content" id="modal-1-content">
+                    <h4>
+                        Specific WhatsApp event that starts your automation.
+                    </h4>
+                </main>
+                <footer class="modal__footer">
+                    <button class="modal__btn modal__btn-primary">Continue</button>
+                    <button class="modal__btn" data-micromodal-close aria-label="Close this dialog window">Close</button>
+                </footer>
+            </div>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="true"
+         data-bs-keyboard="true"
+         tabindex="-1" id="offCanEventAction" aria-labelledby="offcanvasScrollingLabel">
+        <div class="offcanvas-header" style="background:#f4f4f4">
+            <h5 class="offcanvas-title" id="offcanvasLabel"></h5>
+            <button id="btnCloseOffCanvas" type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body" style="overflow-y: scroll; height: 88vh; padding: 10px 10px 80px 10px; ">
+            <div id="dvControlFlow">
+                <div id="dvTriggerEventContainer"></div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <div class="wrapper">
+        <div class="content1">
+            <div id="divWaitMessage">
+            </div>
+            <ul class="node-selection-menu" style="display: none;">
+                <li data-action="sendAMessage" class="sendAMessage"><i class="fas fa-envelope"></i><span> SEND A MESSAGE</span></li>
+                <li data-action="sendWhatsappTemplate" class="sendWhatsappTemplate"><i class="fab fa-whatsapp"></i><span> WHATSAPP TEMPLATE</span></li>
+                <li data-action="askQuestionMessage" class="askQuestionMessage"><i class="fas fa-question-circle"></i><span>Ask A QUESTION MESSAGE </span></li>
+                <li data-action="askQuestionButton" class="askQuestionButton"><i class="fas fa-list-ul"></i><span> QUESTION BUTTON MESSAGE </span></li>
+                <li data-action="ctaButton" class="ctaButton"><i class="fas fa-bolt"></i><span> ACTION BUTTON</span></li>
+                <li data-action="setWebhook" class="setWebhook"><i class="fas fa-link"></i><span> SET WEBHOOK</span></li>
+                <li data-action="setMultiList" class="setMultiList"><i class="fas fa-list-check"></i><span>MULTI LIST</span></li>
+                <li data-action="exportToGoogleSheet" class="exportToGoogleSheet"><i class="fas fa-file-excel"></i><span>GOOGLE SHEET REPORT</span></li>
+                <li data-action="sendAgentNotification" class="sendAgentNotification"><i class="fas fa-bell"></i><span>AGENT NOTIFICATION</span></li>
+                <li data-action="sendFlowMessage" class="sendFlowMessage"><i class="fas fa-paper-plane"></i><span> SEND FLOW MESSAGE</span></li>
+
+            </ul>
+
+            <div id="drawflow" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <div class="btn-SetLive" onclick="flowChat.UpdateFlowData()">Set Live</div>
+                <div class="btn-Preview d-none" onclick="flowChat.TestBot()">Preview</div>
+ </div>
+       <!-- Fixed Bottom-Left Button Group -->
+                <div class="zoom-controls">
+                    <button type="button" class="btn btn-outline-primary" id="toggleButton">
+                        <i class="fa-solid fa-maximize"></i>
+                    </button>&nbsp;
+                    <button type="button" class="btn btn-outline-primary" onclick="editor.zoom_in()">
+                        <i class="fa-solid fa-magnifying-glass-plus"></i>
+                    </button>&nbsp;
+                    <button type="button" class="btn btn-outline-primary" onclick="editor.zoom_reset()">
+                        <i class="fa-solid fa-rotate-right"></i>
+                    </button>&nbsp;
+                    <button type="button" class="btn btn-outline-primary" onclick="editor.zoom_out()">
+                        <i class="fa-solid fa-magnifying-glass-minus"></i>
+                    </button>
+                </div>
+
+        </div>
+      
+    </div>
+    
+</div>
+<div id="editorContainer"></div>
+<script src="~/projectlibs/WhatsApp/ChatBot/BotIndex.js"></script>
+<script src="https://unpkg.com/micromodal/dist/micromodal.min.js"></script>
+<script src="~/projectlibs/whatsapp/Drawflow/drawflow-waba.js"></script>
+<script src="~/projectlibs/whatsapp/Drawflow/minimap-drawflow.js"></script>
+<script src="https://accounts.google.com/gsi/client"></script>
+<script src="https://apis.google.com/js/api.js"></script>
+<script>
+     $(document).ready(function () {
+        flowChat.LoadBotFlow(); // ✅ Call function to load flow nodes
+        //  Variables load
+        LoadVariables();
+    });
+</script>
+
+
+<!-- Load emoji picker module -->
+<script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1.0.0/index.js"></script>
+
+
+
+

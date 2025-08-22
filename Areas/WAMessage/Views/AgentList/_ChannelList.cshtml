@@ -1,0 +1,56 @@
+﻿@model IEnumerable<OmniApp.Data.DBModels.WAAgentChannelSetting>
+@using NonFactors.Mvc.Grid
+
+@(Html.Grid(Model)
+		.Build(columns =>
+		{
+			columns.Add(m => m.Channel)
+			.Titled("Channel")
+			.Sortable(true)
+			.Encoded(false)
+			.RenderedAs(m => $"<span id='{m.WAChannelId}'>{m.Channel}</span>");
+
+			columns.Add(m => m.CreatedDate)
+			.Titled("Created Date")
+			.Formatted("{0:dd MMM yyyy hh:mm:ss tt}")
+			.Sortable(true);
+
+			@* columns.Add(m => m.Attributes)
+			.Titled("Attributes")
+			.Sortable(true); *@
+
+			columns.Add(m => m.IsAssignAllChats)
+			.Titled("IsAssignAllChats")
+			.Sortable(true);
+
+			columns.Add(model => "")
+							.Titled("Action")
+							.Encoded(false)
+							.RenderedAs(model =>
+							{
+								string html = $@"
+										<button type='button' class='btn btn-outline-danger btn-icon mb-1 mb-xl-0' onclick='handleDeleteChannelAction({model.WAAgentChannelId});'>
+											<i class='fa fa-trash-can'></i>
+										</button>";
+								return html;
+							});
+
+		})
+		.Using(GridProcessingMode.Manual)
+		.Empty("No data found.")
+		.Pageable(pager =>
+		{
+			pager.TotalRows = ViewBag.TotalRows ?? 0;
+			pager.ShowPageSizes = true;
+			pager.RowsPerPage = 10;
+			pager.PageSizes = new Dictionary<int, string>
+			{
+				{ 10, "10" },
+				{ 20, "20" },
+				{ 50, "50" },
+				{ 100, "100" }
+			};
+			pager.PagesToDisplay = 5;
+		})
+		.Sortable()
+)

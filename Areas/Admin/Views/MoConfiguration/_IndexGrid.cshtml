@@ -1,0 +1,48 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model IQueryable<Keywords>
+
+@using OmniApp.Services.RepoInterfaces
+@inject IKeywordService keywordService;
+
+@(Html.Grid("_SubKeywordGrid", Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Keyword).Titled("Parent Keyword").Encoded(false);
+        columns.Add(model => keywordService.GetChannelName(model.ChannelId).Result).Titled("Channel").Encoded(false);
+        columns.Add(model => model.StartDate.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("Start Date").Encoded(false);
+        columns.Add(model => model.EndDate.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("End Date").Encoded(false);
+
+        columns.Add(model => "").Titled("Remaining Days").RenderedAs(model =>
+        {
+            var remainingTimeSpan = model.EndDate - DateTime.Now;
+            var days = remainingTimeSpan.Days;
+            var hours = remainingTimeSpan.Hours;
+            var minutes = remainingTimeSpan.Minutes;
+            var seconds = remainingTimeSpan.Seconds;
+            var remainingText = $"<strong>{days} Days Left</strong>";
+            //var remainingText = $"{days} Days, {hours:D2}:{minutes:D2}:{seconds:D2}";
+            return remainingText;
+        }).Encoded(false);
+
+        columns.Add(model => "").Titled("Actions").Encoded(false).RenderedAs(model => $@"
+        <button class='btn btn-outline-info btn-icon btn-sm' title='Edit' onclick='EditKeyword({@model.KeywordId});'><i class='fa fa-pencil'></i></button>
+        <button class='btn btn-outline-danger btn-icon btn-sm' title='Delete' onclick='DeleteKeyword({model.KeywordId});'><i class='fa fa-trash-can'></i></button>"
+       );
+    })
+     .UsingUrl(Url.Action("KeywordList", "MoConfiguration", new { area = "Admin" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<int, String> { { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

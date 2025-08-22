@@ -1,0 +1,770 @@
+{
+    "data": [
+        {
+            "name": "खाता_निर्माण_पुष्टि_3",
+            "language": "hi",
+            "category": "Utility",
+            "subtype": "खाता निर्माण पुष्टि",
+            "subtypekey": "1",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "TEXT",
+                    "text": "खाता सेटअप पूर्ण करें"
+                },
+                {
+                    "type": "BODY",
+                    "text": "प्रिय {{1}}, आपका खाता {{2}} हुआ है और इसमें {{3}} इकाइयाँ हैं।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "अनिश",
+                                "क्रेडिट किया गया",
+                                "3"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "खाता सत्यापित करें",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "डिलीवरी_विफलता_सूचना_1",
+            "language": "hi",
+            "category": "Utility",
+            "subtype": "डिलीवरी विफल",
+            "subtypekey": "2",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "TEXT",
+                    "text": "हम आपका ऑर्डर डिलीवर नहीं कर सके"
+                },
+                {
+                    "type": "BODY",
+                    "text": "नमस्ते {{1}},\n\nहमने {{2}} को आपका ऑर्डर डिलीवर करने का प्रयास किया, लेकिन हम सफल नहीं हो पाए।\n\nकृपया पुनः डिलीवरी के लिए हमसे {{3}} पर संपर्क करें।\n\nधन्यवाद।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "जॉन",
+                                "29 जुलाई 2025",
+                                "+1-555-123-4567"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "डिलीवरी प्रबंधित करें",
+                            "url": "https://www.example.com"
+                        },
+                        {
+                            "type": "PHONE_NUMBER",
+                            "text": "हमें कॉल करें",
+                            "phone_number": "911231231231"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "अपॉइंटमेंट_अनुस्मारक",
+            "language": "hi",
+            "category": "Utility",
+            "subtype": "अपॉइंटमेंट अनुस्मारक",
+            "subtypekey": "3",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "स्मरण: हमारे तकनीशियन {{1}} को {{2}} बजे आपके स्थान पर ब्रॉडबैंड इंस्टॉलेशन के लिए आएंगे। कृपया उपलब्ध रहें।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "2025-12-31",
+                                "सुबह 10:00"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "नवीकरण_अनुस्मारक",
+            "language": "hi",
+            "category": "Utility",
+            "subtype": "सेवा नवीकरण अनुस्मारक",
+            "subtypekey": "4",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "सेवा नवीकरण अनुस्मारक"
+                },
+                {
+                    "type": "BODY",
+                    "text": "आपकी {{1}} योजना {{2}} को नवीनीकृत होने वाली है। कृपया सेवा सक्रिय रखने के लिए पर्याप्त बैलेंस बनाए रखें।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "FibreMax 100",
+                                "2025-12-31"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "रिचार्ज_अनुस्मारक",
+            "language": "hi",
+            "category": "Utility",
+            "subtype": "पैक समाप्ति अनुस्मारक",
+            "subtypekey": "5",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "पैक समाप्ति अनुस्मारक"
+                },
+                {
+                    "type": "BODY",
+                    "text": "नमस्ते {{1}}, आपका {{2}} आज रात समाप्त हो रहा है। बिना किसी रुकावट के उपयोग जारी रखने के लिए कृपया रिचार्ज करें।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "जॉन",
+                                "स्काई पैक"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "रिचार्ज करें",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "रद्द_पुष्टि",
+            "language": "hi",
+            "category": "Utility",
+            "subtype": "रद्दीकरण पुष्टि",
+            "subtypekey": "6",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "नमस्ते {{1}}, हमें आपके {{2}} के लिए रद्द करने का अनुरोध मिला है। नया एजेंट नियुक्त करने के लिए YES भेजें या रद्द करने के लिए NO भेजें।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "जॉन",
+                                "xyz"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "हाँ"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "नहीं"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "पासवर्ड_पुनर्प्राप्ति_सत्यापन",
+            "language": "hi",
+            "category": "AUTHENTICATION",
+            "library_template_name": "verify_password_recovery",
+            "subtype": "व्यक्तिगत सत्यापन",
+            "subtypekey": "7",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* आपका पासवर्ड पुनर्प्राप्ति कोड है।\n\nयदि आपके कोई सवाल या चिंता हो, तो कृपया {{2}} पर हमसे संपर्क करें।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456",
+                                "1800-555-1234"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "कोड कॉपी करें"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "नेटवर्क_समस्या_निवारण",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "network_troubleshooting",
+            "subtype": "नेटवर्क समस्या निवारण",
+            "subtypekey": "8",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "नेटवर्क समस्या निवारण के चरण"
+                },
+                {
+                    "type": "BODY",
+                    "text": "नमस्ते, हम समझते हैं कि आपको {{3}} पर नेटवर्क समस्या हो रही है। आप ये सरल चरण आज़मा सकते हैं:\n\nचरण 1: {{4}},\nचरण 2: {{5}},\nचरण 3: {{6}}।\n\nअधिक सहायता चाहिए? संपर्क करें: {{7}} या विवरण देखें।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "पेरिस",
+                                "फोन रिस्टार्ट करें",
+                                "2G/3G/LTE/4G (5G नहीं) पर स्विच करें",
+                                "मैनुअल नेटवर्क चयन आज़माएं",
+                                "+123456789"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "विवरण देखें",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "नवीकरण_सफल",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "renewal_successful",
+            "subtype": "नवीकरण पुष्टि",
+            "subtypekey": "9",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "नमस्ते {{1}},\n\nआपकी {{2}} योजना सफलतापूर्वक नवीनीकृत हो गई है।\nआपकी नई योजना का विवरण:\n\nयोजना का नाम: {{3}}\nडेटा सीमा: {{4}}\nमान्यता अवधि: {{5}}\n\nहमारा चयन करने के लिए धन्यवाद!",
+                    "example": {
+                        "body_text": [
+                            [
+                                "जॉन",
+                                "प्रीमियम",
+                                "SuperSaver 499",
+                                "100 GB",
+                                "30 दिन"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "रोमिंग_अनुस्मारक",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "roaming_cost_advisory",
+            "subtype": "रोमिंग अनुस्मारक",
+            "subtypekey": "10",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "नमस्ते {{1}}, आपका नंबर वर्तमान में {{2}} के बाहर एक नेटवर्क पर है। उच्च पे-एज़-यू-गो शुल्क से बचने के लिए, आप एक अंतरराष्ट्रीय रोमिंग पैक सक्रिय कर सकते हैं।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "जॉन",
+                                "भारत"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "सक्रिय करें",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "सेवा_बाधा",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "service_disruption",
+            "subtype": "सेवा बाधा",
+            "subtypekey": "11",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "प्रिय ग्राहक, हमने नेटवर्क अपडेट {{1}} को {{2}} से {{3}} के बीच निर्धारित किए हैं। इस दौरान सेवा में अस्थायी बाधा आ सकती है। आपकी समझदारी के लिए धन्यवाद।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "2025-08-01",
+                                "02:00 AM",
+                                "05:00 AM"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "अपग्रेड_पुष्टि",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "upgrade_confirmation",
+            "subtype": "अपग्रेड पुष्टि",
+            "subtypekey": "12",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "स्पीड अपग्रेड नोटिस"
+                },
+                {
+                    "type": "BODY",
+                    "text": "हमें आपको यह सूचित करते हुए खुशी हो रही है कि आपकी इंटरनेट स्पीड को {{1}} एमबीपीएस पर अपग्रेड कर दिया गया है। हमारी सेवाओं को चुनने के लिए धन्यवाद।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "200"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "प्रतिक्रिया_संग्रह",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "feedback_collection",
+            "subtype": "प्रतिक्रिया संग्रह",
+            "subtypekey": "13",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "नमस्ते {{1}}, हमने आपकी सेवा अनुरोध {{2}} को पूरा कर दिया है और इसे बंद कर दिया गया है। कृपया 1 से 5 के बीच अपनी रेटिंग दें और हमें सुधार में मदद करने के लिए अपनी प्रतिक्रिया साझा करें।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "जॉन",
+                                "2025-07-26"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "प्रतिक्रिया_सर्वेक्षण_1",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_1",
+            "subtype": "प्रतिक्रिया सर्वेक्षण",
+            "subtypekey": "14",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "नमस्ते {{1}},\n\nहमारे साथ आपके हाल के {{2}} के लिए धन्यवाद।\n\nहम आपकी प्रतिक्रिया को महत्व देते हैं और आपके अनुभव के बारे में अधिक जानना चाहेंगे। कृपया नीचे दिए गए लिंक पर अपनी प्रतिक्रिया साझा करें।\n\nइसमें केवल 5 मिनट लगेंगे। आपके समय के लिए धन्यवाद।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "जॉन",
+                                "वार्तालाप"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "प्रतिक्रिया दें",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "प्रतिक्रिया_सर्वेक्षण_2",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_2",
+            "subtype": "प्रतिक्रिया सर्वेक्षण",
+            "subtypekey": "15",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "हमारी सेवा कैसी रही?"
+                },
+                {
+                    "type": "BODY",
+                    "text": "धन्यवाद कि आप {{1}} पर {{2}} को हमारे पास आए।\n\nहम आपकी प्रतिक्रिया को महत्व देते हैं।\n\nकृपया इस संक्षिप्त सर्वेक्षण को भरें ताकि हमें पता चले कि हम अपनी सेवा और कैसे सुधार सकते हैं।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123 मुख्य सड़क, स्प्रिंगफील्ड",
+                                "2025-07-27"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "सर्वेक्षण भरें",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "प्रतिक्रिया_सर्वेक्षण_3",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_3",
+            "subtype": "प्रतिक्रिया सर्वेक्षण",
+            "subtypekey": "16",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "हमारी सेवा कैसी रही?"
+                },
+                {
+                    "type": "BODY",
+                    "text": "हमारी सेवा कैसी रही?\n\n{{1}} में, हम ग्राहक प्रतिक्रिया को महत्व देते हैं और इसका उपयोग अपनी {{2}} को निरंतर बेहतर बनाने के लिए करते हैं।\n\nकृपया नीचे दिए गए लिंक पर एक संक्षिप्त {{3}} भरें ताकि हमें आपके हाल के {{4}} के बारे में अधिक जानकारी मिल सके।\n\nआपका अग्रिम धन्यवाद।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "टेक सॉल्यूशंस",
+                                "सेवाओं",
+                                "सर्वेक्षण",
+                                "इंटरैक्शन"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "प्रतिक्रिया दें",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "मिस्ड_काल_फॉलोअप",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "followup_missed_calls",
+            "subtype": "मिस्ड कॉल का फॉलोअप",
+            "subtypekey": "17",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "मिस्ड कॉल"
+                },
+                {
+                    "type": "BODY",
+                    "text": "नमस्ते {{1}}, हमने आपकी कॉल मिस कर दी। कृपया बताएं कि क्या आप पुनर्निर्धारित करने के लिए उपलब्ध हैं।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "अलेक्स"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "कॉल पुनर्निर्धारित करें"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "अपॉइंटमेंट_निर्धारण",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "followup_missed_calls",
+            "subtype": "अपॉइंटमेंट निर्धारण",
+            "subtypekey": "18",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "तकनीशियन दौरा"
+                },
+                {
+                    "type": "BODY",
+                    "text": "नमस्ते {{1}}, हम आपके {{2}} के लिए {{3}} को {{4}} से {{5}} के बीच तकनीशियन दौरे का समय तय कर रहे हैं। कृपया पुष्टि करें कि क्या यह समय आपके लिए सही है।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "अलेक्स",
+                                "इंटरनेट कनेक्शन",
+                                "2025-07-28",
+                                "10:00 AM",
+                                "12:00 PM"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "पुनर्निर्धारित करें"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "पुष्टि करें"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "अपॉइंटमेंट_निर्धारण_पता",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "appointment_scheduling_address",
+            "subtype": "अपॉइंटमेंट निर्धारण",
+            "subtypekey": "19",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "तकनीशियन दौरा"
+                },
+                {
+                    "type": "BODY",
+                    "text": "नमस्ते {{1}}, हम {{2}} पर {{3}} को {{4}} से {{5}} के बीच तकनीशियन दौरे का समय तय कर रहे हैं। कृपया पुष्टि करें कि क्या यह समय आपके लिए उपयुक्त है।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "अलेक्स",
+                                "123 पार्क एवेन्यू, स्प्रिंगफील्ड",
+                                "2025-07-29",
+                                "2:00 PM",
+                                "4:00 PM"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "पुनर्निर्धारित करें"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "पुष्टि करें"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "बयान_उपलब्ध_1",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "statement_available_1",
+            "subtype": "बयान उपलब्ध",
+            "subtypekey": "20",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "बयान उपलब्ध"
+                },
+                {
+                    "type": "BODY",
+                    "text": "नमस्ते {{1}},\n\nआपका {{2}} खाता जिसका अंत {{3}} में होता है, का बयान अब उपलब्ध है।\n\nनीचे क्लिक करके अपना बयान देखें।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "अलेक्स",
+                                "मासिक",
+                                "7890"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "बयान देखें",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "बयान_उपलब्ध_2",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "statement_available_2",
+            "subtype": "बयान उपलब्ध",
+            "subtypekey": "21",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "बयान उपलब्ध"
+                },
+                {
+                    "type": "BODY",
+                    "text": "यह आपको सूचित करने के लिए है कि आपके {{1}} खाते का नवीनतम बयान अब उपलब्ध है।\n\nकृपया अपना बयान देखने के लिए अपने खाते में लॉग इन करें।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "बचत"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "बयान देखें",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "धोखाधड़ी_चेतावनी_1",
+            "language": "hi",
+            "category": "Utility",
+            "library_template_name": "fraud_alert_1",
+            "subtype": "धोखाधड़ी चेतावनी",
+            "subtypekey": "22",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "नमस्ते {{1}},\n\nहमने आपके {{3}} पर {{4}} से {{5}} के लिए एक {{2}} लेनदेन देखा है।\n\nयदि आपने यह लेनदेन नहीं किया है, तो कृपया तुरंत हमें {{7}} पर कॉल करें।\n\nआप नीचे क्लिक करके अपने {{8}} को फ्रीज भी कर सकते हैं।\n\nधन्यवाद!",
+                    "example": {
+                        "body_text": [
+                            [
+                                "अलेक्स",
+                                "संदिग्ध",
+                                "क्रेडिट कार्ड",
+                                "XYZ स्टोर",
+                                "$249.99",
+                                "तुरंत",
+                                "1800-555-1234",
+                                "क्रेडिट कार्ड"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "कार्ड फ्रीज करें",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "सत्यापन_कोड_1",
+            "language": "hi",
+            "category": "AUTHENTICATION",
+            "library_template_name": "verify_code_1",
+            "subtype": "उपयोगकर्ता सत्यापन",
+            "subtypekey": "23",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* आपका सत्यापन कोड है।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "कोड कॉपी करें"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

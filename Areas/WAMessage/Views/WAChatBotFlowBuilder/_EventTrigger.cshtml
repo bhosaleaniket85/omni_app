@@ -1,0 +1,61 @@
+﻿@model OmniApp.Domain.WhatsAppModels.WAChatBotModel.WelcomeTriggerEventModel
+
+<div style="margin-top:10px;">
+
+    <form id="frmTriggerEvent">
+        <div style="margin-bottom:7px;" class="input-group">
+            <span class="input-group-text">If</span>
+            <select id="ddlTriggerCondition" class="form-select" aria-label="Default select example">
+                <option value="1" selected>Message contains</option>
+                <option value="2">Message is</option>
+                <option value="3">Message contains whole word</option>
+                <option value="4">Message begin's with</option>
+                <option value="5">Message end's with</option>
+            </select>
+        </div>
+        <div id="TextBoxContainer">
+        </div>
+        <button style="margin-top: 7px" id="btnAddTriggerKeyword" type="button" class="btn btn-sm btn-outline-primary">
+            <i class="fa fa-plus"></i>&nbsp; Add Keyword
+        </button>
+        <button style="margin-top: 7px" id="btnSaveTriggerEvent" type="button" class="btn btn-sm btn-outline-primary">
+            <i class="fa fa-save"></i>&nbsp; Save
+        </button>
+        <div class="clearfix"></div>
+    </form>
+</div>
+
+@if (Model != null && Model.TriggerKeywords != null) {
+    foreach(var keyword in Model.TriggerKeywordList)
+    {
+        <script type="text/javascript">
+            $(function () {
+
+                var div = $("<div />");
+            div.html(GetDynamicTextBox('@keyword'));
+            $("#TextBoxContainer").append(div);
+
+            });
+        </script>
+    }
+    <script type="text/javascript">
+        $(function () {
+            //var e = document.getElementById("ddlTriggerCondition");
+            //e.options[e.selectedIndex].text =;
+
+            $("#ddlTriggerCondition").find("option[value=" + '@Model.TriggerConditionId' + "]").attr("selected", true);
+            //var text = e.options[e.selectedIndex].text;
+        });
+    </script>
+}
+else {
+    <script type="text/javascript">
+        $(function () {
+            var div = $("<div />");
+        div.html(GetDynamicTextBox(''));
+        $("#TextBoxContainer").append(div);
+        });
+        </script>
+   
+}
+<script src="~/projectlibs/WhatsApp/ChatBot/EventTrigger.js"></script>

@@ -1,0 +1,100 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.RCSModels
+@model IQueryable<RcsSystemTrafficModel>
+@using OmniApp.Domain.Commons
+
+@(
+Html.Grid(Model)
+.Build(columns =>
+{
+    columns.Add(model => model.UserName).Titled("UserName").Sortable(true).Encoded(false);
+
+    columns.Add(model => model.Pending).Titled("Pending").Sortable(true)
+  .RenderedAs(model => "<span class='badge bg-danger text-dark bg-opacity-10 fs-xs'>" + model.Pending + "</span>")
+  .Encoded(false);
+
+    columns.Add(model => model.Submitted).Titled("Sent").Sortable(true)
+    .RenderedAs(model => "<span class='badge bg-info text-dark bg-opacity-10 fs-xs'>" + model.Submitted + "</span>")
+    .Encoded(false);
+
+    columns.Add(model => model.Delivered).Titled("Delivered").Sortable(true)
+    .RenderedAs(model => "<span class='badge bg-success text-dark bg-opacity-10 fs-xs'>" + model.Delivered + "</span>")
+    .Encoded(false);
+
+    columns.Add(model => model.ReadMsg).Titled("Read").Sortable(true)
+    .RenderedAs(model => "<span class='badge bg-primary text-dark bg-opacity-10 fs-xs'>" + model.ReadMsg + "</span>")
+    .Encoded(false);
+
+    columns.Add(model => model.Delivered)
+      .Titled(Html.Raw("Total Delivered<br/><small>(Delivered + Read)</small>"))
+
+    .Sortable(true)
+    .RenderedAs(model =>
+    {
+        var total = model.Delivered + model.ReadMsg;
+        return $"<span class='badge bg-success text-dark bg-opacity-10 fs-xs'>{total}</span>";
+    })
+    .Encoded(false);
+
+    columns.Add(model => model.Failed).Titled("Failed").Sortable(true)
+    .RenderedAs(model => "<span class='badge bg-danger text-dark bg-opacity-10 fs-xs'>" + model.Failed + "</span>")
+    .Encoded(false);
+
+    columns.Add(model => model.SMS_SENT).Titled("SMS_Sent").Sortable(true)
+   .RenderedAs(model => "<span class='badge bg-secondary text-dark bg-opacity-10 fs-xs'>" + model.SMS_SENT + "</span>")
+   .Encoded(false);
+
+    columns.Add(model => model.SMS_Delivered).Titled("SMS_Delivered").Sortable(true)
+   .RenderedAs(model => "<span class='badge bg-warning text-dark bg-opacity-10 fs-xs'>" + model.SMS_Delivered + "</span>")
+   .Encoded(false);
+
+    columns.Add(model => model.SMS_Expired).Titled("SMS_Expired").Sortable(true)
+     .RenderedAs(model => "<span class='badge bg-info text-dark bg-opacity-10 fs-xs'>" + model.SMS_Expired + "</span>")
+     .Encoded(false);
+
+    columns.Add(model => model.SMS_Rejected).Titled("SMS_Rejected").Sortable(true)
+    .RenderedAs(model => "<span class='badge bg-danger text-dark bg-opacity-10 fs-xs'>" + model.SMS_Rejected + "</span>")
+    .Encoded(false);
+
+    columns.Add(model => model.SMS_Undelivered).Titled("SMS_Undelivered").Sortable(true)
+    .RenderedAs(model => "<span class='badge bg-secondary text-dark bg-opacity-10 fs-xs'>" + model.SMS_Undelivered + "</span>")
+    .Encoded(false);
+
+    columns.Add(model => model.NON_RCS_NO).Titled("NON_RCS_NO").Sortable(true)
+    .RenderedAs(model => "<span class='badge bg-success text-dark bg-opacity-10 fs-xs'>" + model.NON_RCS_NO + "</span>")
+    .Encoded(false);
+
+    columns.Add(model => model.TotalSubmit)
+ .Titled("Total Submit")
+ .Sortable(true)
+ .RenderedAs(model =>
+ {
+     var total = (model.Pending + model.Submitted + model.Delivered + model.ReadMsg +
+                  model.Failed + model.SMS_SENT + model.SMS_Delivered + model.NON_RCS_NO +
+                  model.SMS_Expired + model.SMS_Rejected + model.SMS_Undelivered);
+     return $"<span class='badge bg-warning text-dark bg-opacity-10 fs-xs'>{total}</span>";
+ })
+ .Encoded(false);
+
+
+
+    columns.Add(model => model.Credits).Titled("Wallet").Sortable(true)
+    .RenderedAs(model => "<span class=\' badge text-info bg-opacity-10 fs-xs \'>" + ((int)model.Credits).ToString() +
+    "</span>")
+    .Encoded(false);
+
+})
+.UsingUrl(Url.Action("SystemTrafficList", "RcsSystemTraffic", new { area = "RCSMessage" }))
+.Empty("No data found")
+.Using(GridProcessingMode.Manual)
+.Pageable(pager =>
+{
+    pager.PageSizes = new Dictionary<int, string> { { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+    pager.TotalRows = ViewBag.TotalRows;
+    pager.ShowPageSizes = true;
+    pager.PagesToDisplay = 5;
+    pager.RowsPerPage = 2;
+})
+.Sortable()
+)

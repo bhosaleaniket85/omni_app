@@ -1,0 +1,769 @@
+﻿@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@using OmniApp.Domain.UserModels
+
+@{
+    int role = workContext.CurrentUser.RoleId;
+}
+
+<style>
+    .card-stats .card-body:hover .icon{
+        transform: scaleX(-1);
+     }
+    .card-stats .card-body .icon{
+        transition:0.5s ease-in-out;
+    }
+ 
+    .chart-icon i{
+        font-size: 27px !important;
+    }
+    .text-success {
+    color: rgba(var(--bs-success-rgb), var(--bs-text-opacity)) !important;
+    }
+    .card:hover{
+        box-shadow: 0px 8px 24px rgba(27, 46, 94, 0.32);
+        @* border-color: transparent; *@
+    }
+ 
+  
+    .cardsTitle{
+        box-shadow: rgba(0, 0, 0, 0.30) 0px 0px 3px;
+        @* border-radius: 6px; *@
+        padding: 12px 20px;
+        margin-bottom: 20px;
+        align-items: center;
+    }
+
+    h5{
+        font-size: 1.15rem;
+    }
+     h4, .h4{
+        font-size: 1.2rem;
+    }
+    @@media(max-width:821px){
+        h5{
+            font-size: 1.09rem;
+        }
+    }
+
+    @@media (max-width: 450px) {
+    .card-body {
+        padding: var(--bs-card-spacer-y) var(--bs-card-spacer-x);
+    }
+}
+
+.loader {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #FFF;
+    border-bottom-color: #FF3D00;
+    border-radius: 50%;
+    display: inline-block;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+    }
+
+    @@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+    } 
+      .chart-icon img {
+        width: 35px;
+        height: 36px;
+    }
+ 
+    .chart-icon {
+        padding: 13px;
+        background: #fff;
+        border-radius: 50px;
+    }
+ 
+    span.h4 {
+        font-size: 1.4rem;
+    }
+ 
+ 
+</style>
+<h5>Welcome to the SMS Dashboard!</h5>
+<hr>
+<div class="row mb-4 justify-content-around">
+    <div class="col-md-4">
+        <div class="card card-stats mb-2 mb-xl-0" style="border-radius: 12px;">
+             <div class="card-body" style="padding: 22px;background:linear-gradient(45deg, #107d8c, #b7e4e3de);border-radius: 12px;">
+                <div class="row align-items-center">
+                    <div class="col pe-0">
+                         <span class="h4 font-weight-bold mb-0 text-light" id="totalDelieverdSMS"></span>
+                         <h5 class="card-title mb-0 text-light">Total Delivered</h5>
+                        @* <span class="h4 font-weight-bold mb-0 " id="totalDelieverd">@TempData["DeliveredCount"]</span> *@
+ 
+                    </div>
+                    <div class="col-auto">
+                        <div class="icon icon-shape  chart-icon">
+                             <img src="/Image/ProductImages/graphup.png" alt="graph">
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-1 mb-0  text-sm">
+                    <span class="mr-2 text-light"><i class="fa fa-arrow-up"></i> 3.48%</span>
+                    <span class="text-nowrap text-light">Since last month</span>
+                </p>
+            </div>
+        </div>
+    </div>
+ 
+    <div class="col-md-4">
+        <div class="card card-stats mb-2 mb-xl-0" style="border-radius: 12px;">
+             <div class="card-body" style="padding: 22px;background:linear-gradient(45deg, #5b5fd9, #b9baed);border-radius: 12px;">
+                <div class="row align-items-center">
+                    <div class="col pe-0">
+                         <span class="h4 font-weight-bold mb-0 text-light" id="totalSentCount"></span>
+                          <h5 class="card-title  mb-0 text-light">Total Sent</h5>
+                         @* <span class="h4 font-weight-bold mb-0 " id="totalSentCount">@TempData["TotalSentCount"]</span> *@
+ 
+                    </div>
+                    <div class="col-auto">
+                        <div class="icon icon-shape  chart-icon">
+                            <img src="/Image/ProductImages/sent-message.png" alt="sent-message">
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-1 mb-0  text-sm">
+                    <span class="mr-2 text-light"><i class="fa fa-arrow-up"></i> 3.48%</span>
+                    <span class="text-nowrap text-light">Since last week</span>
+                </p>
+            </div>
+        </div>
+    </div>
+ 
+    <div class="col-md-4">
+       <div class="card card-stats mb-2 mb-xl-0" style="border-radius: 12px;">
+             <div class="card-body" style="padding: 22px;background:linear-gradient(45deg, #2565b3, #b1d1eb);border-radius: 12px;">
+                <div class="row align-items-center">
+ 
+                    <div class="col pe-0">
+                        <span class="h4 font-weight-bold mb-0 text-light">80000</span>
+                        <h5 class="card-title  mb-0 text-light">Balance</h5>
+                    </div>
+                    <div class="col-auto">
+                        <div class="icon icon-shape  chart-icon">
+                            <img src="/Image/ProductImages/wallet.png" alt="wallet">
+                        </div>
+                    </div>
+                </div>
+                <p class="mt-1 mb-0  text-sm">
+                    <span class="mr-2 text-light"><i class="fa fa-arrow-up"></i> 1.10%</span>
+                    <span class="text-nowrap text-light">Since yesterday</span>
+                </p>
+            </div>
+        </div>
+    </div>
+ 
+</div>
+
+
+<!-- SMS Report (Visible to All Roles) -->
+@* @if (role == (int)EnumUserRoles.Admin || role == (int)EnumUserRoles.Reseller)
+{ *@
+    <div class="cardsTitle">
+    <div class="d-flex justify-content-between flex-wrap  rounded-3">
+        <div><p class="mb-0">Today SMS Report</p></div>
+       <div class="d-flex">
+  <span class="pt-2" >Select Chart Type: &nbsp; </span>
+  <select id="chartTypeSelector" class="form-select form-control " style="width: 200px;" >
+    <option value="LineChart">Line Chart</option>
+    <option value="ColumnChart">Bar Chart</option>
+  </select>
+</div>
+     
+    </div>
+    <div class="row mb-4">
+  <hr class="mt-2">
+
+       <div class="col-md-12">
+            <div class="rounded-3  ">
+                <div class="">
+                    <div class="hide" id="dvSmsPieChart1">
+                        <div class="text-center" id="ChartLoader" style="display: none;" >
+
+                 <span class="loader"></span>
+                        </div>
+                         <div class="" id="smsChartData"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      
+    </div>
+   </div>
+@* 
+} *@
+<br>
+<!-- Gateway Report (Admin Only) -->
+@* @if (role == (int)EnumUserRoles.Admin)
+{
+    <div class="cardsTitle">
+
+   
+    <div class="d-flex justify-content-between flex-wrap  rounded-3">
+        <div><p class="mb-0">Today Gateway Report</p></div>
+        <div class="d-flex align-items-center mt-1 mt-md-0 mb-1 mb-md-0">
+            <label for="ddlGateway" class="me-2 mb-0">Gateway:</label>
+            <select id="ddlGateway" name="gatewayIds" multiple="multiple" style="min-width: 250px;"></select>
+        </div>
+        <div class="mt-1 mt-md-0 mb-1 mb-md-0">
+            <input type="radio" id="rdbToday" name="gatewayTimePeriod" value="Today" checked />
+            <label for="rdbToday">Today</label>
+            <input type="radio" id="rdbYesterDay" name="gatewayTimePeriod" value="Yesterday" />
+            <label for="rdbYesterDay">Yesterday</label>
+            <input type="radio" id="rdb5Days" name="gatewayTimePeriod" value="5Days" />
+            <label for="rdb5Days">Last 5 Days</label>
+            <input type="radio" id="rdb7Days" name="gatewayTimePeriod" value="7Days" />
+            <label for="rdb7Days">Last 7 Days</label>
+        </div>
+    </div>
+ 
+    <div class="row mb-4">
+        <hr class="mt-2">
+        <div class="col-md-7">
+            <div class="rounded-3 p-4 ">
+                <div class="px-sm-4 my-n4 my-sm-n5">
+                    <div id="dvGatewayPieData">
+                        <div id="gatewayPieData"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 mt-4 mt-md-0">
+            <div class="table-responsive " id="dvGatewayData">
+                <table class="table table-bordered table-striped table-sm">
+                    <thead>
+                        <tr>
+                            <th class="bg-secondary">Gateway Name</th>
+                            <th class="bg-secondary">Count</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tboadyGatewayData"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+ </div>
+
+} *@
+<br>
+<!-- User Report (All roles except Admin-only Gateway) -->
+@* @if (role == (int)EnumUserRoles.Admin || role == (int)EnumUserRoles.Reseller || role == (int)EnumUserRoles.User)
+{
+    <div class="cardsTitle">
+
+  
+     <div class="d-flex justify-content-between flex-wrap  rounded-3">
+        <div><p class="mb-0">Today User Report</p></div>
+        <div class="mt-1 mt-md-0 mb-1 mb-md-0">
+            <input type="radio" id="rdbToday" name="userTimePeriod" value="Today" checked />
+            <label for="rdbToday">Today</label>
+            <input type="radio" id="rdbYesterDay" name="userTimePeriod" value="Yesterday" />
+            <label for="rdbYesterDay">Yesterday</label>
+            <input type="radio" id="rdb5Days" name="userTimePeriod" value="5Days" />
+            <label for="rdb5Days">Last 5 Days</label>
+            <input type="radio" id="rdb7Days" name="userTimePeriod" value="7Days" />
+            <label for="rdb7Days">Last 7 Days</label>
+        </div>
+    </div>
+ 
+    <div class="row mb-4">
+        <hr class="mt-2">
+
+        <div class="col-md-7">
+            <div class="rounded-3 p-4 ">
+                <div class="px-sm-4 my-n4 my-sm-n5">
+                    <div id="dvUserPieChart">
+                        <div id="userChartData"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 mt-4 mt-md-0">
+            <div class="table-responsive hide " id="dvUserData">
+                <table class="table table-bordered table-striped table-sm">
+                    <thead>
+                        <tr>
+                            <th class="bg-secondary">User Name</th>
+                            <th class="bg-secondary">Count</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyUserData"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+      </div>
+} *@
+
+<script>
+    var gdata;
+    var smsChart;
+    var userChart;
+
+    var day1Data, day2Data = [], day3Data = [], day4Data = [], day5Data = [], day6Data = [], day7Data = [];
+
+
+    // get last 7 days sms data 
+     function formatLocalDate(date) {
+        const year = date.getFullYear();
+        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const day = date.getDate().toString().padStart(2, '0');
+        return `${day}-${month}-${year}`;
+    }
+
+    function getDateNDaysAgo(n) {
+        const d = new Date();
+        d.setDate(d.getDate() - n);
+        return formatLocalDate(d);
+    }
+    $("#ChartLoader").show()
+    // get last 7 days sms data code for using get method 
+    $(document).ready(function () {
+        $.ajax({
+            url: '/Dashboard/Get7DaysSMSDashboardData',
+            type: 'GET',
+            success: function (data) {
+                const smsList = data.smsList;
+                console.log("Raw data from server:", smsList);
+$("#ChartLoader").hide()
+                if (!Array.isArray(smsList) || smsList.length === 0) {
+                    console.log("No SMS data received.");
+                    $('#tbodySMSReport').html('<tr><td colspan="2"> No data available</td></tr>');
+                     $('#Allreportdata').text('NO SMS DATA AVAILABLE FOR TODAY');
+                    return;
+                }
+
+                // Group data by date (local yyyy-mm-dd)
+                const groupedByDate = {};
+                smsList.forEach(item => {
+                    if (item && item.receivedDate) {
+                        let d = new Date(item.receivedDate);
+                        if (isNaN(d)) {
+                            console.warn('Invalid date:', item.receivedDate);
+                            return;
+                        }
+                        const dateKey = formatLocalDate(d);
+                        if (!groupedByDate[dateKey]) groupedByDate[dateKey] = [];
+                        groupedByDate[dateKey].push(item);
+                    }
+                });
+
+                // Get today and past 6 days dates in yyyy-mm-dd (local) format
+                const datesToCheck = [];
+                for (let i = 0; i < 7; i++) {
+                    datesToCheck.push(getDateNDaysAgo(i));
+                }
+
+                // day1Data = today’s data, day2Data = yesterday’s data, etc.
+                day1Data = groupedByDate[datesToCheck[0]] || [];
+                day2Data = groupedByDate[datesToCheck[1]] || [];
+                day3Data = groupedByDate[datesToCheck[2]] || [];
+                day4Data = groupedByDate[datesToCheck[3]] || [];
+                day5Data = groupedByDate[datesToCheck[4]] || [];
+                day6Data = groupedByDate[datesToCheck[5]] || [];
+                day7Data = groupedByDate[datesToCheck[6]] || [];
+
+
+
+                   // Calculate delivered and sent counts for today and yesterday
+                function calculateStatusCount(data, statusToMatch) {
+                    return data.reduce((total, item) => {
+                        if ((item.deliveryStatus || '').toLowerCase() === statusToMatch.toLowerCase()) {
+                            return total + (parseInt(item.statusCount) || 0);
+                        }
+                        return total;
+                    }, 0);
+                }
+ 
+                // Total Delivered
+                const todayDelivered = calculateStatusCount(day1Data, 'delivered');
+                const yesterdayDelivered = calculateStatusCount(day2Data, 'delivered');
+ 
+                // Total Sent
+                const todaySent = day1Data.reduce((total, item) => total + (parseInt(item.statusCount) || 0), 0);
+                const yesterdaySent = day2Data.reduce((total, item) => total + (parseInt(item.statusCount) || 0), 0);
+ 
+                // Calculate percentage change
+                function getPercentageChange(today, yesterday) {
+                    if (yesterday === 0 && today === 0) return 0;
+                    if (yesterday === 0) return 100;
+                    return ((today - yesterday) / yesterday) * 100;
+                }
+ 
+                const deliveredChange = getPercentageChange(todayDelivered, yesterdayDelivered).toFixed(2);
+                const sentChange = getPercentageChange(todaySent, yesterdaySent).toFixed(2);
+ 
+                // Update HTML
+                $('#deliveredChangeText')
+                    .text(`${Math.abs(deliveredChange)}%`)
+                    .addClass(deliveredChange >= 0 ? 'text-success' : 'text-danger')
+                    .prepend(`<i class="fa fa-arrow-${deliveredChange >= 0 ? 'up' : 'down'}"></i> `);
+ 
+                $('#sentChangeText')
+                    .text(`${Math.abs(sentChange)}%`)
+                    .addClass(sentChange >= 0 ? 'text-success' : 'text-danger')
+                    .prepend(`<i class="fa fa-arrow-${sentChange >= 0 ? 'up' : 'down'}"></i> `);              
+                
+                // It will display today total sent and deliverd status and passed the text
+                let totalSent = day1Data.filter(x => x.deliveryStatus === 'sent').reduce((sum, x) => sum + x.statusCount, 0);
+                let totalDelivered = day1Data.filter(x => x.deliveryStatus === 'delivered').reduce((sum, x) => sum + x.statusCount, 0);
+
+                // Update UI
+                $('#totalSentCount').text(totalSent);
+                $('#totalDelieverdSMS').text(totalDelivered);
+// Populate marquee with today's data
+            let marqueeText = ``;
+            if (day1Data.length === 0) {
+                marqueeText += 'Today NO DATA AVAILABLE';
+            } else {
+                const statusMap = {};
+                day1Data.forEach(item => {
+                    const status = (item.deliveryStatus || 'Unknown').toUpperCase();
+                    const count = parseInt(item.statusCount) || 0;
+                    statusMap[status] = (statusMap[status] || 0) + count;
+                });
+ 
+                const statusEntries = Object.entries(statusMap);
+                if (statusEntries.length === 0) {
+                    marqueeText += 'NO STATUS DATA';
+                } else {
+                    marqueeText += statusEntries
+                        .map(([status, count]) => `${status} : ${count}`)
+                        .join(' | ');
+                }
+            }
+ 
+            // Update marquee content
+            $('#Allreportdata').text(marqueeText);
+
+                // counts by deliveryStatus for ALL smsList data
+                const statusCountMap = {};
+                smsList.forEach(item => {
+                    const status = item.deliveryStatus || "Unknown";
+                    const count = parseInt(item.statusCount) || 0;
+                    statusCountMap[status] = (statusCountMap[status] || 0) + count;
+                });
+
+                 // Today SMS Report Graph/Chart
+ 
+          google.charts.setOnLoadCallback(drawSMSLineChart);
+
+            function drawSMSLineChart() {
+                const chartContainer = $('#smsChartData').empty(); // Clear chart area
+                chartContainer.append(`<div id="chartDiv" style="width: 100%; height: 450px;"></div>`);
+
+                const uniqueStatuses = new Set();
+                for (let i = 0; i < 7; i++) {
+                    const dateKey = datesToCheck[i];
+                    const dayData = groupedByDate[dateKey] || [];
+                    dayData.forEach(item => {
+                        if (item.deliveryStatus) uniqueStatuses.add(item.deliveryStatus);
+                    });
+                }
+
+                const statusList = Array.from(uniqueStatuses);
+                const chartArray = [['Date', ...statusList]];
+
+                for (let i = 6; i >= 0; i--) {
+                    const dateKey = datesToCheck[i];
+                    const dayData = groupedByDate[dateKey] || [];
+
+                    const statusCountMap = {};
+                    dayData.forEach(item => {
+                        const status = item.deliveryStatus || 'Unknown';
+                        const count = parseInt(item.statusCount) || 0;
+                        statusCountMap[status] = (statusCountMap[status] || 0) + count;
+                    });
+
+                    const row = [dateKey];
+                    statusList.forEach(status => {
+                        row.push(statusCountMap[status] || 0);
+                    });
+
+                    chartArray.push(row);
+                }
+
+                const chartData = google.visualization.arrayToDataTable(chartArray);
+
+                const options = {
+                    title: '7-Day SMS Status Trend',
+                    curveType: 'function',
+                    legend: { position: 'bottom' },
+                    height: 450,
+                    backgroundColor: 'transparent',
+                    hAxis: { title: 'Date' },
+                    vAxis: {
+                        title: 'Count',
+                          minValue: 0,
+                        format: 'short' 
+                    
+                    },
+                    bar: {
+                    groupWidth: "65%" 
+                        },
+                   
+                        colors: [ '#f39c12','#1abc9c', '#2980b9', '#e74c3c', '#8e44ad'],
+                        legend: {
+                                position: 'top',
+                                alignment: 'end',
+                                textStyle: {  fontSize: 12 }
+                            },
+                            chartArea: { width: '90%', height: '70%' },
+                            pointSize: 8,
+                            lineWidth: 2,
+                            curveType: 'function',
+                            animation: {
+                                startup: true,
+                                duration: 1200,
+                                easing: 'out'
+                            }
+                };
+
+                // Initial chart draw
+                drawSelectedChart();
+
+                // Change listener
+                $('#chartTypeSelector').off('change').on('change', drawSelectedChart);
+
+                function drawSelectedChart() {
+                    const chartType = $('#chartTypeSelector').val();
+                    const chart = new google.visualization[chartType](document.getElementById('chartDiv'));
+                    chart.draw(chartData, options);
+                }
+
+                $('#dvSmsPieChart1').removeClass('hide').show();
+            }
+
+                // Populate the table
+                const tbody = $('#tbodySMSReport').empty();
+
+                if (Object.keys(statusCountMap).length === 0) {
+                    tbody.append('<tr><td colspan="2">No data available</td></tr>');
+                    return;
+                }
+
+                for (const [status, count] of Object.entries(statusCountMap)) {
+                    tbody.append(`
+                        <tr>
+                            <td>${status}</td>
+                            <td>${count}</td>
+                        </tr>
+                    `);
+                }
+
+                $('#dvSmsTable1').removeClass('hide').show();
+            },
+            error: function () {
+                $("#ChartLoader").hide()
+                console.error("Failed to load SMS dashboard data.");
+                $('#tbodySMSReport').html('<tr><td colspan="2">Failed to load data</td></tr>');
+                $('#Allreportdata').text('FAILED TO LOAD SMS DATA');
+            }
+        });
+    });
+
+    // end of last 7 days sms data code 
+
+
+    google.load("visualization", "1", { packages: ["corechart"] });
+    google.setOnLoadCallback(BindGatewayData);
+
+    $(document).ready(function () {
+        $('#ddlGateway').select2({
+            placeholder: '',
+            tags: true,
+            tokenSeparators: [',', ' '],
+            allowClear: true
+        });
+
+        $.ajax({
+            url: '/Dashboard/GetGatewayList',
+            type: 'GET',
+            success: function (data) {
+                var ddl = $('#ddlGateway');
+                ddl.empty();
+
+                $.each(data, function (i, item) {
+                    ddl.append($('<option>', {
+                        value: item.gatewayId,
+                        text: item.gatewayName
+                    }));
+                });
+                if (data.length > 0) {
+                    ddl.val([data[0].gatewayId.toString()]).trigger('change');
+                }
+                setTimeout(function () {
+                    var defaultRadio = document.querySelector('input[name="gatewayTimePeriod"][value="Today"]');
+                    if (defaultRadio) {
+                        defaultRadio.checked = true;
+                        defaultRadio.dispatchEvent(new Event('change'));
+                    }
+                }, 200);
+            },
+            error: function () {
+                alert('Failed to load gateway list');
+            }
+        });
+        const radioGroups = [
+            { name: 'userTimePeriod', callback: 'change' },
+            { name: 'smsTimePeriod', callback: 'change' }
+        ];
+
+        radioGroups.forEach(group => {
+            const defaultRadio = document.querySelector(`input[name="${group.name}"][value="Today"]`);
+            if (defaultRadio) {
+                defaultRadio.checked = true;
+                defaultRadio.dispatchEvent(new Event(group.callback));
+            }
+        });
+        // var jsonData = '@Html.Raw(TempData["jsonData"])';
+        var jsonGatewayData = '@Html.Raw(TempData["jsonGatawayData"])';
+        var jsonUserData = '@Html.Raw(TempData["jsonUserData"])';
+        // if (jsonData?.trim()) {
+        //     smsChart = JSON.parse(jsonData);
+        //     BindSMSData();
+        // }
+        if (jsonGatewayData?.trim()) {
+            gdata = JSON.parse(jsonGatewayData);
+            BindGatewayData();
+        }
+        if (jsonUserData?.trim()) {
+            userChart = JSON.parse(jsonUserData);
+            BindUserData();
+        }
+    });
+
+  
+
+    // Function to process filtered SMS data into chart format
+    function processFilteredSmsData(filteredData) {
+        const statusCounts = {};
+        let totalDelivered = 0;
+        let totalSent = filteredData.length;
+
+        filteredData.forEach(item => {
+            const status = item.DeliveryStatus || 'Unknown';
+            statusCounts[status] = (statusCounts[status] || 0) + 1;
+
+            if (status.toLowerCase().includes('delivered')) {
+                totalDelivered++;
+            }
+        });
+
+        const deliveryStatus = Object.keys(statusCounts).map(status => ({
+            DeliveryStatus: status,
+            StatusCount: statusCounts[status]
+        }));
+
+        return {
+            TotalDeliverd: totalDelivered,
+            TotalSent: totalSent,
+            DeliveryStatus: deliveryStatus
+        };
+    }
+
+    // User Radio Change (unchanged)
+    $('input[name="userTimePeriod"]').on('change', function () {
+        const selectedValue = $(this).val();
+        $.post('/Dashboard/SMSUserDataByDayPeriod?timePeriod=' + selectedValue, SMSUserDataByDays);
+    });
+
+    // Gateway Radio Change (unchanged)
+    $('input[name="gatewayTimePeriod"]').on('change', function () {
+        const timePeriod = $(this).val();
+        const gatewayIds = $('#ddlGateway').val();
+
+        $.ajax({
+            type: 'POST',
+            url: '/Dashboard/SMSGatewayDataByDayPeriod',
+            traditional: true,
+            data: {
+                timePeriod: timePeriod,
+                gatewayIds: $('#ddlGateway').val()
+            },
+            success: SMSGatewayDataByDays,
+            error: function (xhr, status, error) {
+                console.error('Error:', error);
+            }
+        });
+    });
+
+    // Gateway Dropdown Change triggers the gateway radio fetch (unchanged)
+    $('#ddlGateway').on('change', function () {
+        const selectedTime = $('input[name="gatewayTimePeriod"]:checked').val() || 'Today';
+        $('input[name="gatewayTimePeriod"][value="' + selectedTime + '"]').trigger('change');
+    });
+
+  
+    // User and Gateway functions remain unchanged
+    function SMSUserDataByDays(data) {
+        userChart = JSON.parse(data);
+        const tbody = $('#tbodyUserData').empty();
+
+        $.each(userChart, (i, item) => tbody.append(`<tr><td>${item.UserName}</td><td>${item.Count}</td></tr>`));
+
+        const chartData = new google.visualization.DataTable();
+        chartData.addColumn('string', 'User Name');
+        chartData.addColumn('number', 'Count');
+        $.each(userChart, (i, item) => chartData.addRow([item.UserName, item.Count]));
+
+        const chart = new google.visualization.PieChart(document.getElementById('userChartData'));
+        chart.draw(chartData, {
+          is3D: true, 
+            width: '100%',
+            height: '100%',
+            backgroundColor: 'transparent',
+            legend: {
+                position: 'right',
+                textStyle: { color: '#A9A9A9' }
+            },
+            chartArea: {
+                left: "3%", top: "10%", height: "100%", width: "100%"
+            }
+        });
+    }
+
+    function SMSGatewayDataByDays(data) {
+        gdata = JSON.parse(data);
+        const tbody = $('#tboadyGatewayData').empty();
+
+        $.each(gdata, (i, item) => tbody.append(`<tr><td>${item.GatewayName}</td><td>${item.Count}</td></tr>`));
+
+        const chartData = new google.visualization.DataTable();
+        chartData.addColumn('string', 'Gateway Name');
+        chartData.addColumn('number', 'Count');
+        $.each(gdata, (i, item) => chartData.addRow([item.GatewayName, item.Count]));
+
+        const chart = new google.visualization.PieChart(document.getElementById('gatewayPieData'));
+        chart.draw(chartData, {
+            is3D: true, 
+            width: '100%',
+            height: '100%',
+            backgroundColor: 'transparent',
+            legend: {
+                position: 'right',
+                textStyle: { color: '#A9A9A9' }
+            },
+            chartArea: {
+                left: "3%", top: "10%", height: "100%", width: "100%"
+            }
+        });
+    }
+
+    function BindUserData() {
+        SMSUserDataByDays(JSON.stringify(userChart));
+    }
+
+    function BindGatewayData() {
+        SMSGatewayDataByDays(JSON.stringify(gdata));
+    }
+
+</script>

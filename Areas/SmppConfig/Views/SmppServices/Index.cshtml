@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "Index";
+
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+@* <link href="~/sms/gtrans/transliteration.css" rel="stylesheet" /> *@
+<link href="~/gtrans/transliteration.css" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-latest.js" integrity="sha512-2AL/VEauKkZqQU9BHgnv48OhXcJPx9vdzxN1JrKDVc4FPU/MEE/BZ6d9l0mP7VmvLsjtYwqiYQpDskK9dG8KBA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+@* <script src="~/sms/gtrans/transliteration.js"></script>
+<script src="~/sms/gtrans/jsapi.js"></script>
+ *@
+
+<script src="~/gtrans/jsapi.js"></script>
+<script src="~/gtrans/transliteration.js"></script>
+
+
+
+<div class="col-md-12 mb-3">
+    <label class="form-label">MESSAGE TEXT </label>
+    <select class="form-select form-control" id="languageSelection" data-bind="value: selectedLanguage">
+        <option value="en">ENGLISH</option>
+        <option value="hi">HINDI</option>
+        <option value="bn">BENGALI</option>
+        <!-- Add other language options here -->
+    </select>
+
+    <div class="mt-1">
+        <textarea class="form-control" id="textInput" style="height: 120px;" data-bind="textInput: inputText, attr: { placeholder: languagePlaceholders[selectedLanguage()] }"
+                  placeholder="Your message"></textarea>
+    </div>
+    <div class="form-text">
+        <span id="charCount" data-bind="text: inputText().length"></span> Characters Used
+        Count <span data-bind="text: wordCount"></span>
+    </div>
+</div>
+
+<script>
+    function AppViewModel() {
+        var self = this;
+        self.inputText = ko.observable('');
+        self.selectedLanguage = ko.observable('en');
+        self.languagePlaceholders = {
+            en: "Your message",
+            hi: "आपका संदेश",
+            bn: "আপনার বার্তা"
+            // Add placeholders for other languages here
+        };
+
+        self.wordCount = ko.computed(function () {
+            return self.inputText().match(/\S+/g)?.length || 0;
+        });
+
+        self.selectedLanguage.subscribe(function (newValue) {
+            // Reload language control when selectedLanguage changes
+            ReLoadLangControl(newValue);
+        });
+    }
+
+    var langControl; // Define langControl globally for later use
+
+    function loadTransliteration() {
+        google.load("elements", "1", { packages: "transliteration" });
+        google.setOnLoadCallback(function () {
+            var options = {
+                sourceLanguage: 'en',
+                destinationLanguage: ['hi', 'bn', 'gu', 'kn', 'ml', 'mr', 'ne', 'or', 'pa', 'sa', 'si', 'ta', 'te', 'ur'],
+                shortcutKey: 'ctrl+g',
+                transliterationEnabled: true
+            };
+            langControl = new google.elements.transliteration.TransliterationControl(options);
+        });
+    }
+
+    function ReLoadLangControl(lang) {
+        if (!langControl) {
+            loadTransliteration();
+            return;
+        }
+
+        if (lang === 'en') {
+            if (langControl && langControl.isTransliterationEnabled()) {
+                langControl.disableTransliteration();
+            }
+        } else {
+            if (langControl && !langControl.isTransliterationEnabled()) {
+                langControl.enableTransliteration();
+            }
+            langControl.setLanguagePair(google.elements.transliteration.LanguageCode.ENGLISH, lang);
+        }
+    }
+
+    // Initialize Knockout and apply bindings
+    var viewModel = new AppViewModel();
+    ko.applyBindings(viewModel);
+
+    // Error handling and logging
+    window.onerror = function (message, source, lineno, colno, error) {
+        console.error("An error occurred:", message, "at", source, "line:", lineno, "column:", colno);
+        console.error("Error object:", error);
+    };
+</script>

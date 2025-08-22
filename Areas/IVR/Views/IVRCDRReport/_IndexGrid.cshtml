@@ -1,0 +1,96 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Common.Infrastructure
+@using OmniApp.Core.Utilities
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@using OmniApp.Services.RepoInterfaces
+@inject IRemarksService remarksService
+@inject IWorkContext workContext
+@inject IBlackListNumbersService blackListNumbersService
+
+@model IQueryable<IVRCDR>
+
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        @* columns.Add(model => model.CDRId).Titled("CDRId"); *@
+        columns.Add(model => model.CallDateTime.ToString("dd-MMM-yyyy hh:mm:ss tt")).Titled("CallDate");
+        columns.Add(model => model.IVRChannel).Titled("Channel");
+        columns.Add(model => model.Caller)
+            .Titled("Caller")
+            .RenderedAs(model =>
+            {
+                // Check number is already blocked or not
+                string formattedNumber = Utility.GetValidIndianFormatNumbers(model.Caller);
+                bool isBlocked = blackListNumbersService.BlackListNumberExistByUserId(formattedNumber, workContext.CurrentUser.UserId).Result;
+                string iconColor = isBlocked ? "red" : "green";
+                var linkToAdd = $@"&nbsp;<a href=""javascript:;"" id=""BlockThisNumber-{model.Caller}"" style=""color: {iconColor}; font-size: 14px;"" onclick=""return BlockNumber('{model.Caller}');""><i class=""fa fa-ban"" data-toggle=""tooltip"" data-placement=""top""></i></a>";
+                return model.Caller + linkToAdd;
+            })
+            .Encoded(false);
+
+        columns.Add(model => "Circle: " + model.Circle + "<br />" + "Operator: " + model.Operator).Titled("Caller Detail").Encoded(false); // Displaying both Circle and Operator in a single column
+        columns.Add(model => "Duration : " + model.Duration + "<br />" + "Call Sec. : " + model.BilledSeconds).Titled("Duration").Encoded(false); // Displaying both Duration and BilledSeconds in a single column
+        columns.Add(model => "IDB : " + model.BilledPulsesTollFree + "<br />" + "ODB : " + model.BilledPulses).Titled("Credits").Encoded(false); // Displaying both BilledPulsesTollFree and BilledPulses in a single column
+        columns.Add(model => model.SelectedOption).Titled("ActionType");
+        columns.Add(model => model.InputValue).Titled("Extension Key");
+        columns.Add(model => model.Destination).Titled("Destination");
+        columns.Add(model => model.Disposition).Titled("CallStatus");
+        columns.Add(model => model.CDRId)
+        .Titled("Remarks")
+        .RenderedAs(model =>
+        {
+@*             return $"<a href='#' onclick=\"GetRemarks({model.CDRId}, {model.CampaignId}, '{model.UniqueId}', '{model.Destination}', '{model.Caller}', '{model.IVRChannel}')\"><u data-toggle='tooltip' data-placement='top' title='Add Remarks'>Remarks</u></a>";
+ *@
+            return $"<a href='#' onclick=\"GetRemarks({model.CDRId},  '{model.UniqueId}', '{model.Destination}', '{model.Caller}', '{model.IVRChannel}')\"><u data-toggle='tooltip' data-placement='top' title='Add Remarks'>Remarks</u></a>";
+
+        })
+
+        .Encoded(false);
+        columns.Add(model => remarksService.GetRemarks(model.CDRId).Result)
+       .Titled("RemarksStatus")
+       .RenderedAs(model =>
+       {
+           var remarksList = remarksService.GetRemarks(model.CDRId).Result;
+           if (remarksList != null && remarksList.Any())
+           {
+               var remarks = remarksList.Select(r => r.RemarksStatus);
+               return string.Join("<br />", remarks);
+           }
+           return "-";
+       })
+       .Encoded(false);
+
+        columns.Add(model => model.CallRecordingFileId)
+           .Titled("Download")
+           .RenderedAs(model =>
+                   {
+                       var data = model.CallRecordingFileId;
+                       if (data != null)
+                       {
+                           var path = "/TempRecordFile/" + data;
+                           var link = $"<div style='display: flex; align-items: center;'>";
+                           link += $"<input type='checkbox' name='ID' value='{data}' class='flat-red chkCheckBoxId' />&nbsp";
+                           link += $"<audio id='audio-{data}' controls='controls' style='margin-right: 5px;'><source src='{path}' type='audio/wav'></audio>";
+                           link += $"<a href='#' class='btn btn-outline-info btn-icon' onclick='GetDownloadLink(\"{model.CallRecordingFileId}\");'><i class='fa-solid fa-download' aria-hidden='true'></i></a>";
+                           link += $"</div>";
+                           return link;
+                       }
+                       return "-";
+                   })
+           .Encoded(false);
+    })
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)

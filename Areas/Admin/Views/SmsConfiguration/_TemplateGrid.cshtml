@@ -1,0 +1,87 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Common.Infrastructure
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.UserModels
+@model IQueryable<UserTemplates>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject IWorkContext workContext
+@{
+    int roleId = workContext.CurrentUser.RoleId;
+}
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add().Sortable(false).RenderedAs(model => Html.CheckBox("checked", new { @class = "check-item", ID = model.UserTemplateId }));
+        columns.Add(model => model.TemplateName).Titled("Template Name").Sortable(false);
+        columns.Add(model => model.TemplateText).Titled("Template Text").Sortable(false);
+        columns.Add(model => model.SenderId).Titled("SenderId").Sortable(false);
+        @* columns.Add(model => enumValues[model.Status]).Titled("Status") *@
+        columns.Add(model => model.Status).Titled("Status").Sortable(false)
+                  .RenderedAs(model =>
+                  {
+                      if (model.Status == (int)SenderIdTemplateStatusType.Approved)
+                      {
+                          return "<span class=\"  badge text-success  bg-opacity-10  fs-xs   \"><i class='fa-solid fa-circle-check'></i> <span> Approved</span></span>";
+                      }
+                      else if (model.Status == (int)SenderIdTemplateStatusType.Rejected)
+                      {
+                          return "<span class=\" badge text-danger  bg-opacity-10  fs-xs   \"> <i class='fa-solid fa-circle-xmark'></i> Rejected</span>";
+                      }
+                      else
+                      {
+                          return "<span class=\"  badge text-dark  bg-opacity-10  fs-xs   \"><i class='fa-solid fa-clock'></i> Pending</span>";
+                      }
+                  })
+                  .Encoded(false);
+        columns.Add(model => model.ModifyDate).Formatted("{0:dd-MMM-yyyy}").Titled("Modify Date").Sortable(false);
+        columns.Add(model => "").Titled("DLT").RenderedAs(model => $@"
+            <strong>DLT TemplateId</strong>: {model.DLTTemplateId}
+            <strong>TelemarketerId</strong>: {(model.TelemarketerId != null ? model.TelemarketerId : "NULL")}"
+        ).Css("actions-column-width").Encoded(false);
+
+        columns.Add(model => "").Titled("Actions").Encoded(false).RenderedAs(model =>
+        {
+            string EditDeleteButtons = $@"
+                    <button class='btn btn-outline-info btn-icon btn-sm mb-1' title='Edit' onclick='EditTemplate({model.UserTemplateId})'><i class='fa fa-pencil'></i></button>&nbsp;
+                    <button class='btn btn-outline-danger btn-icon btn-sm mb-1 DeleteBtnOnGrid' title='Delete' onclick='DeleteTemplate({model.UserTemplateId});'><i class='fa fa-trash-can'></i></button>&nbsp;";
+            string ApproveButton = $@"<button class='btn btn-outline-success btn-icon btn-sm mb-1' title='Approve' onclick='ApproveTemplate({model.UserTemplateId});'><i class='fa fa-check'></i></button>&nbsp;";
+            string RejectButton = $@"<button class='btn btn-outline-dark btn-icon btn-sm mb-1' title='Reject' onclick='RejectTemplate({model.UserTemplateId});'><i class='fa fa-xmark'></i></button>";
+            
+            if (model.Status == (int)SenderIdTemplateStatusType.Pending)
+            {
+                if (roleId == (int)EnumUserRoles.Reseller)
+                {
+                    return EditDeleteButtons + RejectButton;
+                }
+                else
+                {
+                    return EditDeleteButtons + ApproveButton + RejectButton;
+                }
+            }
+            else if (model.Status == (int)SenderIdTemplateStatusType.Approved)
+            {
+                return EditDeleteButtons + RejectButton;
+            }
+            else
+            {
+                return EditDeleteButtons;
+            }
+        }).Css("actions-column-width");
+    })
+    .UsingUrl(Url.Action("TemplateList", "SmsConfiguration", new { area = "Admin" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+    .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

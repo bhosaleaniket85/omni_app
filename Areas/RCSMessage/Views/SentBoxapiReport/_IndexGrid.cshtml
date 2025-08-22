@@ -1,0 +1,103 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<RCSSentBox>
+@using OmniApp.Domain.Commons
+@using OmniApp.Services.RepoInterfaces
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.ReceivedDate).Titled("Received Date").Sortable(true).Formatted("{0:dd MMM yyyy hh:mm tt}");
+        columns.Add(model => model.Number).Titled("Number").Sortable(true);
+        columns.Add(model => model.TemplateName).Titled("Template Info").Sortable(false).Encoded(false).RenderedAs(model =>
+        $"<strong>Template Name:</strong> {model.TemplateName}<br/><strong>Type:</strong> {model.MessageType}"
+        );
+        columns.Add(model => model.AgentName).Titled("Agent Name").Sortable(true);
+        columns.Add(model => model.MaskId)
+      .Titled("Postback Data")
+      .Sortable(true)
+      .RenderedAs(model => $"<div style='width: 300px; word-break: break-word; white-space: normal;'>{model.MaskId}</div>")
+      .Encoded(false);
+
+        columns.Add(model => model.ReferenceID).Titled("Reference ID").Sortable(true);
+
+        columns.Add(model => model.DeliveryStatus).Titled("Delivery Info").Sortable(false).Encoded(false).RenderedAs(model =>
+ {
+     var status = model.DeliveryStatus?.ToUpper();
+     string bgColor = "#f0f0f0"; // default bg
+     string textColor = "#000000"; // default text
+
+     switch (status)
+     {
+         case "DELIVERED":
+             bgColor = "#d4edda";  // light green
+             textColor = "#155724"; // dark green
+             break;
+         case "SUBMITTED":
+             bgColor = "#cce5ff";  // successful (light blue)
+             textColor = "#004085"; // dark blue
+             break;
+         case "NONRCSNUMBER":
+             bgColor = "#fff3cd";  // warning (light yellow)
+             textColor = "#856404"; // dark yellow
+             break;
+         case "PENDING":
+             bgColor = "#e2e3e5";  // neutral (light gray)
+             textColor = "#383d41"; // dark gray
+             break;
+         case "FAILED":
+             bgColor = "#f8d7da";  // error (light red)
+             textColor = "#721c24"; // dark red
+             break;
+     }
+
+     return
+         $"<strong>Status:</strong> <span style='background-color:{bgColor}; color:{textColor}; padding:2px 6px; border-radius:4px;'>{model.DeliveryStatus}</span><br/>" +
+         $"<strong>Delivered:</strong> {(model.DeliveryDate != null ? model.DeliveryDate?.ToString("dd MMM yyyy hh:mm tt") : "-")}<br/>" +
+         $"<strong>Read:</strong> {(model.ReadDate != null ? model.ReadDate?.ToString("dd MMM yyyy hh:mm tt") : "-")}";
+ });
+
+        columns.Add(model => Enum.GetName(typeof(EnumInterfaceType), model.Interface)).Titled("Interface").Sortable(true);
+        columns.Add(model => model.Cost).Titled("Cost").Sortable(true);
+        columns.Add(model => model.CountryCode).Titled("Country Code").Sortable(true)
+
+    .Encoded(false);
+      columns.Add(model =>
+    $"<div style=\"text-align:center;\">" +
+      $"  <button type=\"button\" class=\"btn btn-outline-info btn-icon\" aria-label=\"Payload\" onclick=\"fetchAndShowPayload('{model.UniqueId.ToString().Replace("'", "\\'")}');\" title=\"Payload\">" +
+      $"    <lord-icon src=\"https://cdn.lordicon.com/ccrgnftl.json\" trigger=\"hover\" style=\"width:50px;height:50px\"></lord-icon>" +
+    $"  </button>" +
+    $"</div>")
+.Encoded(false)
+.Titled("View")
+.Css("actionbtn");
+
+
+    })
+     //.UsingUrl(Url.Action("SentboxList", "SentBoxapiReport"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var checkAll = document.getElementById("CheckAll");
+
+        if (checkAll) {
+            checkAll.addEventListener("change", function () {
+                document.querySelectorAll("[id^='Check_'").forEach(checkbox => checkbox.checked = this.checked);
+            });
+        }
+    });
+</script>

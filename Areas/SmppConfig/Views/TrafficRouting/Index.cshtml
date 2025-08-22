@@ -1,0 +1,404 @@
+﻿@model OmniApp.UI.Areas.SmppConfig.Models.ViewRoutingGatewayModel
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using Newtonsoft.Json
+
+
+@{
+    @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+        var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+    var labl = Model;
+}
+<style>
+    table{
+        text-align: center;
+    }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">Traffic Routing</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                  <li class="breadcrumb-item"><a href="#">SMPP Config</a></li>
+                <li class="breadcrumb-item"><a href="#">Traffic Routing</a></li>
+            </ol>
+        </nav>
+    </div>
+    
+</div>
+<hr>
+
+@*             <div class="accordion" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#FilterRoutingRecord" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="FilterRoutingRecord" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row g-5">
+                                <div class="col-md-4">
+                                    <label for="validationDefault01" class="form-label">Route Name</label>
+                                    <input type="text" class="form-control" id="FilterRouteName" value="" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="validationDefault01" class="form-label">Route Type</label>
+                                    <input type="text" class="form-control" id="FilterRouteType" value="" required>
+                                </div>
+                                <div class="col-12" style="margin-top:10px;">
+                                    <button class="btn btn-primary" id="btnFilter" type="button">Filter</button>
+                                    <button class="btn btn-outline-info" id="btnClear" type="button">Clear Filter</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div> *@
+            <div>
+         <button type="button" class="btn btn-outline-info btn-sm mb-1" data-bs-toggle="modal" id="addrouting" data-bs-target="#mdlAddEditRouting">
+                            <i class="fa fa-plus pe-lg-2"></i> Add Route
+                        </button>
+    </div>
+
+            @Html.Partial("_TrafficRouteList")
+        </div>
+    </div>
+</div>
+
+<!-- Modal 1 for adding routing--> <h1 class="modal-title fs-5" id="modal-title"></h1>
+<div class="modal fade" id="mdlAddEditRouting" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="txtmodalonetitle">Add Traffic Routing</h5>
+              @*   <h5 class="modal-title" id="txtmodalonetitle"></h5> *@
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditRouting">
+                @await Html.PartialAsync("_AddEditRouting")
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal 2 for manage gateway via route-->
+<div class="modal fade" id="mdlAddGatewayRouting" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Manage Gateway Routing</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditGatewayRouting">
+                @await Html.PartialAsync("_AddGatewaywithRoute")
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Modal 3 for delete confrmation box -->
+<div class="modal fade" id="deleteConfirmationModal" tabindex="-1" aria-labelledby="deleteConfirmationModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md" style="top: 25vh">
+        <div class="modal-content rounded-0">
+            <div class="modal-body text-center p-4">
+@*                 <i class="text-warning fw-normal ai-octagon-alert" style="font-size: 5.5rem;"></i> *@
+                <i class="fa-solid fa-trash-can text-danger" style="font-size: 5.5rem;"></i>
+                <br />
+                <br />
+                <div>
+                    <strong class="h4 fw-normal text-info">Are you sure ?</strong>
+                    <h5 class="fw-normal">You won't be able to revert this!</h5>
+                </div>
+            </div>
+            <div class="p-4">
+                <button type="button" class="btn btn-info  px-5 float-end" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-outline-danger  px-5 float-start" onclick="deleteConfirmed('@(Model?.RouteId)')">Yes, delete it!</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // For clearing fields
+    function clearForm($form) {
+        
+        $form.find(':input').val('');
+        $form.find(':checkbox, :radio').prop('checked', false);
+    }
+    $(document).ready(function () {
+
+        // $('#addrouting').click(function () {
+        //     $('#txtmodalonetitle').text('Add New Route');
+        //     clearForm($("#AddEditRouting"));
+        //     $('#mdlAddEditRouting').modal('show');
+        // });
+
+        // // $('#addrouting').click(function () {
+        // //     $('#mdlAddEditRouting').modal('show');
+        // //     $('#modal-title').text('Add Routing');
+        // //     clearForm($("#AddEditRouting"));
+        // // });
+
+        // $('.btnEdit').click(function () {
+        //     var routeId = $(this).data('routeid');
+        //     $('#txtmodalonetitle').text('Edit Route');
+        //     $('#mdlAddEditRouting').modal('show');
+        // });
+       function showAddEditModal(title) {
+            $('#txtmodalonetitle').text(title);
+            $('#mdlAddEditRouting').modal('show');
+            clearForm($("#AddEditRouting")); // Ensure clearForm is defined elsewhere
+        }
+
+        $(document).ready(function () {
+           $('#addrouting').click(function () {
+                showAddEditModal('Add Traffic Routing');
+
+           });
+
+            $('#btnEdit').click(function () {
+                var routeId = $(this).data('routeid');
+                showAddEditModal('Edit Traffic Routing');
+            });
+        });
+
+        // $('#mdlAddEditRouting').on('hidden.bs.modal', function () {
+        //     $('#staticBackdropLabel').text('Add Route');
+        // });
+
+        // $('#addrouting').click(function () {
+        //     // Set the modal title to Add SenderId
+        //     $('#staticBackdropLabel').text('Add Route');
+        //     $('#mdlAddEditRouting').modal('show');
+        // });
+
+    });
+
+    //Filtering function when the filter button is clicked
+    const btnFilter = document.getElementById('btnFilter');
+    const btnClear = document.getElementById('btnClear');
+    const FilterRouteName = document.getElementById('FilterRouteName');
+    const FilterRouteType = document.getElementById('FilterRouteType');
+    btnFilter.addEventListener('click', e => {
+        
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("RouteName", FilterRouteName.value);
+        grid.url.searchParams.set("RouteType", FilterRouteType.value);
+        grid.reload();
+    })
+
+    //Clearing the filter when the clear button is clicked
+    btnClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        FilterRouteName.value = "";
+        FilterRouteType.value = "";
+        grid.url.searchParams.set("RouteName", FilterRouteName.value);
+        grid.url.searchParams.set("RouteType", FilterRouteType.value);
+        grid.reload();
+    });
+
+    // Function to handle the click event for editing an action
+    function OnEditActoinClicked(id) {
+        var PlaceHolderElement = $('#dvAddEditRouting');
+        var url = "@Url.Action("GetRoutingById", "TrafficRouting", new { area = "SmppConfig" })";
+        PlaceHolderElement.empty();
+        let formData = {
+            RouteId: id,
+        };
+        $.get(url, formData, function (data) {
+            
+            PlaceHolderElement.html(data);
+            // $('#txtmodalonetitle').text(action === 'add' ? 'Add SenderId' : 'Edit SenderId');
+            var data = document.getElementById('mdlAddEditRouting');
+            $('#mdlAddEditRouting').modal('show')
+        });
+    }
+
+    // Function to handle the click event for adding gateway an action
+    function OnGatewayActionClicked(Rid, Gids) {
+        // Retrieve Route Id and Gateway Ids from the div attributes
+        var gatewayDataDiv = $('.gateway-data');
+        var routeId = gatewayDataDiv.data('route-id');
+        var gatewayIds = gatewayDataDiv.data('gateway-ids');
+        var PlaceHolderElement = $('#dvAddEditGatewayRouting');
+        var url = "@Url.Action("GetGatewayRouteById", "TrafficRouting", new { area = "SmppConfig" })";
+        PlaceHolderElement.empty();
+        var formData = {
+            routeId: Rid,
+            gatewayIds: Gids,
+        };
+        $.ajax({
+            url: url,
+            type: 'GET',
+            traditional: true,
+            data: formData,
+            success: function (data) {
+                console.log("Server Response:", data);
+                var dataArray = $.isArray(data) ? data : [data];
+                PlaceHolderElement.html(dataArray);
+                $('#mdlAddGatewayRouting').modal('show');
+            }
+        });
+    }
+
+    // Function to confirm deletion and then show the delete confirmation modal
+    //function confirmDelete(id) {
+        //$('#deleteConfirmationModal').modal('show');
+        // Store the routeId as a data attribute in the modal for later use
+        //$('#deleteConfirmationModal').data('route-id', id);
+    //}
+
+    //// Function to handle deletion confirmation
+    //function deleteConfirmed() {
+        //var id = $('#deleteConfirmationModal').data('route-id');
+        //var url = "@Url.Action("DeleteRouting", "TrafficRouting", new { area = "SmppConfig" })";
+        //var formData = { RouteId: id };
+        //console.log('formData:', formData);
+        //$.get(url, formData)
+            //.done(function (data, status) {
+                //$('#deleteConfirmationModal').modal('hide');
+                //window.location.reload();
+            //})
+            //.fail(function (error) {
+                //alert('Error : ' + error.responseText);
+            //});
+    //}
+
+
+
+
+    // Function to reload the grid
+    function reloadGrid() {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.reload();
+    }
+
+    //
+    function RemoveGatewayFromRouting(gatewayId, routeId) {
+        $.ajax({
+            url: '/Smppconfig/TrafficRouting/RemoveGatewayFromRouting',
+            type: 'POST',
+            data: { routeId: routeId, gatewayId: gatewayId },
+            success: function (data) {
+                console.log(data);
+                window.location.href = '../TrafficRouting/Index';
+                $("#mdlAddGatewayRouting").prev(".alert").remove();
+                if (data.success) {
+                    //alert('Gateway removed successfully');
+                   //location.reload();
+                   window.location.href = '../TrafficRouting/Index';
+                } //else {
+                //     alert('Failed to remove gateway. ' /* + data.message */);
+                // }
+            },
+            error: function (error) {
+                console.error('Error:', error.responseText);
+                alert('Error removing gateway from routing');
+            }
+        });
+    }
+
+
+    $(document).ready(function () {
+        $("#btnAddGatewayToRoute").click(function () {
+            var routeId = $(this).data("route-id");
+            var selectedGatewayId = $("#ddlGateways").val();
+            OnClickbtnAddGatewayToRoute(routeId, selectedGatewayId);
+        });
+    });
+    function OnClickbtnAddGatewayToRoute(routeId, selectedGatewayId) {
+        
+        routeId = encodeURIComponent(routeId);
+        selectedGatewayId = encodeURIComponent(selectedGatewayId);
+        if(selectedGatewayId <=0 ){
+            return swal.fire("Warning","Please select gateway.","warning");
+        }
+        var data = {
+            routeId: routeId,
+            selectedGatewayId: selectedGatewayId
+        };
+        var url = '@Url.Action("GatewayToRoute", "TrafficRouting", new { area = "SmppConfig" })';
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: data,
+            success: function (result) {
+                window.location.href = '../TrafficRouting/Index';
+                $("#gatewayTable").prev(".alert").remove();
+                if (result.success) {
+                    // Display success message
+                    //alert(result.message);
+
+                    // Find the selected gateway in the gatewayItems
+                    var selectedGateway = gatewayItems.find(item => item.GatewayId == result.selectedGatewayId);
+
+                    // Update the table with the new row
+                    var newRow = "<tr>" +
+                        "<td>" + selectedGateway.GatewayId + "</td>" +
+                        "<td>" + selectedGateway.GatewayName + "</td>" +
+                        "<td>" + (selectedGateway.RouteType == 1 ? "Domestic" : "International") + "</td>" + // Adjusted this line
+                        "<td><button type='button' class='btn btn-outline-danger btn-icon rounded-pill btn-sm' aria-label='Bookmark' " +
+                        "onclick='RemoveGatewayFromRouting(" + selectedGateway.GatewayId + ", " + routeId + ")'>" +
+                        "<i class='fa fa-trash-can'></i></button></td>" +
+                        "</tr>";
+
+                    // Append the new row to the table
+                    $("#gatewayTable").find("tbody").append(newRow);
+                } else {
+                    // Display error message
+                    alert('Error: ' + result.message);
+                }
+            },
+            error: function (xhr, status, error) {
+                alert('An error occurred during the request. Please try again later.');
+            }
+        });
+    }
+
+
+      function confirmDelete(id) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Do you want to delete routing ?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                DeleteGetway(id);
+            }
+        });
+    }
+
+       function DeleteGetway(id) {
+          var url = "@Url.Action("DeleteRouting", "TrafficRouting", new { area = "SmppConfig" })";
+        var formData = { RouteId: id };
+       // console.log('formData:', formData);
+        $.get(url, formData)
+            .done(function (data, status) {
+                $('#deleteConfirmationModal').modal('hide');
+                window.location.reload();
+            }).fail(function (error) {
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Error: ' + error.responseText
+            });
+        });
+
+        return false;
+    }
+
+</script>
+
+

@@ -1,0 +1,248 @@
+﻿@model OmniApp.Data.DBModels.WATemplates
+@using NonFactors.Mvc.Grid
+
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+
+    var startPage = Context.Request.Query["page"];
+}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+    .text-truncate-custom {
+        max-width: 300px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .custom-tooltip-container {
+        position: relative;
+        display: inline-block;
+        cursor: pointer;
+    }
+
+    .custom-tooltip {
+        visibility: hidden;
+        background-color: #fff;
+        color: #121519;
+        text-align: left;
+        padding: 8px;
+        border-radius: 4px;
+        position: absolute;
+        z-index: 10000;
+    
+        left: 0;
+        width: 400px; 
+        max-height: 200px;
+        overflow: auto;
+        font-size: 13px;
+        line-height: 1.4;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.3);
+        white-space: pre-wrap;
+    }
+
+    .custom-tooltip-container:hover .custom-tooltip {
+        visibility: visible;
+    }
+
+    .offcanvas.offcanvas-end {
+        max-width: 400px;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="col-lg-12">
+        <div class="d-flex justify-content-between">
+            <div>
+                <h5 class="mb-0">WhatsApp Templates</h5>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">WhatsApp Templates</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+        <hr />
+
+        <div class="row mb-3">
+            <div class="col-md-12 d-flex justify-content-between">
+                <button type="button" class="btn btn-outline-info btn-sm" id="addTemplate" onclick="redirectToTemplate()">
+                    <i class="fa fa-plus"></i> &nbsp; Add Template
+                </button>
+
+                <button type="button" class="btn btn-outline-info btn-sm" id="retriveTemplatesBtn">
+                    <i class="ai-facebook"></i> &nbsp; Retrieve Meta Templates
+                </button>
+            </div>
+        </div>
+
+        <div class="accordion" id="DataFilter">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="headingOne">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+                            aria-expanded="true" aria-controls="collapseOne">
+                        <i class="ai-collapse pe-lg-3"></i> Filter Records
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
+                     data-bs-parent="#DataFilter">
+                    <div class="accordion-body mt-2">
+                        <form id="frmFilter" class="row">
+                            <div class="col-md-3">
+                                <label class="form-label">Template Name</label>
+                                <input type="text" class="form-control" id="FilterTemplateName" />
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Template Status</label>
+                                <select class="form-control form-select" id="FilterTemplateStatus">
+                                    <option value="">Select Template Status</option>
+                                    <option value="APPROVED">APPROVED</option>
+                                    <option value="NOT APPROVED"> NOT APPROVED</option>
+                                    <option value="PENDING">PENDING</option>
+                                    <option value="REJECTED">REJECTED</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">Template Category</label>
+                                <select class="form-control form-select" id="FilterTemplateCategory">
+                                    <option value="">Select Template Category</option>
+                                    <option value="104">Marketing</option>
+                                    <option value="101">Utility</option>
+                                    <option value="103">Authentication</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 mt-4">
+                                <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button">
+                                    <i class="fa-solid fa-filter"></i>&nbsp; Filter
+                                </button>
+                                <button class="btn btn-outline-info mb-1" id="btnClear" type="button">
+                                    <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @Html.AjaxGrid(Url.Action("TemplateList", "WATemplate", new { area = "WAMessage", page = (ViewBag.CurrentPage != null && ViewBag.CurrentPage > 0) ? ViewBag.CurrentPage : 1 }))
+
+    </div>
+    <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+</div>
+<script>
+    function redirectToTemplate() {
+        window.location.href = '@Url.Action("SetupTemplate", "WATemplate", new { area = "WAMessage" })';
+    }
+
+           function OnEditActionClicked(templateId) {
+               debugger;
+        if (!templateId) return;
+
+        // Get the current page number from the MVC Grid pager
+        var currentPage = $(".mvc-grid-pager .active").text() || 1;
+
+        // Redirect to edit page with both id and page number
+        window.location.href = '/WAMessage/WATemplate/AddEditTemplate?id=' + templateId + '&page=' + currentPage;
+    }
+
+
+    $('#btnClear').click(function () {
+        $('#FilterTemplateName').val('');
+        $('#FilterTemplateStatus').val('');
+        $('#FilterTemplateCategory').val('');
+        $('#FilterTemplateType').val('');
+        $('#frmFilter').submit(); // Optional: submit to reload grid
+    });
+
+    $('#btnFilter').click(function () {
+        const name = $('#FilterTemplateName').val();
+        const status = $('#FilterTemplateStatus').val();
+        const category = $('#FilterTemplateCategory').val();
+        const type = $('#FilterTemplateType').val();
+
+        const url = '@Url.Action("TemplateList", "WATemplate", new { area = "WAMessage" })' +
+            '?TemplateName=' + encodeURIComponent(name) +
+            '&TemplateStatus=' + encodeURIComponent(status) +
+            '&TemplateType=' + encodeURIComponent(type) +
+            '&TemplateCategory=' + encodeURIComponent(category);
+
+        $.get(url, function (data) {
+            $('.mvc-grid').parent().html(data);
+        });
+    });
+
+
+</script>
+
+<script>
+    $('#retriveTemplatesBtn').click(function () {
+        const progressSteps = [5, 15, 30, 50, 70, 100];
+        let currentStep = 0;
+        let interval;
+        let ajaxCompleted = false;
+
+        Swal.fire({
+            title: 'Syncing Templates...',
+            html: 'Progress: <b>0%</b>',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+
+                // Step-wise fake progress
+                interval = setInterval(() => {
+                    if (currentStep < progressSteps.length) {
+                        Swal.getHtmlContainer().querySelector('b').textContent = progressSteps[currentStep] + '%';
+                        currentStep++;
+                    } else {
+                        clearInterval(interval);
+                        if (ajaxCompleted) {
+                            showSuccessAlert();
+                        }
+                    }
+                }, 2000); // Show each step every 2s (~12s total)
+
+                // AJAX call in parallel
+                $.ajax({
+                    url: '@Url.Action("RetriveTemplates", "WATemplate", new { area = "WAMessage" })',
+                    type: 'POST',
+                    success: function () {
+                        ajaxCompleted = true;
+
+                        // Wait for progress to reach 100%
+                        if (currentStep >= progressSteps.length) {
+                            clearInterval(interval);
+                            showSuccessAlert();
+                        }
+                        // Else: do nothing, success alert will show after progress ends
+                    },
+                    error: function () {
+                        clearInterval(interval);
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Failed',
+                            text: 'An error occurred while syncing templates.',
+                        });
+                    }
+                });
+            }
+        });
+
+        function showSuccessAlert() {
+            Swal.fire({
+                icon: 'success',
+                title: 'Templates Synced',
+                text: 'Templates were retrieved from Meta successfully.',
+                confirmButtonText: 'OK'
+            }).then(() => {
+                location.reload();
+            });
+        }
+    });
+</script>
+
+<script src="~/projectlibs/whatsapp/WATemplate.js"></script>

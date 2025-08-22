@@ -1,0 +1,109 @@
+﻿<div class="card p-3">
+    <h5 class="mb-3">Carousel Cards</h5>
+    <p class="text-muted small">
+        You can compose 2 to 6 cards by setting a header type, buttons and message texts for your template.
+    </p>
+
+    <!-- Tabs -->
+    <ul class="nav nav-tabs" id="carouselTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="tab-card1" data-bs-toggle="tab" data-bs-target="#card1" type="button" role="tab">Card 1</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="addCardBtn" type="button">+</button>
+        </li>
+    </ul>
+
+    <!-- Tab content -->
+    <div class="tab-content mt-3" id="cardsContainer">
+        <!-- Card 1 -->
+        <div class="tab-pane fade show active card-pane" id="card1" role="tabpanel" aria-labelledby="tab-card1" data-index="1">
+            <div class="card-content">
+
+                <!-- Header Type -->
+                <div class="btn-group mb-3 header-type" role="group">
+                    <button type="button" class="btn btn-outline-primary active" data-type="image">Image</button>
+                    <button type="button" class="btn btn-outline-primary" data-type="video">Video</button>
+                </div>
+
+                <!-- Upload Wrapper -->
+                <div class="mb-3 upload-wrapper">
+                    <label class="form-label">Upload Media</label>
+                    <div class="border p-2 rounded text-center bg-light media-upload-box">
+                        <div class="preview-box mb-2 d-flex align-items-center justify-content-center bg-white border rounded"
+                             style="width:250px; height:250px; overflow:hidden;">
+                            <img class="preview-img d-none img-fluid" style="object-fit:contain;" />
+                            <video class="preview-video d-none" controls style="max-width:100%; max-height:100%; object-fit:contain;"></video>
+                        </div>
+                        <input type="file" class="form-control file-input" accept="image/*,video/*">
+                    </div>
+                </div>
+
+                <!-- Message Text -->
+                <div class="mb-3">
+                    <label for="bodyTextCard1" class="form-label">Message Text</label>
+                    <div class="position-relative">
+                        <textarea class="form-control with-char-counter pe-5 msg-text"
+                                  id="bodyTextCard1"
+                                  rows="2"
+                                  maxlength="160"
+                                  placeholder="E.g :- Hello {{1}}, your code will expire in {{2}} mins."></textarea>
+                        <!-- Counter -->
+                        <small class="text-muted position-absolute end-0 bottom-0 me-2 mb-1 msg-count">0/160</small>
+                    </div>
+                </div>
+
+                <!-- Toolbar + Variable -->
+                <div class="d-flex justify-content-between align-items-center mt-2">
+                    <div class="btn-toolbar" role="toolbar">
+                        <div class="btn-group me-2 mb-2" role="group">
+                            <emoji-picker id="emoji-picker-card1" style="display:none;"></emoji-picker>
+                            <button type="button" class="btn btn-secondary emoji-button" data-target="bodyTextCard1">😊</button>
+                            <button type="button" class="btn btn-secondary" onclick="insertText('~','bodyTextCard1')">A</button>
+                            <button type="button" class="btn btn-secondary" onclick="insertText('*','bodyTextCard1')">
+                                <i class="fa-solid fa-bold"></i>
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="insertText('_','bodyTextCard1')">
+                                <i class="fa-solid fa-italic"></i>
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="insertText('`','bodyTextCard1')">
+                                <i class="fa-solid fa-code"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <a href="javascript:void(0)" class="variable-button text-info" title="Add variable">
+                        <i class="fa fa-plus"></i> Add Variable
+                    </a>
+                </div>
+
+                <!-- Variables Section -->
+                <div id="BodyVariableCarousel" class="p-3 border rounded mt-2" style="display:none;">
+                    <label class="form-label fw-semibold">Body Variable samples</label>
+                    <div id="bodyVariableCard" class="d-flex flex-column gap-2">
+                        <!-- Dynamic body variables go here -->
+                    </div>
+                </div>
+
+                <!-- Button Dropdown -->
+                <div class="dropdown mt-3">
+                    <button class="btn btn-sm btn-secondary dropdown-toggle"
+                            type="button"
+                            id="addButtonDropdown"
+                            data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                        <i class="fa fa-add"></i> Add button
+                    </button>
+                    <ul class="dropdown-menu" aria-labelledby="addButtonDropdown">
+                        <li><a class="dropdown-item load-partial" href="#" data-view="Custom" data-url="/Templates/CustomPartial"><i class="fa-solid fa-reply"></i> Custom</a></li>
+                        <li><a class="dropdown-item load-partial" href="#" data-view="VisitWebsite" data-url="/Templates/VisitWebsitePartial"><i class="fa-solid fa-up-right-from-square"></i> Visit website</a></li>
+                        <li><a class="dropdown-item load-partial" href="#" data-view="CallPhone" data-url="/Templates/CallPhonePartial"><i class="fa-solid fa-phone"></i> Call Phone Number</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Script -->
+<script src="~/projectlibs/whatsapp/carousel-cards.js"></script>

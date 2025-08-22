@@ -1,0 +1,51 @@
+﻿@model OmniApp.Data.DBModels.TTSTemplateConfiguration
+@using OmniApp.Domain.Commons
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-controller="TTSTemplateConfiguration" asp-action="AddTemplateConfig" class="needs-validation" id="AddOrEditForm" novalidate>
+    <div class="modal-body">
+        <div class="col-md-12">
+            <input type="hidden" class="form-control" asp-for="TemplateConfigId" id="TemplateConfigId" name="TemplateConfigId">
+            <input type="hidden" class="form-control" asp-for="TemplateId" id="TemplateId" name="TemplateId">
+        </div>
+        <div class="mt-2">
+            <label asp-for="ParameterVariable" class="">Parameter Name :</label>
+            <select asp-for="ParameterVariable" class="form-select form-control" id="ParameterVariable" onchange="PreCallChangefunc()" asp-items="@(ViewBag.ParameterName)" required>
+                <option value="">Select Parameter Name</option>
+            </select>
+            <div class="invalid-feedback" id="parameterVariableError">Parameter Name cannot be blank</div>
+        </div>
+        <div class="mb-3">
+            <label asp-for="AsteriskVariable" class="col-form-label">Asterisk Variable:</label>
+            <select asp-for="AsteriskVariable" id="AsteriskVariable" name="AsteriskVariable" class="form-control form-select" onchange="PreCallChangefunc(this)" required>
+                <option value="">Select Asterisk Variable</option>
+                <option value="SayDigit">SayDigit</option>
+                <option value="SayNumber">SayNumber</option>
+                <option value="File">File</option>
+                <option value="CustomTTS">CustomTTS</option>
+            </select>
+            <div class="invalid-feedback" id="AsteriskVariableError">Please select an Asterisk Variable.</div>
+        </div>
+        <div class="mb-3" id="divVoiceFiles" style="display: none;">
+            <label asp-for="ParameterData" class="col-form-label">Voice File:</label>
+            <select asp-for="ParameterData" id="VoiceFiles" name="ParameterData" class="form-control form-select" asp-items="@(ViewBag.VoiceFiles)" required>
+                <option value="">Select Voice File</option>
+            </select>
+            <div class="invalid-feedback" id="VoiceFilesError">Please select a Voice File.</div>
+        </div>
+        <div class="mb-3" id="divSayDigit" style="display: none;">
+            <label asp-for="ParameterData" class="col-form-label">SayDigit Options:</label>
+            <select asp-for="ParameterData" id="SayDigit" name="ParameterData" class="form-control form-select" required>
+                <option value="">Select an Option</option>
+                <option value="True" selected>True</option>
+                <option value="False">False</option>
+            </select>
+            <div class="invalid-feedback" id="SayDigitError">Please select an option.</div>
+        </div>
+
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="validateAndSave()">Save</button>
+        <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>

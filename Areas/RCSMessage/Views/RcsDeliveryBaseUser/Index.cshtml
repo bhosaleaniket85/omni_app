@@ -1,0 +1,315 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.RCSModels
+@model RcsDeliveryBaseUserModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@{
+    ViewData["Title"] = "DeliveryBase User";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "DeliveryUserReportXMLHttpRequest";
+    Layout = isAjax ? null : $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+
+    int userId = workContext.CurrentUser.UserId;
+}
+@{
+    var loggedInUser = User.Identity?.Name;
+}
+
+<style>
+    .select2-selection__rendered {
+        font-size: 14px !important;
+        margin-right: 9px !important;
+    }
+</style>
+
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">DeliveryBase User</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">DeliveryBase User</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+    </div>
+</div>
+<hr>
+
+
+<!-- Hidden input to hold logged-in username -->
+<input type="hidden" id="LoggedInUserName" value="@User.Identity?.Name" />
+
+<div class="row">
+    <div class="col-md-2" id="DivUserName">
+        <div class="">
+            <label class="">
+                Search Username<span class="text-info" data-bs-toggle="tooltip"
+                                     data-bs-placement="right" title="Fields are mandatory to fill">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                </span>
+            </label>
+
+            <select id="userNameSelect" class="form-control form-select select" required name="UserName">
+                <option value="@loggedInUser" selected></option>
+            </select>
+
+
+            @* <select asp-for="UserName" name="UserName"
+                    class="form-control form-select select"
+                    required id="userNameSelect" data-loggedin-user="@loggedInUser">
+                <option value="@loggedInUser" selected>@loggedInUser</option>
+            </select> *@
+
+        </div>
+    </div>
+    <div class="col-md-2" id="DivFromDate">
+        <label class="form-label">From Date</label>
+        <input asp-for="FromDate" name="FromDate" type="date" class="form-control" value="" data-errormessage="Select FromDate" required />
+    </div>
+    <div class="col-md-2" id="DivToDate">
+        <label class="form-label">To Date</label>
+        <input asp-for="ToDate" name="ToDate" type="date" class="form-control" value="" data-errormessage="Select ToDate" required />
+    </div>
+   
+    <div class="col-md-3">
+        <br>
+        <button type="submit" class="btn btn-outline-primary" id="SearchBtn"><i class="fa fa-search me-2"></i>Search</button>
+        <button type="button" class="btn btn-outline-info" onclick="DownloadUserSummaryCSV()">
+            <i class="fa fa-download me-2"></i>Download
+        </button>
+        @* <button class="btn btn-outline-danger" onclick="resetReportData()"><i class="fa-solid fa-retweet"></i>&nbsp; Reset</button> *@
+    </div>
+</div>
+
+<div id="spinner-container" class="d-flex justify-content-center align-items-center ">
+    <div id="spinner" role="status" class="mt-5" style="display: none;">
+        <span class="visually-hidden">Loading...</span>
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
+    </div>
+</div>
+
+<br />
+<div id="gridContainer">
+    @Html.AjaxGrid(Url.Action("GridList", "RcsDeliveryBaseUser", new { area = "RCSMessage" }))
+</div>
+@* <div style="text-align: right; margin-top: 10px; display:none;" id="btnUpdateUserCredit">
+    <button type="submit" class="btn btn-primary" id="UpdateUserCredit"><i class="fa fa-redo me-2"></i>Update User Credit</button>
+</div>
+ *@
+<script src="~/lib/mvc-lookup/js/mvc-lookup.min.js"></script>
+
+<!-- Select2 JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+<script>
+
+    //Single click handler for SearchBtn
+    // $('#SearchBtn').click(function () {
+    //     $('#spinner').show(); // Show spinner
+    //     var userName = $('#UserName').val();
+    //     var fromDate = $('#FromDate').val();
+    //     var toDate = $('#ToDate').val();
+
+    //     if (!userName || !fromDate || !toDate) {
+    //         alert("Please select appropriate fields value and then you can able to search.");
+    //         return;
+    //     }
+
+    //     // Reload MvcGrid with new filters
+    //     const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+    //     grid.url.searchParams.set("UserName", userName);
+    //     grid.url.searchParams.set("FromDate", fromDate);
+    //     grid.url.searchParams.set("ToDate", toDate);
+    //     grid.reload();
+    // });
+
+
+        $('#SearchBtn').click(function () {
+        $('#spinner').show(); // Show spinner
+
+        // Get selected username or fallback to logged-in user
+        var userName = $('#userNameSelect').val() || $('#LoggedInUserName').val();
+        var fromDate = $('#FromDate').val();
+        var toDate = $('#ToDate').val();
+
+        if (!userName || !fromDate || !toDate) {
+            alert("Please select appropriate fields value and then you can able to search.");
+            return;
+        }
+
+        // Reload MvcGrid with new filters
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("UserName", userName);
+        grid.url.searchParams.set("FromDate", fromDate);
+        grid.url.searchParams.set("ToDate", toDate);
+        grid.reload();
+    });
+
+  
+    function DownloadUserSummaryCSV() {
+        const fromDate = $('input[name="FromDate"]').val();
+        const toDate = $('input[name="ToDate"]').val();
+        const userName = $('#UserName').val(); // Get UserName input
+
+        if (!fromDate || !toDate) {
+            showNotification('danger', 'Please select From date to To date.');
+            return;
+        }
+
+        const url = `/RCSMessage/RcsDeliveryBaseUser/ExportUserSummaryCsv?fromDate=${fromDate}&toDate=${toDate}&userName=${encodeURIComponent(userName)}`;
+        window.location.href = url;
+    }
+
+      function resetReportData() {
+        // Clear external data and UI
+        $('#messagesTableCount').empty();
+        $('#dvTable').hide();
+        $('#ErrorContainer').hide().empty();
+        $('#AlertContainer').hide().empty();
+        dateWiseData = [];
+
+        // Clear filters (UI only)
+        $('.mvc-grid .mvc-grid-filter-row input').val('');
+        $('.mvc-grid .mvc-grid-filter-row select').val('');
+
+        // Clear sorting indicators
+        $('.mvc-grid .mvc-grid-header th').removeClass('sorted asc desc');
+
+        // Clear grid body and show "No data available"
+        const colspan = $('.mvc-grid thead tr:first-child th').length || 1;
+        $('.mvc-grid tbody')
+            .empty()
+            .append(`<tr class="no-data"><td colspan="${colspan}" style="text-align:center;">No data available</td></tr>`);
+
+        // Hide footer and pagination info
+        $('.mvc-grid .mvc-grid-footer').hide();
+        $('.mvc-grid .mvc-grid-info').empty().hide();  // <-- Add this line
+    }
+</script>
+
+@* <script>
+    function initUserNameDropdown() {
+      const select = document.getElementById('userNameSelect');
+      if (!select) return;
+
+      const loggedInUser = select.dataset.loggedinUser;
+
+      fetch('/RCSMessage/RcsDeliveryBaseUser/GetUserNames')
+        .then(res => res.json())
+        .then(users => {
+          // Filter out the logged-in user so it's not added twice
+          const otherUsers = users.filter(user => user !== loggedInUser);
+
+          // Add new users
+          otherUsers.forEach(user => {
+            const option = document.createElement('option');
+            option.value = user;
+            option.textContent = user;
+            select.appendChild(option);
+          });
+
+          // Initialize select2 (if not already initialized)
+          if (!$(select).hasClass("select2-hidden-accessible")) {
+            $(select).select2({
+              placeholder: "Select User",
+              allowClear: true,
+              width: '100%'
+            });
+          }
+
+        })
+        .catch(err => console.error('Error loading users:', err));
+    }
+
+    // Run when DOM is ready
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+      initUserNameDropdown();
+    } else {
+      document.addEventListener("DOMContentLoaded", initUserNameDropdown);
+    }
+</script> *@
+
+
+@* <script>
+    function initUserNameDropdown() {
+        const select = document.getElementById('userNameSelect');
+        const loggedInUser = document.getElementById('LoggedInUserName')?.value;
+
+        fetch('/RCSMessage/RcsDeliveryBaseUser/GetUserNames')
+            .then(res => res.json())
+            .then(users => {
+                if (!select) return;
+
+                // Keep only logged-in user option
+                select.innerHTML = '';
+                const loggedInOption = document.createElement('option');
+                loggedInOption.value = loggedInUser;
+                loggedInOption.textContent = loggedInUser;
+                loggedInOption.selected = true;
+                select.appendChild(loggedInOption);
+
+                users.forEach(user => {
+                    if (user !== loggedInUser) {
+                        const option = document.createElement('option');
+                        option.value = user;
+                        option.textContent = user;
+                        select.appendChild(option);
+                    }
+                });
+
+                // Apply Select2 after all options are added
+                $('#userNameSelect').select2({
+                    placeholder: "Select User",
+                    allowClear: true,
+                    width: '100%'
+                });
+
+                $('#userNameSelect').removeAttr('aria-hidden'); // Optional fix if Select2 misbehaves
+            })
+            .catch(err => console.error("Error loading usernames:", err));
+    }
+
+    // Run on DOM ready
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+        initUserNameDropdown();
+    } else {
+        document.addEventListener("DOMContentLoaded", initUserNameDropdown);
+    }
+</script>
+ *@
+
+<script>
+    function initUserNameDropdown() {
+      fetch('/RCSMessage/RcsDeliveryBaseUser/GetUserNames')
+        .then(res => res.json())
+        .then(users => {
+          const select = document.getElementById('userNameSelect');
+          if (!select) return;
+          select.innerHTML = '<option value="">Select User</option>';
+          users.forEach(user => {
+            const option = document.createElement('option');
+            option.value = user;
+            option.textContent = user;
+            select.appendChild(option);
+          });
+          $('#userNameSelect').select2({
+            placeholder: "Select User",
+            allowClear: true,
+          });
+          $('#userNameSelect').removeAttr('aria-hidden');
+        })
+        .catch(err => console.error(err));
+    }
+
+    // If the partial is loaded as a full page, run immediately:
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+      initUserNameDropdown();
+    } else {
+      document.addEventListener("DOMContentLoaded", initUserNameDropdown);
+    }
+</script>

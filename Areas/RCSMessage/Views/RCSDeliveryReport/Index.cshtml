@@ -1,0 +1,580 @@
+﻿@model OmniApp.Data.DBModels.RCSSentBox
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+    // Retrieve SmsCampaignId from session
+    var RCSCampaignId = (int?)Context.Session.GetInt32("RCSCampaignId");
+}
+
+<style>
+
+    #loader-wrapper {
+        display: none;
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    #loader-text {
+        font-size: 16px;
+        font-weight: 700;
+        translate: 56px 8.5rem;
+    }
+
+    #loader {
+        display: block;
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        border: 16px solid #f3f3f3;
+        border-top: 16px solid #0f8fdf;
+        border-radius: 50%;
+        width: 100px;
+        height: 100px;
+        animation: spin 2s linear infinite;
+    }
+
+    @@keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+
+    #dots {
+        animation: blink 1s steps(3, end) infinite;
+    }
+
+    @@keyframes blink {
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0;
+        }
+    }
+
+</style>
+
+<style>
+
+    #download {
+        display: none;
+        position: fixed;
+        right: 4%;
+        bottom: 10%;
+        animation: move .4s linear infinite;
+    }
+
+    @@keyframes move {
+        from {
+            bottom: 20%;
+            opacity: 1;
+        }
+
+        to {
+            bottom: 100%;
+            opacity: 0.2;
+        }
+    }
+
+    .actionbtn {
+        min-width: 136px !important;
+    }
+
+    .json-object {
+        list-style-type: none;
+        padding-left: 15px;
+        margin: 0;
+    }
+
+        .json-object li {
+            margin-bottom: 5px;
+        }
+
+    .json-array {
+        padding-left: 15px;
+        margin: 0;
+    }
+
+        .json-array li {
+            margin-bottom: 5px;
+        }
+
+    .key {
+        font-weight: bold;
+        color: navy; /* Example key color */
+    }
+
+    .value {
+        color: green; /* Example value color */
+    }
+</style>
+
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5>Delivery Report </h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">RCS</a></li>
+                <li class="breadcrumb-item"><a href="#">Reports</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Delivery Report</li>
+            </ol>
+        </nav>
+    </div>
+
+</div>
+<hr />
+<div class="">
+    <div class="row">
+        <div class="col-md-6">
+            <button type="button" class="btn btn-outline-info float-start btn-sm" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date range </button>
+        </div>
+        <div class="col-md-6">
+            <button type="button" class="btn btn-outline-info float-end btn-sm" id="btnDownload" onclick="OnDownloadClicked()">
+                <i class="fa-solid fa-download"></i>&nbsp; Download
+            </button>
+        </div>
+    </div>
+    <div class="accordion" id="DataFilter" style="margin-top:7px;">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                <div class="accordion-body">
+                    <form id="frmFilter" class="row mt-2">
+                        <div class="col-md-4 mb-2">
+                            <label for="validationDefault01" class="form-label">Number : </label>
+                            <input type="text" class="form-control" id="FilterNumber" required>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label for="validationDefault01" class="form-label">MaskId :</label>
+                            <input type="text" class="form-control" id="FilterMaskId" required>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label for="validationDefault01" class="form-label">Delivery Status :</label>
+                            <input type="text" class="form-control" id="FilterDeliveryStatus" required>
+                        </div>
+                        <div class="col-md-3 mb-2">
+                            <label for="TemplateType" class="form-label">Template Type :</label>
+                            <select class="form-control form-select" id="FilterTemplateType">
+                                <option value="">Select Template Type</option>
+                                <option value="RichCard">RichCard</option>
+                                <option value="Carousel">Carousel</option>
+                                <option value="RCSText">TextMeassage</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="Interface" class="form-label">Interface</label>
+                            <select class="form-control form-select" id="FilterInterface">
+                                <option value="">Select Interface</option>
+                                <option value="1">Web</option>
+                                <option value="2">Http</option>
+                                <option value="3">Scheduler</option>
+                                <option value="4">File</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <br>
+                            <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                            <button class="btn btn-outline-info mb-1" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+<div id="spinner-container" class="d-flex justify-content-center align-items-center ">
+    <div id="spinner" role="status" class="mt-5" >
+        <span class="visually-hidden">Loading...</span>
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
+    </div>
+</div>
+    <div id="DeliveryGridContainer">
+        @Html.AjaxGrid(Url.Action("DeliveryList", "RCSDeliveryReport", new { area = "RCSMessage" }))
+    </div>
+</div>
+<div id="loader-wrapper" class="" style="width:35%;">
+    <div id="loader"></div>
+    <br><br>
+    <p id="loader-text" class="text-info"> Downloading<span id="dots">.....</span> </p>
+    <div class="progress mb-3" style="translate:3.5rem 8.4rem;">
+        <div class="progress-bar progress-bar-striped progress-bar-animated bg-info fw-semibold" aria-valuenow="75"
+             aria-valuemin="0" role="progressbar" style="width:10%" aria-valuenow="45" aria-valuemax="100">
+            <span id="progressPercentage">10%</span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Modal AddEditTemplate start-->
+<div class="modal fade" id="mdlPayload" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Message Payload</h5>
+                <div class="ms-auto">
+                    <button type="button" class="btn btn-sm btn-secondary me-2" id="btnCopyPayload">Copy</button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+            </div>
+            <div id="dvpayload" style="padding: 15px; overflow-wrap: break-word; font-family: monospace; white-space: pre-wrap;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+@section Scripts {
+    <script>
+         //filter button
+            btnFilter.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+
+            // Normalize number by removing + and trimming
+            const normalizedNumber = FilterNumber.value.replace(/\+/g, '').trim();
+            grid.url.searchParams.set("Number", normalizedNumber);
+            grid.url.searchParams.set("MaskId", FilterMaskId.value.trim());
+            grid.url.searchParams.set("DeliveryStatus", FilterDeliveryStatus.value.trim());
+            grid.url.searchParams.set("MessageType", FilterTemplateType.value.trim());
+            grid.url.searchParams.set("Interface", FilterInterface.value.trim());
+
+            grid.reload();
+        });
+
+                //clear button
+                btnClear.addEventListener('click', e => {
+                    const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                    FilterNumber.value = "";
+                    FilterMaskId.value = "";
+                    FilterDeliveryStatus.value = "";
+                    FilterTemplateType.value = "";
+                    FilterInterface.value = "";
+
+                    grid.url.searchParams.set("Number", FilterNumber.value);
+                    grid.url.searchParams.set("MaskId", FilterMaskId.value);
+                    grid.url.searchParams.set("DeliveryStatus", FilterDeliveryStatus.value);
+                    grid.url.searchParams.set("MessageType", FilterTemplateType.value);
+                    grid.url.searchParams.set("Interface", FilterInterface.value);
+                    grid.reload();
+                });
+                //clear button
+
+                // This function for getting data on the basis of DateRange and SmsCampaignId getting from sessoin
+                $(function () {
+                    var start = moment().subtract(0, 'days');
+                    var end = moment();
+
+                    function cb(start, end) {
+                        $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY') + @Json.Serialize(RCSCampaignId));
+                        var startDate = start.format('YYYY-MM-DD');
+                        var endDate = end.format('YYYY-MM-DD');
+                        updateGridData(start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'), @Json.Serialize(RCSCampaignId));
+                    }
+
+                    $('#reportrange').daterangepicker({
+                        "showDropdowns": true,
+                        "linkedCalendars": false,
+                        startDate: start,
+                        endDate: end,
+                        ranges: {
+                            'Today': [moment(), moment()],
+                            'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                            'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                            'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                            'This Month': [moment().startOf('month'), moment().endOf('month')],
+                            'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+                        },
+                        "cancelClass": "btn-warning",
+                    }, cb);
+
+                    cb(start, end);
+
+                    $('#reportrange').on('apply.daterangepicker', function (ev, picker) {
+                        var selectedOption = $('#reportrange').val();
+                        updateGridData(picker.startDate.format('YYYY-MM-DD'), picker.endDate.format('YYYY-MM-DD'), @Json.Serialize(RCSCampaignId));
+                         $('#btnDownload').css('display', 'block');
+                    });
+                });
+                // This function is used for Reload Grid on the basis of DateaRange
+                function updateGridData(startDate, endDate, RCSCampaignId) {
+                    // Encode the date values
+                    startDate = encodeURIComponent(startDate);
+                    endDate = encodeURIComponent(endDate);
+                    RCSCampaignId = encodeURIComponent(RCSCampaignId);
+                    const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                    grid.url.searchParams.set("startDate", startDate);
+                    grid.url.searchParams.set("endDate", endDate);
+                    grid.url.searchParams.set("RCSCampaignId", RCSCampaignId);
+                    grid.reload();
+                }
+                // This function is used for Reload Grid on the basis of DateaRange
+
+                function OnDownloadClicked() {
+                    var RCSCampaignId = @Json.Serialize(RCSCampaignId);
+                        var UserId = parseInt('@TempData["UserId"]', 10);
+
+                    if (RCSCampaignId !== null && RCSCampaignId !== 0) {
+                        exportData('RCSCampaignId', RCSCampaignId);
+                    } else if (UserId !== null && UserId !== 0) {
+                        exportData('UserId', UserId);
+                    } else {
+                        console.error("RCSCampaignId and UserId are not available. No ID found.");
+                    }
+                }
+
+        //     function exportData(idType, idValue) {
+        //         if (idValue !== null && idValue !== 0) {
+        //         var startDate = $('#reportrange').data('daterangepicker').startDate.format('YYYY-MM-DD');
+        //         var endDate = $('#reportrange').data('daterangepicker').endDate.format('YYYY-MM-DD');
+        //         var url = `/RCSMessage/RCSCampaignReport/ExportReport?${idType}=${idValue}&Fromdate=${startDate}&Todate=${endDate}`;
+
+        //         // Show loader
+        //         $('#loader-wrapper').css('display', 'block');
+        //         $('#progressPercentage').text('10%'); // Reset percentage
+        //         $('#DeliveryGridContainer').css('filter', 'blur(2px)');
+        //         $('#btnDownload').css('display', 'none');
+
+        //         // Create XHR object
+        //         var xhr = new XMLHttpRequest();
+
+        //         // Progress event listener
+        //         xhr.addEventListener('progress', function (e) {
+        //             if (e.lengthComputable) {
+        //                 var percentage = Math.floor((e.loaded / e.total) * 100);
+        //                 $('#progressPercentage').text(percentage + '%'); // Update percentage text
+        //                 $('.progress-bar').css('width', percentage + '%'); // Update progress bar width
+        //                 $('.progress-bar').attr('aria-valuenow', percentage); // Update aria-valuenow
+        //             }
+        //         });
+
+        //         // Load event listener
+        //         xhr.addEventListener('load', function () {
+        //             if (xhr.status === 200) {
+        //                 var contentType = xhr.getResponseHeader('Content-Type');
+        //                 if (contentType === 'application/zip' || contentType === 'text/csv') {
+        //                     $('#loader-wrapper').css('display', 'none');
+        //                     $('#DeliveryGridContainer').css('filter', 'none');
+        //                     $('#btnDownload').css('display', 'block');
+        //                     location.reload();
+
+        //                     // Trigger the download programmatically
+        //                     var blob = new Blob([xhr.response], { type: 'text/csv' });
+
+        //                     var link = document.createElement('a');
+        //                     link.href = window.URL.createObjectURL(blob);
+        //                     link.download = 'DeliveryReport.zip';
+        //                     document.body.appendChild(link);
+        //                     link.click();
+        //                     document.body.removeChild(link);
+        //                 } else {
+        //                     console.error("Unexpected response content type.");
+        //                     $('#loader-wrapper').css('display', 'none');
+        //                     $('#DeliveryGridContainer').css('filter', 'none');
+        //                     $('#btnDownload').css('display', 'block');
+
+
+        //                 }
+        //             } else {
+        //                 console.error("Error occurred while exporting CSV:", xhr.statusText);
+        //                 $('#loader-wrapper').css('display', 'none');
+        //                 $('#DeliveryGridContainer').css('filter', 'none');
+        //                 $('#btnDownload').css('display', 'block');
+        //                 alert("Error occurred while exporting CSV.");
+        //             }
+        //         });
+
+        //         // Error event listener
+        //         xhr.addEventListener('error', function () {
+        //             console.error("Request failed.");
+        //             $('#loader-wrapper').css('display', 'none');
+        //             $('#DeliveryGridContainer').css('filter', 'none');
+        //             $('#btnDownload').css('display', 'block');
+        //             alert("Error occurred while exporting CSV.");
+        //         });
+
+        //         // Open and send AJAX request
+        //         xhr.open('GET', url);
+        //         xhr.responseType = 'blob'; // Set response type to blob for file download
+        //         xhr.send();
+        //     } else {
+        //         console.error(`${idType} is null or 0. No ID found.`);
+        //     }
+        // }
+
+        function exportData(idType, idValue) {
+            if (idValue !== null && idValue !== 0) {
+                var startDate = $('#reportrange').data('daterangepicker').startDate.format('YYYY-MM-DD');
+                var endDate = $('#reportrange').data('daterangepicker').endDate.format('YYYY-MM-DD');
+
+                // Base URL with idType/idValue/date
+                var url = `/RCSMessage/RCSCampaignReport/ExportReport?${idType}=${idValue}&Fromdate=${startDate}&Todate=${endDate}`;
+
+                // Append filter params from the UI
+                var normalizedNumber = FilterNumber.value.replace(/\+/g, '').trim();
+                url += `&Number=${encodeURIComponent(normalizedNumber)}`;
+                url += `&MaskId=${encodeURIComponent(FilterMaskId.value.trim())}`;
+                url += `&DeliveryStatus=${encodeURIComponent(FilterDeliveryStatus.value.trim())}`;
+                url += `&MessageType=${encodeURIComponent(FilterTemplateType.value.trim())}`;
+                url += `&Interface=${encodeURIComponent(FilterInterface.value.trim())}`;
+
+                // Show loader
+                $('#loader-wrapper').css('display', 'block');
+                $('#progressPercentage').text('10%');
+                $('#DeliveryGridContainer').css('filter', 'blur(2px)');
+                $('#btnDownload').css('display', 'none');
+
+                var xhr = new XMLHttpRequest();
+
+                xhr.addEventListener('progress', function (e) {
+                    if (e.lengthComputable) {
+                        var percentage = Math.floor((e.loaded / e.total) * 100);
+                        $('#progressPercentage').text(percentage + '%');
+                        $('.progress-bar').css('width', percentage + '%');
+                        $('.progress-bar').attr('aria-valuenow', percentage);
+                    }
+                });
+
+                xhr.addEventListener('load', function () {
+                    $('#loader-wrapper').css('display', 'none');
+                    $('#DeliveryGridContainer').css('filter', 'none');
+                    $('#btnDownload').css('display', 'block');
+
+                    if (xhr.status === 200) {
+                        var contentType = xhr.getResponseHeader('Content-Type');
+                        if (contentType === 'application/zip' || contentType === 'text/csv') {
+                            var blob = new Blob([xhr.response], { type: contentType });
+                            var link = document.createElement('a');
+                            link.href = window.URL.createObjectURL(blob);
+                            link.download = 'DeliveryReport.zip';
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                        } else {
+                            console.error("Unexpected response content type.");
+                        }
+                    } else {
+                        console.error("Error occurred while exporting CSV:", xhr.statusText);
+                        alert("Error occurred while exporting CSV.");
+                    }
+                });
+
+                xhr.addEventListener('error', function () {
+                    console.error("Request failed.");
+                    $('#loader-wrapper').css('display', 'none');
+                    $('#DeliveryGridContainer').css('filter', 'none');
+                    $('#btnDownload').css('display', 'block');
+                    alert("Error occurred while exporting CSV.");
+                });
+
+                xhr.open('GET', url);
+                xhr.responseType = 'blob';
+                xhr.send();
+            } else {
+                console.error(`${idType} is null or 0. No ID found.`);
+            }
+        }
+
+
+
+        function fetchAndShowPayload(uniqueId) {
+            var modal = new bootstrap.Modal(document.getElementById('mdlPayload'));
+            modal.show();
+
+            const payloadDiv = document.getElementById('dvpayload');
+            const copyButton = document.getElementById('btnCopyPayload');
+
+            payloadDiv.innerHTML = 'Loading payload...';
+            copyButton.disabled = true;
+
+            fetch(`/RCSMessage/SentBoxapiReport/GetMessagePayload?uniqueId=${encodeURIComponent(uniqueId)}`)
+
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! status: ${response.status}`);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    payloadDiv.innerHTML = formatObject(data);
+                    copyButton.disabled = false;
+
+                    copyButton.onclick = () => {
+                        const payloadText = JSON.stringify(data, null, 2);
+                        navigator.clipboard.writeText(payloadText)
+                            .then(() => alert('Payload copied to clipboard!'))
+                            .catch(err => {
+                                console.error('Failed to copy payload: ', err);
+                                alert('Failed to copy payload.');
+                            });
+                    };
+                })
+                .catch(error => {
+                    console.error('Error fetching payload:', error);
+                    payloadDiv.textContent = 'Error loading payload.';
+                    copyButton.disabled = true;
+                });
+        }
+
+        function formatValue(value) {
+            if (typeof value === 'object' && value !== null) {
+                return formatObject(value);
+            } else if (Array.isArray(value)) {
+                return formatArray(value);
+            } else {
+                return `<span class="value">${escapeHtml(JSON.stringify(value))}</span>`;
+            }
+        }
+
+        function formatObject(obj, level = 0) {
+            let html = '<ul class="json-object">';
+            for (const key in obj) {
+                if (obj.hasOwnProperty(key)) {
+                    html += `<li><span class="key">${escapeHtml(key)}</span>: ${formatValue(obj[key])}</li>`;
+                }
+            }
+            html += '</ul>';
+            return html;
+        }
+
+        function formatArray(arr, level = 0) {
+            let html = '<ol class="json-array">';
+            arr.forEach(item => {
+                html += `<li>${formatValue(item)}</li>`;
+            });
+            html += '</ol>';
+            return html;
+        }
+
+            function escapeHtml(unsafe) {
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+    </script>
+}

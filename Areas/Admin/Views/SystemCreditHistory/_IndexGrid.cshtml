@@ -1,0 +1,38 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IEnumerable<ViewUserCreditHistory>
+
+@(
+    Html
+        .Grid(Model)
+        .Build(columns =>
+        {
+            // Add your columns here
+            columns.Add(model => model.FromUser).Titled("FromUser").Sortable(true);
+            columns.Add(model => model.ToUser).Titled("ToUser").Sortable(true);
+            columns.Add(model => ((int)model.Credits).ToString()).Titled("Credits");
+            columns.Add(model => model.TransferDate.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("TransferDate");
+            columns.Add(model => model.CreditType)
+                       .Titled("CreditType")
+                       .Sortable(true)
+                       .RenderedAs(model => (int)model.CreditType == 10 ? "SMS" :
+                                           (int)model.CreditType == 11 ? "V-DLT" :
+                                           (int)model.CreditType == 9 ? "MissCall" :
+                                           (int)model.CreditType == 8 ? "WhatsApp" :
+                                           (int)model.CreditType == 1 ? "SMS" : "SMS"); columns.Add(model => model.Remarks).Titled("Remarks");
+            columns.Add(model => model.UnitPerSms).Titled("UnitPerSms");
+        })
+        .Empty("No data found")
+        .Using(GridProcessingMode.Manual)
+        .Pageable(pager =>
+        {
+            pager.PageSizes = new Dictionary<int, string> { { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+            pager.TotalRows = ViewData.ContainsKey("TotalRows") ? (int)ViewData["TotalRows"] : 0;
+            pager.ShowPageSizes = true;
+            pager.PagesToDisplay = 5;
+            pager.RowsPerPage = 2;
+        })
+        .Sortable()
+        .Css("css-classes")
+        .AppendCss("table-hover")
+)

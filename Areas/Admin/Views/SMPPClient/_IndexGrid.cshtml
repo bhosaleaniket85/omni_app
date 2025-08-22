@@ -1,0 +1,57 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model IQueryable<SmppClients>
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.WhiteListedIP).Titled("SenderId").Sortable(true);
+        columns.Add(model => model.AccountType).Titled("Template Name").Sortable(true);
+        columns.Add(model => model.SystemId).Titled("Template Text").Sortable(true);
+        columns.Add(model => model.Password).Titled("Template Text").Sortable(true).RenderedAs(model => $@" onclick='showPassword({model.SmppClientId});");
+        columns.Add(model => model.UserId).Titled("Template Text").Sortable(true);
+        columns.Add(model => model.Status).Titled("Status")
+                 .RenderedAs(model =>
+                 {
+                     if (model.Status == (int)SenderIdTemplateStatusType.Approved)
+                     {
+                         return "<span class=\"badge bg-success bg-opacity-10 text-success fs-sm\">Approved</span>";
+                     }
+                     else if (model.Status == (int)SenderIdTemplateStatusType.Rejected)
+                     {
+                         return "<span class=\"badge bg-warning bg-opacity-10 text-danger fs-sm\">Rejected</span>";
+                     }
+                     else
+                     {
+                         return "<span class=\"badge bg-danger bg-opacity-10 text-warning fs-sm\">Pending</span>";
+                     }
+                 })
+                 .Encoded(false);
+        columns.Add(model => "").Titled("Sessions").RenderedAs(model => $@"
+            TX: {model.Tx}   RX: {model.Rx}    TXRX: {model.TxRx}").Encoded(false);
+        columns.Add(model => model.RouteId).Titled("Modify Date");
+        columns.Add(model => "").Titled("Settings").RenderedAs(model => $@"
+            Logging: {model.IsLoggingEnabled}   Cutting: {model.IsCuttingEnabled}").Encoded(false);
+        columns.Add(model => "").Titled("SMPP").RenderedAs(model => $@"
+            NotifyOnLowCredit: {model.NotifyOnLowCredit}   TPS: {model.TPS}").Encoded(false);
+        columns.Add(model => "").Titled("Actions").Encoded(false).RenderedAs(model => $@"
+        <button class='btn btn-info btn-icon btn-sm' title='Edit' onclick='EditSMPPClient({@model.SmppClientId});'><i class='fa fa-edit'></i></button>
+        <button class='btn btn-danger btn-icon btn-sm' title='Delete' onclick='DeleteSMPPClient({model.SmppClientId});'><i class='fa fa-trash-can'></i></button>"
+       );
+    })
+     .UsingUrl(Url.Action("SMPPClientList", "SMPPClient", new { area = "Admin" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

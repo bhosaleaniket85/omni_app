@@ -1,0 +1,104 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.RcsModels
+@using OmniApp.Domain.UserModels
+@using OmniApp.Services.RepoServices
+@using OmniApp.Domain.Commons
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@model IQueryable<RCSAgents>
+
+@{
+    int role = workContext.CurrentUser.RoleId;
+    string userName = workContext.CurrentUser.UserName;
+}
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.AgentName).Titled("Agent Name").Sortable(true);
+        columns.Add(model => "").Titled("Basic Details").RenderedAs(model => $@"
+            <strong>Email Address:</strong> {model.EmailAddress} </br>  <strong>Phone Number:</strong> {model.PhoneNumber}").Encoded(false);
+
+        if (role == (int)RCSEnumUserRoles.Admin)
+        {
+            columns.Add(model => "").Titled("Agent Details").RenderedAs(model => $@"
+            <strong>Agent ID:</strong> {model.AgentID} </br>  <strong>Agent Key:</strong> {model.AgentKey}").Encoded(false);
+        }
+        columns.Add(model => Enum.GetName(typeof(EnumBillingCategory), model.BillingCategory))
+        .Titled("Billing Category")
+        .Sortable(true)
+        .RenderedAs(model =>
+        {
+            var typeName = Enum.GetName(typeof(EnumBillingCategory), model.BillingCategory);
+            var badgeClass = model.BillingCategory switch
+            {
+                (int)EnumBillingCategory.Basic => "text-info",
+                (int)EnumBillingCategory.Single => "text-primary",
+                (int)EnumBillingCategory.Conversational => "text-danger",
+            };
+            return $"<span class='badge {badgeClass} fs-xs'>{typeName}</span>";
+        })
+        .Encoded(false);
+        columns.Add(model => model.LastModifyDate.ToString("dd-MMM-yyyy")).Titled("LastModifyDate");
+        columns.Add(model => model.Status)
+.Titled("Status")
+.RenderedAs(model =>
+{
+    var statusName = Enum.GetName(typeof(EnumAgentStatus), model.Status);
+    switch ((EnumAgentStatus)model.Status)
+    {
+        case EnumAgentStatus.Approved:
+            return $"<span class='text-success'><i class='fa-solid fa-circle-check'></i> {statusName}</span>";
+        case EnumAgentStatus.Pending:
+            return $"<span class='text-warning'><i class='fa-solid fa-hourglass-half'></i> {statusName}</span>";
+        case EnumAgentStatus.Deleted:
+            return $"<span class='text-danger'><i class='fa-solid fa-trash'></i> {statusName}</span>";
+        default:
+            return statusName;
+    }
+})
+.Sortable(false)
+.Encoded(false);
+        columns.Add(model => $@"
+         <button type='button' class='btn btn-outline-info btn-icon mb-1' aria-label='Bookmark' onclick='OnEditActoinClicked({model.RCSAgentId})'> <i class='fa fa-pencil'></i></button>
+        <button type='button' class='btn btn-outline-danger btn-icon mb-1' aria-label='Bookmark' onclick='OnAgentDeleteActionClicked({model.RCSAgentId});'> <i class='fa fa-trash-can''></i></button>").Encoded(false).Titled("Action");
+
+        if (role == (int)EnumUserRoles.Admin)
+        {
+            columns.Add(model => model.AutoConvertSentToDelivered)
+                   .Titled("Auto Convert")
+                   .RenderedAs(model =>
+                   {
+                       var checkedAttribute = model.AutoConvertSentToDelivered ? "checked" : "";
+                       var currentStatus = model.AutoConvertSentToDelivered.ToString().ToLower(); // "true" or "false"
+                       return $@"
+                            <div class='form-check form-switch'>
+                                <input type='checkbox'
+                                       class='form-check-input auto-convert-toggle'
+                                       role='switch'
+                                       id='autoConvert_{model.RCSAgentId}'
+                                   onchange='onAutoConvertToggleChanged({model.RCSAgentId}, {currentStatus})'
+                                       data-id='{model.RCSAgentId}'
+   {checkedAttribute} />
+                                <label class='form-check-label' for='autoConvert_{model.RCSAgentId}'></label>
+                            </div>";
+                   }).Encoded(false);
+        }
+
+    })
+    @* .UsingUrl(Url.Action("RCSAgentList", "RCSConfiguration", new { area = "Admin" })) *@
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

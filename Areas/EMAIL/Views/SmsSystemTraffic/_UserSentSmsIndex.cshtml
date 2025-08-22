@@ -1,0 +1,112 @@
+﻿@using NonFactors.Mvc.Grid
+@model IEnumerable<OmniApp.Data.DBModels.ViewSentBox>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    Layout = "~/Views/Shared/_PartialViewLayout.cshtml";
+}
+
+
+<left>
+    <h3>User Sent SMS Detailed List</h3>
+</left>
+<!--Filter Data-->
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#filterChannelRecord" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>Filter Records
+            </button>
+        </h2>
+        <div id="filterChannelRecord" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row g-5">
+                    <div class="col">
+                        <label for="validationDefaultSenderId" class="form-label">SenderId:</label>
+                        <input type="text" class="form-control" id="FilterSenderId" value="" required>
+                    </div>
+                    <div class="col">
+                        <label for="validationDefaultDelivery Status" class="form-label">Delivery Status:</label>
+                        <input type="text" class="form-control" id="FilterDeliveryStatus" value="" required>
+                    </div>
+                    <div class="col">
+                        <label for="validationDefaultNumber" class="form-label">Number:</label>
+                        <input type="text" class="form-control" id="FilterNumber" value="" required>
+                    </div>
+                    <div class="col">
+                        <label for="validationDefaultDLTTemplateId" class="form-label">DLT Template Id:</label>
+                        <input type="text" class="form-control" id="FilterDLTTemplateId" value="" required>
+                    </div>
+                    <div class="col-12" style="margin-top:10px;">
+                        <button class="btn btn-primary float-end" id="btnFilter" type="button">Filter</button>
+                        <button class="btn btn-outline-info float-end" id="btnClear" type="button">Clear Filter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Display Usersent Sms Grid List -->
+@Html.AjaxGrid(Url.Action("SentSmsReportList", "SystemTraffic", new { area = "Admin" }))
+@* <div id="gridContainer">
+</div> *@
+
+
+
+
+<script>
+    // //Function to fetch grid data and update the grid container
+    // function updateGrid() {
+    //     $.ajax({
+    //         url: '@Url.Action("SentSmsReportList", "SystemTraffic", new { area = "Admin" })',
+    //         type: 'GET',
+    //         success: function (data) {
+    //             $('#gridContainer').html(data);
+    //         },
+    //         error: function (xhr, status, error) {
+    //             // Handle any errors
+    //         }
+    //     });
+    // }
+
+    // $(document).ready(function () {
+    //     // Call the updateGrid function when the document is ready
+    //     updateGrid();
+    // });
+
+
+    const btnFilter = document.getElementById('btnFilter');
+    const btnClear = document.getElementById('btnClear');
+    const FilterSenderId = document.getElementById('FilterSenderId');
+    const FilterNumber = document.getElementById('FilterNumber');
+    const FilterDeliveryStatus = document.getElementById('FilterDeliveryStatus');
+    const FilterDLTTemplateId = document.getElementById('FilterDLTTemplateId');
+
+    //Filter button
+    btnFilter.addEventListener('click', e => {
+        debugger;
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        grid.url.searchParams.set("DeliveryStatus", FilterDeliveryStatus.value);
+        grid.url.searchParams.set("Number", FilterNumber.value);
+        grid.url.searchParams.set("DLTTemplateId", FilterDLTTemplateId.value);
+        grid.reload();
+    });
+
+    // Clear button
+    btnClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        FilterSenderId.value = "";
+        FilterDeliveryStatus.value = "";
+        FilterNumber.value = "";
+        FilterDLTTemplateId.value = "";
+
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        grid.url.searchParams.set("DeliveryStatus", FilterDeliveryStatus.value);
+        grid.url.searchParams.set("Number", FilterNumber.value);
+        grid.url.searchParams.set("DLTTemplateId", FilterDLTTemplateId.value);
+        grid.reload();
+    });
+</script>
+
+

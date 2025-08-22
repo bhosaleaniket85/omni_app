@@ -1,0 +1,63 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<ViewFileCampaign>
+@using OmniApp.Domain.Commons
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+
+        columns.Add(model => model.CampaignDate).Titled("Campaign Date").Sortable(true).Formatted("{0:dd MMM yyyy hh:mm:ss tt}");
+        columns.Add(model => model.CampaignName).Titled("Campaign Name").Sortable(true);
+        columns.Add(model => model.CampaignDate).Titled("Schedule Date").Sortable(true);
+        columns.Add(model => model.SenderId).Titled("SenderId").Sortable(true);
+        columns.Add(model => model.Message).Titled("Message").Sortable(true);
+        columns.Add(model => Enum.GetName(typeof(EnumInterfaceType), model.Interface)).Titled("Interface").Sortable(true);
+        columns.Add(model => model.SmsChannel).Titled("Channel").Sortable(true);
+        columns.Add(model => model.CreditUsed).Titled("Credit").Sortable(true);
+        columns.Add(model => Enum.GetName(typeof(EnumFilecampaignStatusType), model.CampaignStatus)).Titled("Status").Sortable(true)
+    
+    .Encoded(false);
+        columns.Add(model => $@"
+    <button type=""button"" class=""btn btn-outline-info btn-icon"" aria-label=""Bookmark"" onclick=""OnDeliveryReportClicked({model.FileManagerId});"" title=""ViewReport"">
+        <lord-icon src=""https://cdn.lordicon.com/yqiuuheo.json"" trigger=""hover"" style=""width:50px;height:50px""></lord-icon>
+    </button>
+    &nbsp;
+    <button type=""button"" class=""btn btn-outline-success btn-icon"" aria-label=""Bookmark"" onclick=""OnViewClicked({model.FileManagerId});"" title=""ViewDetails"">
+        <lord-icon src=""https://cdn.lordicon.com/ccrgnftl.json"" trigger=""hover"" colors=""primary:#3a3347,secondary:#109121,tertiary:#f9c9c0,quaternary:#f24c00,quinary:#ebe6ef"" style=""width:50px;height:50px""></lord-icon>
+    </button>
+    &nbsp;
+    <button type=""button"" class=""btn btn-outline-dark btn-icon"" aria-label=""Bookmark"" onclick=""OnDownloadClicked({model.FileManagerId});"" title=""Download"">
+        <i class=""fa fa-cloud-download""></i>
+    </button>
+").Encoded(false).Titled("View").Css("actionbtn");
+
+    })
+     .UsingUrl(Url.Action("FileCampaignList", "FileCampaignReport"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+)
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var checkAll = document.getElementById("CheckAll");
+
+        if (checkAll) {
+            checkAll.addEventListener("change", function () {
+                document.querySelectorAll("[id^='Check_'").forEach(checkbox => checkbox.checked = this.checked);
+            });
+        }
+    });
+</script>

@@ -1,0 +1,31 @@
+﻿@model OmniApp.Data.DBModels.Countries
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-area="Admin" asp-controller="Country" asp-action="AddOrEditCountry" id="AddOrEditForm">
+    <div class="modal-body">
+        <input type="hidden" asp-for="CountryId" class="form-control" />
+        <div class="mb-3">
+            <label asp-for="CountryName" class="form-label">Country Name </label>
+            <input type="text" asp-for="CountryName" class="form-control" placeholder="Enter the Country name" data-errormessage="Country name is not null accepted." required />
+            <div id="CountryName-error" class="text-danger"></div>
+            @Html.ValidationMessageFor(model => model.CountryName, "", new { @class = "text-danger" })
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Country ISO </label>
+            <input asp-for="CountryISO" type="text" placeholder="Enter Country ISO" class="form-control " data-errormessage="Country ISO can not be null accepted." required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Country Code </label>
+            <input asp-for="CountryCode" type="number" min="2" maxlength="3" placeholder="Enter Country Code" class="form-control" data-errormessage="Country Code can not be null accepted." required />
+            @Html.ValidationMessageFor(model => model.CountryCode, "Country code like: 91, 973, etc.", new { @class = "text-danger" })
+        </div>
+        <div class="mb-3">
+            <label class="form-label">TimeZone </label>
+            <input asp-for="TimeZone" type="text" placeholder="Enter TimeZone" class="form-control " data-errormessage="TimeZone can not be null accepted." required />
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> &nbsp;
+        <input type="submit" id="saveBtn" class="btn btn-primary" value="Save" />
+    </div>
+</form>

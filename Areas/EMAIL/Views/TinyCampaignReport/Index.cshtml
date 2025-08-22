@@ -1,0 +1,491 @@
+﻿@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@model OmniApp.Data.DBModels.ViewCampaign
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<style>
+table td, table th {
+    word-wrap: break-word;
+    max-width: 250px; 
+}
+@@media (max-width: 767px) {
+    .modal-dialog {
+        max-width: 100%;
+        margin: 0;
+    }
+}
+
+.table-responsive {
+    -webkit-overflow-scrolling: touch;
+}
+
+</style>
+<div class="d-flex justify-content-between">
+    <div>
+        <h5>TinyCampaign Report</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">SMS</a></li>
+                <li class="breadcrumb-item"><a href="#">Reports</a></li>
+                <li class="breadcrumb-item active" aria-current="page">TinyCampaign Report</li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+    </div>
+</div>
+<hr>
+<div class="">
+
+    <div class="mb-2">
+        <button type="button" class="btn btn-outline-info btn-sm" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date Range </button>
+    </div>
+    <div class="accordion" id="DataFilter">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                <div class="accordion-body">
+                    <form id="frmFilter" class="row mt-2">
+                        <div class="col-md-3">
+                            <label for="validationDefault01" class="form-label">Campaign name:</label>
+                            <input type="text" class="form-control" id="FilterCampaignName" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="validationDefault01" class="form-label">SenderId </label>
+                            <input type="text" class="form-control" id="FilterSenderId" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="validationDefault01" class="form-label">Credit used </label>
+                            <input type="text" class="form-control" id="FilterCreditUsed" required>
+                        </div>
+                        <div class="col-md-3 mt-1">
+                            <br>
+                            <button class="btn btn-outline-primary" id="btnFilter" type="button"> <i class="fa fa-filter"></i> &nbsp; Filter</button>
+                            <button class="btn btn-outline-info" id="btnClear" type="button"><i class="fa-solid fa-rotate-left"></i> &nbsp; Clear Filter</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="campaignGridContainer">
+        @Html.AjaxGrid(Url.Action("TinyCampaignList", "TinyCampaignReport", new { area = "SMS" }))
+    </div>
+</div>
+
+<!--Delivery Stats Modal -->
+<div class="modal fade" id="mdlAddEditCampaign" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Tiny Campaign Info <i class="fa-solid fa-circle-info" style="color:#448c74;"></i></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row mt-2" id="dvTable">
+
+                    <div class="col-md-6 ">
+                        <br>
+                        <table class=" table table-sm" id="tblOptionList" style="font-size: small;">
+                            <tr>
+                                <th class="bg-secondary">Delivery Status </th>
+                                <th class="bg-secondary">StatusCount</th>
+                            </tr>
+                            <tbody id="messagesTableCount" class="table" style="width:100%"></tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6 ">
+                        <br>
+                        <div class="border rounded-3">
+                            <div class="" style="padding-left: 14px;">
+                                <canvas id="yourCanvasID"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- this div display the alert -->
+                <div id="noDataAlert" class="alert alert-danger" style="display: none;">
+                    <strong> For This Id  stats are not available!</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLongTitle">TinyURL Hits</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Table to display TinyURL and Hits -->
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Link</th>
+                                <th scope="col">Hits</th>
+                            </tr>
+                        </thead>
+                        <tbody id="linkData">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    btnFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("CampaignName", FilterCampaignName.value);
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        grid.url.searchParams.set("CreditUsed", FilterCreditUsed.value);
+        grid.reload();
+    })
+    //filter button
+
+    //clear button
+    btnClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        FilterCampaignName.value = "";
+        FilterSenderId.value = "";
+        FilterCreditUsed.value = "";
+
+        grid.url.searchParams.set("CampaignName", FilterCampaignName.value);
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        grid.url.searchParams.set("CreditUsed", FilterCreditUsed.value);
+        grid.reload();
+    });
+    //clear button
+     $(function () {
+        var start = moment().startOf('month');
+        var end = moment();
+
+        function cb(start, end) {
+            $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY'));
+            updateGridData(start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'));
+        }
+
+        $('#reportrange').daterangepicker({
+            "showDropdowns": true,
+            "linkedCalendars": false,
+            "singleDatePicker": false, // Keep this false for date range
+            "showCustomRangeLabel": true,
+            "alwaysShowCalendars": true,
+            "opens": "left", // or "right" based on your preference
+            "drops": "down", // or "up" based on your preference
+            // Force single calendar view
+            "singleCalendar": true, // This might work with some versions
+            // Alternative: use maxSpan to limit selection
+            "maxSpan": {
+                "days": 31 // Maximum days in a month
+            },
+            startDate: start,
+            endDate: end,
+            ranges: {
+                'Today': [moment(), moment()],
+                'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                'This Month': [moment().startOf('month'), moment().endOf('month')],
+                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+            },
+            "cancelClass": "btn-warning",
+            // Locale settings to customize the display
+            "locale": {
+                "format": "DD-MMM-YYYY",
+                "separator": " - ",
+                "applyLabel": "Apply",
+                "cancelLabel": "Cancel",
+                "fromLabel": "From",
+                "toLabel": "To",
+                "customRangeLabel": "Custom",
+                "weekLabel": "W",
+                "daysOfWeek": ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"],
+                "monthNames": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+                "firstDay": 1
+            }
+        }, cb);
+
+        cb(start, end);
+
+        $('#reportrange').on('apply.daterangepicker', function (ev, picker) {
+            var startMonth = picker.startDate.month();
+            var endMonth = picker.endDate.month();
+            var startYear = picker.startDate.year();
+            var endYear = picker.endDate.year();
+
+            // Check if start and end dates are in the same month and year
+            if (startMonth === endMonth && startYear === endYear) {
+                cb(picker.startDate, picker.endDate);
+                var selectedOption = $('#reportrange').val();
+                GetDateRange(selectedOption);
+            } else {
+                // Show a more user-friendly message
+                showNotification('danger', 'Please select dates within the same month and year.');
+                // Reset to previous valid range
+                $('#reportrange').data('daterangepicker').setStartDate(start);
+                $('#reportrange').data('daterangepicker').setEndDate(end);
+                cb(start, end);
+                return false; // Prevent the picker from closing
+            }
+        });
+
+        // Additional event to handle month navigation and restrict it
+        $('#reportrange').on('show.daterangepicker', function(ev, picker) {
+            // Hide the second calendar if it exists
+            setTimeout(function() {
+                $('.daterangepicker .drp-calendar.right').hide();
+                $('.daterangepicker').addClass('single-calendar');
+            }, 10);
+        });
+    });
+    function updateGridData(startDate, endDate, selectedOption) {
+        // Encode the date values
+        startDate = encodeURIComponent(startDate);
+        endDate = encodeURIComponent(endDate);
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("startDate", startDate);
+        grid.url.searchParams.set("endDate", endDate);
+        grid.reload();
+    }
+
+    //VIew deliverystats
+    function OnViewClicked(id) {
+        debugger;
+        var tabNew = $('#messagesTableCount');
+        var canvas = document.getElementById('yourCanvasID');
+
+        var fromDate = $('#reportrange').data('daterangepicker').startDate.format('YYYY-MM-DD');
+        var toDate = $('#reportrange').data('daterangepicker').endDate.format('YYYY-MM-DD');
+
+        var url = `/SMS/TinyCampaignReport/CampaignStatCountByCampaignId?SmsCampaignId=${id}&fromDateSql=${fromDate}&toDateSql=${toDate}`;
+
+
+        $.get(url, { SmsCampaignId: id })
+            .done(function (data) {
+                var a2 = JSON.parse(data);
+                tabNew.empty();
+                var ctx = canvas.getContext('2d');
+                // Show or hide the alert div based on the presence of data
+                if (a2.length === 0) {
+                    $('#noDataAlert').show();
+                    $('#dvTable').hide(); // Hide the dvTable
+                    $('#mdlAddEditCampaign').modal('hide'); // Hide the modal
+                    // Clear canvas content
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                } else {
+                    $('#noDataAlert').hide();
+                    $('#dvTable').show(); // Show the dvTable
+                    $.each(a2, function (key, value) {
+                        tabNew.append('<tr><td>' + value.DeliveryStatus + '</td><td>' + value.StatusCount + '</td></tr>');
+                    });
+                    var chartData = a2;
+                    var labels = [];
+                    var values = [];
+                    var backgroundColors = [];
+                    $.each(chartData, function (index, item) {
+                        labels.push(item.DeliveryStatus);
+                        values.push(item.StatusCount);
+                        if (item.DeliveryStatus === 'Delivered') {
+                            backgroundColors.push('#0842a0');
+                        } else {
+                            backgroundColors.push(getRandomColor());
+                        }
+                    });
+                    if (window.myPieChart) {
+                        window.myPieChart.destroy();
+                    }
+                    // Draw the pie chart only if there is data
+                    window.myPieChart = new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                data: values,
+                                backgroundColor: backgroundColors
+                            }]
+                        },
+                        options: {
+                            responsive: false,
+                            plugins: {
+                                legend: {
+                                    position: 'right',
+                                    labels: {
+
+                                        usePointStyle: true,
+                                        boxWidth: 10,
+                                        boxHeight: 10,
+                                        useBorderRadius: true,
+                                        borderRadius: 8,
+                                        padding: 20,
+                                        font: {
+                                            size: 12
+                                        }
+                                    },
+                                    chartArea: {
+                                        height: "50%",
+                                        width: "50%"
+                                    }
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Campaign Report'
+                                }
+                            }
+                        }
+                    });
+                }
+                $('#mdlAddEditCampaign').modal('show');
+            })
+            .fail(function (xhr, status, error) {
+                console.error(xhr.responseText);
+            });
+    }
+    var usedColors = [];
+    function getRandomColor() {
+        var letters = '0123456789ABCDEF';
+        var color = '#';
+        var newColor;
+        do {
+            for (var i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            newColor = color;
+        } while (usedColors.includes(newColor));
+        usedColors.push(newColor);
+        return newColor;
+    }
+    //deliverystats
+
+    // get DeliveryReport
+    function OnDeliveryReportClicked(smsCampaignId) {
+        var url = getDeliveryReportUrl(smsCampaignId);
+        window.location.href = url;
+    }
+
+    function getDeliveryReportUrl(smsCampaignId) {
+
+        return "/SMS/CampaignReport/OnClickDeliveryReport?area=SMS&smsCampaignId=" + smsCampaignId;
+    }
+
+    //Download the data
+      function exportData(SmsCampaignId, fileType) {
+        var fromDate = $('#reportrange').data('daterangepicker').startDate.format('YYYY-MM-DD');
+        var toDate = $('#reportrange').data('daterangepicker').endDate.format('YYYY-MM-DD');
+
+        $.ajax({
+            url: `/SMS/TinyCampaignReport/Export${fileType}`,
+            type: 'GET',
+            xhrFields: {
+                responseType: 'blob'
+            },
+            data: {
+                SmsCampaignId: SmsCampaignId,
+                fromDateSql: fromDate,
+                toDateSql: toDate
+            },
+            success: function (data, status, xhr) {
+                const disposition = xhr.getResponseHeader('Content-Disposition');
+                const filename = disposition && disposition.indexOf('filename=') !== -1
+                    ? disposition.split('filename=')[1].replace(/"/g, '')
+                    : 'TinyCampaignReport.zip';
+
+                const blob = new Blob([data], { type: 'application/zip' });
+                const downloadUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = downloadUrl;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(downloadUrl);
+
+                setTimeout(function () {
+                    document.getElementById('download').style.display = 'none';
+                }, 300);
+            },
+            error: function (xhr) {
+                const errorText = xhr.responseText || 'No date found';
+                showNotification('danger', errorText);
+            }
+        });
+    }
+
+
+    function OnDownloadClicked(SmsCampaignId) {
+        debugger;
+        exportData(SmsCampaignId, 'Csv'); 
+        document.getElementById('download').style.display = 'block';
+    }
+
+    //Download the data
+    function OnClickedTinyStats(CampaignId) {
+        var url = `/SMS/TinyCampaignReport/TinyCampaignStats?CampaignId=${CampaignId}`;
+
+        $.ajax({
+            url: url,
+            success: function (data) {
+                var linkDataBody = $('#linkData');
+                linkDataBody.empty();
+                if (data && data.length > 0) {
+                    data.forEach(function (item) {
+                        // Store tinyUrlLinkId in the session via an API call
+                        $.ajax({
+                            url: "/SMS/TinyURLDetailReport/SetTinyUrlLinkId",
+                            type: "POST",
+                            data: { tinyUrlLinkId: item.tinyUrlLinkId },
+                            success: function () {
+                                console.log("tinyUrlLinkId stored successfully.");
+                            },
+                            error: function () {
+                                console.log("Failed to store tinyUrlLinkId.");
+                            }
+                        });
+
+                        // Append the link with tinyUrlLinkId
+                        var row = `<tr>
+                            <td><a href="/SMS/TinyURLDetailReport/Index?Id=${item.tinyUrlLinkId}" target="_blank">${item.redirectUrl}</a></td>
+                            <td>${item.totalHitCount}</td>
+                        </tr>`;
+                        linkDataBody.append(row);
+                    });
+                } else {
+                    linkDataBody.append('<tr><td colspan="2">No Data Available</td></tr>');
+                }
+                $('#exampleModalCenter').modal('show');
+            },
+            error: function () {
+                alert('Failed to load TinyStats');
+            }
+        });
+    }
+
+
+    // tiny stats
+</script>

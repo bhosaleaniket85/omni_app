@@ -1,0 +1,89 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model TTSTemplate
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    var parametersList = ViewBag.AllParameters ?? new List<SelectListItem>();
+}
+
+<form method="post" asp-controller="TTSTemplate" asp-action="AddUpdateTemplateData" class="needs-validation" id="AddOrEditForm">
+    <div class="modal-body">
+        <div class="col-md-12">
+            <input type="hidden" class="form-control" asp-for="TemplateId">
+        </div>
+        <div class="mb-3">
+            <label asp-for="TemplateName" class="col-form-label">TemplateName :</label>
+            <input type="text" asp-for="TemplateName" class="form-control" required data-errormessage="TemplateName can not be blank" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="RetryCount" class="col-form-label">Repeat :</label>
+            <select class="form-control form-select" asp-for="RetryCount">
+                <option value="">Select RetryCount</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="4">4</option>
+            </select>
+        </div>
+        <div class="d-flex mt-2">
+            <label asp-for="IsActive" class="">IsActive :</label> &nbsp; &nbsp;
+            <input type="checkbox" asp-for="IsActive" class="form-check-input" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="Language" class="col-form-label">Language :</label>
+            <select asp-for="Language" class="form-select form-control" required data-errormessage="Language can not be blank" asp-items="Html.GetEnumSelectList<EnumLanguage>()">
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="UserId" class="col-form-label">UserName :</label>
+            <select name="UserId" asp-for="UserId " class="form-control form-select" asp-items="@(new SelectList(ViewBag.UsersList,"Value","Text"))" id="userNameSelect2" data-val="true" data-val-required="UserName cannot be blank.">
+                <option value="">Select UserName</option></select>
+            <span id="userIdValidationError" class="text-danger field-validation-valid"></span>          
+        </div>       
+
+        <div class="mb-3">
+            <label asp-for="ParameterName" class="col-form-label">Parameter Name :</label>
+            <select class="form-control form-select" asp-for="ParameterName" id="parameterNameSelect2" multiple required data-errormessage="ParameterName can not be blank">
+                @foreach (var item in parametersList)
+                {
+                    if (Model != null && Model.ParameterName.Contains(item))
+                    {
+                        <option value="@item" selected>@item</option>
+                    }
+                    else
+                    {
+                        <option value="@item">@item</option>
+                    }
+                }
+            </select>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Save</button> &nbsp;
+        <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+
+<script>
+    $(document).ready(function () {
+        $('#AddOrEditForm').on('submit', function (e) {
+            var isValid = true;
+
+            // Clear any previous error message
+            $('#userIdValidationError').text('');
+
+            // Validate UserId (ensure it is not empty)
+            var userId = $('#userNameSelect2').val();
+            if (!userId || userId === '') {
+                isValid = false;
+                $('#userIdValidationError').text('UserName cannot be blank.');
+            }
+
+            // If validation fails, prevent form submission
+            if (!isValid) {
+                e.preventDefault();  // Prevent form from submitting
+            }
+        });
+    });
+</script>

@@ -1,0 +1,144 @@
+﻿@* @using NonFactors.Mvc.Grid
+@using OmniApp.UI.Areas.RCSMessage.Models
+@model FailOverDataViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+
+<form asp-area="RCSMessage" asp-controller="RCSSendMessage" asp-action="LoadFailOverData" method="post">
+	<div class="modal-body">
+		<div class="row">
+			<div class="col-md-12">
+			
+				<div class="mb-2">
+					<label asp-for="SenderIds" class="col-form-label">Sender ID</label>
+					<select class="form-control form-select" id="SenderId">
+						@if (Model.SenderIds != null && Model.SenderIds.Any())
+						{
+							@foreach (var sender in Model.SenderIds)
+							{
+								<option value="@sender.SenderUserId"
+										data-peid="@sender.Peid">@sender.SenderId</option>
+							}
+						}
+						else
+						{
+							<option value="">No Sender IDs Available</option>
+						}
+					</select>
+				</div>
+
+				<div class="mb-2">
+					<label class="col-form-label">Template</label>
+					<select class="form-control" id="TemplateId">
+						<option value="">Select Template</option>
+					</select>
+				</div>
+				<!-- Excel Column Selector (Only show if file has data) -->
+				@if (Model.ExcelFileData != null && Model.ExcelFileData.Any())
+				{
+					var headers = Model.ExcelFileData.First().Keys.ToList();
+					<div class="col-md-4">
+						<label>Select Excel Column</label>
+						<select class="form-control" id="ExcelColumnSelector" name="SelectedExcelColumn">
+							<option value="">--Select--</option>
+							@foreach (var header in headers)
+							{
+								<option value="@header">@header</option>
+							}
+						</select>
+					</div>
+				}
+
+				<div class="mb-2">
+					<label class="col-form-label">DLT Template ID</label>
+					<input class="form-control" placeholder="Enter DLT Template ID" id="DltTemplateId" type="text" readonly />
+				</div>
+				<div class="mb-2">
+					<label class="col-form-label">PEID</label>
+					<input class="form-control" placeholder="PEID" id="DltPeId" type="text" readonly />
+				</div>
+				<div class="mb-2">
+					<label class="col-form-label">Template Text</label>
+					<textarea class="form-control" placeholder="Template Text" id="SelectedTemplateText" rows="3" type="text" readonly />
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer">
+		<button type="submit" id="btnSaveFailOver" class="btn btn-primary">Save</button> &nbsp;
+		<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+	</div>
+</form>
+ *@
+
+
+@using NonFactors.Mvc.Grid
+@using OmniApp.UI.Areas.RCSMessage.Models
+@model FailOverDataViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<div class="modal-body row">
+	<!-- Sender ID Dropdown -->
+	<div class="col-md-6 mt-2">
+		<label>Sender ID</label>
+		<select class="form-control form-select" id="SenderId">
+			@if (Model.SenderIds != null && Model.SenderIds.Any())
+			{
+				@foreach (var sender in Model.SenderIds)
+				{
+					<option value="@sender.SenderUserId"
+							data-peid="@sender.Peid">@sender.SenderId</option>
+				}
+			}
+			else
+			{
+				<option value="">No Sender IDs Available</option>
+			}
+		</select>
+	</div>
+
+	<!-- Template Dropdown -->
+	<div class="col-md-6 mt-2">
+		<label>Template</label>
+		<select class="form-control form-select" id="TemplateId">
+			<option value="">Select Template</option>
+		</select>
+	</div>
+
+	<!-- Excel Column Selector (Only show if file has data) -->
+	@if (Model.ExcelFileData != null && Model.ExcelFileData.Any())
+	{
+		var headers = Model.ExcelFileData.First().Keys.ToList();
+		<div class="col-md-4">
+			<label>Select Excel Column</label>
+			<select class="form-control form-select" id="ExcelColumnSelector" name="SelectedExcelColumn">
+				<option value="">--Select--</option>
+				@foreach (var header in headers)
+				{
+					<option value="@header">@header</option>
+				}
+			</select>
+		</div>
+	}
+
+
+<!-- Template Text -->
+<div class="form-group col-md-12 mt-2">
+	<label>DLT Template ID</label>
+	<input type="text" class="form-control" id="DltTemplateId" readonly />
+</div>
+<div class="form-group col-md-12 mt-2">
+	<label>PEID</label>
+	<input type="text" class="form-control" id="DltPeId" readonly />
+</div>
+<div class="form-group col-md-12 mt-2">
+	<label>Template Text</label>
+	<textarea class="form-control" id="SelectedTemplateText" rows="4"></textarea>
+</div>
+</div>
+@* <br /> *@
+<div class="modal-footer">
+		  <button type="button" class="btn btn-primary" id="btnSaveFailOver">Save </button>&nbsp;
+	      <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> 
+	
+</div>

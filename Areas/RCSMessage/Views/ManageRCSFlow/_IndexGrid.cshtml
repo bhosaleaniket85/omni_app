@@ -1,0 +1,42 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+
+@model IQueryable<RCSFlows>
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        @* columns.Add(model => model.RCSFlowId).Titled("Id"); *@
+    columns.Add(model => model.FlowName).Titled("Flow Name").Sortable(true);
+    columns.Add(model => model.LastMoidifyOn).Titled("Modify Date");
+    columns.Add(model => model.Status).Titled("Status").RenderedAs(model => model.Status == true ? "<span class=\"badge  bg-opacity-10 text-primary fs-sm\">Active</span>" : "<span class=\"badge  bg-opacity-10 text-danger fs-sm\">InActive</span>").Encoded(false);
+        columns.Add(model => $@"
+        <button type='button' class='btn btn-outline-info btn-icon mb-1' aria-label='Bookmark' onclick='OnEditActoinClicked({model.RCSFlowId})'> <i class='fa fa-pencil'></i></button>
+        <button type='button' class='btn btn-outline-danger btn-icon mb-1' aria-label='Bookmark' onclick='OnDeleteActionClicked({model.RCSFlowId});'> <i class='fa fa-trash-can''></i></button>").Encoded(false).Titled("Action");
+
+    })
+
+    
+     .UsingUrl(Url.Action("RCSFlowList", "ManageRCSFlow", new { area = "RCSMessage" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)
+
+<script>
+    document.getElementById("CheckAll").addEventListener("change", function () {
+        document.querySelectorAll("[id^='Check_'").forEach(checkbox => checkbox.checked = this.checked);
+    });
+</script>

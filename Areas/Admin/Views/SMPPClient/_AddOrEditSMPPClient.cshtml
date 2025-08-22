@@ -1,0 +1,89 @@
+﻿@using OmniApp.Domain.Commons
+@model OmniApp.Data.DBModels.SmppClients;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+
+<form method="post" asp-area="Admin" asp-controller="SMPPClient" asp-action="AddOrEditSMPPClient" id="AddOrEditForm">
+    <div class="modal-body">
+        <input type="hidden" class="form-control" asp-for="SmppClientId">
+        <div class="mb-3 mb-sm-4 input-container">
+            <input id="SystemId" type="text" placeholder="" class="input-field form-control" />
+            <label class="input-label from-label">System Id  </label>
+        </div>
+        <div class="mb-3 mb-sm-4 input-container">
+            <div class="password-toggle">
+                <input id="SmppAccountPassword" type="password" placeholder="" class="input-field form-control" />
+                <label class="input-label from-label">Password  </label>
+                <label class="password-toggle-btn" aria-label="Show/hide password">
+                    <input class="password-toggle-check" type="checkbox"><span class="password-toggle-indicator"></span>
+                </label>
+            </div>
+        </div>
+        <div class="mb-3 mb-sm-4 input-container">
+            <select id="AccountType" placeholder="" class="input-field form-control form-select">
+                <option value="">Select Account Type</option>
+            </select>
+            <label class="input-label from-label">Account Type  </label>
+        </div>
+        <div class="mb-3 mb-sm-4 input-container">
+            <select id="SmppRoute" placeholder="" class="input-field form-control form-select">
+                <option value="">Select smpp route for traffic</option>
+            </select>
+            <label class="input-label from-label">Default Route  </label>
+        </div>
+        <div class="mb-3 mb-sm-4 input-container">
+            <input type="text" placeholder="e.g 127.0.0.1,192.168.1.1" class="input-field form-control" />
+            <label class="input-label from-label">White List IP's  </label>
+        </div>
+        <div class="row input-container">
+            <div class="col-md-4 input-container">
+                <input type="number" placeholder="" min="1" max="30" class="input-field form-control" />
+                <label class="input-label from-label"> Tx  </label>
+            </div>
+            <div class="col-md-4 input-container">
+                <input type="number" placeholder="" min="1" max="30" class="input-field form-control" />
+                <label class="input-label from-label"> Rx  </label>
+            </div>
+            <div class="col-md-4 input-container">
+                <input type="number" placeholder="" min="1" max="30" class="input-field form-control" />
+                <label class="input-label from-label"> TxRx  </label>
+            </div>
+        </div>
+        <div class="mb-3 mb-sm-4 input-container">
+            <input type="number" placeholder="" min="1" max="30" class="input-field form-control" />
+            <label class="input-label from-label">Notify On Low Credit </label>
+        </div>
+        <div class="mb-3 mb-sm-4 input-container">
+            <input type="number" placeholder="" min="50" max="5000" class="input-field form-control" />
+            <label class="input-label from-label">TPS </label>
+        </div>
+        <div class="row">
+            <br />
+            <div class="col-md-4 form-check">
+                <label class="form-label"> Logging  </label>
+                <input type="checkbox" class="form-check-input" />
+            </div>
+            <div class="col-md-4 form-check">
+                <label class="form-label"> Cutting  </label>
+                <input type="checkbox" class="form-check-input" />
+            </div>
+            <div class="col-md-4 form-check">
+                <label class="form-label">Status  </label>
+                <input type="checkbox" class="form-check-input" />
+            </div>
+        </div>
+        @* <div class="mb-3 mb-sm-4 input-container">
+            <div class="password-toggle">
+            <input id="UpdateSmppClientPin" type="password" placeholder="" class="input-field form-control" />
+                <label class="input-label from-label">Pin  </label>
+                <label class="password-toggle-btn" aria-label="Show/hide password">
+                    <input class="password-toggle-check" type="checkbox"><span class="password-toggle-indicator"></span>
+                </label>
+            </div>
+        </div> *@
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary w-100 w-sm-auto mb-3 mb-sm-0" data-bs-dismiss="modal">Close</button>
+        <input type="submit"  class="btn btn-primary w-100 w-sm-auto ms-sm-3" value="Save" />
+    </div>
+</form>

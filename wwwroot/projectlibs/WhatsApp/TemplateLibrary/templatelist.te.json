@@ -1,0 +1,794 @@
+{
+    "data": [
+        {
+            "name": "ఖాతా_సృష్టి_నిర్ధారణ_3",
+            "language": "te",
+            "category": "Utility",
+            "subtype": "ఖాతా సృష్టి నిర్ధారణ",
+            "subtypekey": "1",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "TEXT",
+                    "text": "ఖాతా సెటప్ పూర్తి చేయండి"
+                },
+                {
+                    "type": "BODY",
+                    "text": "ప్రియమైన {{1}}, మీ ఖాతా {{2}} చేయబడింది, {{3}} యూనిట్లతో.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "అనిష్",
+                                "క్రెడిట్ చేయబడింది",
+                                "3"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ఖాతా ధృవీకరించండి",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "డెలివరీ_విఫల_notification_1",
+            "language": "te",
+            "category": "Utility",
+            "subtype": "డెలివరీ విఫలమైంది",
+            "subtypekey": "2",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "TEXT",
+                    "text": "మీ ఆర్డర్‌ను డెలివర్ చేయలేకపోయాం"
+                },
+                {
+                    "type": "BODY",
+                    "text": "హాయ్ {{1}},\n\nమేము {{2}} నాడు మీ ఆర్డర్ డెలివర్ చేయడానికి ప్రయత్నించాము కానీ విజయవంతం కాలేదు.\n\nదయచేసి మళ్లీ డెలివరీకి ఏర్పాట్లు చేసుకోవడానికి {{3}} వద్ద మమ్మల్ని సంప్రదించండి.\n\nధన్యవాదాలు.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "జాన్",
+                                "2025 జూలై 29",
+                                "+1-555-123-4567"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "డెలివరీ నిర్వహించండి",
+                            "url": "https://www.example.com"
+                        },
+                        {
+                            "type": "PHONE_NUMBER",
+                            "text": "మమ్మల్ని కాల్ చేయండి",
+                            "phone_number": "911231231231"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "అపాయింట్మెంట్_గురింపుచేర్పు",
+            "language": "te",
+            "category": "Utility",
+            "subtype": "అపాయింట్మెంట్ గుర్తు",
+            "subtypekey": "3",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "గురిపించు: మా టెక్నీషియన్ {{1}} న {{2}} గంటలకు మీ ప్రాంతానికి బ్రాడ్‌బ్యాండ్ ఇన్‌స్టాలేషన్ కోసం వస్తారు. దయచేసి అందుబాటులో ఉండండి.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "2025-12-31",
+                                "10:00 AM"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "నవీకరణ_గురింపుచేర్పు",
+            "language": "te",
+            "category": "Utility",
+            "subtype": "నవీకరణ గుర్తు",
+            "subtypekey": "4",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "సేవా నవీకరణ గుర్తు"
+                },
+                {
+                    "type": "BODY",
+                    "text": "మీ {{1}} ప్లాన్ {{2}} నాటికి నవీకరించబడనుంది. సేవ కొనసాగించడానికి దయచేసి తగినంత బ్యాలెన్స్ ఉంచండి.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "FibreMax 100",
+                                "2025-12-31"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "రీఛార్జ్_గురింపుచేర్పు",
+            "language": "te",
+            "category": "Utility",
+            "subtype": "నవీకరణ గుర్తు",
+            "subtypekey": "5",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "ప్యాక్ గడువు ముగింపు గుర్తు"
+                },
+                {
+                    "type": "BODY",
+                    "text": "హాయ్ {{1}}, మీ {{2}} ఈ రాత్రి ముగుస్తోంది. కొనసాగించాలంటే, దయచేసి రీఛార్జ్ చేయండి.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "జాన్",
+                                "స్కై ప్యాక్"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "రిఛార్జ్ చేయండి",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "రద్దు_పూర్తి",
+            "language": "te",
+            "category": "Utility",
+            "subtype": "రద్దు ధృవీకరణ",
+            "subtypekey": "6",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "హాయ్ {{1}}, మేము మీ {{2}} కోసం రద్దు అభ్యర్థనను స్వీకరించాము. కొత్త ఏజెంట్‌ని కేటాయించడానికి YES ను పంపండి లేదా రద్దు చేయడానికి NOను పంపండి.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "జాన్",
+                                "xyz"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "అవును"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "కాదు"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "పాస్‌వ_ర్డ్పునరుద్ధరణ_ధృవీకరణ",
+            "language": "te",
+            "category": "AUTHENTICATION",
+            "library_template_name": "verify_password_recovery",
+            "subtype": "స్పష్టమైన ధృవీకరణ",
+            "subtypekey": "7",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* మీ పాస్‌వర్డ్ పునరుద్ధరణ కోడ్.\n\nమీకు ఎలాంటి ప్రశ్నలు లేదా ఆందోళన ఉంటే, దయచేసి {{2}} వద్ద మా నుండి సంప్రదించండి.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456",
+                                "1800-555-1234"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "కోడ్ కాపీ చేయండి"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "నెట్‌వ_ర్క్సమస్య_పరిష్కారం",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "network_troubleshooting",
+            "subtype": "నెట్‌వర్క్ సమస్య పరిష్కారం",
+            "subtypekey": "8",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "నెట్‌వర్క్ సమస్య పరిష్కార దశలు"
+                },
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* మీ పాస్‌వర్డ్ పునరుద్ధరణ కోడ్.\n\nమీకు ఎలాంటి ప్రశ్నలు లేదా ఆందోళన ఉంటే, దయచేసి {{2}} వద్ద మా నుండి సంప్రదించండి.\n\nహాయ్, మీరు {{3}} వద్ద నెట్‌వర్క్ సమస్యలు ఎదుర్కొంటున్నారని మేము అర్థం చేసుకుంటున్నాము.\nమీరు ఈ సరళమైన దశలను ప్రయత్నించవచ్చు:\nదశ 1: {{4}},\nదశ 2: {{5}},\nదశ 3: {{6}}.\nమరింత సహాయం అవసరమా? సంప్రదించండి: {{7}} లేదా వివరాలు చూడండి.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456",
+                                "1800-555-1234",
+                                "పారిస్",
+                                "ఫోన్‌ని రీస్టార్ట్ చేయండి",
+                                "2G/3G/LTE/4Gకి మార్చండి (5Gలో కాదు)",
+                                "మానవీయ నెట్‌వర్క్ ఎంపిక ప్రయత్నించండి",
+                                "+123456789"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "వివరాలు చూడండి",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "పునఃనవీకరణ_విజయవంతం",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "renewal_successful",
+            "subtype": "పునఃనవీకరణ ధృవీకరణ",
+            "subtypekey": "9",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "హాయ్ {{1}},\n\nమీ {{2}} పథకం విజయవంతంగా పునఃనవీకరించబడింది.\nమీ కొత్త పథక వివరాలు:\n\nపథకం పేరు: {{3}}\nడేటా పరిమితి: {{4}}\nవాలిడిటీ: {{5}}\n\nమన సేవలను ఎంచుకున్నందుకు ధన్యవాదాలు!",
+                    "example": {
+                        "body_text": [
+                            [
+                                "అలెక్స్",
+                                "ప్రీమియం",
+                                "SuperSaver 499",
+                                "100 GB",
+                                "30 రోజుల"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "రోమిం_గ్గుర్తింపు",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "roaming_cost_advisory",
+            "subtype": "రోమింగ్ గుర్తింపు",
+            "subtypekey": "10",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "హాయ్ {{1}}, మీ నంబర్ ప్రస్తుతం {{2}} కు బయట ఉన్న ఒక నెట్‌వర్క్‌లో ఉంది. అధిక పేమెంట్-అజ్-యూ-గో ఛార్జీలను నివారించడానికి, మీరు అంతర్జాతీయ రొమింగ్ ప్యాక్‌ను యాక్టివేట్ చేయవచ్చు.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "అలెక్స్",
+                                "భారతదేశం"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "యాక్టివేట్ చేయండి",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "సేవా_విఘాతం",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "service_disruption",
+            "subtype": "సేవా విఘాతం",
+            "subtypekey": "11",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "ప్రియమైన కస్టమర్, మేము {{1}} న తేది {{2}} మరియు {{3}} మధ్య నెట్‌వర్క్ నవీకరణలను షెడ్యూల్ చేసాము. మీరు తాత్కాలిక సేవా విఘాతం అనుభవించవచ్చు. మీ అవగాహనకు ధన్యవాదాలు.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "2025-08-01",
+                                "02:00 AM",
+                                "05:00 AM"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "అప్గ్రే_డ్ధృవీకరణ",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "upgrade_confirmation",
+            "subtype": "అప్గ్రేడ్ ధృవీకరణ",
+            "subtypekey": "12",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "స్పీడ్ అప్గ్రేడ్ నోటీసు"
+                },
+                {
+                    "type": "BODY",
+                    "text": "మేము మీ ఇంటర్నెట్ స్పీడ్‌ను {{1}} Mbps కు అప్గ్రేడ్ చేయడాన్ని తెలియజేస్తున్నాము. మా సేవలను ఎంచుకున్నందుకు ధన్యవాదాలు.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "200"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ప్రతిక్రియా_సేకరణ",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "feedback_collection",
+            "subtype": "ప్రతిక్రియా అభ్యర్థన",
+            "subtypekey": "13",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "హాయ్ {{1}}, మేము {{2}} న పూర్తి చేసిన సేవా అభ్యర్థన ఇప్పుడు మూసివేయబడింది. దయచేసి 1 నుండి 5 వరకు మీ అనుభవాన్ని రేటు చేయండి మరియు మమ్మల్ని మెరుగుపరచడానికి ప్రతిక్రియను పంచుకోండి.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "అలెక్స్",
+                                "2025-07-26"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "ప్రతిక్రియా_సర్వే_1",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_1",
+            "subtype": "ప్రతిక్రియా సర్వే",
+            "subtypekey": "14",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "హాయ్ {{1}},\n\nమాతో మీ తాజా {{2}} కోసం ధన్యవాదాలు.\n\nమేము మీ ప్రతిక్రియను విలువ చేసాము మరియు మీరు మీ అనుభవాన్ని క్రింది లింక్‌లో మరింత పంచుకోగలిగితే మేము దీనిని అభినందిస్తాము.\n\nఇది 5 నిమిషాలు మాత్రమే పడుతుంది. మేము మీ సమయాన్ని విలువ చేసేiyoruz.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "అలెక్స్",
+                                "చర్చ"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ప్రతిక్రియను ఇవ్వండి",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ప్రతిక్రియా_సర్వే_2",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_2",
+            "subtype": "ప్రతిక్రియా సర్వే",
+            "subtypekey": "15",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "మేము ఎలా చేశాం?"
+                },
+                {
+                    "type": "BODY",
+                    "text": "మీరు {{1}} వద్ద మమ్మల్ని సందర్శించినందుకు ధన్యవాదాలు {{2}}.\n\nమేము మీ ప్రతిక్రియను విలువ చేసాము.\n\nదయచేసి ఈ చిన్న సర్వేను పూరించండి, తద్వారా మేము ఎలా మెరుగుపడగలమో మాకు తెలియజేయండి.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123 మెయిన్ స్ట్రీట్, స్ప్రింగ్‌ఫీల్డ్",
+                                "2025-07-27"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "సర్వేను పూరించండి",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ప్రతిక్రియా_సర్వే_3",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_3",
+            "subtype": "ప్రతిక్రియా సర్వే",
+            "subtypekey": "16",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "మేము ఎలా చేశాం?"
+                },
+                {
+                    "type": "BODY",
+                    "text": "మేము ఎలా చేశాం?\n\n{{1}} వద్ద, మేము కస్టమర్ ప్రతిక్రియను విలువ చేస్తాము మరియు మా {{2}} ను నిరంతరం మెరుగుపరుస్తాం.\n\nదయచేసి ఈ చిన్న {{3}}ను పూరించండి, మాకు మీ తాజా {{4}} గురించి మరింత తెలియజేయడానికి కింది లింక్‌లో.\n\nముందుగా ధన్యవాదాలు.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "టెక్ సొల్యూషన్స్",
+                                "సేవలు",
+                                "సర్వే",
+                                "ఇంటరాక్షన్"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ప్రతిక్రియ అందించండి",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "మి_స్కా_ల్ఫాలోఅప్",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "followup_missed_calls",
+            "subtype": "మిస్ కాల్ ఫాలోఅప్",
+            "subtypekey": "17",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "మిస్ కాల్"
+                },
+                {
+                    "type": "BODY",
+                    "text": "హాయ్ {{1}}, మేము మీ కాల్ మిస్ చేసాము. మీరు అందుబాటులో ఉన్నారా మరియు మళ్లీ షెడ్యూల్ చేయాలా దయచేసి మాకు తెలియజేయండి.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "అలెక్స్"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "కాల్‌ను మళ్లీ షెడ్యూల్ చేయండి"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "పనితీరు_షెడ్యూలింగ్",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "followup_missed_calls",
+            "subtype": "పనితీరు షెడ్యూలింగ్",
+            "subtypekey": "18",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "సాంకేతిక వేటికారి సందర్శన"
+                },
+                {
+                    "type": "BODY",
+                    "text": "హాయ్ {{1}}, మీ {{2}} కోసం సాంకేతిక వేటికారి సందర్శనను మేము {{3}} తేదీన {{4}} నుండి {{5}} వరకు షెడ్యూల్ చేస్తున్నాము. ఈ సమయం మీకు సరిపోతుందా దయచేసి నిర్ధారించండి.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "అలెక్స్",
+                                "ఇంటర్నెట్ కనెక్షన్",
+                                "2025-07-28",
+                                "10:00 AM",
+                                "12:00 PM"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "మళ్లీ షెడ్యూల్ చేయండి"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ధృవీకరించండి"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "పనితీరు_షెడ్యూలింగ్_అడ్రెస్",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "appointment_scheduling_address",
+            "subtype": "పనితీరు షెడ్యూలింగ్",
+            "subtypekey": "19",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "సాంకేతిక వేటికారి సందర్శన"
+                },
+                {
+                    "type": "BODY",
+                    "text": "హాయ్ {{1}}, మేము {{2}} కు సాంకేతిక వేటికారి సందర్శనను {{3}} తేదీన {{4}} నుండి {{5}} వరకు షెడ్యూల్ చేస్తున్నాము. ఈ సమయం మీకు సరిపోతుందా దయచేసి నిర్ధారించండి.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "అలెక్స్",
+                                "123 పార్క్ అవెన్యూ, స్ప్రింగ్‌ఫీల్డ్",
+                                "2025-07-29",
+                                "2:00 PM",
+                                "4:00 PM"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "మళ్లీ షెడ్యూల్ చేయండి"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "ధృవీకరించండి"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "బిల్లు_అందుబాటులో_ఉంది",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "statement_available_1",
+            "subtype": "బిల్లు అందుబాటులో ఉంది",
+            "subtypekey": "20",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "బిల్లు అందుబాటులో ఉంది"
+                },
+                {
+                    "type": "BODY",
+                    "text": "హాయ్ {{1}},\n\nమీ {{2}} బిల్లు {{3}} తో మీ ఖాతాకు అందుబాటులో ఉంది.\n\nమీ బిల్లును చూడటానికి క్రింద ఉన్న లింక్ పై క్లిక్ చేయండి.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "అలెక్స్",
+                                "మాసిక",
+                                "7890"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "బిల్లు చూడండి",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "బిల్లు_అందుబాటులో_ఉంది",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "statement_available_2",
+            "subtype": "బిల్లు అందుబాటులో ఉంది",
+            "subtypekey": "21",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "బిల్లు అందుబాటులో ఉంది"
+                },
+                {
+                    "type": "BODY",
+                    "text": "మీ {{1}} ఖాతాకు సంబంధించిన మీ తాజా బిల్లు ఇప్పుడు అందుబాటులో ఉంది.\n\nమీ బిల్లును చూడటానికి మీ ఖాతాలో లాగిన్ అవ్వండి.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "సేవింగ్స్"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "బిల్లు చూడండి",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ద్రుష్టాంతపు_అలెర్ట్_1",
+            "language": "te",
+            "category": "Utility",
+            "library_template_name": "fraud_alert_1",
+            "subtype": "ద్రుష్టాంతపు అలెర్ట్",
+            "subtypekey": "22",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "హలో {{1}},\n\nమీ {{3}} లో {{4}} వద్ద {{5}} కు {{2}} లావాదేవీ గుర్తించబడింది.\n\nమీరు ఈ లావాదేవీ చేయకపోతే, దయచేసి {{6}} గా {{7}} నంబర్‌కు కాల్ చేయండి.\n\nమీ {{8}} ను ఫ్రీజ్ చేయడానికి క్రింద క్లిక్ చేయండి.\n\nధన్యవాదాలు!",
+                    "example": {
+                        "body_text": [
+                            [
+                                "అలెక్స్",
+                                "సందేహాస్పద",
+                                "క్రెడిట్ కార్డు",
+                                "XYZ స్టోర్",
+                                "$249.99",
+                                "తక్షణం",
+                                "1800-555-1234",
+                                "క్రెడిట్ కార్డు"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "కార్డును ఫ్రీజ్ చేయండి",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "సమగ్ర_కోడ్_1",
+            "language": "te",
+            "category": "AUTHENTICATION",
+            "library_template_name": "verify_code_1",
+            "subtype": "వరిగిన వ్యక్తి నిర్ధారణ",
+            "subtypekey": "23",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* మీ నిర్ధారణ కోడ్.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "కోడ్‌ను కాపీ చేయండి"
+                        }
+                    ]
+                }
+            ]
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ]
+}

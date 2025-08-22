@@ -1,0 +1,36 @@
+﻿@using OmniApp.Data.DBModels
+@model IQueryable<viewvoicecampaign>
+@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Number).Titled("Number").UsingDefaultFilterMethod("equals");
+        columns.Add(model => model.CallerId).Titled("CallerId").UsingDefaultFilterMethod("equals");
+        columns.Add(model => model.CallInitDate).Titled("CallInitDate ").UsingDefaultFilterMethod("equals");
+        columns.Add(model => model.CallAnsDate).Titled("CallAnsDate").UsingDefaultFilterMethod("equals");
+        columns.Add(model => model.CallEndDate).Titled("CallEndDate").UsingDefaultFilterMethod("equals");
+        columns.Add(model => Enum.GetName(typeof(EnumCallType), model.CallType)).Titled("Type").Sortable(true);
+        columns.Add(model => model.CallStatus).Titled("CallStatus ").UsingDefaultFilterMethod("equals");
+        columns.Add(model => model.CallDuration).Titled("CallDuration ").UsingDefaultFilterMethod("equals");
+        columns.Add(model => model.CreditUsed).Titled("CreditUsed ").UsingDefaultFilterMethod("equals");
+        columns.Add(model => model.ExtentionKey).Titled("ExtentionKey ").UsingDefaultFilterMethod("equals");
+
+    })
+
+    .Empty("No data found")
+    .Sortable()
+    .Filterable() // Enables single filtering for not explicitly configured property expression columns.
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+)
+

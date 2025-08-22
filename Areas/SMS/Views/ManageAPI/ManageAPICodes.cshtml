@@ -1,0 +1,173 @@
+﻿@model IEnumerable<OmniApp.Data.DBModels.Users>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "API Codes";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<div class="">
+    <div class="col-lg-12">
+      
+        <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">API Codes</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">API Codes</a></li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+
+           
+        
+        </div>
+    </div>
+    <hr>
+
+        <div class="">
+       
+            <div class="row">
+                <div class="col-md-4">
+                  <label for="" class="form-label">API Key</label>
+                    <input type="text" id="txtAPIKey" name="apiKey" placeholder="xxxxxxxxxxxxxxxxxxxxx" value="@ViewBag.APIKey" class="form-control" />
+                </div>
+                <div class="col-md-4">
+                 <br>
+
+                    <button type="button" class="btn btn-primary mt-1" onclick="saveAPIKey()"><i class="fa fa-save me-2"></i>Save</button>
+                </div>
+            </div>
+<br>
+            <div class="">
+               
+                <table class="table table-bordered table-condensed table-hover table-responsive">
+                    <tr>
+                        <th style="width: 100px">Error Code</th>
+                        <th>Description</th>
+                    </tr>
+                    <tr>
+                        <td>000</td>
+                        <td>Done</td>
+                    </tr>
+                    <tr>
+                        <td>001</td>
+                        <td>login details cannot be blank</td>
+                    </tr>
+                    <tr>
+                        <td>003</td>
+                        <td>sender cannot be blank</td>
+                    </tr>
+
+                    <tr>
+                        <td>004</td>
+                        <td>message text cannot be blank</td>
+                    </tr>
+                    <tr>
+                        <td>005</td>
+                        <td>message data cannot be blank</td>
+                    </tr>
+                    <tr>
+                        <td>006</td>
+                        <td>error: generic error description</td>
+                    </tr>
+                    <tr>
+                        <td>007</td>
+                        <td>username or password is invalid</td>
+                    </tr>
+                    <tr>
+                        <td>008</td>
+                        <td>account not active</td>
+                    </tr>
+                    <tr>
+                        <td>009</td>
+                        <td>account locked, contact your account manager</td>
+                    </tr>
+                    <tr>
+                        <td>010</td>
+                        <td>api restriction</td>
+                    </tr>
+                    <tr>
+                        <td>011</td>
+                        <td>ip address restriction</td>
+                    </tr>
+                    <tr>
+                        <td>012</td>
+                        <td>invalid length of message text</td>
+                    </tr>
+                    <tr>
+                        <td>013</td>
+                        <td>mobile numbers not valid</td>
+                    </tr>
+                    <tr>
+                        <td>014</td>
+                        <td>account locked due to spam message contact support</td>
+                    </tr>
+                    <tr>
+                        <td>015</td>
+                        <td>senderid not valid</td>
+                    </tr>
+                    <tr>
+                        <td>017</td>
+                        <td>groupid not valid</td>
+                    </tr>
+                    <tr>
+                        <td>018</td>
+                        <td>multi message to group is not supported</td>
+                    </tr>
+                    <tr>
+                        <td>019</td>
+                        <td>schedule date is not valid</td>
+                    </tr>
+                    <tr>
+                        <td>020</td>
+                        <td>message or mobile number cannot be blank</td>
+                    </tr>
+                    <tr>
+                        <td>021</td>
+                        <td>insufficient credits</td>
+                    </tr>
+                    <tr>
+                        <td>022</td>
+                        <td>invalid jobid</td>
+                    </tr>
+                    <tr>
+                        <td>023</td>
+                        <td>parameter missing</td>
+                    </tr>
+                    <tr>
+                        <td>024</td>
+                        <td>invalid template or template mismatch</td>
+                    </tr>
+                    <tr>
+                        <td>025</td>
+                        <td>{Field} can not be blank or empty</td>
+                    </tr>
+                    <tr>
+                        <td>026</td>
+                        <td>invalid date range</td>
+                    </tr>
+                    <tr>
+                        <td>027</td>
+                        <td>invalid optin user</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function saveAPIKey() {
+        var apiKey = document.getElementById("txtAPIKey").value;
+
+        $.ajax({
+            url: '@Url.Action("SaveMyAPIKey", "ManageAPI")',
+            type: 'POST',
+            data: { apiKey: apiKey }
+        });
+    }
+</script>
+

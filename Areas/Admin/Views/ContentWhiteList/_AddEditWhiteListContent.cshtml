@@ -1,0 +1,46 @@
+﻿@using OmniApp.Data.DBModels
+@model Viewwhitelistedcontents
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+}
+<form asp-area="Admin" asp-controller="ContentWhiteList" asp-action="AddOrEditWhiteListContent" id="AddEditContentForm" method="post">
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <input type="hidden" class="form-control" asp-for="WhiteListedContentId">
+                <div class="mb-3 input-container">
+                    <textarea class="input-field form-control" placeholder="" type="text" asp-for="Text" data-errormessage="Content cannot be blank" required>
+                    </textarea>
+                    <label asp-for="Text" class="input-label form-label">WhiteListed Content:</label>
+                </div>
+                <div class="mb-3 input-container">
+                    @* div class="widget-content col-md-5">
+                        <div data-url="People" data-multi="False" data-title="People"  asp-for="UserName" class="mvc-lookup mvc-lookup-browseless">
+                            <div class="mvc-lookup-values" data-for="UserName">
+                                <input asp-for="UserName" autocomplete="off" class="mvc-lookup-value " id="UserName" name="UserName" type="hidden" style="height: 10px !important" value="" />
+                            </div>
+                            <div class="form-control mvc-lookup-control" style="border-radius: 1.25em !important">
+                                <input class="input-field mvc-lookup-input " id="UserId" style="height: 10px !important" value="" placeholder="" type="text" asp-for="UserName" data-errormessage="Username cannot be blank" autocomplete="off" required />
+                            </div>
+                        </div>
+                    </div> *@
+                    <input class="input-field form-control" placeholder="" type="text" asp-for="UserName" data-errormessage="Username cannot be blank" required />
+                    <label asp-for="UserName" class="input-label form-label">UserName:</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Save</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+
+
+<script src="~/projectlibs/commonjs/commonaddeditgridresolvejs.js"></script>
+<script>
+      $(document).ready(function () {
+          // Used for add edit grid reload problem
+            bindFormSubmissionGridResolve('#AddEditContentForm', '#mdlAddEditWhiteListContent');
+      });
+</script>

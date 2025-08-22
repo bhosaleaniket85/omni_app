@@ -1,0 +1,633 @@
+﻿@model OmniApp.Domain.OutboundModel.BotModels.AgentTransferNodeModel
+
+<style>
+    .select2-container {
+        z-index: 99999;
+    }
+</style>
+
+<form id="frmAgentTransferBot">
+    @if (Model != null)
+    {
+        @Html.HiddenFor(a => a.SoundFileName)
+        @Html.HiddenFor(a => a.WrongInputSoundFileName)
+        @Html.HiddenFor(a => a.ErrorSoundFileName)
+        @Html.HiddenFor(a => a.RetryDelay)
+        @Html.HiddenFor(a => a.RetryAttempt)
+        @Html.HiddenFor(a => a.AgentNumbers)
+        @Html.HiddenFor(a => a.CallMode)
+        @Html.HiddenFor(a => a.IsCallRecordingEnabled)
+        @Html.HiddenFor(a => a.IsStickyAgentEnabled)
+        @Html.HiddenFor(a => a.NodeId)
+        @Html.HiddenFor(a => a.FlowType)
+        @Html.HiddenFor(a => a.FlowChatBotId)
+
+        @Html.HiddenFor(a => a.FromNodeId)
+        @Html.HiddenFor(a => a.ToNodeId)
+        @Html.HiddenFor(a => a.FromOptionId)
+        @Html.HiddenFor(a => a.ToOptionId)
+    }
+
+    <!-- Node Info -->
+    <div class="alert alert-info d-flex" role="alert">
+        <i class="fa-solid fa-circle-info lead me-2 me-sm-3"></i>
+        <div class="text-break">
+            <p class="mb-2" style="text-align: justify;">When the caller reaches this action, they will transfer call to the <span class="fw-semibold"> configured agent numbers.</span></p>
+        </div>
+    </div>
+
+    <!-- Node Text Title -->
+    <div class="mb-3 mt-3">
+        <label>Node Text Title To Be Display :<code>*</code></label>
+        @Html.TextBoxFor(a => a.BotTitle, new { @class = "form-control", @required = "required", @name = "BotTitle" })
+        <div class="form-text">The header name of the node.</div>
+    </div>
+
+    <!-- PreSoundFile -->
+    <div class="mb-3 mt-3">
+        <label>Select PreSound File :<code>*</code></label>
+        <select id="ddlSoundFiles" name="ddlSoundFiles" data-bind="
+                                                           options: soundFilesOptions,
+                                                           optionsText: 'text',
+                                                           optionsValue: 'value',
+                                                           value: selectedSoundId,
+                                                           optionsCaption: 'Select SoundFiles'" class="form-control form-select"></select>
+        <div class="form-text">The name of the file to play.</div>
+        <!-- Audio Control -->
+        <audio controls data-bind="
+            visible: selectedSoundFileUrl,
+            attr: { src: selectedSoundFileUrl }"
+               style="margin-top: 20px;width: -webkit-fill-available;">
+        </audio>
+    </div>
+    <hr />
+    <div class="mb-3 mt-3" style="text-align: center;">
+        OR
+    </div>
+
+    <!-- Upload SoundFile -->
+    <div class="col-sm-12">
+        <button class="btn btn-outline-primary w-100 mb-3" type="button" data-bs-toggle="modal" data-bs-target="#mdlUploadFile" id="addFile">Upload File</button>
+    </div>
+
+    <section class="border-0 mb-4" id="accordion-default">
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="preview1" role="tabpanel" style="max-width: 44rem;">
+                <div class="accordion" id="accordionDefault">
+                    <!--Call Forwarding-->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">Call Forwarding</button>
+                        </h3>
+                        <div class="accordion-collapse collapse show" id="collapseOne" aria-labelledby="headingOne" data-bs-parent="#accordionDefault">
+                            <div class="accordion-body fs-sm" style="margin-top:15px">
+                                <div class="row">
+                                    <div class="mb-3 d-flex">
+                                        <label>IsCallRecording :</label> &nbsp;
+                                        <div class="form-check form-switch mt-1">
+                                            <input class="form-check-input" type="checkbox" id="IsCallRecordingEnabled" name="IsCallRecordingEnabled" data-bind="checked: isCallRecordingEnabled">
+                                        </div>
+                                    </div>
+                                    <div class="d-flex">
+                                        <label>IsStickyAgent :</label> &nbsp;
+                                        <div class="form-check form-switch mt-1">
+                                            <input class="form-check-input" type="checkbox" id="IsStickyAgentEnabled" name="IsStickyAgentEnabled" data-bind="checked: isStickyAgentEnabled">
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 mt-3">
+                                        <label>
+                                            Call Mode :<code>*</code>
+                                        </label>
+                                        <select id="ddlCallMode" name="ddlCallMode" class="form-control" data-bind="value: selectedCallMode, options: callModes, optionsValue: 'value', optionsText: 'text'"></select>
+                                        <div class="form-text"><strong>Sequential</strong> : call all the agent number one by one and hangup.</div>
+                                        <div class="form-text"><strong>ParallelCalls</strong> : call all the agent number simulteniously.</div>
+                                        <div class="form-text"><strong>RoundRobin</strong> : call all the agent number one by one until caller hangup.</div>
+                                    </div>
+                                    <div class="mb-3 mt-3">
+                                        <label>
+                                            Select Agent Numbers  :<code>*</code>
+                                        </label>
+                                        <select id="ddlAgents" name="ddlAgents" multiple="multiple" class="form-control form-select select2"
+                                                data-bind="
+                                                           options: agentOptions,
+                                                           optionsText: 'agentName',
+                                                           optionsValue: 'mobileNumber',
+                                                           selectedOptions: selectedAgents,
+                                                           optionsCaption: 'Select Agent'">
+                                        </select>
+                                        <div class="form-text">To which numbers should we transfer the call.</div>
+                                    </div>
+                                    @* <hr />
+                                    <div class="" style="text-align: center;">
+                                    OR
+                                    </div>
+                                    <div class="mb-3 mt-3">
+                                    <label>
+                                    Add Agent Numbers  :
+                                    </label>
+                                    @Html.TextArea("OtherAgentNumbers", new { @class = "form-control" })
+                                    </div> *@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--No Response or No Match-->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">No Response or No Match</button>
+                        </h3>
+                        <div class="accordion-collapse collapse" id="collapseTwo" aria-labelledby="headingTwo" data-bs-parent="#accordionDefault">
+                            <div class="accordion-body fs-sm">
+                                <div class="mb-3 mt-3">
+                                    <label>Select Wrong Input File :</label>
+                                    <select id="ddlWrongInputSoundFiles" name="ddlWrongInputSoundFiles" data-bind="
+                                                           options: wrongInputSoundFilesOptions,
+                                                           optionsText: 'text',
+                                                           optionsValue: 'value',
+                                                           value: selectedWrongInputSoundId,
+                                                           optionsCaption: 'Select SoundFiles'" class="form-control"></select>
+                                    <div class="form-text">The name of the file to play when user enter wrong input.</div>
+                                    <!-- Audio Control -->
+                                    <audio controls data-bind="
+            visible: selectedWrongInputSoundFileUrl,
+            attr: { src: selectedWrongInputSoundFileUrl }"
+                                           style="margin-top: 20px;width: -webkit-fill-available;">
+                                    </audio>
+                                </div>
+                                <div class="mb-3 mt-3">
+                                    <label>Select Error Sound File :</label>
+                                    <select id="ddlErrorSoundFiles" name="ddlErrorInputSoundFiles" data-bind="
+                                                           options: errorInputSoundFilesOptions,
+                                                           optionsText: 'text',
+                                                           optionsValue: 'value',
+                                                           value: selectedErrorInputSoundId,
+                                                           optionsCaption: 'Select SoundFiles'" class="form-control"></select>
+                                    <div class="form-text">The name of the file to play when user not any enter input.</div>
+                                    <!-- Audio Control -->
+                                    <audio controls data-bind="
+            visible: selectedErrorInputSoundFileUrl,
+            attr: { src: selectedErrorInputSoundFileUrl }"
+                                           style="margin-top: 20px;width: -webkit-fill-available;">
+                                    </audio>
+                                </div>
+                                <div class="mb-3 mt-3">
+                                    <label>
+                                        Retry Attempts  :
+                                    </label>
+                                    <select id="ddlRetryAttempt" class="form-control">
+                                        <option value="0">0</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                    </select>
+                                    <div class="form-text">Retry attempt to when invalid user input.</div>
+                                </div>
+                                <div class="mb-3 mt-3">
+                                    <label>
+                                        Retry Delay  :
+                                    </label>
+                                    <select id="ddlRetryDelay" class="form-control">
+                                        <option value="0">0</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                    </select>
+                                    <div class="form-text">File plays after no of retry delay to when invalid user input.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="clearfix"></div>
+    <footer class="stickyFooter border-top">
+        <button class="btn btn-primary" data-bind='click: saveAgentTransferNode.bind($data)'>Save</button>
+    </footer>
+</form>
+
+<div class="modal fade" id="mdlUploadFile" data-bs-backdrop="false" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Upload File</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" id="frmUploadFile" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <br />
+                    <div class="mb-3">
+                        <label class="mt-2">Upload File :</label>
+                        <input class="form-control" type="file" id="file" name="file">
+                    </div>
+                    <div class="alert alert-info d-flex" role="alert">
+                        <i class="fa-solid fa-circle-info lead me-2 me-sm-3"></i>
+                        <div class="text-break">
+                            <p class="mb-2"><span class="fw-semibold">File Instructions</span></p>
+                            <ul>
+                                <li>File will be uploaded in only <span class="fw-semibold">WAV</span> format.</li>
+                                <li>For WAV file <span class="fw-semibold"><a href="https://audio.online-convert.com/convert-to-wav" target="_blank"> link. </a></span></li>
+                                <li>Bitrate= <span class="fw-semibold">128 kbps</span>,Sampling Rate=<span class="fw-semibold">8000 htz</span>  and Audio Channels=<span class="fw-semibold">Mono</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="uploadFileButton">Upload</i></button> &nbsp;
+                    <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Region: FontFaceSetLoadEvent
+    var dvBoxId = $('#NodeId').val();
+    var initialSelectedSoundFile = $("#SoundFileName").val();
+    var initialSelectedWrongInputSoundFile = $("#WrongInputSoundFileName").val();
+    var initialSelectedErrorSoundFiles = $("#ErrorSoundFileName").val();
+    var retryAttempt = $('#RetryAttempt').val();
+    var retryDelay = $('#RetryDelay').val();
+    var callMode = $('#CallMode').val();
+    // Pre-defined selected values
+    var stringSelectedAgents = $("#AgentNumbers").val(); //['2345678901', '3456789012']; // Example values
+    // Convert to array of strings
+    var initialSelectedAgents = stringSelectedAgents.split(',');
+    var IsCallRecordingEnabled = $("#IsCallRecordingEnabled").val();
+    var IsStickyAgentEnabled = $("#IsStickyAgentEnabled").val();
+
+    $(".select2").select2({
+        placeholder: "Select a Agent",
+        allowClear: true,
+        //dropdownCssClass: "form-select"
+    });
+    $('#ddlAgents').addClass("form-select");
+
+    // End Region: FontFaceSetLoadEvent
+
+
+    // Region: XMLHttpRequestUploadFile
+    $('#uploadFileButton').click(function () {
+        var fileInput = $('#file')[0];
+        var file = fileInput.files[0];
+
+        function ValidateFile(file) {
+            var validTypes = ['audio/mpeg', 'audio/wav', 'audio/ogg'];
+            var maxSize = 10 * 1024 * 1024; // 10 MB
+
+            if (!file) {
+                Swal.fire({ title: 'Data Missing', html: 'No file selected.' });
+                return false;
+            }
+
+            if ($.inArray(file.type, validTypes) === -1) {
+                Swal.fire({ title: 'Invalid Data', html: 'Invalid file type. Please upload an audio file.' });
+                return false;
+            }
+
+            if (file.size > maxSize) {
+                Swal.fire({ title: 'Invalid Data', html: 'File size exceeds 10 MB.' });
+                return false;
+            }
+
+            return true;
+        }
+
+        if (ValidateFile(file)) {
+            var formData = new FormData();
+            formData.append('file', file);
+
+            $.ajax({
+                url: '/Voice/FlowBuilder/UploadFile',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    $('#mdlUploadFile').modal('hide');
+                    viewModel.LoadSoundFiles();
+                    alert(response);
+                },
+                error: function (error) {
+                    Swal.fire({ title: 'Invalid Data', html: 'Error uploading file.' });
+                }
+            });
+        }
+    });
+    // End Region: XMLHttpRequestUploadFile
+
+    // Region: clearForm
+    $('#addFile').click(function () {
+        clearForm($("#frmUploadFile"));
+        LoadSoundFiles();
+        $('#mdlUploadFile').modal('show');
+    });
+
+    function clearForm($form) {
+        $form.find(':input').val('');
+        ddlSoundFiles.empty().append('<option selected="selected" value="0">Select a Sound File</option>');
+    }
+    // End Region: clearForm
+
+    // Region: saveAgentTransfer
+    function AgentTransferViewModel() {
+        var self = this;
+
+        self.Id = ko.observable(''); // Assuming Id() returns a unique identifier
+
+        // Define the available call modes as an array of objects
+        self.callModes = [
+            { value: '1', text: 'Sequential' },
+            { value: '2', text: 'ParallelCalls' },
+            { value: '3', text: 'RoundRobin' }
+        ];
+
+        // Function to dynamically set the selected value
+        if (callMode > 1) {
+            self.selectedCallMode(callMode);
+        };
+
+        // Define the selected call mode as an observable
+        self.selectedCallMode = ko.observable('1'); // Default to 'Sequential'
+
+        // Observable to track the checkbox state
+        self.isCallRecordingEnabled = ko.observable(); // Initialize as unchecked
+        // Observable to track the checkbox state
+        self.isStickyAgentEnabled = ko.observable(); // Initialize as unchecked
+
+        if (IsCallRecordingEnabled != "True") {
+            self.isCallRecordingEnabled(false); // Set the value to false to uncheck the checkbox
+        }
+        else {
+            self.isCallRecordingEnabled(true);
+        }
+
+        if (IsStickyAgentEnabled != "True") {
+            self.isStickyAgentEnabled(false); // Set the value to false to uncheck the checkbox
+        }
+        else {
+            self.isStickyAgentEnabled(true);
+        }
+
+        // Observable array to store the dropdown options
+        self.agentOptions = ko.observableArray([]);
+
+        // Observable array to store the selected options
+        self.selectedAgents = ko.observableArray([]);
+
+        // Computed observable to create a comma-separated string of selected values
+        self.selectedAgentsString = ko.computed(function () {
+            return self.selectedAgents().join(',');
+        });
+
+        //WelComeSound Observable array to store the dropdown options and the selected options
+        self.soundFilesOptions = ko.observableArray([]);
+        // Observable to track the selected sound file's ID
+        self.selectedSoundId = ko.observable();
+        // Computed observable to get the URL of the selected sound file based on the ID
+        self.selectedSoundFileUrl = ko.computed(function () {
+            var selected = ko.utils.arrayFirst(self.soundFilesOptions(), function (file) {
+                return file.value === self.selectedSoundId();
+            });
+            return selected ? selected.url : null;
+        });
+        //End Region: WelComeSound
+
+        // Region: WrongInputSound
+
+        //WrongInputSound Observable array to store the dropdown options and the selected options
+        self.wrongInputSoundFilesOptions = ko.observableArray([]);
+        // Observable to track the selected sound file's ID
+        self.selectedWrongInputSoundId = ko.observableArray([]);
+        // Computed observable to get the URL of the selected sound file based on the ID
+        self.selectedWrongInputSoundFileUrl = ko.computed(function () {
+            var selected = ko.utils.arrayFirst(self.wrongInputSoundFilesOptions(), function (file) {
+                return file.value === self.selectedWrongInputSoundId();
+            });
+            return selected ? selected.url : null;
+        });
+        //End Region: WrongInputSound
+
+        // Region: ErrorSound
+
+
+        //ErrorSound Observable array to store the dropdown options and the selected options
+        self.errorInputSoundFilesOptions = ko.observableArray([]);
+        // Observable to track the selected sound file's ID
+        self.selectedErrorInputSoundId = ko.observableArray([]);
+        // Computed observable to get the URL of the selected sound file based on the ID
+        self.selectedErrorInputSoundFileUrl = ko.computed(function () {
+            var selected = ko.utils.arrayFirst(self.errorInputSoundFilesOptions(), function (file) {
+                return file.value === self.selectedErrorInputSoundId();
+            });
+            return selected ? selected.url : null;
+        });
+        //End Region: ErrorSound
+
+        // Load agents using AJAX and update the observable array
+        self.LoadAgents = function () {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetAgentsList", "FlowBuilder")',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    debugger;
+                    // Update the observable array with the response data
+                    self.agentOptions(response);
+
+                    // Set initial selected values (ensure options are loaded first)
+                    self.selectedAgents(initialSelectedAgents);
+
+                    // Ensure select2 reflects the selected values
+                    $('#ddlAgents').val(initialSelectedAgents).trigger('change');
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        };
+
+        // Load SoundFiles using AJAX and update the observable array
+        self.LoadSoundFiles = function () {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetSoundFileResourceList", "FlowBuilder")',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    // Update the observable array with the response data
+                    self.soundFilesOptions(response);
+                    self.wrongInputSoundFilesOptions(response);
+                    self.errorInputSoundFilesOptions(response);
+
+                    // Set initial selected value if provided
+                    if (initialSelectedSoundFile) {
+                        self.selectedSoundId(initialSelectedSoundFile);
+                    }
+
+                    if (initialSelectedWrongInputSoundFile) {
+                        self.selectedWrongInputSoundId(initialSelectedWrongInputSoundFile);
+                    }
+
+                    if (initialSelectedErrorSoundFiles) {
+                        self.selectedErrorInputSoundId(initialSelectedErrorSoundFiles);
+                    }
+
+                    // Set the selected retryAttempt by ID
+                    $('#ddlRetryAttempt').val(retryAttempt);
+
+                    // Set the selected retryDelay by ID
+                    $('#ddlRetryDelay').val(retryDelay);
+
+                    // Set the selected callmode by ID
+                    $('#ddlCallMode').val(callMode);
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        };
+
+        self.saveAgentTransferNode = function () {
+            var flowChatBotId = getUrlVars()["id"].replace('#', '');
+            var FromNodeId = $('#FromNodeId').val();
+            var ToNodeId = $('#ToNodeId').val();
+            var FromOptionId = $('#FromOptionId').val();
+            var ToOptionId = $('#ToOptionId').val();
+            var ParentNodeId = $('#parentId_' + dvBoxId).val();
+            var BotTitle = $('#BotTitle').val();
+            var FlowType = $('#FlowType').val();
+            var SoundFileName = $('#ddlSoundFiles').val();
+            var WrongInputSoundFileName = $('#ddlWrongInputSoundFiles').val();
+            var ErrorSoundFileName = $('#ddlErrorSoundFiles').val();
+            var RetryAttempt = $('#ddlRetryAttempt').val();
+            var RetryDelay = $('#ddlRetryDelay').val();
+            var AgentNumbers = $('#ddlAgents').val();
+            var CallMode = $('#ddlCallMode').val();
+            var strinSelectedAgents = $("#AgentNumbers").val();
+            var CallRecordingEnabled = self.isCallRecordingEnabled() ? true : false;
+            var StickyAgentEnabled = self.isStickyAgentEnabled() ? true : false;
+
+            // field with validation
+            if (BotTitle == null || BotTitle == "") {
+                Swal.fire({ title: 'Data Missing', html: 'Enter Bot Title Name.' });
+                return;
+            }
+
+            if (SoundFileName == 0) {
+                Swal.fire({ title: 'Data Missing', html: 'Select a Sound File.' });
+                return;
+            }
+
+            if (AgentNumbers == "" || AgentNumbers == null) {
+                Swal.fire({ title: 'Data Missing', html: 'Select a AgentNumbers.' });
+                return;
+            }
+
+            // Collect form data into modelToPass
+            var modelToPass = {
+                FlowChatBotId: flowChatBotId,
+                NodeId: dvBoxId,
+                ParentNodeId: ParentNodeId,
+                BotTitle: BotTitle,
+                FlowType: FlowType,
+                FromNodeId: FromNodeId,
+                ToNodeId: ToNodeId,
+                FromOptionId: FromOptionId,
+                ToOptionId: ToOptionId,
+                AgentNumbers: AgentNumbers.join(','),
+                CallMode: CallMode,
+                SoundFileName: SoundFileName,
+                WrongInputSoundFileName: WrongInputSoundFileName,
+                ErrorSoundFileName: ErrorSoundFileName,
+                RetryAttempt: RetryAttempt,
+                RetryDelay: RetryDelay,
+                IsCallRecordingEnabled: CallRecordingEnabled,
+                IsStickyAgentEnabled: StickyAgentEnabled
+            };
+
+            // Method to handle form submission
+            $.ajax({
+                url: '@Url.Action("SaveAgentTransferNodeData", "FlowBuilder")',
+                type: "POST",
+                data: JSON.stringify(modelToPass),
+                contentType: "application/json",
+                success: function (data) {
+                    var _dvBoxItems = document.getElementById('dvAgentTransferBoxItems_' + dvBoxId);
+                    _dvBoxItems.innerHTML = "";
+
+                    // Step 1: Create the parent <div> element
+                    const parentDiv = document.createElement('div');
+                    parentDiv.classList.add('pt-2', 'mt-1');
+
+                    // Step 1a: Add inline styles to the parent <div>
+                    parentDiv.style.textAlign = 'center';
+
+                    // Step 2: Create the <h3> element
+                    const heading = document.createElement('h3');
+                    heading.classList.add('h5', 'mb-1');
+                    heading.textContent = BotTitle;
+
+                    // Step 3: Create the <p> element
+                    const paragraph = document.createElement('p');
+                    paragraph.classList.add('fs-sm', 'text-body-secondary', 'mb-0');
+                    paragraph.textContent = 'Call Transfer to Selected AgentNumbers';
+
+                    // Step 4: Append the <h3> and <p> elements to the parent <div>
+                    parentDiv.appendChild(heading);
+                    parentDiv.appendChild(paragraph);
+
+                    // Step 5: Append the parent <div> to the DOM
+                    _dvBoxItems.appendChild(parentDiv);
+
+                    editor.drawflow.drawflow.Home.data[dvBoxId].html = '<div id="dvAgentTransferBox_' + dvBoxId + '">' + document.getElementById('dvAgentTransferBox_' + dvBoxId).innerHTML + '</div>';
+                    flowChat.UpdateFlowData();
+                    Swal.fire({ title: 'Agent Transfer', html: data.message });
+                },
+                failure: function (response) {
+                    Swal.fire({ title: 'File Upload Failure', html: response.responseText });
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    Swal.fire({ title: 'File Upload Error', html: xhr.status });
+                }
+            });
+        };
+
+        self.updateConnectionNodeLine = function () {
+            try {
+                editor.updateConnectionNodes('node-' + dvBoxId);
+            } catch (e) {
+                console.error('Error updating connection node line:', e);
+            }
+        };
+    }
+    // End Region: saveAgentTransfer
+
+    // Region: Apply Binding
+    var viewModel = new AgentTransferViewModel();
+    // Load agents when the page is ready
+    viewModel.LoadAgents();
+    // Load SoundFiles when the page is ready
+    viewModel.LoadSoundFiles();
+
+    var domElement = document.getElementById('frmAgentTransferBot');
+    ko.cleanNode(domElement);
+    ko.applyBindings(viewModel, domElement);
+    var dvBoxItemsElement = document.getElementById('dvAgentTransferBoxItems_' + dvBoxId);
+    if (dvBoxItemsElement != null) {
+        ko.applyBindings(viewModel, dvBoxItemsElement);
+    }
+
+    viewModel.updateConnectionNodeLine();
+    // End Region: Apply Binding
+</script>

@@ -1,0 +1,708 @@
+﻿@{
+	var themes = Context?.Items["UserTheme"]?.ToString() ?? "default";
+	Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.4/lodash.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.4.2/knockout-min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.18.1/moment.min.js"></script>
+
+<style>
+	::-webkit-scrollbar {
+		width: 3px; /* Adjust this to change the scrollbar width */
+	}
+
+	::-webkit-scrollbar-thumb {
+		background-color: #5c5c5c;
+		border-radius: 6px;
+	}
+
+	.template-list {
+		list-style-type: none;
+		padding-left: 0;
+	}
+
+	.modal-lg {
+		max-width: 900px; /* Increase size if needed */
+	}
+
+	.template-item {
+		border-radius: 10px;
+		background-color: #fdfdfd;
+	}
+
+	.template-header {
+		font-weight: bold;
+	}
+
+	.template-buttons a {
+		font-size: 0.85rem;
+	}
+
+	.template-body {
+		margin-top: 10px;
+		font-size: 15px;
+	}
+
+	.template-buttons {
+		margin-top: 15px;
+	}
+
+	.whatsapp-card {
+		background-image: url('https://whatap.in/Images/wpimage.png');
+		background-size: cover;
+		background-position: center;
+	@* padding: 16px; *@ border-radius: 12px 12px 0 0;
+		width: 100%;
+	}
+
+	hr {
+		border-top: 1px solid #ddd;
+		margin: 0.5rem 0;
+	}
+
+	.template-card {
+	@* background-color: rgba(255, 255, 255, 0.85); *@ border-radius: 10px;
+		padding: 0px 16px 16px;
+		box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+	}
+
+	.whatsapp-card .fw-bold {
+		font-size: 1rem;
+	@* color: #343a40; *@
+	}
+
+	.whatsapp-card .text-dark {
+		font-size: 13px;
+		line-height: 1.5;
+		white-space: pre-line;
+		font-family: sans-serif;
+	}
+
+	.whatsapp-card .btn-sm {
+		font-size: 0.85rem;
+		padding: 0.3rem 0.7rem;
+		border-radius: 6px;
+	}
+
+	.list-group-item.active {
+		color: #fff;
+		font-weight: 500;
+	}
+</style>
+
+<div class="container-fluid">
+	<div class="row">
+		<div class="col-md-3">
+			<h6 class="mb-3">Category</h6>
+			<ul class="list-group" data-bind="foreach: categories">
+				<li class="list-group-item d-flex align-items-center"
+					data-bind="click: function() { $parent.selectCategory($data); },
+					   css: { active: $data === $parent.selectedCategory() }">
+					<!-- Category Icons -->
+					<!-- ko if: $data.toLowerCase() === 'utility' -->
+					<i class="fa-solid fa-screwdriver-wrench me-2"></i>
+					<!-- /ko -->
+					<!-- ko if: $data.toLowerCase() === 'authentication' -->
+					<i class="fa fa-key me-2"></i>
+					<!-- /ko -->
+					<!-- Category Label -->
+					<span data-bind="text: $data"></span>
+				</li>
+			</ul>
+
+			<hr />
+			<ul class="list-group" data-bind="foreach: subtypeCounts" style="max-height: 600px; overflow-y: auto;">
+				<li class="list-group-item d-flex justify-content-between align-items-center"
+					data-bind="click: function() { $parent.selectedSubtype(key); },
+		   css: { active: $parent.selectedSubtype() === key }">
+					<span data-bind="text: displayName"></span>
+					<span class="badge bg-primary rounded-pill" data-bind="text: count"></span>
+				</li>
+			</ul>
+		</div>
+
+		<div class="col-md-9" style="height: 85vh;overflow-y: auto;">
+			<div class="d-flex justify-content-between align-items-center mb-3">
+				<h5 class="mb-0">Templates Library</h5>
+				<div class="dropdown">
+					<button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+						<i class="fa-solid fa-language"></i> &nbsp;	<span data-bind="text: selectedLanguageLabel"></span>
+					</button>
+					<ul class="dropdown-menu" style="width: 175px;transform: translate(0px, 43px)!important;    max-height: 355px;overflow-y: auto;">
+						<!-- ko foreach: availableLanguages -->
+						<li>
+							<a class="dropdown-item"
+							   href="#"
+							   data-bind="text: label, click: function() { $parent.changeLanguage(code); }"></a>
+						</li>
+						<!-- /ko -->
+					</ul>
+				</div>
+			</div>
+			<hr />
+			<div class="row g-3 pb-3" data-bind="foreach: filteredTemplates" style="background: linear-gradient(175deg, rgb(203 216 228) 0%, rgb(192 213 225) 25%, rgb(184 202 215) 50%, rgb(193, 210, 255) 75%, rgb(233 231 235) 100%);">
+				<div class="col-md-4" data-bind="click: $parent.openTemplateModal" style="cursor: pointer;">
+					<div class="whatsapp-card shadow-sm  pt-2" style="background-image: url('https://whatap.in/Images/wpimage.png'); background-size: cover;height: 362px;">
+						<div class="template-card bg-light m-3">
+							<i class="fa-solid fa-caret-left text-light" style="font-size: 28px;translate: -23px -10.5px;transform: rotate(270deg);"></i>
+							<div class="" style="max-height: 260px;overflow-y: auto;padding-right: 5px;">
+								<div data-bind="foreach: components">
+									<div class="fw-bold mb-2" data-bind="text: text, visible: type === 'HEADER'"></div>
+								</div>
+								<div data-bind="foreach: components">
+									<div class="text-dark" data-bind="text: text, visible: type === 'BODY'"></div>
+								</div>
+								<div class="mt-3" data-bind="foreach: components">
+									<div data-bind="if: type === 'BUTTONS'">
+										<hr class="my-2" />
+										<div class="d-flex flex-column gap-2" data-bind="foreach: buttons">
+											<!-- ko if: type === 'URL' -->
+											<a class="btn  border text-info d-flex align-items-center justify-content-center btn-sm"
+											   style="font-weight: 500;"
+											   data-bind="attr: { href: url }">
+												<span class="me-1"><i class="fa fa-external-link-alt"></i></span>
+												<span data-bind="text: text"></span>
+											</a>
+											<!-- /ko -->
+											<!-- ko if: type === 'PHONE_NUMBER' -->
+											<a class="btn  border text-info d-flex align-items-center justify-content-center btn-sm"
+											   data-bind="attr: { href: 'tel:' + $data.phone_number }, text: text">
+												<i class="fa fa-mobile"></i>
+											</a>
+											<!-- /ko -->
+											<!-- ko if: type === 'QUICK_REPLY' -->
+											<button class="btn  border text-info d-flex align-items-center justify-content-center btn-sm"
+													style="font-weight: 500;">
+												<span class="me-1"><i class="fa fa-reply"></i></span>
+												<span data-bind="text: text"></span>
+											</button>
+											<!-- /ko -->
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class=" bg-light">
+						<div class="d-flex justify-content-between align-items-center px-2 py-3">
+							<small class="text-muted">06:16</small>
+							<small class="text-muted" data-bind="text: name" style="white-space: nowrap;overflow: hidden;text-overflow: ellipsis;"></small>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+<div class="modal fade" id="templateModal" tabindex="-1" aria-labelledby="templateModalLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" data-bind="text: selectedTemplate() ? selectedTemplate().name : ''" style="    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;"></h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+
+			<div class="modal-body">
+				<div class="row">
+					<div class="col-md-6">
+						<p class="text-muted mb-2">
+							<span data-bind="text: selectedTemplate()?.category"></span> ›
+							<span data-bind="text: selectedTemplate()?.subtype"></span>
+						</p>
+
+						<div class="mb-3">
+							<span>
+								<b>Enter template details</b><br />
+								If you need to edit the content, select Customise template.
+							</span>
+							<br />
+							<label class="form-label">Name your template</label>
+							<input type="text" class="form-control"
+								   data-bind="value: editableTemplateName, valueUpdate: 'input', event: { input: checkTemplateName }" />
+
+							<small class="text-danger" data-bind="visible: showNameEmptyError">Template name is required.</small>
+							<small class="text-danger" data-bind="visible: showNameExistsError">Template name already exists.</small>
+						</div>
+
+						<div data-bind="foreach: selectedTemplate()?.components">
+							<!-- ko if: $data.type === 'BUTTONS' -->
+							<div class="mb-4" data-bind="foreach: buttons">
+								<!-- ko if: type === 'URL' -->
+								<div class="mb-2">
+									<div class="form-group" data-bind="visible: $root.selectedCategory() !== 'AUTHENTICATION'">
+										<label class="d-flex"><span>URL -&nbsp; </span> <p> <i class="fa fa-external-link-alt me-2 text-info"></i> <span data-bind="text: text"></span></p></label>
+										<input type="text" class="form-control" data-bind="value: url">
+									</div>
+								</div>
+								<!-- /ko -->
+								<!-- ko if: type === 'PHONE_NUMBER' -->
+								<div class="mb-2">
+									<div class="form-group">
+										<label>Phone number -  <p><i class="fa fa-phone me-2"></i><span data-bind="text: text"></span></p></label>
+										<input type="text" class="form-control" data-bind="value: phoneNumber">
+									</div>
+								</div>
+								<!-- /ko -->
+							</div>
+							<!-- /ko -->
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="my-2 text-end">
+							<div class=" btn-group">
+								<button class="btn btn-sm btn-outline-secondary" data-bind="click: () => previewMode('parameters'), css: { active: previewMode() === 'parameters' }">Parameters</button>
+								<button class="btn btn-sm btn-outline-secondary" data-bind="click: () => previewMode('example'), css: { active: previewMode() === 'example' }">Example</button>
+							</div>
+						</div>
+						<div class="whatsapp-card p-3 shadow-sm rounded bg-white">
+							<div class="template-card bg-light">
+								<i class="fa-solid fa-caret-left" style="font-size: 28px;translate: -23px -10px;color: #fbfaf9;transform: rotate(270deg);"></i>
+								<div data-bind="foreach: selectedTemplate()?.components">
+									<div class="fw-bold mb-2" data-bind="text: text, visible: type === 'HEADER'"></div>
+								</div>
+								<div data-bind="foreach: selectedTemplate()?.components">
+									<div class="text-dark" data-bind="html: $parent.getParsedBodyText($data), visible: type === 'BODY'"></div>
+								</div>
+								<div class="mt-3" data-bind="foreach: selectedTemplate()?.components">
+									<!-- ko if: $data.type === 'BUTTONS' -->
+									<div>
+										<div class="d-flex flex-column gap-2" data-bind="foreach: buttons">
+											<!-- ko if: $data.type === 'URL' -->
+											<a class="btn btn-outline-primary btn-sm d-flex align-items-center"
+											   data-bind="attr: { href: url }">
+												<i class="fa fa-external-link-alt me-2"></i>
+												<span data-bind="text: text"></span>
+											</a>
+											<!-- /ko -->
+											<!-- ko if: $data.type === 'PHONE_NUMBER' -->
+											<a class="btn btn-outline-secondary btn-sm d-flex align-items-center"
+											   data-bind="attr: { href: 'tel:' + $data.phone_number }">
+												<i class="fa fa-phone me-2"></i>
+												<span data-bind="text: text"></span>
+											</a>
+											<!-- /ko -->
+											<!-- ko if: $data.type === 'QUICK_REPLY' -->
+											<button class="btn btn-outline-secondary btn-sm d-flex align-items-center">
+												<i class="fa fa-reply me-2"></i>
+												<span data-bind="text: text"></span>
+											</button>
+											<!-- /ko -->
+										</div>
+									</div>
+									<!-- /ko -->
+								</div>
+								<small class="text-muted d-block mt-2 text-end" data-bind="text: currentTime"></small>
+							</div>
+						</div>
+						<div class="mt-2 text-muted small text-center" data-bind="html: previewMode() === 'parameters' ? 'Text in brackets {{}} are dynamic. They will update with your content when your message is sent.' : 'This is an example of what your customers might see.'"></div>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button class="btn btn-outline-info me-2" data-bind="click: customiseTemplate, css: { 'disabled': isSubmitting }">
+					<span data-bind="visible: isSubmitting"><i class="fa fa-spinner fa-spin me-2"></i>Processing...</span>
+					<span data-bind="visible: !isSubmitting()">Customise template</span>
+				</button>
+
+				<button class="btn btn-info" data-bind="enable: canSubmit, click: submitTemplate, css: { 'disabled': isSubmitting }">
+					<span data-bind="visible: isSubmitting"><i class="fa fa-spinner fa-spin me-2"></i>Submitting...</span>
+					<span data-bind="visible: !isSubmitting()">Submit</span>
+				</button>
+
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	function htmlEscape(str) {
+		return String(str)
+			.replace(/&/g, '&amp;')
+			.replace(/"/g, '&quot;')
+			.replace(/'/g, '&#39;')
+			.replace(/</g, '&lt;')
+			.replace(/>/g, '&gt;');
+	}
+
+	function TemplateViewModel() {
+		var self = this;
+
+		self.selectedTemplate = ko.observable(null);
+		self.editableTemplateName = ko.observable('');
+		self.isTemplateNameValid = ko.observable(true);
+		self.isTemplateNameChecked = ko.observable(false);
+		self.templateNameExists = ko.observable(false);
+		self.currentTime = ko.observable(moment().format('HH:mm'));
+		self.templates = ko.observableArray([]);
+		self.selectedCategory = ko.observable('All');
+		self.selectedSubtype = ko.observable();
+		self.templateNameMap = {};
+		self.isSubmitting = ko.observable(false);
+		self.previewMode = ko.observable('parameters');
+		self.selectedLanguage = ko.observable('en');
+
+		self.availableLanguages = [
+			{ code: 'en', label: 'English' },
+			{ code: 'hi', label: 'Hindi' },
+			{ code: 'gu', label: 'Gujarati' },
+			{ code: 'bn', label: 'Bengali' },
+			{ code: 'pa', label: 'Punjabi' },
+			{ code: 'ta', label: 'Tamil' },
+			{ code: 'te', label: 'Telugu' },
+			{ code: 'ml', label: 'Malayalam' },
+			{ code: 'mr', label: 'Marathi' },
+			{ code: 'kn', label: 'Kannada' }
+		];
+		self.changeLanguage = function (langCode) {
+			const prevSubtypeKey = self.selectedSubtype();
+
+			if (self.selectedLanguage() !== langCode) {
+				self.selectedLanguage(langCode);
+				debugger;
+				self.loadTemplates().then(() => {
+					const hasMatch = self.templates().some(t => t.subtypeKey === prevSubtypeKey);
+					if (hasMatch) {
+						self.selectedSubtype(prevSubtypeKey);
+					} else {
+						self.selectedSubtype(null);
+					}
+				});
+			}
+		};
+
+
+		self.selectedLanguageLabel = ko.computed(() => {
+			const lang = self.availableLanguages.find(l => l.code === self.selectedLanguage());
+			return lang ? lang.label + ' templates' : 'Templates';
+		});
+
+		self.loadTemplates = function () {
+			const lang = self.selectedLanguage() || 'en';
+			return fetch(`/WAMessage/Templatelibrary/GetTemplates?lang=${lang}`)
+				.then(res => res.json())
+				.then(data => {
+					const enriched = data.data.map(t => {
+						t.customName = ko.observable(t.customName || t.name || '');
+						t.subtypeKey = t.subtypeKey || t.subtype || 'unknown';
+						
+						if (t.components && Array.isArray(t.components)) {
+							t.components.forEach(component => {
+								if (component.type === 'BUTTONS' && Array.isArray(component.buttons)) {
+									component.buttons = component.buttons.map(button => ({
+										...button,
+										text: button.text || '',
+										type: button.type || '',
+										url: button.type === 'URL' ? ko.observable(button.url || '') : undefined,
+										phone_number: button.type === 'PHONE_NUMBER' ? ko.observable(button.phone_number || '') : undefined
+									}));
+								}
+							});
+						}
+						return t;
+					});
+
+					self.templates(enriched);
+				});
+		};
+
+		self.categories = ko.computed(() => {
+			const cats = self.templates().map(t => t.category);
+			return ['All', ...new Set(cats)];
+		});
+
+		self.categoryCounts = ko.computed(() => {
+			const counts = { 'All': self.templates().length };
+			self.templates().forEach(template => {
+				const cat = template.category || 'Uncategorized';
+				counts[cat] = (counts[cat] || 0) + 1;
+			});
+			return counts;
+		});
+
+		self.subtypeCounts = ko.computed(() => {
+			const filteredTemplates = self.selectedCategory() === 'All'
+				? self.templates()
+				: self.templates().filter(t => t.category === self.selectedCategory());
+
+			const counts = {};
+			filteredTemplates.forEach(t => {
+				const key = t.subtypeKey || 'unknown';
+				const displayName = t.subtype || key;
+
+				if (!counts[key]) {
+					counts[key] = {
+						key: key,
+						displayName: displayName,
+						count: 0
+					};
+				}
+				counts[key].count++;
+			});
+
+			return Object.values(counts);
+		});
+
+		self.filteredTemplates = ko.computed(() => {
+			let filtered = self.templates();
+
+			if (self.selectedCategory() && self.selectedCategory() !== 'All') {
+				filtered = filtered.filter(t => t.category === self.selectedCategory());
+			}
+			debugger;
+			if (self.selectedSubtype()) {
+				filtered = filtered.filter(t => t.subtypeKey === self.selectedSubtype());
+			}
+
+			return filtered;
+		});
+
+		self.getParsedBodyText = function (component) {
+			if (component.type !== 'BODY') return '';
+			const rawText = component.text || '';
+
+			if (self.previewMode() === 'parameters') {
+				return htmlEscape(rawText);
+			}
+			const example = component.example?.bodyText;
+			const exampleValues = Array.isArray(example) ? example[0] : [];
+			const parsedText = rawText.replace(/\{\{(\d+)\}\}/g, function (match, index) {
+				const i = parseInt(index, 10) - 1;
+				const replacement = exampleValues[i] || '';
+				return `<span class="text-success" style="font-weight: 500;">${htmlEscape(replacement)}</span>`;
+			});
+			return parsedText.replace(/\n/g, '<br/>');
+		};
+
+		self.openTemplateModal = function (template) {
+			self.selectedTemplate(template);
+			self.editableTemplateName(template.customName());
+			setTimeout(() => {
+				self.checkTemplateName();
+			}, 50);
+			const modal = new bootstrap.Modal(document.getElementById('templateModal'));
+			modal.show();
+		};
+
+		self.selectCategory = function (cat) {
+			self.selectedCategory(cat);
+			self.selectedSubtype(null);
+		};
+
+		self.isNameEmpty = ko.computed(() => !self.editableTemplateName() || self.editableTemplateName().trim().length === 0);
+		self.showNameEmptyError = ko.computed(() => self.isNameEmpty());
+		self.showNameExistsError = ko.computed(() => !self.isNameEmpty() && self.templateNameExists());
+		self.templateNameError = ko.observable('');
+
+		self.checkTemplateName = function () {
+			const templateName = self.editableTemplateName().trim();
+			const category = self.selectedCategory();
+
+			if (templateName === '') {
+				self.templateNameExists(false);
+				self.isTemplateNameValid(true);
+				self.isTemplateNameChecked(false);
+				return;
+			}
+
+			self.templateNameError('');
+			$.ajax({
+				url: '/WAMessage/Templatelibrary/CheckTemplateName',
+				type: 'GET',
+				data: { name: templateName, category: category },
+				success: function (response) {
+					if (self.editableTemplateName().trim() !== templateName) return;
+					self.templateNameExists(response.exists);
+				},
+				error: function () {
+					console.error('Error checking template name');
+				}
+			});
+		};
+
+		self.canSubmit = ko.computed(() => {
+			return self.editableTemplateName() && self.editableTemplateName().trim().length > 0;
+		});
+			self.customiseTemplate = function () {
+		if (!self.canSubmit()) {
+			alert('Please enter a valid name.');
+			return;
+		}
+
+		if (!self.selectedTemplate()) {
+			alert('No template selected.');
+			return;
+		}
+
+		self.isSubmitting(true);
+
+		const template = self.selectedTemplate();
+		const jsonData = {
+			name: self.editableTemplateName().trim(),
+			language: 'en',
+			category: template.category,
+			subtype: template.subtype,
+			components: template.components.map(component => {
+				const base = { type: component.type };
+
+				if (component.type === 'HEADER') {
+					base.format = 'TEXT';
+					base.text = component.text;
+				}
+
+				if (component.type === 'BODY') {
+					base.text = component.text;
+					if (component.example) {
+						base.example = {
+							body_text: component.example.bodyText || []
+						};
+					}
+				}
+
+				if (component.type === 'BUTTONS') {
+					base.buttons = component.buttons.map(button => {
+						const btn = {
+							type: button.type,
+							text: button.text
+						};
+						if (button.type === 'URL') {
+							btn.url = typeof button.url === 'function' ? button.url() : button.url;
+						}
+						if (button.type === 'PHONE_NUMBER') {
+							btn.phone_number = typeof button.phone_number === 'function'
+								? button.phone_number()
+								: button.phoneNumber;
+						}
+						return btn;
+					});
+				}
+
+				return base;
+			})
+		};
+
+		$.ajax({
+			url: '/WAMessage/Templatelibrary/CustomiseTemplate', 
+			type: 'POST',
+			contentType: 'application/json',
+			data: JSON.stringify(jsonData),
+				success: function (response) {
+		self.isSubmitting(false);
+		if (response && response.success && response.redirectUrl) {
+			window.location.href = response.redirectUrl;
+		} else {
+			showNotification('danger', response.message || "Failed to customise template.");
+		}
+	},
+			error: function (xhr) {
+				self.isSubmitting(false);
+				let errorMsg = "Something went wrong during customization.";
+				try {
+					const errorResponse = JSON.parse(xhr.responseText);
+					if (errorResponse && errorResponse.message) {
+						errorMsg = errorResponse.message;
+					}
+				} catch (e) { }
+				showNotification('danger', errorMsg);
+			}
+		});
+	};
+
+		self.submitTemplate = function () {
+			if (!self.canSubmit()) {
+				alert('Please enter a valid name.');
+				return;
+			}
+
+			if (!self.selectedTemplate()) {
+				alert('No template selected.');
+				return;
+			}
+
+			self.isSubmitting(true);
+
+			const template = self.selectedTemplate();
+			const jsonData = {
+				name: self.editableTemplateName().trim(),
+				language: 'en',
+				category: template.category,
+				subtype: template.subtype,
+				components: template.components.map(component => {
+					const base = { type: component.type };
+
+					if (component.type === 'HEADER') {
+						base.format = 'TEXT';
+						base.text = component.text;
+					}
+
+					if (component.type === 'BODY') {
+						base.text = component.text;
+						if (component.example) {
+							base.example = {
+								body_text: component.example.bodyText || []
+							};
+						}
+					}
+
+					if (component.type === 'BUTTONS') {
+						base.buttons = component.buttons.map(button => {
+							const btn = {
+								type: button.type,
+								text: button.text
+							};
+							if (button.type === 'URL') {
+								btn.url = typeof button.url === 'function' ? button.url() : button.url;
+							}
+							if (button.type === 'PHONE_NUMBER') {
+								btn.phone_number = typeof button.phone_number === 'function'
+									? button.phone_number()
+									: button.phoneNumber;
+							}
+							return btn;
+						});
+					}
+
+					return base;
+				})
+			};
+
+			$.ajax({
+				url: '/WAMessage/Templatelibrary/SubmitTemplate',
+				type: 'POST',
+				contentType: 'application/json',
+				data: JSON.stringify(jsonData),
+				success: function (response) {
+					self.isSubmitting(false);
+					if (response && response.success) {
+						showNotification('success', response.message || "Template submitted successfully!");
+						bootstrap.Modal.getInstance(document.getElementById('templateModal'))?.hide();
+					} else {
+						showNotification('danger', response.message || "Failed to submit template.");
+					}
+				},
+				error: function (xhr) {
+					self.isSubmitting(false);
+					let errorMsg = "Something went wrong while submitting the template.";
+					try {
+						const errorResponse = JSON.parse(xhr.responseText);
+						if (errorResponse && errorResponse.message) {
+							errorMsg = errorResponse.message;
+						}
+					} catch (e) { }
+					showNotification('danger', errorMsg);
+				}
+			});
+		};
+		self.loadTemplates();
+	}
+
+	$(document).ready(function () {
+		var vm = new TemplateViewModel();
+		ko.applyBindings(vm);
+	});
+</script>
+

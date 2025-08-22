@@ -1,0 +1,177 @@
+﻿@model OmniApp.Data.DBModels.RCSAgents
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using OmniApp.Domain.RcsModels
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@{
+	var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+	Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+@{
+	int role = workContext.CurrentUser.RoleId;
+	string userName = workContext.CurrentUser.UserName;
+}
+
+<div>
+	<div class="d-flex justify-content-between">
+		<div>
+			<h5 class="mb-0">RCS Agent</h5>
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="#">Home</a></li>
+					<li class="breadcrumb-item"><a href="#">RCS</a></li>
+					<li class="breadcrumb-item active" aria-current="page">RCS Agent</li>
+				</ol>
+			</nav>
+		</div>
+
+	</div>
+	<hr>
+</div>
+
+
+	<!-- Button trigger modal -->
+	<button type="button" class="btn btn-outline-info btn-sm mb-2" data-bs-toggle="modal" id="addServer" data-bs-target="#mdlAddEditRCSAgent">
+		<i class="fa fa-plus pe-lg-2"></i> Add Agent
+	</button>
+
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#filterRCSRecord" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="filterRCSRecord" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row ">
+                    <div class="col-md-4 mt-2">
+                        <label for="validationDefault01" class="form-label">Agent Name</label>
+                        <input type="text" class="form-control" id="FilterAgentName" value="" required>
+                    </div>
+                    <div class="col-6 mt-2">
+                    <br>
+                    <button class="btn btn-outline-primary mb-1 mb-md-0" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                    <button class="btn btn-outline-info mb-1 mb-md-0" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@Html.AjaxGrid(Url.Action("RCSAgentList", "RCSAgents"))
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditRCSAgent" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+	<div class="modal-dialog modal-xl">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="staticBackdropLabel">RCS Agent</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div id="dvAddEditRCSAgent">
+				@await Html.PartialAsync("_AddEditRCSAgent")
+			</div>
+		</div>
+	</div>
+</div>
+<script src="~/projectlibs/commonjs/commonaddeditgridresolvejs.js"></script>
+<script>
+	$(document).ready(function () {
+		// Used for add edit grid reload problem
+		bindFormSubmissionGridResolve('#AddOrEditForm', '#mdlAddEditRCSAgent');
+	});
+</script>
+<script>
+	 function clearForm($form) {
+		 // Clear form inputs
+		 $form.find(':input').val('');
+		 $form.find(':checkbox, :radio').prop('checked', false);
+
+		 // Clear image preview sections
+		 $('#AgentImagePreview').empty();
+		 $('#AgentLogoPreview').empty();
+
+		 // Clear hidden fields for image names if present
+		 $('#AgentImageName').val('');
+		 $('#AgentLogoName').val('');
+	 }
+
+	 $('#addServer').click(function () {
+		 clearForm($("#AddOrEditForm"));
+		 $('#mdlAddEditRCSAgent').modal('show');
+	 });
+
+
+	 const btnFilter = document.getElementById('btnFilter');
+	 const btnClear = document.getElementById('btnClear');
+	 const FilterAgentName = document.getElementById('FilterAgentName');
+	 btnFilter.addEventListener('click', e => {
+		 debugger;
+		 const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+		 grid.url.searchParams.set("RCSAgentName", FilterAgentName.value);
+		 grid.reload();
+	 })
+	 btnClear.addEventListener('click', e => {
+		 const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+		 FilterAgentName.value = "";
+		 grid.url.searchParams.set("RCSAgentName", FilterAgentName.value);
+		 grid.reload();
+	 });
+
+	 function OnEditActoinClicked(id) {
+		 $('#staticBackdropLabel').text('Edit Agent'); // Set modal title
+
+		 $.ajax({
+			 url: '/RCSMessage/RCSAgents/GetRCsAgent',
+			 type: 'GET',
+			 data: { RCSAgentId: id }, // pass the ID to backend
+			 success: function (data) {
+				 // Inject the returned partial into the container
+				 $('#dvAddEditRCSAgent').html(data);
+
+				 // Show the modal (it must exist inside the partial)
+				 $('#mdlAddEditRCSAgent').modal('show');
+			 },
+			 error: function () {
+				 alert('Failed to load agent data.');
+			 }
+		 });
+	 }
+
+	function OnDeleteActionClicked(id) {
+		 Swal.fire({
+			 title: 'Are you sure, You want to delete this record?',
+			 text: "You won't be able to revert this!",
+			 icon: 'warning',
+			 showCancelButton: true,
+			 confirmButtonColor: 'var(--ar-primary)',
+			 cancelButtonColor: 'var(--ar-danger)',
+			 confirmButtonText: 'Yes, delete it!'
+		 }).then((result) => {
+			 if (result.isConfirmed) {
+				 var url = "@Url.Action("DeleteAgent", "RCSAgents", new { area = "RCSMessage" })";
+
+				 $.ajax({
+					 url: url,
+					 type: "POST",
+					 data: { agentId: id },
+					 success: function (response) {
+						 if (response && response.startsWith("Success#")) {
+							 showNotification('success', response.split("#")[1]);
+							 const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+							 grid.reload();
+						 } else {
+							 showNotification('danger', response.split("#")[1] || "An error occurred.");
+						 }
+					 },
+					 error: function (xhr) {
+						 showNotification('danger', "Error: " + xhr.responseText);
+					 }
+				 });
+			 }
+		 });
+	 }
+</script>

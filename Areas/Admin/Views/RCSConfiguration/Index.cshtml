@@ -1,0 +1,254 @@
+﻿<style>
+    table {
+        text-align: center;
+    }
+</style>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<div class="col-lg-12">
+    <div class="row  tab-pane active" id="tabRCS">
+        <input type="hidden" name="tab" value="RCS" />
+        <!--SMS header tab start-->
+        <div class="col-md-2">
+            <ul class="nav nav-tabs mx-2" id="InnerRCSTab" role="tablist">
+                <li id="liAccountSettings" class="nav-item">
+                    <a href="#tabAccountSettings" id="AccountSettings-tab" class="nav-link active" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabAccountSettings" aria-selected="true">
+                        <i class="fa fa-sun me-2"></i>
+                        <span class="hidden-xs">Account Settings</span>
+                    </a>
+                </li>
+                
+                <li id="liAgent" class="nav-item">
+                    <a href="#tabAgent" id="Agent-tab" class="nav-link" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabAgent" aria-selected="false">
+                        <i class="fa fa-user-secret me-2"></i>
+                        <span class="hidden-xs">Manage Agent</span>
+                    </a>
+                </li>
+                <li id="liTemplate" class="nav-item">
+                    <a href="#tabTemplate" id="Template-tab" class="nav-link" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabTemplate" aria-selected="false">
+                    
+                        <i class="fa-solid fa-clipboard-list  me-2"></i>
+                        <span class="hidden-xs">Template List</span>
+                    </a>
+                </li>
+                <li id="liDelivery" class="nav-item">
+                    <a href="#tabDelivery" id="Delivery-tab" class="nav-link" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabDelivery" aria-selected="false">
+                        <i class="fa fa-chart-line me-2"></i>
+                        <span class="hidden-xs">Delivery Report</span>
+                    </a>
+                </li>
+                <li id="liAPIReport" class="nav-item">
+                    <a href="#tabAPIReport" id="APIReport-tab" class="nav-link" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabAPIReport" aria-selected="false">
+                        <i class="fa fa-database me-2"></i>
+                        <span class="hidden-xs">API Report</span>
+                    </a>
+                </li>
+                
+            </ul>
+        </div>
+        <!--SMS body start-->
+        <div class="col-md-10 tab-content" id="InnerRCSTabContent" style="border-left: 1px solid #c9c3c3;">
+            <!-- Inner SMS Profile Tab Panel-->
+            <div class="tab-pane fade show active" id="tabAccountSettings" role="tabpanel" aria-labelledby="tabAccountSettings-tab">
+                <div id="divAccountSettingContent">
+                    @await Html.PartialAsync("_AccountSetting")
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tabAgent" role="tabpanel" aria-labelledby="tabAgent-tab">
+                <div id="divAgentContent">
+                    @await Html.PartialAsync("_AgentList")
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tabTemplate" role="tabpanel" aria-labelledby="tabTemplate-tab">
+                <div id="divTemplateContent">
+                    @await Html.PartialAsync("_TemplateList")
+                </div>
+            </div>
+           @*  <div class="tab-pane fade" id="tabMessageManagement" role="tabpanel" aria-labelledby="tabMessageManagement-tab">
+                <div id="divMessageManagementContent">
+                    @await Html.PartialAsync("_MessageManagement")
+                </div>
+            </div> *@
+            <div class="tab-pane fade" id="tabDelivery" role="tabpanel" aria-labelledby="tabDelivery-tab">
+                <div id="divDeliveryReportContent">
+                    @await Html.PartialAsync("_DeliveryReport")
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tabAPIReport" role="tabpanel" aria-labelledby="tabAPIReport-tab">
+                <div id="divAPIReportContent">
+                    @await Html.PartialAsync("_APIReport")
+                </div>
+            </div>
+        </div>
+       
+    </div>
+</div>
+
+<script>
+    var RCSCampaignId = @(Context.Session.GetInt32("RCSCampaignId") ?? 0);
+</script>
+<script>
+
+    //On tab click
+    $(document).ready(function () {
+
+     document.querySelectorAll(".mvc-grid").forEach(function(element) {
+        new MvcGrid(element);
+    });
+
+          $('#InnerRCSTab a').on('click', function (e) {
+            e.preventDefault();
+            $(this).tab('show');
+        })
+        $('#InnerRCSTab li:first-child a').tab('show'); // Select first tab
+    });
+
+
+    // API Report Part filter button
+     btnAPIFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector("#divAPIReportContent .mvc-grid"));
+        grid.url.searchParams.set("MessageType", FilterAPITemplateType.value);
+        grid.url.searchParams.set("TemplateName", FilterTemplateAPIName.value);
+        grid.url.searchParams.set("AgentName", FilterAgentName.value);
+        grid.url.searchParams.set("MaskId", FilterMaskId.value);
+        grid.reload();
+    })
+    
+
+    // API Report Part clear button
+    btnAPIClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector("#divAPIReportContent .mvc-grid"));
+        FilterAPITemplateType.value = "";
+        FilterTemplateAPIName.value = "";
+        FilterAgentName.value = "";
+        FilterMaskId.value = "";
+
+        grid.url.searchParams.set("MessageType", FilterAPITemplateType.value);
+        grid.url.searchParams.set("TemplateName", FilterTemplateAPIName.value);
+        grid.url.searchParams.set("AgentName", FilterAgentName.value);
+        grid.url.searchParams.set("MaskId", FilterMaskId.value);
+        grid.reload();
+    });
+  
+
+
+     // Template Report Part Filter button
+     document.getElementById("btnTemplateFilter").addEventListener("click", function () {
+        const grid = new MvcGrid(document.querySelector("#divTemplateListContent .mvc-grid"));
+
+        const templateName = document.getElementById("FilterTemplateName")?.value.trim();
+        const templateStatus = document.getElementById("FilterTemplateStatus")?.value;
+        const templateType = document.getElementById("FilterTemplateType")?.value;
+
+        grid.url.searchParams.delete("TemplateName");
+        grid.url.searchParams.delete("TemplateStatus");
+        grid.url.searchParams.delete("TemplateType");
+
+        // Conditionally add only if value is non-empty
+        if (templateName) {
+            grid.url.searchParams.set("TemplateName", templateName);
+        }
+        if (templateStatus) {
+            grid.url.searchParams.set("TemplateStatus", templateStatus);
+        }
+        if (templateType) {
+            grid.url.searchParams.set("TemplateType", templateType);
+        }
+
+        grid.reload();
+    });
+
+
+    // Template Report Part clear button
+    document.getElementById("btnTemplateClear").addEventListener("click", function () {
+        const grid = new MvcGrid(document.querySelector("#divTemplateListContent .mvc-grid"));
+
+        // Reset values in form
+        document.getElementById("FilterTemplateName").value = "";
+        document.getElementById("FilterTemplateStatus").value = "";
+        document.getElementById("FilterTemplateType").value = "";
+
+        // Remove filters from URL
+        grid.url.searchParams.delete("TemplateName");
+        grid.url.searchParams.delete("TemplateStatus");
+        grid.url.searchParams.delete("TemplateType");
+
+        grid.reload();
+    });
+
+
+    // Delivery Report Code functionality  for filter and date picker 
+        document.getElementById("btnDeliveryFilter").addEventListener("click", function () {
+        const grid = new MvcGrid(document.querySelector("#DeliveryGridContainer .mvc-grid"));
+
+        const number = document.getElementById("FilterDeliveryNumber").value.trim();
+        const maskId = document.getElementById("FilterDeliveryMaskId").value.trim();
+        const deliveryStatus = document.getElementById("FilterDeliveryReportStatus").value.trim();
+
+        grid.url.searchParams.delete("Number");
+        grid.url.searchParams.delete("MaskId");
+        grid.url.searchParams.delete("DeliveryStatus");
+
+        if (number) grid.url.searchParams.set("Number", number);
+        if (maskId) grid.url.searchParams.set("MaskId", maskId);
+        if (deliveryStatus) grid.url.searchParams.set("DeliveryStatus", deliveryStatus);
+
+        grid.reload();
+    });
+
+    // Delivery Report Part clear button
+    document.getElementById("btnDeliveryClear").addEventListener("click", function () {
+        document.getElementById("FilterDeliveryNumber").value = "";
+        document.getElementById("FilterDeliveryMaskId").value = "";
+        document.getElementById("FilterDeliveryReportStatus").value = "";
+
+        const grid = new MvcGrid(document.querySelector("#DeliveryGridContainer .mvc-grid"));
+        grid.url.searchParams.delete("Number");
+        grid.url.searchParams.delete("MaskId");
+        grid.url.searchParams.delete("DeliveryStatus");
+
+        grid.reload();
+    });
+
+     // Update delivery grid data for date range 
+    function updateGridData(startDate, endDate, RCSCampaignId) {
+             startDate = encodeURIComponent(startDate);
+             endDate = encodeURIComponent(endDate);
+             RCSCampaignId = encodeURIComponent(RCSCampaignId);
+             const grid = new MvcGrid(document.querySelector("#DeliveryGridContainer .mvc-grid"));
+             grid.url.searchParams.set("startDate", startDate);
+             grid.url.searchParams.set("endDate", endDate);
+             grid.url.searchParams.set("RCSCampaignId", RCSCampaignId);
+             grid.reload();
+    }
+
+
+    function initializeDatePicker() {
+            var start = moment().subtract(2, 'days');
+            var end = moment();
+
+            function cb(start, end) {
+                $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY'));
+                updateGridData(start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'), RCSCampaignId);
+            }
+
+            $('#reportrange').daterangepicker({
+                showDropdowns: true,
+                linkedCalendars: false,
+                startDate: start,
+                endDate: end,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                },
+                cancelClass: "btn-warning",
+            }, cb);
+
+            // Run the callback manually to trigger data load
+            cb(start, end);
+        }         
+</script>

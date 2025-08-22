@@ -1,0 +1,159 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.UserModels
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Message Statistics";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<style>
+    table {
+        text-align: center;
+    }
+
+    .badge {
+        font-size: 15px;
+    }
+</style>
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">Message Statistics</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Message Statistics</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+    </div>
+</div>
+<hr>
+
+<form class="row row-cols-sm-auto g-3 align-items-center" method="post" asp-area="Reports" asp-controller="MessageStatistics" asp-action="Index">
+
+    <div class="col-md-2" id="DivFromDate">
+        <label class="form-label">From Date</label>
+        <input id="FromDate" name="FromDate" type="date" class="form-control" value="" data-errormessage="Select FromDate" required />
+    </div>
+    <div class="col-md-2" id="DivToDate">
+        <label class="form-label">To Date</label>
+        <input id="ToDate" name="ToDate" type="date" class="form-control" value="" data-errormessage="Select ToDate" required />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Status</label>
+        <select id="status" name="status" class="form-select" data-errormessage="Select Status" onchange="DropdownChangeAccordingItem(this);" required>
+            <option value="1" selected>System Status</option>
+            <option value="2">User Status</option>
+        </select>
+    </div>
+    <div class="col-md-2" id="DivUserName" style="display:none;">
+        <label class="form-label">User Name</label>
+        <div data-url="People" data-multi="False" data-title="People" data-for="Autocomplete" class="mvc-lookup mvc-lookup-browseless">
+            <div class="mvc-lookup-values" data-for="Autocomplete">
+                <input autocomplete="off" class="mvc-lookup-value " id="Autocomplete" name="Autocomplete" type="hidden" value="" />
+            </div>
+            <div class="mvc-lookup-control" data-for="Autocomplete">
+                <input id="UserName" type="text" value="" class=" mvc-lookup-input form-control" autocomplete="off" data-errormessage="User Name can not be blank" required>
+            </div>
+        </div>
+    </div>
+    <div class="">
+        <br>
+        <button type="submit" id="btnStatistics" class="btn btn-outline-info" onclick="return showData();"><i class="fa fa-chart-bar me-2"></i>Statistics</button>
+    </div>
+</form>
+
+<div id="spinner-container" class="d-flex justify-content-center align-items-center">
+    <div id="spinner" role="status" style="display: none; margin-top:8rem;">
+        <lord-icon src="https://cdn.lordicon.com/rqptwppx.json" trigger="loop" state="loop-cycle"
+                   style="width:58px;height:58px"></lord-icon>
+    </div>
+</div>
+
+<div style="text-align:center;display:none;" id="label" class="pt-5">
+
+    <div style="text-align: center;">
+        <hr>
+        <div style="border-top: 1px soild ;"></div>
+        <p class="" style="translate: 0 -28px;">
+            <span class="badge  text-info"
+                  style=" padding: 4px 10px; border-radius: 16px;box-shadow: 2px 3px 2px 1px #b5b1b1;background: aliceblue;" id="selectedDate">
+                Message Statistics
+            </span>
+        </p>
+    </div>
+
+</div>
+
+<div id="LoadHide">
+    <div class="col-lg-12 d-flex">
+        <div class="col-12 col-lg-6">
+            <div class="hide" id="dvPieChart">
+                <div id="ChartData"></div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6">
+            <div id="dataTableContainer"></div>
+        </div>
+    </div>
+    <br>
+    <hr>
+    <div class="row">
+        <div id="pendingOnRouteContainer" class="col-6"></div>
+        <div id="pendingOnUserContainer" class="col-6"></div>
+    </div>
+    <div id="deliveryStatusInfoContainer"></div>
+</div>
+
+<!-- Modal For Template -->
+<div class="modal fade" id="UsersReport" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title">User Messages Report</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="divUsersReport" class="card-body">
+                <!--Filter Data-->
+                <div class="accordion" id="DataFilter">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                <i class="ai-collapse "></i>  Filter Records
+                            </button>
+                        </h2>
+                        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                            <div class="accordion-body">
+                                <form id="frmFilter" class="row">
+                                    <div class="col-md-4">
+                                        <label class="form-label">Sender Id</label>
+                                        <input type="text" class="form-control" id="FilterSenderId" value="" placeholder="Enter Sender-Id">
+                                    </div>
+                                    <div class="col-md-4 py-4">
+                                        <button class="btn btn-outline-primary" id="btnFilter" type="button">Filter</button>
+                                        <button class="btn btn-outline-info" id="btnClear" type="button">Clear Filter</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-2" id="divGridContent">
+                </div>
+            </div>
+            <!-- Hidden fields to store values -->
+            <input type="hidden" id="deliveryStatusField">
+            <input type="hidden" id="userIdField">
+            <input type="hidden" id="fromDateField">
+            <input type="hidden" id="toDateField">
+        </div>
+    </div>
+</div>
+
+<!-- Include JavaScript files  -->
+<script src="~/projectlibs/Reports/MessageStatistics.js"></script>

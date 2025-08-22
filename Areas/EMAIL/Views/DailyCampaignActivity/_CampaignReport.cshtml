@@ -1,0 +1,410 @@
+﻿@model OmniApp.Data.DBModels.SmsCampaigns
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using Newtonsoft.Json
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.SmsModels;
+@using OmniApp.Common;
+@using OmniApp.Common.Infrastructure;
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@using OmniApp.Domain.UserModels;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+
+@{
+}
+
+
+
+<div class="tab-content">
+    <div id="tabCampaignReport" class="tab-pane active">
+        <div id="campaignReportGrid">
+            <div class="accordion" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row mt-2">
+                                <div class="col-md-2">
+                                    <label for="FilterCampaignName" class="form-label">Campaign name:</label>
+                                    <input type="text" class="form-control" id="FilterCampaignName" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="FilterSenderId" class="form-label">SenderId:</label>
+                                    <input type="text" class="form-control" id="FilterSenderId" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="FilterCreditUsed" class="form-label">Credit used:</label>
+                                    <input type="text" class="form-control" id="FilterCreditUsed" required>
+                                </div>
+                                <div class="col-md-6 d-flex align-items-end mt-3 mt-md-0">
+                                    <button class="btn btn-outline-primary me-2" id="btnFilter" type="button">
+                                        <i class="fa fa-filter"></i> &nbsp; Filter
+                                    </button>
+                                    <button class="btn btn-outline-info" id="btnClear" type="button">
+                                        <i class="fa-solid fa-rotate-left"></i> &nbsp; Clear Filter
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            @Html.AjaxGrid(Url.Action("CampaignList", "DailyCampaignActivity", new { area = "SMS" }))
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditCampaign" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Campaign Info <i class="fa-solid fa-circle-info" style="color:#448c74;"></i></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row mt-2" id="dvTable">
+
+                    <div class="col-md-6 ">
+                        <br>
+                        <table class=" table table-sm" id="tblOptionList" style="font-size: small;">
+                            <tr>
+                                <th class="bg-secondary">Delivery Status </th>
+                                <th class="bg-secondary">StatusCount</th>
+                            </tr>
+                            <tbody id="messagesTableCount" class="table" style="width:100%"></tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6 ">
+                        <br>
+                        <div class="border rounded-3">
+                            <div class="" style="padding-left: 14px;">
+                                <canvas id="yourCanvasID"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- this div display the alert -->
+                <div id="noDataAlert" class="alert alert-danger" style="display: none;">
+                    <strong> For This Id stats are not available!</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+@section Scripts {
+    <script>
+
+            function OnDeliveryReportClicked(smsCampaignId) {
+                alert('inside OnDeliveryReportClicked calling ')
+                // Store the smsCampaignId in a hidden input field or a global variable if needed
+                $('#smsCampaignId').val(smsCampaignId);
+
+                // Retrieve the selected report type from the dropdown
+                var reportType = $('#reportType').val();
+
+                // Check if the selected report type is "DeliveryReport"
+                if (reportType === "DeliveryReport") {
+                    // Switch to the second tab (index 1)
+                    $('a[href="#tabDeliveryReport"]').tab('show');
+
+                    // Optionally, you can handle further actions with smsCampaignId here
+                    console.log("Selected SMS Campaign ID: " + smsCampaignId);
+
+                    // Retrieve the date range from session storage or set default values
+                    const startDate = sessionStorage.getItem('startDate') || moment().subtract(2, 'days').format('YYYY-MM-DD');
+                    const endDate = sessionStorage.getItem('endDate') || moment().format('YYYY-MM-DD');
+
+                    // Call updateGridData with the current date range and smsCampaignId
+                    updateGridData(startDate, endDate, smsCampaignId);
+                } else {
+                    // Redirect to the Delivery Report view
+                    window.location.href = '@Url.Action("DeliveryList", "DailyRecords")' + '?smsCampaignId=' + smsCampaignId;
+                }
+            }
+            // function OnDeliveryReportClicked(smsCampaignId) {
+            //     debugger;
+            //     // Store the smsCampaignId in a hidden input field or a global variable if needed
+            //     $('#selectedSmsCampaignId').val(smsCampaignId);
+
+            //     // Switch to the second tab (index 1)
+            //     $('a[href="#tabMessageManagement"]').tab('show');
+
+            //     // Optionally, you can handle further actions with smsCampaignId here
+            //     console.log("Selected SMS Campaign ID: " + smsCampaignId);
+            // }
+
+        // $(document).ready(function () {
+        //         function OnDeliveryReportClicked(smsCampaignId) {
+        //             alert('hi');
+        //             debugger;
+        //             var url = getDeliveryReportUrl(smsCampaignId);
+        //             window.location.href = url;
+        //         }
+
+        //         function getDeliveryReportUrl(smsCampaignId) {
+        //             return "/SMS/DailyCampaignActivity/OnClickDeliveryReport?area=SMS&smsCampaignId=" + smsCampaignId;
+        //         }
+        //     });
+
+            // btnFilter.addEventListener('click', e => {
+            //     debugger;
+            //     const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            //     grid.url.searchParams.set("CampaignName", FilterCampaignName.value);
+            //     grid.url.searchParams.set("SenderId", FilterSenderId.value);
+            //     grid.url.searchParams.set("CreditUsed", FilterCreditUsed.value);
+            //     grid.reload();
+            // })
+
+            // btnClear.addEventListener('click', e => {
+            //     debugger;
+            //     const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            //     FilterCampaignName.value = "";
+            //     FilterSenderId.value = "";
+            //     FilterCreditUsed.value = "";
+            //     grid.url.searchParams.set("CampaignName", FilterCampaignName.value);
+            //     grid.url.searchParams.set("SenderId", FilterSenderId.value);
+            //     grid.url.searchParams.set("CreditUsed", FilterCreditUsed.value);
+            //     grid.reload();
+            // });
+
+
+            // btnFilter.addEventListener('click', e => {
+            //     debugger;
+            //     const campaignGrid = new MvcGrid(document.querySelector(".mvc-grid"));
+            //     campaignGrid.url.searchParams.set("CampaignName", FilterCampaignName.value);
+            //     campaignGrid.url.searchParams.set("SenderId", FilterSenderId.value);
+            //     campaignGrid.url.searchParams.set("CreditUsed", FilterCreditUsed.value);
+            //     campaignGrid.reload();
+            // })
+
+            // btnClear.addEventListener('click', e => {
+            //     debugger;
+            //     const campaignGrid = new MvcGrid(document.querySelector(".mvc-grid"));
+            //     FilterCampaignName.value = "";
+            //     FilterSenderId.value = "";
+            //     FilterCreditUsed.value = "";
+            //     campaignGrid.url.searchParams.set("CampaignName", FilterCampaignName.value);
+            //     campaignGrid.url.searchParams.set("SenderId", FilterSenderId.value);
+            //     campaignGrid.url.searchParams.set("CreditUsed", FilterCreditUsed.value);
+            //     campaignGrid.reload();
+            // });
+
+            // function OnDeliveryReportClicked(smsCampaignId) {
+            //     alert('hi');
+            //     switchToTab('tabMessageManagement');
+            //     $.ajax({
+            //         url: getDeliveryReportUrl(smsCampaignId),
+            //         success: function (data) {
+            //             $('#divMessageManagementContent').html(data);
+            //         }
+            //     });
+            // }
+
+            // function getDeliveryReportUrl(smsCampaignId) {
+            //     return "/SMS/DailyCampaignActivity/OnClickDeliveryReport?area=SMS&smsCampaignId=" + smsCampaignId;
+            // }
+
+                //         function OnDeliveryReportClicked(smsCampaignId) {
+                // // //             alert('hi');
+                // // //             debugger;
+                //              var url = getDeliveryReportUrl(smsCampaignId);
+                //            window.location.href = url;
+                //         }
+
+                //       function getDeliveryReportUrl(smsCampaignId) {
+                //              return "/SMS/DailyCampaignActivity/OnClickDeliveryReport?area=SMS&smsCampaignId=" + smsCampaignId;
+                //        }
+
+
+            // function loadDeliveryReport(id) {
+            //     // Perform an AJAX call to load the Delivery Report data
+            //     $.ajax({
+            //         url: 'sms/DailyCampaignActivity/Deliverylist', // The appropriate action in your controller
+            //         type: 'GET',
+            //         data: { reportId: id }, // Pass any necessary data to load the report
+            //         success: function (response) {
+            //             // Load the response (e.g., the HTML content) into the Delivery Report tab content
+            //             $('#divMessageManagementContent').html(response);
+
+            //             // Switch to the Delivery Report tab
+            //             $('#tabMessageManagement').tab('show');
+            //         },
+            //         error: function () {
+            //             alert('Failed to load the Delivery Report.');
+            //         }
+            //     });
+            // }
+
+            // Assuming you have a button in your Campaign Report grid like this:
+            // <button onclick="loadDeliveryReport(1)">View Delivery Report</button>
+
+
+            // function OnDeliveryReportClicked(smsCampaignId) {
+            //     // Switch to the "Delivery Report" tab
+            //     switchToTab('tabMessageManagement');
+
+            //     // Get the URL for the delivery report
+            //     var url = getDeliveryReportUrl(smsCampaignId);
+
+            //     // Use AJAX to load the content into the "Delivery Report" tab
+            //     $.ajax({
+            //         url: url,
+            //         success: function (data) {
+            //             // Populate the content of the "Delivery Report" tab
+            //             $('#divMessageManagementContent').html(data);
+            //         },
+            //         error: function () {
+            //             alert("Failed to load delivery report.");
+            //         }
+            //     });
+            // }
+
+            // function getDeliveryReportUrl(smsCampaignId) {
+            //     return "/SMS/DailyCampaignActivity/OnClickDeliveryReport?area=SMS&smsCampaignId=" + smsCampaignId;
+            // }
+
+
+
+            // function OnDeliveryReportClicked(smsCampaignId) {
+            //     switchToTab('tabMessageManagement');
+            //     $.ajax({
+            //         url: getDeliveryReportUrl(smsCampaignId),
+            //         success: function (data) {
+            //             $('#divMessageManagementContent').html(data);
+            //         },
+            //         error: function () {
+            //             alert("Failed to load delivery report.");
+            //         }
+            //     });
+            // }
+
+            // function getDeliveryReportUrl(smsCampaignId) {
+            //     return "/SMS/DailyCampaignActivity/OnClickDeliveryReport?area=SMS&smsCampaignId=" + smsCampaignId;
+            // }
+
+
+
+
+
+
+
+
+            function OnViewClicked(id) {
+                var tabNew = $('#messagesTableCount');
+                var canvas = document.getElementById('yourCanvasID');
+                var url = "@Url.Action("CampaignStatCountByCampaignId", "DailyCampaignActivity", new { area = "SMS" })";
+
+                $.get(url, { SmsCampaignId: id })
+                    .done(function (data) {
+                        var a2 = JSON.parse(data);
+                        tabNew.empty();
+                        var ctx = canvas.getContext('2d');
+                        if (a2.length === 0) {
+                            $('#noDataAlert').show();
+                            $('#dvTable').hide();
+                            $('#mdlAddEditCampaign').modal('hide');
+                            ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        } else {
+                            $('#noDataAlert').hide();
+                            $('#dvTable').show();
+                            $.each(a2, function (key, value) {
+                                tabNew.append('<tr><td>' + value.DeliveryStatus + '</td><td>' + value.StatusCount + '</td></tr>');
+                            });
+                            var chartData = a2;
+                            var labels = [];
+                            var values = [];
+                            var backgroundColors = [];
+                            $.each(chartData, function (index, item) {
+                                labels.push(item.DeliveryStatus);
+                                values.push(item.StatusCount);
+                                if (item.DeliveryStatus === 'Delivered') {
+                                    backgroundColors.push('#0842a0');
+                                } else {
+                                    backgroundColors.push(getRandomColor());
+                                }
+                            });
+                            if (window.myPieChart) {
+                                window.myPieChart.destroy();
+                            }
+                            // Draw the pie chart only if there is data
+                            window.myPieChart = new Chart(ctx, {
+                                type: 'doughnut',
+                                data: {
+                                    labels: labels,
+                                    datasets: [{
+                                        data: values,
+                                        backgroundColor: backgroundColors
+                                    }]
+                                },
+                                options: {
+                                    responsive: false,
+                                    plugins: {
+                                        legend: {
+                                            position: 'right',
+                                            labels: {
+
+                                                usePointStyle: true,
+                                                boxWidth: 10,
+                                                boxHeight: 10,
+                                                useBorderRadius: true,
+                                                borderRadius: 8,
+                                                padding: 20,
+                                                font: {
+                                                    size: 12
+                                                }
+                                            },
+                                            chartArea: {
+                                                height: "50%",
+                                                width: "50%"
+                                            }
+                                        },
+                                        title: {
+                                            display: true,
+                                            text: 'Campaign Report'
+                                        }
+                                    }
+                                }
+                            });
+                        }
+                        $('#mdlAddEditCampaign').modal('show');
+                    })
+                    .fail(function (xhr, status, error) {
+                        console.error(xhr.responseText);
+                    });
+            }
+
+            var usedColors = [];
+
+            function getRandomColor() {
+                var letters = '0123456789ABCDEF';
+                var color = '#';
+                var newColor;
+                do {
+                    for (var i = 0; i < 6; i++) {
+                        color += letters[Math.floor(Math.random() * 16)];
+                    }
+                    newColor = color;
+                } while (usedColors.includes(newColor));
+                usedColors.push(newColor);
+                return newColor;
+            }
+
+            //Download the data
+
+    </script>
+}

@@ -1,0 +1,120 @@
+﻿@using OmniApp.Data.DBModels
+@model BlacklistNumbers
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+}
+<form asp-area="Client" asp-controller="BlackListNumbers" asp-action="AddOrEditBlackListNumber" method="post" id="AddEditBlackListForm" enctype="multipart/form-data">
+    <div class="modal-body pb-4">
+        <ul class="nav nav-tabs mb-3" id="numberTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="text-tab" data-bs-toggle="tab" data-bs-target="#text-input" type="button" role="tab" aria-controls="text-input" aria-selected="true">
+                    Enter Numbers
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="excel-tab" data-bs-toggle="tab" data-bs-target="#excel-upload" type="button" role="tab" aria-controls="excel-upload" aria-selected="false">
+                    Upload Excel
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="numberTabContent">
+            <!-- Tab 1: Text Area -->
+            <div class="tab-pane fade show active" id="text-input" role="tabpanel" aria-labelledby="text-tab">
+                <div class="mb-3">
+                    <label asp-for="Number" class="form-label">Number:</label>
+                    <textarea class="form-control" rows="4" placeholder="Please enter comma-separated numbers" asp-for="Number"></textarea>
+                </div>
+            </div>
+
+            <!-- Tab 2: Excel Upload -->
+            <div class="tab-pane fade" id="excel-upload" role="tabpanel" aria-labelledby="excel-tab">
+                <div class="mb-3">
+                    <label class="text-info">Upload Excel File:</label>
+                    <input type="file" class="form-control" name="uploadfile" id="uploadfile" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden ID Field -->
+        <input type="hidden" asp-for="BlackListNumberId" />
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary me-1">Save</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+
+</form>
+
+
+<script>
+        $(document).ready(function () {
+            $('#AddEditBlackListForm').on('submit', function (e) {
+                e.preventDefault(); // prevent default no matter what
+
+                const isTextTabActive = $('#text-tab').hasClass('active');
+                const numberInput = $('#Number').val().trim();
+                const fileInput = $('#uploadfile').val().trim();
+
+                // Validation block
+                if (isTextTabActive) {
+                    if (!numberInput) {
+                        showNotification('danger', 'Please enter at least one mobile number.');
+                        return false;
+                    }
+
+                    const numbers = numberInput.split(',');
+                    for (let num of numbers) {
+                        const trimmed = num.trim();
+
+                        if (trimmed.length === 10 && /^\d{10}$/.test(trimmed)) {
+                            continue; // valid 10-digit
+                        }
+
+                        if (trimmed.length === 12 && /^91\d{10}$/.test(trimmed)) {
+                            continue; // valid 91-prefixed 12-digit
+                        }
+
+                        showNotification('danger', `Invalid number: ${trimmed}. Must be 10 digits or 12 digits starting with 91.`);
+                        return false;
+                    }
+                } else {
+                    if (!fileInput) {
+                        showNotification('danger', 'Please upload an Excel file.');
+                        return false;
+                    }
+
+                    const validExtensions = ['xls', 'xlsx'];
+                    const fileExtension = fileInput.split('.').pop().toLowerCase();
+                    if (!validExtensions.includes(fileExtension)) {
+                        showNotification('danger', 'Only .xls or .xlsx files are allowed.');
+                        return false;
+                    }
+                }
+
+                // Submission block
+                var form = $(this);
+                var url = form.attr('action');
+                var formData = form.serialize();
+
+                $.post(url, formData, function (response) {
+                    if (response.success) {
+                        $('#mdlAddEditBlackListNumbers').modal('hide');
+                        form.trigger('reset');
+                        showNotification('success', response.message);
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                    } else {
+                        showNotification('danger', response.message);
+                    }
+                }).fail(function (error) {
+                    alert('Error: ' + error.responseText);
+                });
+
+                return false; 
+            });
+        });
+</script>
+
+

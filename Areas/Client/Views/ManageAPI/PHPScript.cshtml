@@ -1,0 +1,123 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "PHP Script";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<div class="">
+    <div class="col-lg-12">
+        <div class="c">
+            <div class="">
+             
+             
+                  <div class="d-flex justify-content-between">
+                <div>
+                    <h5 class="mb-0">PHP Script</h5>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#">SMS</a></li>
+                            <li class="breadcrumb-item"><a href="#">PHP Script</a></li>
+                        </ol>
+                    </nav>
+                </div>              
+            </div>
+            <hr>
+            </div>
+              @*  <div class="">
+                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" OnClick="DownloadPdf()"><i class="fa fa-download"></i> &nbsp;  Download Sample Code </button>
+                </div> *@
+            <div class="">
+                <div class="" id="content">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div style="width: 100%;">
+                                <h5 style="text-align: center;">@ViewBag.DomainName</h5>
+                            </div>
+                            <div>
+                                <h6>
+                                        &lt;!DOCTYPE html&gt;<br>
+                                        &lt;html&gt;<br>
+                                        &lt;head&gt;<br>
+                                        &lt;title&gt;Smart Technology&lt;/title&gt;<br>
+                                        &lt;link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"&gt;<br>
+                                        &lt;script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"&gt;&lt;/script&gt;<br>
+                                        &lt;script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"&gt;&lt;/script&gt;<br>
+                                        &lt;/head&gt;<br>
+                                        &lt;?php<br>
+                                        if(isset($_POST['submit1'])){<br>
+                                        $user = $_POST['user'];<br>
+                                        $senderid = $_POST['senderid'];<br>
+                                        $channel = $_POST['channel'];<br>
+                                        $DCS = $_POST['DCS'];<br>
+                                        $flashsms = $_POST['flashsms'];<br>
+                                        $number = $_POST['number'];<br>
+                                        $message = $_POST['message'];<br>
+                                        $route = $_POST['route'];<br>
+                                        $ch=curl_init('http://@ViewBag.DomainName/api/mt/SendSMS?APIKEY='.$user.'&amp;senderid='.$senderid.'&amp;channel='.$channel.'&amp;DCS='.$DCS.'&amp;flashsms='.$flashsms.'&amp;number='.$number.'&amp;text='.$message.'&amp;route='.$route.'');<br>
+                                        $data = curl_exec($ch);<br>
+                                        print($data); /* result of API call*/<br>
+                                        }<br>
+                                        ?&gt;<br>
+                                        &lt;body&gt;<br>
+
+
+                                        &lt;div class="container"&gt;<br>
+                                        &lt;h2&gt;Send Message Using APIKEY&lt;/h2&gt;<br>
+                                        &lt;form method="post" action=""&gt;<br>
+                                        &lt;div class="form-group"&gt;<br>
+                                        &lt;label for="api"&gt;API:&lt;/label&gt;<br>
+                                        &lt;input type="text" id="TextBox1" name="" value="http://@ViewBag.DomainName/api/mt/SendSMS?" readonly="readonly" class="form-control" &gt;<br>
+                                        &lt;/div&gt;<br>
+
+                                        &lt;div class="col-md-6"&gt;<br>
+                                        &lt;div class="form-group"&gt;<br>
+                                        &lt;label for="apikey"&gt;APIKey:&lt;/label&gt;<br>
+                                        &lt;input id="TextBox2" type="text" name="user" value="" class="form-control" placeholder="Enter APIKey"&gt;<br>
+                                        &lt;/div&gt;<br>
+                                        &lt;div class="form-group"&gt;<br>
+                                        &lt;label for="senderid"&gt;Sender ID&lt;/label&gt;<br>
+                                        &lt;input id="TextBox3" type="text" name="senderid" value="WEBSMS" class="form-control"&gt;<br>
+                                        &lt;/div&gt;<br>
+                                        &lt;div class="form-group"&gt;<br>
+                                        &lt;label for="channel"&gt; Channel&lt;/label&gt;<br>
+                                        &lt;input id="TextBox4" type="text" name="channel" value="" class="form-control" placeholder="Enter Channel(Promo/Trans)"&gt;<br>
+                                        &lt;/div&gt;<br>
+                                        &lt;div class="form-group"&gt;<br>
+                                        &lt;label for="route"&gt;Route:&lt;/label&gt;<br>
+                                        &lt;input id="TextBox9" type="text" name="route" value="1" class="form-control"&gt;<br>
+                                        &lt;/div&gt;<br>
+
+                                        &lt;/div&gt;<br>
+                                        &lt;div class="col-md-6"&gt;<br>
+                                        &lt;div class="form-group"&gt;<br>
+                                        &lt;label for="dcs"&gt;DCS&lt;/label&gt;<br>
+                                        &lt;input id="TextBox5" type="text" name="DCS" value="0" class="form-control"&gt;<br>
+                                        &lt;/div&gt;<br>
+                                        &lt;div class="form-group"&gt;<br>
+                                        &lt;label for="flashsms"&gt;FlashSMS&lt;/label&gt;<br>
+                                        &lt;input id="TextBox6" type="text" name="flashsms" value="0" class="form-control"&gt;<br>
+                                        &lt;/div&gt;<br>
+                                        &lt;div class="form-group"&gt;<br>
+                                        &lt;label for="mobnumber"&gt;MobileNo:&lt;/label&gt;<br>
+                                        &lt;input id="TextBox7" type="text" name="number" value="" class="form-control" placeholder="Enter MobileNo"&gt;<br>
+                                        &lt;/div&gt;<br>
+                                        &lt;div class="form-group"&gt;<br>
+                                        &lt;label for="msg"&gt;Message:&lt;/label&gt;<br>
+                                        &lt;input id="TextBox8" type="text" name="message" value="" class="form-control" placeholder="Enter Message"&gt;<br>
+                                        &lt;/div&gt;<br>
+                                        &lt;/div&gt;<br>
+                                        &lt;input type="submit" name="submit1" value="submit" class="btn btn-default"&gt;<br>
+
+                                        &lt;/form&gt;<br>
+                                        &lt;/div&gt;<br>
+                                        &lt;/body&gt;<br>
+                                        &lt;/html&gt;<br>
+                                </h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

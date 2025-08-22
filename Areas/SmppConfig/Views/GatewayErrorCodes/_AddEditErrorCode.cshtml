@@ -1,0 +1,56 @@
+﻿@model OmniApp.Data.DBModels.Viewsmpperrorcodewithgateway;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-area="SmppConfig" asp-controller="GatewayErrorCodes" asp-action="AddOrEditErrorCodes" id="AddOrEditForm">
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                @Html.HiddenFor(model => model.SmppErrorCodeId)
+                <label class="form-label">Gateway Name </label>
+                <select id="GatewayId" name="GatewayId" class="form-control form-select" placeholder="Select Gateway">
+                    <option value="">Select Gateway</option>
+                    @{
+                        foreach (var gateway in ViewBag.GatewayList)
+                        {
+                            <option value="@gateway.Value" selected="@(gateway.Value == Model?.GatewayId.ToString())">@gateway.Text</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-md-12">
+                <label asp-for="ErrorCode" class="form-label">Error Code</label>
+                <input type="text" asp-for="ErrorCode" value="@Model?.ErrorCode" class="form-control" placeholder="Enter Error Code" required />
+            </div>
+            <div class="col-md-12 mb-3">
+                <label asp-for="CodeStatus" class="form-label">Code Status </label>
+                <input type="text" asp-for="CodeStatus" value="@Model?.CodeStatus" class="form-control" placeholder="Enter Code Status" required />
+            </div>
+
+            <div class="form-check form-switch mx-2">
+                <input class="form-check-input" type="checkbox" role="switch" asp-for="IsActive">
+                <label class="form-check-label" asp-for="IsActive"> IsActive</label>
+            </div>
+            <div class="form-check form-switch mx-2">
+                <input class="form-check-input" type="checkbox" role="switch" asp-for="RollbackCreditToUser">
+                <label class="form-check-label" asp-for="RollbackCreditToUser">Rollback CreditToUser</label>
+            </div>
+
+
+            @* <div class="form-check col-md-12">
+                <label asp-for="RollbackCreditToUser" class="form-check-label text-dark fw-medium">Rollback CreditToUser</label>
+                <input type="checkbox" asp-for="RollbackCreditToUser" class="form-check-input" />
+            </div> *@
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> &nbsp;
+        <input type="submit" class="btn btn-primary " value="Save" />
+    </div>
+</form>
+<script src="~/projectlibs/commonjs/commonaddeditgridresolvejs.js"></script>
+<script>
+    $(document).ready(function () {
+        // Used for add edit grid reload problem
+        bindFormSubmissionGridResolve('#AddOrEditForm', '#mdlAddEditErrorCode');
+    });
+</script>

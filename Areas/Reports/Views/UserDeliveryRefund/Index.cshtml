@@ -1,0 +1,85 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.SmsModels
+@model DeliveryBaseRefundViewModel
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@* @inject OmniApp.Services.RepoInterfaces.IArchiveService archiveService *@
+
+@{
+    ViewData["Title"] = "User Delivery Refund";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+
+    // var ArchiveTableNameList = archiveService.GetMonthYearOfArchive();
+    var IsUserWiseRefund = true;
+}
+
+<div>
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">User Delivery Refund</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">User Delivery Refund</a></li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <hr>
+</div>
+
+<div class="row">
+    <div class="col-md-2 " id="DivUserName">
+        <label class="form-label">User Name</label>
+        <input asp-for="UserName" name="UserName" value="@ViewBag.UserName" class="form-control" disabled />
+    </div>
+    <div class="col-md-2 " id="DivFromDate">
+        <label class="form-label">From Date</label>
+        <input asp-for="FromDate" name="FromDate" type="date" class="form-control" value="" data-errormessage="Select FromDate" required />
+    </div>
+    <div class="col-md-2 " id="DivToDate">
+        <label class="form-label">To Date</label>
+        <input asp-for="ToDate" name="ToDate" type="date" class="form-control" value="" data-errormessage="Select ToDate" required />
+    </div>
+    @*<div class="col-md-2 ">
+    <label class="form-label">Month & Year</label>
+    <select asp-for="TableName" class="form-select" data-errormessage="Select Month And Year." required>
+    <option value="">Select month & year...</option>
+    @if (ArchiveTableNameList != null)
+    {
+    @foreach (var item in ArchiveTableNameList)
+    {
+    <option value="@item.Name">@item.FormatedName</option>
+    }
+    }
+    </select>
+    </div> *@
+    <div class="col-md-2 ">
+        <label class="form-label">SMS Type</label>
+        <select asp-for="SmsType" placeholder="" class="form-control form-select">
+            <option value="">Select SMS Type...</option>
+            @foreach (var SmsType in Enum.GetValues(typeof(EnumCallType)))
+            {
+                <option value="@((int)SmsType)">@SmsType</option>
+            }
+        </select>
+    </div>
+    <div class="col-md-2 ">
+        <br>
+        <button type="submit" class="btn btn-outline-info" id="SearchBtn"><i class="fa fa-search me-2"></i>Search</button>
+    </div>
+</div>
+
+<br />
+
+@Html.AjaxGrid(Url.Action("GridList", "DeliveryBaseUserRefund", new { area = "Reports", isUserWiseRefund = IsUserWiseRefund }))
+
+<div style="text-align: right; margin-top: 10px; display:none;" id="btnUpdateUserCredit">
+    <button type="submit" class="btn btn-primary" id="UpdateUserCredit"><i class="fa fa-redo me-2"></i>Update User Credit</button>
+</div>
+
+<!-- Include JavaScript files  -->
+<script src="~/projectlibs/Reports/UserDeliveryRefund.js"></script>

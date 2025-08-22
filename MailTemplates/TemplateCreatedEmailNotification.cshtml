@@ -1,0 +1,86 @@
+﻿@model OmniApp.Domain.EmailTemplateModels.TemplateCreatedNotificationModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>New Template Created</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px;">
+    <table style="background-color: #ffffff; border: 1px solid #ddd; border-radius: 8px; padding: 20px; max-width: 600px; margin: auto;">
+        <tr>
+            <td>
+                @if (Model.SubjectHighlight == "RCS Agent")
+                {
+                    <p><strong>New RCS Agent Created by @Model.CreatedByUserName</strong></p>
+                    <p>A new RCS Agent has been created and its pending for approval.</p>
+
+                }
+                else if (Model.SubjectHighlight == "SenderId Request")
+                {
+                    <p><strong>New SenderId Request Created by @Model.CreatedByUserName</strong></p>
+                    <p>A new SenderId request has been created and its pending for approval.</p>
+                }
+                else if (Model.SubjectHighlight == "Voice File")
+                {
+                    <p><strong>New Voice File Request Created by @Model.CreatedByUserName</strong></p>
+                    <p>A new Voice File request has been created and its pending for approval.</p>
+                }
+                else
+                {
+                    <p><strong>New Template Created by @Model.CreatedByUserName</strong></p>
+                    <p>A new template has been created and its pending for approval.</p>
+                }
+
+
+                <table style="width: 100%; margin-top: 10px; border-collapse: collapse;">
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold; width: 40%;">Date & Time:</td>
+                        <td style="padding: 8px;">@Model.DateTimeTag</td>
+                    </tr>
+                    <tr>
+                        @if (Model.SubjectHighlight == "RCS Agent")
+                        {
+                            <td style="padding: 8px; font-weight: bold;">Agent Name:</td>
+                        }
+                        else if (Model.SubjectHighlight == "SenderId Request")
+                        {
+                            <td style="padding: 8px; font-weight: bold;">Sender Id:</td>
+                        }
+                        else if (Model.SubjectHighlight == "Voice File")
+                        {
+                            <td style="padding: 8px; font-weight: bold;">File Name:</td>
+                        }
+                        else
+                        {
+                            <td style="padding: 8px; font-weight: bold;">Template Name:</td>
+                        }
+                        <td style="padding: 8px;">@Model.TagName</td>
+
+                    </tr>
+                    <tr>
+                        @if (Model.SubjectHighlight == "RCS Agent" || Model.SubjectHighlight == "RCS Template")
+                        {
+                            <td style="padding: 8px; font-weight: bold;">Parent Users:</td>
+                            <td style="padding: 8px;">@Model.CreatedByHierarchyDisplay</td>
+                        }
+                        else
+                        {
+                            <td style="padding: 8px; font-weight: bold;">Created By:</td>
+                            <td style="padding: 8px;">@Model.CreatedByUserName</td>
+                        }
+                    </tr>
+                </table>
+
+                <p style="margin-top: 20px;">Please review and take the necessary action.</p>
+
+                <p>If you have any questions, contact us at <a href="mailto:@Model.SupportEmail">@Model.SupportEmail</a>.</p>
+
+                <p>Thanks & Regards,<br /><strong>@Model.CompanyName</strong></p>
+
+                <div style="margin-top: 25px; font-size: 13px; color: #777;">This is an automated message. Please do not reply.</div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

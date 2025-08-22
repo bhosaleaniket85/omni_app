@@ -1,0 +1,56 @@
+﻿@using OmniApp.Domain.UserModels
+<table style="font-family: Arial, sans-serif; border: 1px solid #ddd; border-radius: 8px; padding: 20px; background-color: #ffffff; width: 100%; max-width: 600px;">
+    <tr>
+        <td style="font-size: 16px; color: #333;">
+            <p>Dear <strong>@Model.UserName</strong>,</p>
+
+            <p>Your account has been <strong>@Model.CreditAction</strong> with the following details:</p>
+
+            <table style="border-collapse: collapse; margin-top: 10px; width: 100%;">
+                <tr>
+                    <td style="padding: 8px; font-weight: bold; width: 40%;">Username:</td>
+                    <td style="padding: 8px;">@Model.UserName</td>
+                </tr>
+                @if ((int)EnumUserRoles.User != Model.RoleId)
+                {
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold;">Credit Type:</td>
+                        <td style="padding: 8px;">@Model.CreditType</td>
+                    </tr>
+                }
+
+                <tr>
+                    <td style="padding: 8px; font-weight: bold;">Credit @Model.CreditAction:</td>
+                    <td style="padding: 8px;">@Model.Credit</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px; font-weight: bold;">Date & Time:</td>
+                    <td style="padding: 8px;">@Model.DateTimeTag</td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px; font-weight: bold;">Available Balance:</td>
+                    <td style="padding: 8px;">@Model.Balance</td>
+                </tr>
+                @if ((int)EnumUserRoles.User != Model.RoleId)
+                {
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold;">OverSell Wallet Balance:</td>
+                        <td style="padding: 8px;">@Model.OverSellBalance</td>
+                    </tr>
+                }
+                <tr>
+                    <td style="padding: 8px; font-weight: bold;">Remarks:</td>
+                    <td style="padding: 8px;">@Model.Remarks</td>
+                </tr>
+            </table>
+
+            <p style="margin-top: 20px;">If you have any questions or concerns, please contact <a href="mailto:support@smtplatform.in">support@smtplatform.in</a>.</p>
+
+            <p>Thanks & Regards,<br><strong>@Model.CompanyName</strong></p>
+
+            <div class="footer">
+                This is an automated message. Please do not reply.
+            </div>
+        </td>
+    </tr>
+</table>

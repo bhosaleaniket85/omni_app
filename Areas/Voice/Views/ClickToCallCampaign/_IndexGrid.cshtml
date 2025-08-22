@@ -1,0 +1,81 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.UserModels
+@using static OmniApp.Core.Utilities.Helper
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@model IQueryable<CtcCdr>
+@* @model IQueryable<ViewCTCCampaign>
+ *@
+@{
+    int role = workContext.CurrentUser.RoleId;
+
+}
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+
+        if (role == (int)(EnumUserRoles.Admin) || role == (int)(EnumUserRoles.Reseller))
+        {
+            columns.Add(model => model.CallDateTime.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("Campaign Date Time");
+            columns.Add(model => model.ChannelNumber).Titled("Channel Number");
+            columns.Add(model => model.AgentNumber).Titled("Agent Number");
+            columns.Add(model => model.CallerNumber).Titled("CallerNumber");
+            columns.Add(model => model.CallerDuration).Titled("CallerDuration");
+            columns.Add(model => model.CallerCallStatus).Titled("Caller CallStatus");
+            columns.Add(model => model.AgentCallStatus).Titled("Agent CallStatus");
+            columns.Add(model => model.CreditUsed).Titled("CreditUsed");
+            // Use the helper method to generate the action link
+            columns.Add(model => GridHelper.GetActionLink(model.CtcCdrId, model.Status))
+                .Titled("Action")
+                .Encoded(false);
+
+            columns.Add(model => model.CtcCdrId)
+              .Titled("View")
+              .RenderedAs(model =>
+              {
+                  return "<a href='#'  onclick='ViewClickToCallReport(" + model.CtcCdrId + ");'><u title='Campaign Detail Report'>View</u></a>";
+              })
+              .Encoded(false);
+
+            columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-primary btn-icon \" aria-label=\"Bookmark\" onclick=\" OnDownloadClicked({model.CtcCdrId}); \" title=\"DownloadReport\"> <i class=\"fa fa-download\"></i></button></button>").Encoded(false).Titled("Download");
+
+        }
+        else
+        {
+       
+            columns.Add(model => model.CallDateTime.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("Campaign Date Time");
+            columns.Add(model => model.ChannelNumber).Titled("Channel Number");
+            columns.Add(model => model.AgentNumber).Titled("Agent Number");
+            columns.Add(model => model.CallerNumber).Titled("CallerNumber");
+            columns.Add(model => model.CallerDuration).Titled("CallerDuration");
+            columns.Add(model => model.CallerCallStatus).Titled("Caller CallStatus");
+            columns.Add(model => model.AgentCallStatus).Titled("Agent CallStatus");
+            columns.Add(model => model.CreditUsed).Titled("CreditUsed");
+            // Use the helper method to generate the action link
+            columns.Add(model => model.CtcCdrId)
+             .Titled("View")
+             .RenderedAs(model =>
+             {
+                 return "<a href='#'  onclick='ViewClickToCallReport(" + model.CtcCdrId + ");'><u title='Campaign Detail Report'>View</u></a>";
+             })
+             .Encoded(false);
+            columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-primary btn-icon \" aria-label=\"Bookmark\" onclick=\" OnDownloadClicked({model.CtcCdrId}); \" title=\"DownloadReport\"> <i class=\"fa fa-download\"></i></button></button>").Encoded(false).Titled("Download");
+
+        }
+    })
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)

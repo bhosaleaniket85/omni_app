@@ -1,0 +1,89 @@
+#drawflow {
+    display: block;
+    position: relative;
+    height: 100vh;
+}
+
+.sidebar {
+    background-color: #f2f2f2;
+    width: 12rem;
+    height: 100vh;
+    padding: 0;
+    position: fixed;
+    transition: transform 300ms ease-in;
+    z-index: 10000;
+}
+
+.isHidden {
+    transform: translateX(-12rem);
+    transition: transform 300ms ease-out;
+    display: none;
+}
+
+.content {
+    background-color: #f2f2f2;
+    padding: 10px;
+    /*height: 100vh;*/
+    color: white;
+}
+
+#toggle {
+    background-color: #e9c46a;
+    border: 2px solid #f4a261;
+    padding: 0.5rem 2rem;
+    cursor: pointer;
+    transition: all 150ms linear;
+}
+
+.hover {
+    /* background-color: #f4a261; */
+    transition: all 150ms ease-in;
+}
+
+
+.myCustomDiv {
+    display: flex;
+    /* background-color: DodgerBlue; */
+    background-color: white;
+    margin: 10px 0px;
+    padding: 7px;
+    /* font-size: 30px; */
+    border: 1px solid #ccc;
+}
+
+.mybutton {
+    background-color: #C2FBD7;
+    border-radius: 50px;
+    border-width: 0;
+    box-shadow: rgba(25, 25, 25, 0.04) 0 0 1px 0, rgba(0, 0, 0, 0.1) 0 3px 4px 0;
+    color: #008000;
+    cursor: pointer;
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-size: 1em;
+    height: 50px;
+    padding: 0 25px;
+    transition: all 200ms;
+}
+
+    .mybutton:hover {
+        background-color: #AFE6C3;
+        transform: scale(1.05);
+        color: green;
+    }
+
+
+
+.btn-group {
+    float: right;
+}
+
+
+boxheader,
+botfooter {
+    text-align: left;
+    width: 100%;
+    position: relative;
+    float: left;
+    font-weight: bold;
+}

@@ -1,0 +1,113 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<RCSSentBox>
+@using OmniApp.Domain.Commons
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.ReceivedDate).Titled("Received Date").Sortable(true).Formatted("{0:dd MMM yyyy hh:mm:ss tt}");
+        columns.Add(model => model.MaskId).Titled("MaskId").Sortable(true);
+        columns.Add(model => model.Number).Titled("Number").Sortable(true);
+        columns.Add(model => model.MessageType).Titled("Message Type").Sortable(true);
+      @*   columns.Add(model => model.DeliveryStatus).Titled("Delivery Status").Sortable(true); *@
+        columns.Add(model => model.DeliveryStatus)
+      .Titled("Delivery Status")
+      .Sortable(true)
+      .Encoded(false) // important for HTML styling
+      .RenderedAs(model =>
+      {
+          var status = model.DeliveryStatus?.ToUpper();
+          string bgColor = "#f0f0f0";
+          string textColor = "#000000";
+          string errorCodeDisplay = "";
+
+          switch (status)
+          {
+              case "DELIVERED":
+                  bgColor = "#d4edda";
+                  textColor = "#155724";
+                  break;
+              case "SUBMITTED":
+                  bgColor = "#cce5ff";
+                  textColor = "#004085";
+                  break;
+              case "NONRCSNUMBER":
+                  bgColor = "#fff3cd";
+                  textColor = "#856404";
+                  break;
+              case "PENDING":
+                  bgColor = "#e2e3e5";
+                  textColor = "#383d41";
+                  break;
+              case "FAILED":
+                  bgColor = "#f8d7da";
+                  textColor = "#721c24";
+
+        // Try to parse ErrorMessage JSON if exists
+                  if (!string.IsNullOrEmpty(model.ErrorMessage))
+                  {
+                      try
+                      {
+                          using var errorDoc = System.Text.Json.JsonDocument.Parse(model.ErrorMessage);
+                          var root = errorDoc.RootElement;
+
+                          if (root.ValueKind == System.Text.Json.JsonValueKind.Object &&
+                              root.TryGetProperty("error", out var errNode) &&
+                              errNode.ValueKind == System.Text.Json.JsonValueKind.Object &&
+                              errNode.TryGetProperty("error", out var innerErr) &&
+                              innerErr.ValueKind == System.Text.Json.JsonValueKind.Object &&
+                              innerErr.TryGetProperty("errCode", out var errCodeProp) &&
+                              errCodeProp.ValueKind != System.Text.Json.JsonValueKind.Null &&
+                              errCodeProp.ValueKind != System.Text.Json.JsonValueKind.Undefined)
+                          {
+                              var errCode = errCodeProp.GetRawText();
+
+                              errorCodeDisplay = $"<br/><strong>Error Code:</strong> " +
+                                  $"<span style='background-color:#dc3545; color:#fff; padding:2px 6px; border-radius:4px;'>{errCode}</span>";
+                          }
+                      }
+                      catch
+                      {
+                // silently fail if JSON parsing fails
+                      }
+                  }
+                  break;
+          }
+
+          return $"<span style='background-color:{bgColor}; color:{textColor}; padding:2px 6px; border-radius:4px;'>{model.DeliveryStatus}</span>{errorCodeDisplay}";
+      });
+
+        columns.Add(model => model.DeliveryDate).Titled("Delivery Date").Sortable(true).Formatted("{0:dd MMMM yyyy hh:mm:ss tt}");
+        columns.Add(model => Enum.GetName(typeof(EnumInterfaceType), model.Interface)).Titled("Interface").Sortable(true);
+        columns.Add(model => model.Cost).Titled("RCS Cost").Sortable(true)
+    .Encoded(false).Sortable(false);
+     })
+     @* .UsingUrl(Url.Action("DeliveryList", "RCSDeliveryReport")) *@
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+)
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var checkAll = document.getElementById("CheckAll");
+
+        if (checkAll) {
+            checkAll.addEventListener("change", function () {
+                document.querySelectorAll("[id^='Check_'").forEach(checkbox => checkbox.checked = this.checked);
+            });
+        }
+    });
+
+</script>

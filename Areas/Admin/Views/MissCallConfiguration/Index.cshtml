@@ -1,0 +1,31 @@
+﻿
+<div class="tab-content">
+    <div id="tabMissCall" class="tab-pane active">
+        <div class="mb-sm-6" style="display:flex;">
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" id="addMissCallCampaingConfig" data-bs-target="#mdlMissCallCampaingConfig">
+                <i class="fa fa-plus me-2"></i>Add New Campaign
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlMissCallCampaingConfig" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modal-title">Miss Call Configuration</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvMissCallCampaingConfig">
+                @await Html.PartialAsync("_AddMissCallCampaingConfig")
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $('#addMissCallCampaingConfig').click(function () {
+        $('#mdlMissCallCampaingConfig').modal('show');
+        $('#modal-title').text('Miss Call Configuration');
+    });
+</script>

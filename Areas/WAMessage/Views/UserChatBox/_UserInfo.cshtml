@@ -1,0 +1,130 @@
+﻿<div class="offcanvas-header">
+	<h5 class="offcanvas-title" id="offcanvasRightLabel">User Info</h5>
+	<button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+</div>
+<hr>
+<div class="offcanvas-body pt-2">
+	<!-- Replacing MuiGrid with Bootstrap grid classes -->
+	<div class="row pb-2">
+		<div class="col-12 d-flex  flex-row mb-2 justify-content-center gap-2">
+			<div class="">
+
+			<div class="avatar bg-secondary text-center  text-info rounded-circle" style="width:66px; height:66px; line-height:57px; font-size: 24px;    border: 1px solid #f8e9e9;padding: 4px;" id="initializeChar">A</div>
+			</div>
+			<div class="mt-2">
+				<h5 id="user-name" style="font-family: monospace;" class="mb-0">ANISH</h5>
+				<p class="mb-2" id="user-number">+918758101220</p>
+			</div>
+		</div>
+	</div>
+	<hr>
+
+	<!-- Status Information -->
+	@* <div class="row mb-2">
+		<div class="col-6">
+			<p>Status</p>
+		</div>
+		<div class="col-6">
+			<p id="status">Intervened</p>
+		</div>
+	</div> *@
+
+	<!-- Intervened By -->
+@* 	<div class="row mb-2">
+		<div class="col-6">
+			<p>Intervened By</p>
+		</div>
+		<div class="col-6">
+			<p id="intervenedBy">Saapattu Raman</p>
+		</div>
+	</div>
+ *@
+	<!-- Last Active -->
+	<div class="row mb-2">
+		<div class="col-6">
+			<p  class="fs-sm">Last Active</p>
+		</div>
+		<div class="col-6">
+			<p id="lastActive" class="fs-xs badge bg-success" style="border-radius: 4px;">7/19/2025, 2:58 PM</p>
+		</div>
+	</div>
+
+	<!-- Source -->
+	<div class="row mb-2">
+		<div class="col-6">
+			<p class="fs-sm">Source</p>
+		</div>
+		<div class="col-6">
+			<p title="ORGANIC" class="fs-sm badge bg-secondary" style="overflow: hidden; text-overflow: ellipsis;border-radius: 4px;">ORGANIC</p>
+		</div>
+	</div>
+
+	<!-- First Message -->
+@* 	<div class="row mb-2">
+		<div class="col-6">
+			<p>First Message</p>
+		</div>
+		<div class="col-6">
+			<p id="firstMessage" class="fw-bold">.....</p>
+		</div>
+	</div> *@
+	
+	<!-- Last Message -->
+	<div class="row mb-2">
+		<div class="col-6">
+			<p  class="fs-sm">Last Message</p>
+		</div>
+		<div class="col-6">
+			<p  class="fs-xs badge bg-warning" id="lastMessage" style="border-radius: 4px;" class="fw-bold">.....</p>
+		</div>
+	</div>
+
+	<!-- Last Message Time-->
+	<div class="row mb-2">
+		<div class="col-6">
+			<p  class="fs-sm">Last Message On</p>
+		</div>
+		<div class="col-6">
+			<p  class="fs-xs badge bg-info" style="border-radius: 4px;" id="lastMessageTime">.....</p>
+		</div>
+	</div>
+
+	<div class="row g-2">
+		<!-- Assign Chat Button -->
+		<div class="col-4">
+			<button id="btnAssignChat" class="btn btn-outline-warning w-100 d-flex align-items-center justify-content-center gap-1" type="button" title="Assign chat to an agent.">
+				<i class="fa fa-user-check"></i>
+				<span>Assign</span>
+			</button>
+		</div>
+
+		<!-- Export Chat Button -->
+		<div class="col-4">
+			<button id="btnExportChat" class="btn btn-outline-info w-100 d-flex align-items-center justify-content-center gap-1" type="button" title="Export this user's chat.">
+				<i class="fa fa-arrow-up-right-from-square"></i>
+				<span>Export</span>
+			</button>
+		</div>
+
+		<!-- Block User Button -->
+		<div class="col-4">
+			<button id="btnBlockUser" class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-1" type="button" title="Block all incoming messages from the user.">
+				<i class="fa fa-cancel"></i>
+				<span>Block</span>
+			</button>
+		</div>
+	</div>
+
+<div class="row mt-5 d-none" id="assignAgentRow">
+	<div class="col-8">
+		<select id="agentDropdown" class="form-select">
+			<option value="">Loading agents...</option>
+		</select>
+	</div>
+	<div class="col-4">
+		<button id="btnSendAssignment" class="btn btn-success w-100">Send</button>
+	</div>
+</div>
+
+</div>
+

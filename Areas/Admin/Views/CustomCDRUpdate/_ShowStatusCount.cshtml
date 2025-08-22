@@ -1,0 +1,116 @@
+﻿@using System.Linq
+@using OmniApp.Domain.OutboundModel.OgCallModels
+@model IEnumerable<DeliveryStatus>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@if (Model != null && Model.Any())
+{
+    var totalCount = Model.Sum(x => x.StatusCount);
+
+    <div class="container">
+        <div class="card mb-4 mt-4">
+            <div class="card-header">
+                <h4 class="card-title">Call Statistics</h4>
+            </div>
+            <div class="card-body">
+                @{
+                    var data = Model.FirstOrDefault();
+                    <div class="mb-2 text-muted">
+                        <strong>Plan Pulse:</strong> @data.PlanPulse &nbsp; | &nbsp;
+                        <strong>Total Seconds:</strong> @data.TotalSeconds &nbsp; | &nbsp;
+                        <strong>File Name:</strong> @data.FileName
+                    </div>
+                }
+                <!-- ✅ Scrollable container -->
+                <div style="overflow-x: auto;">
+                    <table class="table table-bordered" id="tblCallStatus">
+                        <thead>
+                            <tr>
+                                <th>Call Status</th>
+                                @foreach (var status in Model)
+                                {
+                                    <th>@status.CallStatus</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>Count</th>
+                                @foreach (var status in Model)
+                                {
+                                    <td>@status.StatusCount</td>
+                                }
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <br />
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4>Total Count: @totalCount</h4>
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <h4>Available Trans Balance: @ViewBag.AvailableBalance</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title">CDR Updater</h4>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-2">
+                        <div class="form-group">
+                            <label for="RowToUpdate">Row To Update</label>
+                            <input type="number" class="form-control" id="RowToUpdate" name="RowToUpdate" value="0" />
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="form-group">
+                            <label for="FromStatus">From Status</label>
+                            <select asp-items="ViewBag.FromStatus" class="form-control" id="FromStatus" name="FromStatus"></select>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-3">
+                        <div class="form-group">
+                            <label for="ToStatus">To Status</label>
+                            <select asp-items="ViewBag.ToStatus" class="form-control" id="ToStatus" name="ToStatus"></select>
+                        </div>
+                    </div>
+                    <div class="col-lg-2">
+                        <div class="form-group">
+                            <label for="CallDuration">Call Duration</label>
+                            <input type="number" class="form-control" id="CallDuration" name="CallDuration" value="0" />
+                        </div>
+                    </div>
+                    <div class="col-lg-2">
+                        <div class="form-group">
+                            <label for="Cost">Cost</label>
+                            <input type="number" class="form-control" id="Cost" name="Cost" value="0" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-end mt-3">
+                    <button type="button" class="btn btn-primary btn-sm" onclick="UpdateCustomVoiceCall()">
+                        <i class="fa fa-save"></i> &nbsp; Update
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+else
+{
+    <div class="d-flex justify-content-center mt-4">
+        <div class="alert alert-danger text-center fw-bold fs-5" role="alert">
+            No call statistics available.
+        </div>
+    </div>
+}

@@ -1,0 +1,106 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<NumberBasket>
+@using OmniApp.Domain.Commons
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        @*         columns.Add(model => Html.CheckBox("Check_" + model.UserId)).Titled(Html.CheckBox("CheckAll"));*@
+        columns.Add(model => model.ChannelId).Titled("Channel").Sortable(true);
+        columns.Add(model => model.ExpiryDateTime).Titled("Expiry Date").Sortable(true).Formatted("{0:dd-MM-yyyy }");
+        columns.Add(model => model.IsAvailable)
+      .Titled("IsAvailable")
+      .RenderedAs(model =>
+      {
+          if (model.IsAvailable) 
+          {
+              return "<span class=\" badge text-success  bg-opacity-10  fs-xs   \"><i class='fa-solid fa-circle-check'></i> Available </span>";
+          }
+          else
+          {
+              return "<span class=\" badge text-danger  bg-opacity-10  fs-xs \"><i class='fa-solid fa-clock'></i> Not Available </span>";
+          }
+      })
+      .Encoded(false);
+
+        columns.Add(model => model.Status)
+            .Titled("Status")
+            .RenderedAs(model =>
+            {
+                if (model.Status) 
+                {
+                    return "<span class=\" badge text-success  bg-opacity-10  fs-xs   \"><i class='fa-solid fa-circle-check'></i> Active </span>";
+                }
+                else
+                {
+                    return "<span class=\" badge text-danger  bg-opacity-10  fs-xs \"><i class='fa-solid fa-clock'></i> InActive </span>";
+                }
+            })
+            .Encoded(false);
+
+        columns.Add(model => $"<button type='button' class='btn btn-outline-info btn-icon' onclick='OnEditActionClicked(\"{model.NumberBasketId}\")' title='Edit'><i class='fa fa-pencil'></i></button>&nbsp;<button type='button' class='btn btn-outline-danger btn-icon' onclick='OnDeleteActionClicked(\"{model.NumberBasketId}\")' title='Delete'><i class='fa fa-trash-can'></i></button>").Encoded(false).Titled("Action");
+    
+    })
+     .UsingUrl(Url.Action("NumberList", "ManageMissCallNumber"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+)
+
+    <div class="row mt-3">
+        <div class="col-md-12">
+            <div class="card card-primary">
+                <div class="card-header with-border">
+                    API OF MO
+                </div>
+                <div class="card-body">
+                    <b>Example of API</b>
+                    <p class="box-title">
+                        http://<%= domainname %>/API/IncomingCall.aspx?caller=%Caller%&called=%misscallnumber%&operatorname=%operator%&circlename=%circle%&time=calltime
+                    </p>
+                    <br />
+
+                    <table class="table table-bordered table-condensed table-hover table-responsive">
+                        <tr>
+                            <th style="width: 200px">Parameter Name</th>
+                            <th>Description</th>
+                        </tr>
+                        <tr>
+                            <td>caller<span style="color: red;">*</span></td>
+                            <td>Caller number information</td>
+                        </tr>
+                        <tr>
+                            <td>called<span style="color: red;">*</span></td>
+                            <td>Miss call number which is configured in user account</td>
+                        </tr>
+                        <tr>
+                            <td>operatorname</td>
+                            <td>Its optional parameter if your operator provides operator name you can pass in this parameter</td>
+                        </tr>
+                        <tr>
+                            <td>circlename</td>
+                            <td>Its optional parameter if your operator provides circle name you can pass in this parameter</td>
+                        </tr>
+                        <tr>
+                            <td>time</td>
+                            <td>call time when call was registered(realtime)</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+

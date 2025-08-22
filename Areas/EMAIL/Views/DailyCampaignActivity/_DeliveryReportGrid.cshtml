@@ -1,0 +1,36 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<SmsSentBox>
+@using OmniApp.Domain.Commons
+
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.ReceivedDate).Titled("Received Date").Sortable(true).Formatted("{0:dd MMM yyyy hh:mm:ss tt}");
+        columns.Add(model => model.SenderId).Titled("SenderId").Sortable(true);
+        columns.Add(model => model.Number).Titled("Number").Sortable(true);
+        columns.Add(model => model.Message).Titled("Message").Sortable(true);
+        columns.Add(model => model.DeliveryStatus).Titled("Status").Sortable(true);
+        columns.Add(model => model.DeliveryDate).Titled("Delivery Date").Sortable(true).Formatted("{0:dd MMMM yyyy hh:mm:ss tt}");
+        columns.Add(model => model.SmsType).Titled("SmsType").Sortable(true);
+        columns.Add(model => Enum.GetName(typeof(EnumInterfaceType), model.Interface)).Titled("Interface").Sortable(true);
+        columns.Add(model => model.SmsCost).Titled("SMS Cost").RenderedAs(model => "<span class=\' badge text-info bg-opacity-10 fs-xs \'>" + ((int)model.SmsCost).ToString() +
+    "</span>")
+    .Encoded(false).Sortable(false);
+    })
+     .UsingUrl(Url.Action("DeliveryList", "DailyCampaignActivity"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+)

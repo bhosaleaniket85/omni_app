@@ -1,0 +1,105 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "HTTP API";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<div class="card">
+    <div class="col-lg-12">
+        <div class="card-body">
+            <div class="card-header">
+                <h4 class="c-grey-900 mB-20">Web API Documents</h4>
+            </div>
+            <div class="card-body">
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="preview1" role="tabpanel">
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#single_sms" data-bs-toggle="tab" role="tab">
+                                    <i class="ai-mail-filled me-2"></i>
+                                    Single SMS
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#multiple_sms" data-bs-toggle="tab" role="tab">
+                                    <i class="ai-messages me-2"></i>
+                                    Multiple SMS
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#schedule_sms" data-bs-toggle="tab" role="tab">
+                                    <i class="ai-mail-filled me-2"></i>
+                                    Schedule SMS
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#group_sms" data-bs-toggle="tab" role="tab">
+                                    <i class="ai-mail-filled me-2"></i>
+                                    Group SMS
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#delivery_api" data-bs-toggle="tab" role="tab">
+                                    <i class="ai-list me-2"></i>
+                                    Delivery API
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#balance_api" data-bs-toggle="tab" role="tab">
+                                    <i class="fa-solid fa-credit-card me-2"></i>
+                                    Balance API
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="single_sms" role="tabpanel">
+                                <p>http://@ViewBag.DomainName/api/mt/SendSMS?user=demo&password=demo123&senderid=WEBSMS&channel=Promo&DCS=0&flashsms=0&number=91989xxxxxxx&text=test message&route=##</p>
+                                <b>Response : </b>
+                                <p>{"ErrorCode":"000","ErrorMessage":"Done","JobId":"20047","MessageData":[{"Number":"91989xxxxxxx","MessageId":"mvHdpSyS7UOs9hjxixQLvw"},{"Number":"917405080952","MessageId":"PfivClgH20iG6G5R3usHwA"}]}</p>
+                            </div>
+
+                            <div class="tab-pane fade" id="multiple_sms" role="tabpanel">
+                                <p>http://@ViewBag.DomainName/api/mt/SendSMS?user=demo&password=demo123&senderid=WEBSMS&channel=Promo&DCS=0&flashsms=0&number=91989xxxxxxx,91999xxxxxxx&text=test message&route=##</p>
+                                <b>Response : </b>
+                                <p>{"ErrorCode":"000","ErrorMessage":"Done","JobId":"20047","MessageData":[{"Number":"91989xxxxxxx","MessageId":"mvHdpSyS7UOs9hjxixQLvw"},{"Number":"91999xxxxxxx","MessageId":"PfivClgH20iG6G5R3usHwA"}]}</p>
+                            </div>
+
+                            <div class="tab-pane fade" id="schedule_sms" role="tabpanel">
+                                <p>http://@ViewBag.DomainName/api/mt/SendSMS?user=demo&password=demo123&senderid=WEBSMS&channel=Promo&DCS=0&flashsms=0&number=91989xxxxxxx&text=test message&schedtime=2015/12/31 22:35:00 PM&route=##</p>
+                                <b>Response : </b>
+                                <p>{"ErrorCode":"000","ErrorMessage":"Done","JobId":"20047","MessageData":[{"Number":"91989xxxxxxx","MessageId":"BqTiw66A2UGLFV3DnwHFLQ"}]}</p>
+                            </div>
+
+                            <div class="tab-pane fade" id="group_sms" role="tabpanel">
+                                <p>http://@ViewBag.DomainName/api/mt/SendSMS?user=demo&password=demo123&senderid=WEBSMS&channel=Promo&DCS=0&flashsms=0&number=91989xxxxxxx&text=test message&groupid=###&route=##</p>
+                                <b>Response : </b>
+                                <p>{"ErrorCode":"000","ErrorMessage":"Done","JobId":"20047","MessageData":[{"Number":"91989xxxxxxx","MessageId":"mvHdpSyS7UOs9hjxixQLvw"},{"Number":"91999xxxxxxx","MessageId":"PfivClgH20iG6G5R3usHwA"}]}</p>
+                            </div>
+
+                            <div class="tab-pane fade" id="delivery_api" role="tabpanel">
+                                <p>http://@ViewBag.DomainName/api/mt/GetDelivery?user=demo&password=demo123&jobid=#######</p>
+                                <b>Response : </b>
+                                <p>{"ErrorCode":"0","ErrorMessage":"Done","MessageId":null,"DeliveryReports":[{"MessageId":"mvHdpSyS7UOs9hjxixQLvw","DeliveryStatus":"Delivered","DeliveryDate":"2015-09-28T06:17:00"},{"MessageId":"PfivClgH20iG6G5R3usHwA","DeliveryStatus":"Delivered","DeliveryDate":"2015-09-28T06:17:00"}]}</p>
+                            </div>
+
+                            <div class="tab-pane fade" id="balance_api" role="tabpanel">
+                                <p>http://@ViewBag.DomainName/api/mt/GetBalance?User=demo&Password=demo123</p>
+                                <b>Response : </b>
+                                <p>{"ErrorCode":"0","ErrorMessage":"Done","Balance":"Promo:9988|Trans:0"}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-header">
+                    <h5 class="c-grey-900 mB-20">Parameter Information</h5>
+                </div>
+                @{
+                    Html.RenderPartial("_ParametersInfo");
+                }
+            </div>
+        </div>
+    </div>
+</div>

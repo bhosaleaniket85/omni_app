@@ -1,0 +1,195 @@
+﻿@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+    var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+}
+<style>
+    .nav-item .active {
+        border-radius: 0;
+    }
+</style>
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">NDNC Bulk Upload</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="#">Voice</a></li>
+                <li class="breadcrumb-item active" aria-current="page">NDNC Bulk Upload</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<hr>
+
+<!-- Tab Navigation -->
+<ul class="nav nav-tabs" id="uploadTabs" role="tablist">
+    <li class="nav-item">
+        <a class="nav-link active" id="bulk-upload-tab" data-bs-toggle="tab" href="#bulk-upload" role="tab">Bulk Upload</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" id="single-upload-tab" data-bs-toggle="tab" href="#single-upload" role="tab">Single Number</a>
+    </li>
+</ul>
+
+<!-- Tab Content -->
+<div class="tab-content mt-3">
+    <!-- Bulk Upload Tab -->
+    <div class="tab-pane fade show active" id="bulk-upload" role="tabpanel">
+        <form id="uploadForm" enctype="multipart/form-data">
+            <div style="display: flex; gap: 20px;">
+                <div class="mb-2" style="width: 500px;">
+                    <label class="form-label">Upload CSV File</label>
+                    <input type="file" class="form-control" id="uploadFile" name="file" />
+                    <a class="" style="float: right;" href="~/doc/Number.xlsx" download>Sample Number</a>
+                </div>
+
+            </div>
+
+            <div class="mb-3">
+                <button class="btn btn-primary" type="submit">Upload</button>
+            </div>
+        </form>
+
+        <!-- Progress Bar -->
+        <div id="progressContainer" style="margin-top: 20px; display:none;">
+            <p>Upload Progress: <span id="progressText">0%</span></p>
+            <div style="background: #eee; height: 10px; width:500px; border-radius: 8px;">
+                <div id="progressBar" class="progress-bar bg-success" style="height: 100%; width: 0%; border-radius: 8px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Single Number Upload Tab -->
+    <div class="tab-pane fade" id="single-upload" role="tabpanel">
+        <form asp-action="UploadSingleNumber" asp-controller="NdncBulkUpload" method="post">
+            <div class="mb-3" style="width: 300px;">
+                <label class="form-label">Enter Mobile Number</label>
+                <input type="text" class="form-control" name="singleNumber" maxlength="10" minlength="10" placeholder="Enter 10-digit number">
+            </div>
+            <div class="mb-3">
+                <button class="btn btn-primary" type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="toast-container position-fixed top-0 end-0 p-3" id="toastContainer"></div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/7.0.5/signalr.min.js"></script>
+
+<script>
+    let isUploadInProgress = false;
+
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/uploadProgressHub")
+        .build();
+
+      connection.on("UpdateProgress", (sessionId, uploadedBatches, totalBatches) => {
+        const percent = totalBatches === 0 ? 0 : Math.floor((uploadedBatches / totalBatches) * 100);
+        document.getElementById("progressText").textContent = `${percent}%`;
+        document.getElementById("progressBar").style.width = `${percent}%`;
+
+        if (percent >= 100) {
+            isUploadInProgress = false;
+            SuccessNotification("File uploaded successfully!", true);
+
+            // ✅ Clear file input after success
+            document.getElementById("uploadFile").value = "";
+
+            // ✅ Reset progress bar after 3 seconds
+            setTimeout(() => {
+                document.getElementById("progressText").textContent = "0%";
+                document.getElementById("progressBar").style.width = "0%";
+                document.getElementById("progressContainer").style.display = "none";
+            }, 3000);
+        }
+    });
+
+
+    connection.start().catch(err => console.error(err.toString()));
+
+    document.getElementById("uploadForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        const fileInput = document.getElementById("uploadFile");
+        if (!fileInput.files.length) {
+            alert("Please select a file.");
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append("file", fileInput.files[0]);
+
+        // Mark upload in progress
+        isUploadInProgress = true;
+
+        document.getElementById("progressContainer").style.display = "block";
+
+        try {
+            const response = await fetch("/Voice/NdncBulkUpload/UploadFile", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+            if (!result.success) {
+                alert("Upload failed: " + result.message);
+                isUploadInProgress = false; // Reset if failed
+            }
+        } catch (error) {
+            console.error("Error during upload:", error);
+            isUploadInProgress = false;
+        }
+    });
+
+    // Warn user before leaving the page if upload is still in progress
+    window.addEventListener("beforeunload", function (e) {
+        if (isUploadInProgress) {
+            const confirmationMessage = "Upload is still in progress. Are you sure you want to leave?";
+            e.preventDefault(); // Some browsers require this
+            e.returnValue = confirmationMessage; // Standard
+            return confirmationMessage;
+        }
+    });
+    function SuccessNotification(message, autoHide = true) {
+        const toastId = `toast-${Date.now()}`;
+        const toastHTML = `
+                <div class="toast align-items-center text-white bg-success border-0" role="alert" id="${toastId}" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body">${message}</div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>`;
+        const container = document.getElementById("toastContainer");
+        container.insertAdjacentHTML("beforeend", toastHTML);
+        const toastEl = document.getElementById(toastId);
+        const toast = new bootstrap.Toast(toastEl, { delay: autoHide ? 3000 : 0 });
+        toast.show();
+    }
+    function ErrorNotification(message, autoHide = true) {
+        const toastId = `toast-${Date.now()}`;
+        const toastHTML = `
+            <div class="toast align-items-center text-white bg-danger border-0" role="alert" id="${toastId}" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">${message}</div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                </div>
+            </div>`;
+        const container = document.getElementById("toastContainer");
+        container.insertAdjacentHTML("beforeend", toastHTML);
+        const toastEl = document.getElementById(toastId);
+        const toast = new bootstrap.Toast(toastEl, { delay: autoHide ? 5000 : 0 });
+        toast.show();
+    }
+
+
+</script>
+

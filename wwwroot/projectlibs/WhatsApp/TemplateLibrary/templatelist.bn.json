@@ -1,0 +1,789 @@
+{
+    "data": [
+        {
+            "name": "অ্যাকাউন্ট_সৃষ্টির_নিশ্চিতকরণ_৩",
+            "language": "bn",
+            "category": "Utility",
+            "subtype": "অ্যাকাউন্ট সৃষ্টির নিশ্চিতকরণ",
+            "subtypekey": "1",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "TEXT",
+                    "text": "অ্যাকাউন্ট সেট-আপ চূড়ান্ত করুন"
+                },
+                {
+                    "type": "BODY",
+                    "text": "প্রিয় {{1}}, আপনার অ্যাকাউন্ট {{2}} করা হয়েছে, {{3}} ইউনিট সহ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "অনীশ",
+                                "ক্রেডিট করা",
+                                "৩"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "অ্যাকাউন্ট যাচাই করুন",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ডেলিভারি_ব্যর্থতা-বিজ্ঞপ্তি_১",
+            "language": "bn",
+            "category": "Utility",
+            "subtype": "ডেলিভারি ব্যর্থ",
+            "subtypekey": "2",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "TEXT",
+                    "text": "আপনার অর্ডার ডেলিভারী করা যায়নি"
+                },
+                {
+                    "type": "BODY",
+                    "text": "হাই {{1}},\n\nআমরা {{2}} তারিখে আপনার অর্ডার ডেলিভারী করার চেষ্টা করেছি কিন্তু সফল হতে পারিনি।\n\nঅনুগ্রহ করে আমাদের সাথে যোগাযোগ করুন {{3}}-এ পুনরায় ডেলিভারি শিডিউল করার জন্য।\n\nধন্যবাদ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "জন",
+                                "29 জুলাই 2025",
+                                "+1-555-123-4567"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "ডেলিভারি পরিচালনা করুন",
+                            "url": "https://www.example.com"
+                        },
+                        {
+                            "type": "PHONE_NUMBER",
+                            "text": "আমাদের কল করুন",
+                            "phone_number": "911231231231"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "অ্যাপয়েন্টমেন্ট_স্মরণিকা",
+            "language": "bn",
+            "category": "Utility",
+            "subtype": "অ্যাপয়েন্টমেন্ট স্মরণিকা",
+            "subtypekey": "3",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "স্মরণিকা: আমাদের প্রযুক্তিবিদ আপনার অবস্থানে {{1}} তারিখে {{2}} সময়ে ব্রডব্যান্ড ইনস্টলেশনের জন্য আসবেন। দয়া করে উপস্থিত থাকুন।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "2025-12-31",
+                                "10:00 AM"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "রিনিউয়াল_স্মরণিকা",
+            "language": "bn",
+            "category": "Utility",
+            "subtype": "রিনিউয়াল স্মরণিকা",
+            "subtypekey": "4",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "সেবার রিনিউয়াল স্মরণিকা"
+                },
+                {
+                    "type": "BODY",
+                    "text": "আপনার {{1}} পরিকল্পনা {{2}} তারিখে রিনিউ হওয়ার জন্য নির্ধারিত রয়েছে। সেবাটি সক্রিয় রাখতে দয়া করে যথেষ্ট ব্যালেন্স রক্ষা করুন।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "ফাইবারম্যাক্স ১০০",
+                                "2025-12-31"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "রিচার্জ_স্মরণিকা",
+            "language": "bn",
+            "category": "Utility",
+            "subtype": "রিনিউয়াল স্মরণিকা",
+            "subtypekey": "5",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "প্যাকের মেয়াদ শেষ হওয়ার স্মরণিকা"
+                },
+                {
+                    "type": "BODY",
+                    "text": "হাই {{1}}, আপনার {{2}} আজ রাতে শেষ হয়ে যাচ্ছে। অনুগ্রহ করে অবিচ্ছিন্ন ব্যবহার নিশ্চিত করতে রিচার্জ করুন।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "জন",
+                                "স্কাই প্যাক"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "রিচার্জ করুন",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ক্যান্সেলেশন_নিশ্চিতকরণ",
+            "language": "bn",
+            "category": "Utility",
+            "subtype": "ক্যান্সেলেশন নিশ্চিতকরণ",
+            "subtypekey": "6",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "হাই {{1}}, আমরা আপনার {{2}} জন্য একটি ক্যান্সেলেশন রিকোয়েস্ট পেয়েছি। নতুন এজেন্ট অ্যাসাইন করার জন্য YES উত্তর দিন অথবা বাতিল করার জন্য NO উত্তর দিন।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "জন",
+                                "এক্সওয়াইজেড"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "হ্যাঁ"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "না"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "পাসওয়ার্ড_পুনরুদ্ধার_যাচাই",
+            "language": "bn",
+            "category": "AUTHENTICATION",
+            "library_template_name": "verify_password_recovery",
+            "subtype": "ব্যক্তিগত যাচাই",
+            "subtypekey": "7",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* হলো আপনার পাসওয়ার্ড পুনরুদ্ধার কোড।\n\nযদি কোনো উদ্বেগ বা প্রশ্ন থাকে, আমাদের সাথে যোগাযোগ করুন {{2}}।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456",
+                                "1800-555-1234"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "কোড কপি করুন"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "নেটওয়ার্ক_সমস্যা_সমাধান",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "network_troubleshooting",
+            "subtype": "নেটওয়ার্ক সমস্যা সমাধান",
+            "subtypekey": "8",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "নেটওয়ার্ক সমস্যা সমাধানের পদক্ষেপ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* হলো আপনার পাসওয়ার্ড পুনরুদ্ধার কোড।\n\nযদি কোনো উদ্বেগ বা প্রশ্ন থাকে, আমাদের সাথে যোগাযোগ করুন {{2}}।\n\nহাই, আমরা বুঝতে পারছি আপনি {{3}} তে নেটওয়ার্ক সমস্যা সম্মুখীন হতে পারেন।\nআপনি এই সহজ পদক্ষেপগুলি চেষ্টা করতে পারেন:\nধাপ ১: {{4}},\nধাপ ২: {{5}},\nধাপ ৩: {{6}}।\nআরো সাহায্য প্রয়োজন? যোগাযোগ করুন: {{7}} অথবা বিস্তারিত দেখুন।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456",
+                                "1800-555-1234",
+                                "কলকাতা",
+                                "ফোন রিস্টার্ট করুন",
+                                "2G/3G/LTE/4G-তে সুইচ করুন (5G নয়)",
+                                "ম্যানুয়ালি নেটওয়ার্ক সিলেকশন চেষ্টা করুন",
+                                "+৯১ ১২৩৪৫৬৭৮৯০"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "বিস্তারিত দেখুন",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "সাফল্য_পুনর্নবীকরণ",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "renewal_successful",
+            "subtype": "পুনর্নবীকরণ নিশ্চিতকরণ",
+            "subtypekey": "9",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "হাই {{1}},\n\nআপনার {{2}} পরিকল্পনা সফলভাবে পুনর্নবীকরণ করা হয়েছে।\nআপনার নতুন পরিকল্পনার বিবরণ:\n\nপরিকল্পনার নাম: {{3}}\nডেটা সীমা: {{4}}\nবৈধতা: {{5}}\n\nআমাদের নির্বাচন করার জন্য ধন্যবাদ!",
+                    "example": {
+                        "body_text": [
+                            [
+                                "অ্যালেক্স",
+                                "প্রিমিয়াম",
+                                "সুপারসেভার ৪৯৯",
+                                "১০০ GB",
+                                "৩০ দিন"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "রোমিং_স্মরণিকা",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "roaming_cost_advisory",
+            "subtype": "রোমিং স্মরণিকা",
+            "subtypekey": "10",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "হাই {{1}}, আপনার নম্বর বর্তমানে {{2}} এর বাইরে একটি নেটওয়ার্কে আছে। উচ্চ পে-এজ-ইউ-গো চার্জগুলি এড়াতে, আপনি একটি আন্তর্জাতিক রোমিং প্যাক সক্রিয় করতে পারেন।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "অ্যালেক্স",
+                                "ভারত"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "সক্রিয় করুন",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "সেবা_ব্যাঘাত",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "service_disruption",
+            "subtype": "সেবা ব্যাঘাত",
+            "subtypekey": "11",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "প্রিয় গ্রাহক, আমরা {{1}} তারিখে {{2}} থেকে {{3}} এর মধ্যে নেটওয়ার্ক আপডেট করতে যাচ্ছি। আপনি সাময়িক সেবা ব্যাঘাতের সম্মুখীন হতে পারেন। আপনার সহানুভূতির জন্য ধন্যবাদ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "২০২৫-০৮-০১",
+                                "০২:০০ AM",
+                                "০৫:০০ AM"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "আপগ্রেড_নিশ্চিতকরণ",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "upgrade_confirmation",
+            "subtype": "আপগ্রেড নিশ্চিতকরণ",
+            "subtypekey": "12",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "স্পিড আপগ্রেড নোটিশ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "আমরা আনন্দের সাথে জানাচ্ছি যে আপনার ইন্টারনেট স্পিড {{1}} Mbps-এ আপগ্রেড করা হয়েছে। আমাদের সেবা বেছে নেওয়ার জন্য ধন্যবাদ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "২০০"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "প্রতিক্রিয়া_সংগ্রহ",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "feedback_collection",
+            "subtype": "প্রতিক্রিয়া অনুরোধ",
+            "subtypekey": "13",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "হাই {{1}}, আমরা {{2}} তারিখে সম্পন্ন করা সেবা অনুরোধটি এখন বন্ধ। অনুগ্রহ করে আপনার অভিজ্ঞতা ১-৫ রেটিং দিন এবং আমাদের উন্নতি করতে কোনো মতামত শেয়ার করুন।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "অ্যালেক্স",
+                                "২০২৫-০৭-২৬"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "প্রতিক্রিয়া_সমীক্ষা_১",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_1",
+            "subtype": "প্রতিক্রিয়া সমীক্ষা",
+            "subtypekey": "14",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "হাই {{1}},\n\nআমাদের সাথে আপনার সাম্প্রতিক {{2}} এর জন্য ধন্যবাদ।\n\nআমরা আপনার প্রতিক্রিয়া মূল্যায়ন করি এবং আপনার অভিজ্ঞতা আরও জানাতে নিচের লিঙ্কে শেয়ার করতে অনুরোধ করি।\n\nএটি কেবল ৫ মিনিট সময় নেবে। আপনার সময়ের জন্য আমরা কৃতজ্ঞ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "অ্যালেক্স",
+                                "কনভারসেশন"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "প্রতিক্রিয়া দিন",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "প্রতিক্রিয়া_সমীক্ষা_২",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_2",
+            "subtype": "প্রতিক্রিয়া সমীক্ষা",
+            "subtypekey": "15",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "আমরা কেমন করেছি?"
+                },
+                {
+                    "type": "BODY",
+                    "text": "আমাদের {{1}} এ {{2}} তারিখে আসার জন্য ধন্যবাদ।\n\nআমরা আপনার প্রতিক্রিয়া মূল্যায়ন করি।\n\nআমাদের উন্নতির জন্য এই ছোট সমীক্ষা পূর্ণ করতে অনুগ্রহ করে জানান কীভাবে আমরা আরও উন্নতি করতে পারি।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "১২৩ মেইন স্ট্রীট, স্প্রিংফিল্ড",
+                                "২০২৫-০৭-২৭"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "সমীক্ষা পূর্ণ করুন",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "প্রতিক্রিয়া_সমীক্ষা_৩",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_3",
+            "subtype": "প্রতিক্রিয়া সমীক্ষা",
+            "subtypekey": "16",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "আমরা কেমন করেছি?"
+                },
+                {
+                    "type": "BODY",
+                    "text": "আমরা কেমন করেছি?\n\n{{1}} এ, আমরা গ্রাহক প্রতিক্রিয়া মূল্যায়ন করি এবং তা ব্যবহার করে আমাদের {{2}} ধারাবাহিকভাবে উন্নত করি।\n\nআপনার সাম্প্রতিক {{4}} সম্পর্কে আরও জানাতে, অনুগ্রহ করে নিচের সংযুক্ত {{3}} পূর্ণ করুন।\n\nআপনার সময়ের জন্য ধন্যবাদ।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "টেক সলিউশনস",
+                                "সেবাসমূহ",
+                                "সমীক্ষা",
+                                "ইন্টারঅ্যাকশন"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "প্রতিক্রিয়া দিন",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ফলোআপ_মিসড_কলস",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "followup_missed_calls",
+            "subtype": "ফলোআপ মিসড কলস",
+            "subtypekey": "17",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "মিসড কল"
+                },
+                {
+                    "type": "BODY",
+                    "text": "হাই {{1}}, আমরা আপনার কল মিস করেছি। দয়া করে আমাদের জানাতে পারেন কি আপনি পুনরায় নির্ধারণ করতে প্রস্তুত?",
+                    "example": {
+                        "body_text": [
+                            [
+                                "অ্যালেক্স"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "কল পুনরায় নির্ধারণ করুন"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "অ্যাপয়েন্টমেন্ট_শিডিউলিং",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "followup_missed_calls",
+            "subtype": "অ্যাপয়েন্টমেন্ট শিডিউলিং",
+            "subtypekey": "18",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "প্রযুক্তিবিদ পরিদর্শন"
+                },
+                {
+                    "type": "BODY",
+                    "text": "হাই {{1}}, আমরা আপনার {{2}} এর জন্য একটি প্রযুক্তিবিদ পরিদর্শন নির্ধারণ করছি {{3}} তারিখে, {{4}} থেকে {{5}} সময়ের মধ্যে। দয়া করে নিশ্চিত করুন যে এই সময়সীমা আপনার জন্য কাজ করবে।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "অ্যালেক্স",
+                                "ইন্টারনেট সংযোগ",
+                                "২০২৫-০৭-২৮",
+                                "১০:০০ এএম",
+                                "১২:০০ পিএম"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "পুনরায় নির্ধারণ করুন"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "নিশ্চিত করুন"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "অ্যাপয়েন্টমেন্ট_শিডিউলিং_ঠিকানা",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "appointment_scheduling_address",
+            "subtype": "অ্যাপয়েন্টমেন্ট শিডিউলিং",
+            "subtypekey": "19",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "প্রযুক্তিবিদ পরিদর্শন"
+                },
+                {
+                    "type": "BODY",
+                    "text": "হাই {{1}}, আমরা আপনার {{2}} তে {{3}} তারিখে {{4}} থেকে {{5}} সময়ে প্রযুক্তিবিদ পরিদর্শন শিডিউল করছি। দয়া করে নিশ্চিত করুন যে এই সময়সীমা আপনার জন্য কাজ করবে।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "অ্যালেক্স",
+                                "১২৩ পার্ক অ্যাভিনিউ, স্প্রিংফিল্ড",
+                                "২০২৫-০৭-২৯",
+                                "২:০০ পিএম",
+                                "৪:০০ পিএম"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "পুনরায় নির্ধারণ করুন"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "নিশ্চিত করুন"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "স্টেটমেন্ট_উপলব্ধ_১",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "statement_available_1",
+            "subtype": "স্টেটমেন্ট উপলব্ধ",
+            "subtypekey": "20",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "স্টেটমেন্ট উপলব্ধ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "হাই {{1}},\n\nআপনার {{2}} স্টেটমেন্ট আপনার অ্যাকাউন্ট {{3}} এর জন্য এখন উপলব্ধ।\n\nস্টেটমেন্ট দেখতে নিচে ক্লিক করুন।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "অ্যালেক্স",
+                                "মাসিক",
+                                "৭৮৯০"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "স্টেটমেন্ট দেখুন",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "স্টেটমেন্ট_উপলব্ধ_২",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "statement_available_2",
+            "subtype": "স্টেটমেন্ট উপলব্ধ",
+            "subtypekey": "21",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "স্টেটমেন্ট উপলব্ধ"
+                },
+                {
+                    "type": "BODY",
+                    "text": "এটি আপনাকে জানাতে যে আপনার {{1}} অ্যাকাউন্টের সর্বশেষ স্টেটমেন্ট এখন উপলব্ধ।\n\nআপনার স্টেটমেন্ট দেখতে দয়া করে আপনার অ্যাকাউন্টে লগইন করুন।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "সেভিংস"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "স্টেটমেন্ট দেখুন",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "প্রতারণা_সতর্কতা_১",
+            "language": "bn",
+            "category": "Utility",
+            "library_template_name": "fraud_alert_1",
+            "subtype": "প্রতারণা সতর্কতা",
+            "subtypekey": "22",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "হ্যালো {{1}},\n\nআমরা আপনার {{3}} এর উপর {{4}} থেকে {{5}} এর জন্য একটি {{2}} লেনদেন লক্ষ্য করেছি।\n\nযদি আপনি এই লেনদেনটি করেননি, দয়া করে আমাদের {{6}} নম্বরে {{7}} এ কল করুন।\n\nআপনি আপনার {{8}} তে ফ্রিজ করতে নিচে ক্লিক করতে পারেন।\n\nধন্যবাদ!",
+                    "example": {
+                        "body_text": [
+                            [
+                                "অ্যালেক্স",
+                                "সন্দেহজনক",
+                                "ক্রেডিট কার্ড",
+                                "XYZ স্টোর",
+                                "$২৪৯.৯৯",
+                                "তাত্ক্ষণিকভাবে",
+                                "১৮০০-৫৫৫-১২৩৪",
+                                "ক্রেডিট কার্ড"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "কার্ড ফ্রিজ করুন",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "ভেরিফাই_কোড_১",
+            "language": "bn",
+            "category": "AUTHENTICATION",
+            "library_template_name": "verify_code_1",
+            "subtype": "ব্যবহারকারী যাচাইকরণ",
+            "subtypekey": "23",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* আপনার যাচাইকরণ কোড।",
+                    "example": {
+                        "body_text": [
+                            [
+                                "১২৩৪৫৬"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "কোড কপি করুন"
+                        }
+                    ]
+                }
+            ]
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    ]
+}

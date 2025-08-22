@@ -1,0 +1,48 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.RcsModels
+@using OmniApp.Services.RepoInterfaces
+
+@model IQueryable<RcsUserResponse>
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.ReceiveDateTime.ToString("dd-MMM-yyyy"))
+         .Titled("DateTime");
+
+        columns.Add(model => model.Number)
+            .Titled("Number")
+            .Sortable(true);
+
+        columns.Add(model => model.ResponseText)
+            .Titled("CTA Text")
+            .Sortable(true);
+
+        columns.Add(model => model.PostBack)
+            .Titled("PostBack")
+            .Sortable(true);
+        columns.Add(model => model.TemplateName)
+                .Titled("Template Name")
+                .Sortable(true);
+
+        columns.Add(model => model.AgentName)
+                 .Titled("Agent Name")
+                 .Sortable(true);
+    })
+ @*        .UsingUrl(Url.Action("GetRcsCTAReport", "RcsCTAReports")) *@
+    .UsingUrl(Url.Action("GetRcsCTAReport", "RcsCTAReports", new { area = "RCSMessage" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+    .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    //.Filterable()
+)

@@ -1,0 +1,21 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels;
+@model IQueryable<ViewUserRouting>
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(column => column.RouteName).Titled("Route Name");
+        columns.Add(column => column.IsActive).Titled("Status").RenderedAs(model => model.IsActive == true ? "<span class='text-primary fs-xl'><i class='fa-solid fa-circle-check'></i></span>" : "<span class=' text-danger fs-xl'><i class='fa-solid fa-circle-xmark'></i></span>").Encoded(false);
+        columns.Add(column => column.IsDefault).Titled("IsDefault?").RenderedAs(model => model.IsDefault == true ? "<span class=\" badge text-success  bg-opacity-10  fs-xs   \"><i class='fa-solid fa-circle-check'></i> True</span>" : "<span class=\"  badge text-danger  bg-opacity-10  fs-xs\"><i class='fa-solid fa-circle-xmark'></i> False</span>").Encoded(false);
+        columns.Add(column => column.IsOpentTemplateRoute).Titled("Open Template Route").RenderedAs(model => model.IsOpentTemplateRoute == true ? "<span class=\" badge text-success  bg-opacity-10  fs-xs   \"><i class='fa-solid fa-circle-check'></i> True</span>" : "<span class=\"  badge text-danger  bg-opacity-10  fs-xs\"><i class='fa-solid fa-circle-xmark'></i> False</span>").Encoded(false);
+        columns.Add(model => "").Titled("Action").Encoded(false).RenderedAs(model => $@"
+        <button class='btn btn-outline-danger btn-icon btn-sm' title='Delete' onclick='DeleteRoute({model.UserInRouteId});'><i class='fa fa-trash-can'></i></button>"
+      );
+    })
+    .UsingUrl(Url.Action("RouteList", "SmsConfiguration", new { area = "Admin" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

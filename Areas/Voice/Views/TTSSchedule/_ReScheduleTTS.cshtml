@@ -1,0 +1,31 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model ScheduleTtsCampaign
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+}
+<form asp-area="Voice" asp-controller="VoiceSchedule" asp-action="" method="post" id="ScheduleCTCCampaignn">
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <input type="hidden" class="form-control" asp-for="TtsCampaignId" />
+                    <div class="mb-3">
+                        <label asp-for="ScheduleDate" class="form-label">Schedule Date:</label>
+                        <input type="date" id="txtScheduleDate" class="form-control" data-errormessage="Scheduledate can not be blank" required>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ScheduleDate" class="form-label">Schedule Time:</label>
+                        <input type="time" id="txtScheduleTime" class="form-control" data-errormessage="Scheduletime can not be blank" required>
+
+                    </div>
+             </div>
+        </div>
+   </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary" onclick="ReScheduleTTS();">
+            <i class="fa fa-calendar"></i>&nbsp;&nbsp;Schedule Now
+        </button>
+    </div>
+</form>
+

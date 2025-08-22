@@ -1,0 +1,315 @@
+﻿@model OmniApp.Domain.OutboundModel.BotModels.AudioFileNodeModel
+
+<form id="frmAudioFileBot">
+    @if (Model != null)
+    {
+        @Html.HiddenFor(a => a.SoundFileName)
+        @Html.HiddenFor(a => a.NodeId)
+        @Html.HiddenFor(a => a.FlowType)
+        @Html.HiddenFor(a => a.FlowChatBotId)
+
+        @Html.HiddenFor(a => a.FromNodeId)
+        @Html.HiddenFor(a => a.ToNodeId)
+        @Html.HiddenFor(a => a.FromOptionId)
+        @Html.HiddenFor(a => a.ToOptionId)
+    }
+    <!-- Node Info -->
+    <div class="alert alert-info d-flex" role="alert">
+        <i class="fa-solid fa-circle-info lead me-2 me-sm-3"></i>
+        <div class="text-break">
+            <p class="mb-2" style="text-align: justify;">When the caller reaches this prompt, they will hear the <span class="fw-semibold"> selected audio file.</span></p>
+        </div>
+    </div>
+
+    <!-- Node Text Title -->
+    <div class="mb-3 mt-3">
+        <label>Node Text Title To Be Display : <code>*</code></label>
+        @Html.TextBoxFor(a => a.BotTitle, new { @class = "form-control"})
+        <div class="form-text">The header name of the node.</div>
+    </div>
+
+    <!-- WelCome SoundFile -->
+    <div class="mb-3 mt-3">
+        <label>Select AudioFile :<code>*</code></label>
+        <select id="ddlSoundFiles" name="ddlSoundFiles" data-bind="
+            options: soundFilesOptions,
+            optionsText: 'text',
+            optionsValue: 'value',
+            value: selectedSoundId,
+            optionsCaption: 'Select SoundFile'"
+                class="form-control form-select">
+        </select>
+        <div class="form-text">The name of the file to play.</div>
+        <!-- Audio Control -->
+        <audio controls data-bind="
+            visible: selectedSoundFileUrl,
+            attr: { src: selectedSoundFileUrl }"
+               style="margin-top: 20px;width: -webkit-fill-available;">
+        </audio>
+    </div>
+    <hr />
+    <div class="mb-3 mt-3" style="text-align: center;">
+        OR
+    </div>
+
+    <!-- Upload SoundFile -->
+    <div class="col-sm-12">
+        <button class="btn btn-outline-primary w-100 mb-3" type="button" data-bs-toggle="modal" data-bs-target="#mdlUploadFile" id="addFile">Upload File</button>
+    </div>
+    <div class="clearfix"></div>
+    <footer class="stickyFooter border-top">
+        <button class="btn btn-primary" data-bind='click: saveAudioFileNode.bind($data)'>Save</button>
+    </footer>
+</form>
+
+<div class="modal fade" id="mdlUploadFile" data-bs-backdrop="false" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Upload File</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" id="frmUploadFile" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <br />
+                    <div class="mb-3">
+                        <label class="mt-2">Upload File :</label>
+                        <input class="form-control" type="file" id="file" name="file">
+                    </div>
+                    <div class="alert alert-info d-flex" role="alert">
+                        <i class="fa-solid fa-circle-info lead me-2 me-sm-3"></i>
+                        <div class="text-break">
+                            <p class="mb-2"><span class="fw-semibold">File Instructions</span></p>
+                            <ul>
+                                <li>File will be uploaded in only <span class="fw-semibold">WAV</span> format.</li>
+                                <li>For WAV file <span class="fw-semibold"><a href="https://audio.online-convert.com/convert-to-wav" target="_blank"> link. </a></span></li>
+                                <li>Bitrate= <span class="fw-semibold">128 kbps</span>,Sampling Rate=<span class="fw-semibold">8000 htz</span>  and Audio Channels=<span class="fw-semibold">Mono</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="uploadFileButton">Upload</i></button> &nbsp;
+                    <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Region: FontFaceSetLoadEvent
+    var dvBoxId = $('#NodeId').val();
+    var initialSelectedSoundFile = $("#SoundFileName").val();
+    // End Region: FontFaceSetLoadEvent
+
+    // Region: XMLHttpRequestUploadFile
+    $('#uploadFileButton').click(function () {
+        var fileInput = $('#file')[0];
+        var file = fileInput.files[0];
+
+        function ValidateFile(file) {
+            var validTypes = ['audio/mpeg', 'audio/wav', 'audio/ogg'];
+            var maxSize = 10 * 1024 * 1024; // 10 MB
+
+            if (!file) {
+                Swal.fire({ title: 'Data Missing', html: 'No file selected.' });
+                return false;
+            }
+
+            if ($.inArray(file.type, validTypes) === -1) {
+                Swal.fire({ title: 'Invalid Data', html: 'Invalid file type. Please upload an audio file.' });
+                return false;
+            }
+
+            if (file.size > maxSize) {
+                Swal.fire({ title: 'Invalid Data', html: 'File size exceeds 10 MB.' });
+                return false;
+            }
+
+            return true;
+        }
+
+        if (ValidateFile(file)) {
+            var formData = new FormData();
+            formData.append('file', file);
+
+            $.ajax({
+                url: '/Voice/FlowBuilder/UploadFile',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    $('#mdlUploadFile').modal('hide');
+                    viewModel.LoadSoundFiles();
+                    alert(response);
+                },
+                error: function (error) {
+                    Swal.fire({ title: 'Invalid Data', html: 'Error uploading file.' });
+                }
+            });
+        }
+    });
+    // End Region: XMLHttpRequestUploadFile
+
+    // Region: clearForm
+    $('#addFile').click(function () {
+        clearForm($("#frmUploadFile"));
+        LoadSoundFiles();
+        $('#mdlUploadFile').modal('show');
+    });
+
+    function clearForm($form) {
+        $form.find(':input').val('');
+        ddlSoundFiles.empty().append('<option selected="selected" value="0">Select a Sound File</option>');
+    }
+    // End Region: clearForm
+
+    // Region: saveAudioFile
+    function SoundFilesViewModel() {
+        var self = this;
+
+        self.Id = ko.observable(''); // Assuming Id() returns a unique identifier
+
+        // Observable array to store the dropdown options
+        self.soundFilesOptions = ko.observableArray([]);
+
+        // Observable to track the selected sound file's ID
+        self.selectedSoundId = ko.observable();
+
+        // Computed observable to get the URL of the selected sound file based on the ID
+        self.selectedSoundFileUrl = ko.computed(function () {
+            var selected = ko.utils.arrayFirst(self.soundFilesOptions(), function (file) {
+                return file.value === self.selectedSoundId();
+            });
+            return selected ? selected.url : null;
+        });
+
+        // Load SoundFiles using AJAX and update the observable array
+        self.LoadSoundFiles = function () {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetSoundFileResourceList", "FlowBuilder")',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    debugger;
+                    // Update the observable array with the response data
+                    self.soundFilesOptions(response);
+
+                    // Set initial selected value if provided
+                    if (initialSelectedSoundFile) {
+                        self.selectedSoundId(initialSelectedSoundFile);
+                    }
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        };
+
+        self.saveAudioFileNode = function () {
+            var BotTitle = $('#BotTitle').val();
+            var SoundFileName = $('#ddlSoundFiles').val();
+
+            if (BotTitle == null || BotTitle == "") {
+                Swal.fire({ title: 'Data Missing', html: 'Enter Bot Title Name.' });
+                return;
+            }
+
+            if (SoundFileName == 0) {
+                Swal.fire({ title: 'Data Missing', html: 'Select a Sound File.' });
+                return;
+            }
+
+            // Collect form data into modelToPass
+            var modelToPass = {
+                FlowChatBotId: getUrlVars()["id"].replace('#', ''),
+                NodeId: dvBoxId,
+                ParentNodeId: $('#parentId_' + dvBoxId).val(),
+                BotTitle: BotTitle,
+                FlowType: $('#FlowType').val(),
+                FromNodeId: $('#FromNodeId').val(),
+                ToNodeId: $('#ToNodeId').val(),
+                FromOptionId: $('#FromOptionId').val(),
+                ToOptionId: $('#ToOptionId').val(),
+                SoundFileName: SoundFileName,
+            };
+
+            // Method to handle form submission
+            $.ajax({
+                url: '@Url.Action("SaveAudioFileNodeData", "FlowBuilder")',
+                type: "POST",
+                data: JSON.stringify(modelToPass),
+                contentType: "application/json",
+                success: function (data) {
+                    var _dvBoxItems = document.getElementById('dvBoxItems_' + dvBoxId);
+                    _dvBoxItems.innerHTML = "";
+
+                    // Step 1: Create the parent <div> element
+                    const parentDiv = document.createElement('div');
+                    parentDiv.classList.add('pt-2', 'mt-1');
+
+                    // Step 1a: Add inline styles to the parent <div>
+                    parentDiv.style.textAlign = 'center';
+
+                    // Step 2: Create the <h3> element
+                    const heading = document.createElement('h3');
+                    heading.classList.add('h5', 'mb-1');
+                    heading.textContent = BotTitle;
+
+                    // Step 3: Create the <p> element
+                    const paragraph = document.createElement('p');
+                    paragraph.classList.add('fs-sm', 'text-body-secondary', 'mb-0');
+                    paragraph.textContent = 'When the Caller reaches this promt,they will hear.';
+
+                    // Step 4: Append the <h3> and <p> elements to the parent <div>
+                    parentDiv.appendChild(heading);
+                    parentDiv.appendChild(paragraph);
+
+                    // Step 5: Append the parent <div> to the DOM
+                    _dvBoxItems.appendChild(parentDiv);
+
+                    editor.drawflow.drawflow.Home.data[dvBoxId].html = '<div id="dvAudioFileBox_' + dvBoxId + '">' + document.getElementById('dvAudioFileBox_' + dvBoxId).innerHTML + '</div>';
+                    flowChat.UpdateFlowData();
+                    Swal.fire({ title: 'AudioFile', html: data.message });
+                },
+                failure: function (response) {
+                    Swal.fire({ title: 'File Upload Failure', html: response.responseText });
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    Swal.fire({ title: 'File Upload Error', html: xhr.status });
+                }
+            });
+        };
+
+        self.updateConnectionNodeLine = function () {
+            try {
+                editor.updateConnectionNodes('node-' + dvBoxId);
+            } catch (e) {
+                console.error('Error updating connection node line:', e);
+            }
+        };
+    }
+    // End Region: saveAudioFile
+
+    // Region: Apply Binding
+    var viewModel = new SoundFilesViewModel();
+    // Load SoundFiles when the page is ready
+    viewModel.LoadSoundFiles();
+
+    var domElement = document.getElementById('frmAudioFileBot');
+    ko.cleanNode(domElement);
+    ko.applyBindings(viewModel, domElement);
+    var dvBoxItemsElement = document.getElementById('dvBoxItems_' + dvBoxId);
+    if (dvBoxItemsElement != null) {
+        ko.applyBindings(viewModel, dvBoxItemsElement);
+    }
+    viewModel.updateConnectionNodeLine();
+    // End Region: Apply Binding
+</script>
+

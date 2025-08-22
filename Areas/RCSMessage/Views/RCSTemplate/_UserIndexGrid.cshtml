@@ -1,0 +1,201 @@
+﻿@using Newtonsoft.Json
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<RCSTemplates>
+@using OmniApp.Common.Infrastructure
+ @inject IUsersService usersService
+@inject IWorkContext workContext
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.UserModels
+@using OmniApp.Services.RepoInterfaces
+
+@{
+    var filePath = System.IO.Path.Combine(AppContext.BaseDirectory, "RCSTemplateRemarks.json");
+
+    var remarksDict = System.IO.File.Exists(filePath)
+        ? JsonConvert.DeserializeObject<Dictionary<int, string>>(System.IO.File.ReadAllText(filePath))
+        : new Dictionary<int, string>();
+}
+
+
+@{
+    int roleId = workContext.CurrentUser.RoleId;
+}
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        if (roleId == (int)EnumUserRoles.Admin)
+        {
+            columns.Add(model => Html.CheckBox("Check_" + model.RCSTemplateId, false, new { @class = "row-checkbox form-check-input", @value = model.RCSTemplateId }))
+           .Titled(Html.CheckBox("CheckAll", false, new { @class = "check-all form-check-input", @id = "CheckAll" }));
+        }
+        columns.Add(model => usersService.GetUserNameByUserId(model.UserId).Result).Titled("User Name").Sortable(true);
+        columns.Add(model => model.TemplateName).Titled("Template Name").Sortable(true);
+        @* columns.Add(model => model.TemplateText).Titled("Template").Sortable(true); *@
+        columns.Add(model => Enum.GetName(typeof(EnumRCSTemplateType), model.TemplateType))
+        .Titled("Template Type")
+        .Sortable(true)
+        .RenderedAs(model =>
+        {
+            var typeName = Enum.GetName(typeof(EnumRCSTemplateType), model.TemplateType);
+            var (textClass, iconHtml) = model.TemplateType switch
+            {
+                (int)EnumRCSTemplateType.RichCard => ("text-primary", "<i class='bi bi-card-image me-1'></i>"),
+                (int)EnumRCSTemplateType.Carousel => ("text-danger", "<i class='bi bi-columns-gap me-1'></i>"),
+                (int)EnumRCSTemplateType.TextMessage => ("text-info", "<i class='bi bi-chat-dots me-1'></i>"),
+                _ => ("text-danger", "<i class='bi bi-question-circle me-1'></i>")
+            };
+
+            return $"<span class='{textClass} d-inline-flex align-items-center fs-xs fw-semibold'>{iconHtml}{typeName}</span>";
+        }).Encoded(false);
+
+        columns.Add(model => Enum.GetName(typeof(EnumCardOrientation), model.CardOrientation))
+         .Titled("Card Orientation")
+         .Sortable(false)
+         .RenderedAs(model =>
+         {
+             if (model.CardOrientation == 0)
+                 return ""; // Show nothing if blank or zero
+
+             return model.CardOrientation switch
+             {
+                 (int)EnumCardOrientation.VERTICAL => $"<span class='bg-light text-dark border rounded px-2 py-1 fs-xs'>{Enum.GetName(typeof(EnumCardOrientation), model.CardOrientation)}</span>",
+                 (int)EnumCardOrientation.HORIZONTAL => $"<span class='bg-light text-dark border rounded px-2 py-1 fs-xs'>{Enum.GetName(typeof(EnumCardOrientation), model.CardOrientation)}</span>",
+                 _ => "" // Show nothing for unknown values
+             };
+         }).Encoded(false);
+
+        columns.Add(model => Enum.GetName(typeof(EnumMediaHeight), model.MediaSize))
+        .Titled("Media Height")
+        .Sortable(false)
+        .RenderedAs(model =>
+        {
+            var mediaName = Enum.GetName(typeof(EnumMediaHeight), model.MediaSize);
+            var badgeClass = ((int)model.MediaSize) switch
+            {
+                (int)EnumMediaHeight.MEDIUM => "bg-light text-dark border border-primary rounded px-2 py-1",
+                (int)EnumMediaHeight.SHORT => "bg-light text-dark border border-success rounded px-2 py-1",
+                (int)EnumMediaHeight.TALL => "bg-light text-dark border border-info rounded px-2 py-1",
+
+                _ => null
+            };
+
+            if (string.IsNullOrEmpty(badgeClass))
+                return ""; // show nothing for invalid or 0 values
+
+            return $"<span class='{badgeClass} fs-xs'>{mediaName}</span>";
+        }).Encoded(false);
+
+     @*  columns.Add(model => model.TemplateStatus)
+     .Titled("Template Status")
+     .RenderedAs(model =>
+     {
+         switch ((EnumTemplateStatus)model.TemplateStatus)
+         {
+             case EnumTemplateStatus.Approve:
+                 return "<span class=\"badge text-success\" style=\"font-size: 14px;\"><i class='fa-solid fa-circle-check'></i> Approved </span>";
+
+             case EnumTemplateStatus.Pending:
+                 return "<span class=\"badge text-info\" style=\"font-size: 14px;\"><i class='fa-solid fa-clock'></i> Pending </span>";
+
+             case EnumTemplateStatus.Reject:
+                 return "<span class=\"badge text-danger\" style=\"font-size: 14px;\"><i class='fa-solid fa-circle-xmark'></i> Rejected </span>";
+         }
+
+         return string.Empty;
+     }).Encoded(false); *@
+
+        columns.Add(model => model.TemplateStatus)
+        .Titled("Template Status")
+        .RenderedAs(model =>
+        {
+            // Get remark from JSON dictionary
+                remarksDict.TryGetValue(model.RCSTemplateId, out string remarks);
+
+                switch ((EnumTemplateStatus)model.TemplateStatus)
+                {
+                    case EnumTemplateStatus.Approve:
+                        return "<span class=\"badge text-success\" style=\"font-size: 14px;\"><i class='fa-solid fa-circle-check'></i> Approved </span>";
+
+                    case EnumTemplateStatus.Pending:
+                        return "<span class=\"badge text-info\" style=\"font-size: 14px;\"><i class='fa-solid fa-clock'></i> Pending </span>";
+
+                    case EnumTemplateStatus.Reject:
+                        return $"<span class=\"badge text-danger\" style=\"font-size: 14px;\"><i class='fa-solid fa-circle-xmark'></i> Rejected</span>" +
+                               (!string.IsNullOrEmpty(remarks) ? $"<br/><small style='margin-left:10px;'><b>Remarks:</b> {remarks}</small>" : "");
+                }
+
+                return string.Empty;
+            }).Encoded(false);
+
+        columns.Add(model => Enum.GetName(typeof(EnumRCSAccountType), model.AccountType))
+            .Titled("Account Type")
+            .Sortable(false)
+            .RenderedAs(model =>
+            {
+                var cardName = Enum.GetName(typeof(EnumRCSAccountType), model.AccountType);
+                var badgeClass = model.AccountType == 0 ? "text-danger " : "text-info ";
+                return $"<span class='badge {badgeClass} fs-xs'>{cardName}</span>";
+            }).Encoded(false);
+        
+            columns.Add(model => model.ModifyDate.ToString("dd-MM-yyyy HH:mm:ss")).Titled("Date").Sortable(true);
+
+        if (roleId == (int)EnumUserRoles.Admin)
+        {
+            columns.Add(model => "").Titled("Actions").Encoded(false).Css("text-center").RenderedAs(model =>
+            {
+                string EditDeleteButtons = $@"
+    <button type='button' class='btn btn-outline-success btn-icon mb-1' aria-label='Bookmark' onclick='OnViewActionClicked({model.RCSTemplateId});' title='ViewDetails'>
+        <lord-icon src='https://cdn.lordicon.com/ccrgnftl.json' trigger='hover' colors='primary:#3a3347,secondary:#109121,tertiary:#f9c9c0,quaternary:#f24c00,quinary:#ebe6ef' style='width:50px;height:50px'></lord-icon>
+    </button>
+    <button class='btn btn-outline-info btn-icon btn-sm edit-btn mb-1' title='Edit' onclick='OnEditActionClicked({model.RCSTemplateId})'><i class='fa fa-pencil'></i></button>";
+                @* <button class='btn btn-outline-danger btn-icon btn-sm mb-1' title='Delete' onclick='DeleteSenderId({model.RCSTemplateId});'><i class='fa fa-trash-can'></i></button>"; *@
+
+                string ApproveButton = $@"<button class='btn btn-outline-success btn-icon btn-sm mb-1' title='Approve' onclick='Approve({model.RCSTemplateId});'><i class='fa fa-check'></i></button>";
+                string RejectButton = $@"<button class='btn btn-outline-danger btn-icon btn-sm mb-1' title='Reject' onclick='Reject({model.RCSTemplateId});'><i class='fa fa-xmark'></i></button>";
+
+                string buttons = "";
+
+                if (model.TemplateStatus == (int)EnumTemplateStatus.Pending)
+                {
+                    buttons = roleId == (int)EnumUserRoles.Reseller
+            ? EditDeleteButtons + RejectButton
+            : EditDeleteButtons + ApproveButton + RejectButton;
+                }
+                else if (model.TemplateStatus == (int)EnumTemplateStatus.Approve)
+                {
+                    buttons = EditDeleteButtons + RejectButton;
+                }
+                else
+                {
+                    buttons = EditDeleteButtons;
+                }
+
+                return $"<div style='display: flex; justify-content: center; flex-wrap: wrap; gap: 4px;'>{buttons}</div>";
+            });
+
+        }
+    })
+    @* .UsingUrl(Url.Action("TemplateList", "RCSTemplate")) *@
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String>
+    { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+    )
+
+<script>
+    document.getElementById("CheckAll").addEventListener("change", function () {
+        document.querySelectorAll("[id^='Check_'").forEach(checkbox => checkbox.checked = this.checked);
+    });
+</script>

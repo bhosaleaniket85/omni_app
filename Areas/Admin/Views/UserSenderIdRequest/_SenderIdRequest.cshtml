@@ -1,0 +1,73 @@
+﻿@using NonFactors.Mvc.Grid
+<h4 class="mb-2"> SenderId Request</h4>
+<hr />
+<!-- filters -->
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row">
+                    <div class="col-md-4">
+                        <label for="validationDefault01" class="form-label">Filter By:</label>&nbsp; &nbsp;
+                        <div class="form-inline d-flex justify-content-center align-items-center">
+                            <select class="form-control form-select" id="FilterSenderIdStatus">
+                                <option value="">Select FilterType</option>
+                                <option value="0">Pending</option>
+                                <option value="1">Approved</option>
+                                <option value="2">Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="SenderIdType" class="form-label">SenderIdType:</label>
+                        <select class="form-control form-select" id="FilterSenderIdType">
+                            <option value="">Select SenderIdType</option>
+                            <option value="1">Promotional</option>
+                            <option value="2">Transactional</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="validationDefault01" class="form-label">SenderId :</label>
+                        <input type="text" class="form-control" id="FilterSenderId" value="" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="validationDefault01" class="form-label">UserName :</label>
+                        <input type="text" class="form-control" id="FilterSenderIdUserName" required>
+                    </div>
+                    <div class="col-md-4">
+                        <br>
+                        <button class="btn btn-outline-primary" id="btnSenderIdFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                        <button class="btn btn-outline-info" id="btnSenderIdClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="SenderIdGrid">
+    @Html.AjaxGrid(Url.Action("AllSenderList", "UserSenderIdRequest", new { area = "Admin" }), new { id = "senderid-grid" })
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditSenderId" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel"> </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditSenderId">
+                @await Html.PartialAsync("~/Areas/SMS/Views/ManageSenderId/_AddEditSenderId.cshtml")
+            </div>
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,52 @@
+﻿@using NonFactors.Mvc.Grid
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<div class="tab-content">
+    <div id="tabMessageManagement" class="tab-pane active">
+        <div class="d-flex">
+            <div>
+                <button onclick="return ViewSentMessages();" class="btn btn-outline-info"><i class="fa-regular fa-envelope"></i> &nbsp;Sent Messages</button>
+                <br />
+            </div>
+            &nbsp; &nbsp; &nbsp;
+            <div>
+                <button onclick="return ViewCategorizeDeliveyReport();" class="btn btn-outline-info"><i class="fa-solid fa-magnifying-glass-chart"></i> &nbsp;Campaign DLR Report</button>
+            </div>
+        </div>
+        <br />
+        <div id="divDeliveryReport"></div>
+        <div id="ErrorContainer"></div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-sha256/0.9.0/sha256.min.js"></script>
+<script>
+    $(document).ready(function () {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+    });
+    function ViewSentMessages() {
+        var user = document.getElementById('Username').value;
+        //var hashedUser = sha256(user);//working for encoding string
+        var encodedUser = btoa(user); // Base64 encoding
+        window.open('/Admin/SmsConfiguration/SentSMSReport?userName=' + encodedUser, '', 'width=1250,height=700,scrollbars=yes');
+        return false;
+    }
+    function ViewCategorizeDeliveyReport() {
+        var userName = document.getElementById('Username').value;
+        var start = moment().subtract(2, 'days');
+        var end = moment();
+        var FromDate = start.format('YYYY-MM-DD');
+        var ToDate = end.format('YYYY-MM-DD');
+        var url = '@Url.Action("DeliveryMISGridList", "DeliveryMIS", new { area = "SMS" })';
+        var PlaceHolderElement = $('#divDeliveryReport');
+        let formData = {
+            startDate: FromDate,
+            endDate: ToDate,
+            username: userName,
+            isRedirected:true
+        };
+        $.post(url, formData, function (data) {
+            PlaceHolderElement.html(data);
+        });
+        return false;
+    }
+</script>

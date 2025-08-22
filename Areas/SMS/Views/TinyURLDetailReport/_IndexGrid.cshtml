@@ -1,0 +1,47 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<ViewTinyUrlLinkCampaign>
+
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.LastLinkHitDateTime).Titled("Last Hit").Sortable(true);
+        columns.Add(model => model.CampaignName).Titled("Name").Sortable(true);
+        columns.Add(model => model.SenderId).Titled("SenderId").Sortable(true);
+        columns.Add(model => model.Number).Titled("Number").Sortable(true);
+        columns.Add(model => model.Link).Titled("Link").Sortable(true);
+        columns.Add(model => model.TotalHitCount).Titled("Total Hits").Sortable(true);
+        columns.Add(model => model.CampaignDate).Titled("Campaign Date").Sortable(true)
+    .Encoded(false);
+
+
+    })
+     .UsingUrl(Url.Action("TinyCampaignDetailsList", "TinyURLDetailReport"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+)
+
+<script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+        var checkAll = document.getElementById("CheckAll");
+
+        if (checkAll) {
+            checkAll.addEventListener("change", function () {
+                document.querySelectorAll("[id^='Check_'").forEach(checkbox => checkbox.checked = this.checked);
+            });
+        }
+    });
+</script>

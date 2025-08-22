@@ -1,0 +1,114 @@
+﻿@using Newtonsoft.Json
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model OmniApp.Data.DBModels.CreditHistory
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+
+    bool isUser = ViewBag.RoleId != null && ViewBag.RoleId.ToString() == "3";
+}
+<style>
+    .text-end {
+        text-align: end; /* This makes the text right-aligned */
+        display: block; /* Ensure labels are block-level elements */
+        font-size: x-small;
+    }
+
+    .form-label {
+        margin-bottom: 5px; /* Adjust as needed for spacing */
+    }
+</style>
+
+<form method="post" asp-area="Admin" asp-controller="CreditConfiguration" asp-action="TransferCredit" id="UserCreditTransferForm">
+    @Html.AntiForgeryToken()
+    <div class="modal-body pb-4">
+        <div class="row mt-2">
+            <div>
+                <label class="form-label">Credit Type  </label> <select placeholder="" class="form-control form-select" asp-for="CreditType" data-errormessage="Select channel." required>
+                    <option value="">Select Credit Type</option>
+                    @*  @foreach (var Channel in Enum.GetValues(typeof(EnumWalletBalanceType)))
+  <select placeholder="" class="form-control form-select" asp-for="CreditType" data-errormessage="Select channel." required>
+                    <option value="">Select Credit Type</option>
+                   @*  @foreach (var Channel in Enum.GetValues(typeof(EnumWalletBalanceType)))
+                    {
+                        <option value="@((int)Channel)">@Channel</option>
+                    } *@
+                    @foreach (var channel in Enum.GetValues(typeof(EnumWalletBalanceType)))
+                    {
+                        var walletType = (EnumWalletBalanceType)channel;
+                        if (isUser && walletType == EnumWalletBalanceType.Actual)
+                        {
+                            continue; // Skip Virtual if roleid is 3
+                        }
+                        <option value="@((int)walletType)">@walletType</option>
+                    }
+                </select>
+            </div>
+            <div id="divCalAmount">
+                <div>
+                    <label class="form-label">Wallet (@ViewBag.CurrencySymbol) </label>
+                    <input  asp-for="Credits" type="number" placeholder="Enter credits to transfer" class="form-control NumberWordConverter" oninvalid="this.setCustomValidity('Invalid Credit Value: Only Whole Numbers (1, 2, 3, 4) Allowed')" 
+                           oninput="this.setCustomValidity('');convertToWords()" data-errormessage="Credit can not be zero(0)." required />
+                    @* <input asp-for="Credits" type="number" min="0" onkeyup="calculateAmount();" placeholder="Enter credits to transfer" class="form-control " data-errormessage="Credit can not be zero(0)." required /> *@
+                </div>
+                @*  <div>                    <label class="form-label">Tax Amount  (%)</label>
+                    <input id="Tax" type="number" min="0" onkeyup="calculateAmount();" placeholder="leave blank if don't want to apply" class="form-control " />
+                </div> *@
+            </div>
+            <div id="amountInWords" class="fs-xs fw-bold text-end text-dark"></div>
+            @*<div>
+                <label class="form-label">Final Amount  </label>
+                <input id="lblFinalAmount" class="form-control " disabled />
+            </div> *@
+            <div>
+                <label class="form-label">Remarks  </label>
+                <input asp-for="Remarks" type="text" placeholder="Enter Remarks" class="form-control " />
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary" id="btnSubmit">
+            Save
+        </button>
+        &nbsp;
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+
+ <script>
+        function convertToWords() {
+       let num = document.getElementsByClassName("NumberWordConverter")[0].value;
+
+            num = num.replace(/[^0-9]/g, ''); // remove non-digit characters
+            if (num === "") {
+                document.getElementById("amountInWords").innerText = "";
+                return;
+            }
+
+            let words = numberToWords(parseInt(num));
+            document.getElementById("amountInWords").innerText = words + " Rupees";
+        }
+
+        function numberToWords(num) {
+            const a = [
+                '', 'One', 'Two', 'Three', 'Four', 'Five', 'Six',
+                'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve',
+                'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen',
+                'Seventeen', 'Eighteen', 'Nineteen'
+            ];
+            const b = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+            if ((num = num.toString()).length > 9) return 'Overflow';
+
+            const n = ('000000000' + num).substr(-9).match(/^(\d{2})(\d{2})(\d{2})(\d{1})(\d{2})$/);
+            if (!n) return;
+
+            let str = '';
+            str += (n[1] != 0) ? (a[Number(n[1])] || b[n[1][0]] + ' ' + a[n[1][1]]) + ' Crore ' : '';
+            str += (n[2] != 0) ? (a[Number(n[2])] || b[n[2][0]] + ' ' + a[n[2][1]]) + ' Lakh ' : '';
+            str += (n[3] != 0) ? (a[Number(n[3])] || b[n[3][0]] + ' ' + a[n[3][1]]) + ' Thousand ' : '';
+            str += (n[4] != 0) ? (a[Number(n[4])] || b[n[4][0]] + ' ' + a[n[4][1]]) + ' Hundred ' : '';
+            str += (n[5] != 0) ? ((str != '') ? 'and ' : '') + (a[Number(n[5])] || b[n[5][0]] + ' ' + a[n[5][1]]) + '' : '';
+            return str.trim();
+        }
+    </script>

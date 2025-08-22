@@ -1,0 +1,148 @@
+﻿@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.UserModels
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@model IQueryable<viewvoicecampaign>
+
+@{
+    int role = workContext.CurrentUser.RoleId;
+}
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        if (role == (int)(EnumUserRoles.Admin) || role == (int)(EnumUserRoles.Reseller))
+        {
+            columns.Add(model => model.ParentUserName)
+                .Titled("Parent Name")
+                .Sortable(true)
+                .RenderedAs(model => "<span class='badge text-success bg-opacity-10 fs-xs'>" + (model.ParentUserName) + "</span>")
+                .Encoded(false);
+
+            columns.Add(model => model.UserName)
+                .Titled("User Name")
+                .Sortable(true)
+                .RenderedAs(model => "<span class='badge text-info bg-opacity-10 fs-xs'>" + (model.UserName) + "</span>")
+                .Encoded(false);
+
+            columns.Add(model => model.CampaignDate.ToString("dd-MMM-yyyy | hh:mm:ss tt"))
+                .Titled("Campaign Date")
+                .Sortable(true);
+
+            columns.Add(model => model.CampaignName)
+                .Titled("Campaign Name")
+                .Sortable(true);
+
+            columns.Add(model => model.CallerId)
+                .Titled("CallerId")
+                .Sortable(false)
+                .RenderedAs(model => "<span class='badge text-success bg-opacity-10 fs-xs'>" + (model.CallerId) + "</span>")
+                .Encoded(false);
+            columns.Add(model =>
+       $"<div style='white-space: pre-line;width: 100px;'>Total: {model.TotalCount}\nProcessed: {model.ProcessCount}\nPending: {model.PendingCount}</div>")
+       .Titled("Progress")
+       .Sortable(false)
+       .Encoded(false);
+          columns.Add(model => model.TotalCount == 0 ? 0 : model.ProcessCount * 100 / model.TotalCount)
+     .Titled("Base")
+     .Sortable(false)
+     .RenderedAs(model =>
+     {
+         var percentage = model.TotalCount == 0 ? 0 : model.ProcessCount * 100 / model.TotalCount;
+         var pendingPercentage = 100 - percentage;
+         return $@"
+             <div class='fs-sm fw-semibold mb-2'>
+                 <span class='text-success'>{percentage}% Completed</span> |
+                 <span class='text-danger'>{pendingPercentage}% Pending</span>
+             </div>
+             <div class='progress mb-3' style='height: 8px; width: 300px;'>
+                 <div class='progress-bar bg-success' role='progressbar' style='width: {percentage}%' aria-valuenow='{percentage}' aria-valuemin='0' aria-valuemax='100'></div>
+                 <div class='progress-bar bg-danger' role='progressbar' style='width: {pendingPercentage}%' aria-valuenow='{pendingPercentage}' aria-valuemin='0' aria-valuemax='100'></div>
+             </div>";
+     })
+     .Encoded(false);
+
+            columns.Add(model => model.RetryDelay)
+                .Titled("Retry delay")
+                .Sortable(true);
+
+            columns.Add(model => model.TotalRetryCount)
+                .Titled("Retry Count")
+                .Sortable(true);
+
+            columns.Add(model => $"<span class='badge text-success bg-opacity-10 fs-xs'>{model.BeforeCredits.ToString("F0")}</span>")
+       .Titled("Before Credits")
+       .Sortable(true)
+       .Encoded(false);
+
+            columns.Add(model => $"<span class='badge text-danger bg-opacity-10 fs-xs'>{model.CreditUsed.ToString("F0")}</span>")
+                .Titled("Credit Used")
+                .Sortable(true)
+                .Encoded(false);
+
+            columns.Add(model => $"<span style=\"width:90px !important;display: block; \"><button type=\"button\" class=\"btn btn-outline-info btn-icon me-1\" aria-label=\"Bookmark\" onclick=\"OnViewClicked({model.VoiceCampaignId});\" title=\"ViewReport\"><i class=\"fa-regular fa-share-from-square me-1\"></i></button> <button type=\"button\" class=\"btn btn-outline-info btn-icon me-1\" aria-label=\"Bookmark\" onclick=\"OnStatsClicked({model.VoiceCampaignId});\" title=\"View Details\"><lord-icon src=\"https://cdn.lordicon.com/fmjvulyw.json\" trigger=\"hover\" colors=\"primary:#e4e4e4,secondary:#ebe6ef,tertiary:#3a3347,quaternary:#4bb3fd,quinary:#f9c9c0,senary:#f24c00\"></lord-icon></button> <button type=\"button\" class=\"btn btn-outline-primary btn-icon mt-1 me-1\" aria-label=\"Bookmark\" onclick=\"OnDownloadClicked({model.VoiceCampaignId});\" title=\"DownloadReport\"><i class=\"fa fa-download\"></i></button> <button type=\"button\" class=\"btn btn-outline-danger btn-icon mt-1 \" aria-label=\"Bookmark\" onclick=\"OnDownloadPendingClicked({model.VoiceCampaignId});\" title=\"Download PendingReport\"><i class=\"fa fa-download\"></i></button></span>")
+                .Encoded(false)
+                .Titled("View");
+
+            columns.Add(model => model.VoiceCampaignId)
+                 .Titled("Action")
+                 .RenderedAs(model =>
+                 {
+                     var action = "Stop";
+                     var actionId = 1;
+                     if (model.Status == 1)
+                     {
+                         action = "Start";
+                         actionId = 0;
+                     }
+                     return $"<a href=\"#\" onclick=\"ChangeCampaignStatus({model.VoiceCampaignId}, {actionId}); return false;\"><u>{action}</u></a>";
+                 })
+                 .Sortable(false)
+                 .Encoded(false);
+        }
+        else
+        {
+            columns.Add(model => model.CampaignDate)
+                .Titled("Campaign Date")
+                .Sortable(true);
+
+            columns.Add(model => model.CampaignName)
+                .Titled("Campaign Name")
+                .Sortable(true);
+            columns.Add(model =>
+            $"<div style='white-space: pre-line;width: 100px;'>Total: {model.TotalCount}\nProcessed: {model.ProcessCount}\nPending: {model.PendingCount}</div>")
+            .Titled("Progress")
+            .Sortable(false)
+            .Encoded(false);
+          columns.Add(model => model.TotalCount == 0 ? 0 : model.ProcessCount * 100 / model.TotalCount)
+                  .Titled("Base")
+                  .Sortable(false)
+                  .RenderedAs(model =>
+                  {
+                      var percentage = model.TotalCount == 0 ? 0 : model.ProcessCount * 100 / model.TotalCount;
+                      return $@"
+                        <div class='fs-sm fw-semibold mb-2'>{percentage}%</div>
+                        <div class='progress mb-3' style='height: 8px; width: 300px;'>
+                            <div class='progress-bar bg-success' role='progressbar' style='width: {percentage}%' aria-valuenow='{percentage}' aria-valuemin='0' aria-valuemax='100'></div>
+                        </div>";
+                  })
+                  .Encoded(false);
+            columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-secondary btn-icon \" aria-label=\"Bookmark\" onclick=\"OnViewClicked({model.VoiceCampaignId});\" title=\"ViewReport\"><i class=\"fa fa-info\"></i></button> &nbsp; <button type=\"button\" class=\"btn btn-outline-warning btn-icon \" aria-label=\"Bookmark\" onclick=\"OnStatsClicked({model.VoiceCampaignId});\" title=\"View Details\"><i class=\"ai-show\"></i></button> &nbsp; <button type=\"button\" class=\"btn btn-outline-primary btn-icon \" aria-label=\"Bookmark\" onclick=\"OnDownloadClicked({model.VoiceCampaignId});\" title=\"DownloadReport\"><i class=\"fa fa-download\"></i></button> &nbsp; <button type=\"button\" class=\"btn btn-outline-danger btn-icon \" aria-label=\"Bookmark\" onclick=\"OnDownloadPendingClicked({model.VoiceCampaignId});\" title=\"Download PendingReport\"><i class=\"fa fa-download\"></i></button>")
+                .Encoded(false)
+                .Titled("View");
+        }
+    })
+    .UsingUrl(Url.Action("VoiceCampaignList", "CampaignReport", new { area = "Voice" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+    .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<int, string> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)

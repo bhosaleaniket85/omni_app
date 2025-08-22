@@ -1,0 +1,111 @@
+﻿@using NonFactors.Mvc.Grid;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<script src="~/js/site.js"></script>
+
+<div class="tab-content">
+    <div id="tabIncoming" class="tab-pane active">
+        <div class="row margin-bottom">
+            <!-- Button trigger modal -->
+            <div class="mb-sm-6" style="display:flex;justify-content:space-between">
+                <button type="button" class="btn btn-outline-info btn-sm" data-bs-toggle="modal" id="addIncoming" data-bs-target="#mdlAddIncoming">
+                    <i class="fa fa-plus me-2"></i>Add New
+                </button>
+            </div>
+
+        </div>
+        <div class="mt-3">
+            <div class="accordion" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="fa fa-collapse pe-lg-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row align-items-center">
+                                <div class="col-md-3">
+                                    <label for="validationDefault01" class="form-label">Number</label>
+                                    <input type="number" class="form-control" id="FilterIncomingNumber" value="" required>
+                                </div>
+                                <div class="col-md-3 mt-1">
+                                    <br>
+                                    <button class="btn btn-outline-primary mb-1" id="btnIncomingFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                                    <button class="btn btn-outline-info mb-1" id="btnIncomingClearFilter" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="" id="divGridContent">
+                @Html.AjaxGrid(Url.Action("IncomingList", "VoiceConfiguration", new { area = "Admin" }))
+            </div>
+        </div>
+        <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddIncoming" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modaltitle"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddIncoming">
+                @await Html.PartialAsync("_AddIncoming")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+     
+     btnIncomingFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector("#divGridContent .mvc-grid"));
+        grid.url.searchParams.set("Number", FilterIncomingNumber.value);
+        grid.reload();
+    })
+
+
+    btnIncomingClearFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector("#divGridContent .mvc-grid"));
+        FilterIncomingNumber.value = "";
+
+        grid.url.searchParams.set("Number", FilterIncomingNumber.value);
+        grid.reload();
+    });
+
+    function OnChangeCampStatus(campaignId, Status) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Want to change the status!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)',
+            confirmButtonText: 'Yes, Change it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var Url = "@Url.Action("ChangeCampStatus", "VoiceConfiguration", new { area = "Admin" })";
+                $.post(Url, { campaignId: campaignId, statusToUpdate: Status }, function (response) {
+                    if (response.success) {
+                        $('#divIncomingContent').html(response.content);
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                        showNotification('success', response.message);
+                    }
+                    else {
+                        showNotification('danger', response.message);
+                    }
+                });
+            }
+        });
+    }
+</script>

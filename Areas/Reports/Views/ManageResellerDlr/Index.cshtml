@@ -1,0 +1,144 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.SmsModels
+@using Newtonsoft.Json
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext;
+
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+
+    List<ArchiveModel> list = null;
+    if (TempData["ArchiveTableName"] != null)
+    {
+        var columnListJson = TempData["ArchiveTableName"] as string;
+        if (columnListJson != null)
+        {
+            list = JsonConvert.DeserializeObject<List<ArchiveModel>>(columnListJson);
+        }
+    }
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between mb-4">
+        <div>
+            <h5 class="mb-0">Manage ResellerDlr</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Manage ResellerDlr</li>
+                </ol>
+            </nav>
+        </div>
+        <div></div>
+    </div>
+    <hr>
+    @using (Html.BeginForm("SearchLList", "ManageResellerDlr", FormMethod.Post))
+    {
+    <div class="card">
+        <div class="card-header">
+            <div class="card-body">
+
+                <div class="row mb-4">
+                    <!-- User Name Input -->
+                    <div class="col-md-4 mb-3">
+                        <label for="txtUserName" class="form-label">User Name</label>
+                        <input name="UserName" type="text" id="txtUserName" class="form-control" placeholder="Please enter user name" />
+                    </div>
+
+                    <!-- Start Date Input -->
+                    <div class="col-md-4 mb-3">
+                        <label for="FromDate" class="form-label">
+                            Start Date
+                            <span class="text-info" data-bs-toggle="tooltip" data-bs-placement="right" title="Fields are mandatory to fill">
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                            </span>
+                        </label>
+                        <input id="FromDate" name="FromDate" type="date" class="form-control" required />
+                    </div>
+
+                    <!-- End Date Input -->
+                    <div class="col-md-4 mb-3">
+                        <label for="ToDate" class="form-label">
+                            End Date
+                            <span class="text-info" data-bs-toggle="tooltip" data-bs-placement="right" title="Fields are mandatory to fill">
+                                <i class="fa-solid fa-circle-exclamation"></i>
+                            </span>
+                        </label>
+                        <input id="ToDate" name="ToDate" type="date" class="form-control" required />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="ddlMonthYear" class="form-label">Month And Year:</label>
+                        <select id="ddlMonthYear" name="ddlMonthYear" class="form-control" required>
+                            <option value="">---Select---</option>
+                            @if (list != null)
+                            {
+                                @foreach (var item in list)
+                                {
+                                    <option value="@item.Name">@item.FormatedName</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="SMSType" class="form-label">SMSType:</label>
+                            <select class="form-control form-select" id="SMSType" name="SMSType" required>
+                                <option value="">Select SmsType</option>
+                                <option value="1">Promotional</option>
+                                <option value="2">Transactional</option>
+                            </select>
+                        </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-flex justify-content-end mt-4">
+                    <button type="submit" class="btn btn-primary"><i class='fa fa-search'></i>Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+    <div class="card mt-2">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <div id="data_Container">
+                        <!-- Data will be loaded here dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <br />
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $("form").submit(function (e) {
+                e.preventDefault(); 
+                var SMSType = $("#SMSType").val();
+
+                $.ajax({
+                    url: '@Url.Action("SearchLList", "ManageResellerDlr")',
+                    type: "POST",
+                    data: $(this).serialize() + "&SMSType=" + SMSType,  
+                    beforeSend: function () {
+                        $("#data_Container").html("<p>Loading...</p>");
+                    },
+                    success: function (response) {
+                        $("#data_Container").html(response);
+                    },
+                    error: function (xhr, status, error) {
+                        $("#data_Container").html("<p class='text-danger'>Error loading data</p>");
+                    }
+                });
+            });
+        });
+    </script>
+
+}

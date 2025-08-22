@@ -1,0 +1,234 @@
+﻿@using NonFactors.Mvc.Grid
+@model IQueryable<OmniApp.Data.DBModels.SoundFileResource>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using OmniApp.Domain.UserModels
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@{
+    int role = workContext.CurrentUser.RoleId;
+    var userName = workContext.CurrentUser.UserName;
+
+    ViewData["Title"] = "File Gallery";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<style>
+    table {
+        text-align: center;
+    }
+
+    .info-icon {
+        position: relative;
+        display: inline-block;
+        float: inline-end;
+        cursor: pointer;
+    }
+
+        .info-icon .info-content {
+            display: none;
+            position: absolute;
+            background-color: rgb(34 82 116);
+            border: 1px solid #ccc;
+            padding: 10px;
+            width: 34rem;
+            top: -5.5rem;
+            left: -32.3rem;
+            z-index: 1;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+            height: 86px;
+        }
+
+        .info-icon:hover .info-content {
+            display: block;
+        }
+
+    @@media screen and (max-width: 768px) {
+        .info-content {
+            left: -14.3rem !important;
+            min-width: 22rem !important;
+            top: -7rem !important;
+            width: 22rem !important;
+            height: fit-content !important;
+        }
+    }
+
+</style>
+<div>
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Voice File Gallery</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Voice</a></li>
+                    <li class="breadcrumb-item"><a href="#">Voice File Gallery</a></li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+            <br>
+            <p>
+
+                <a class="text-info" style="font-size: 12px;text-decoration: none;" href="https://audio.online-convert.com/convert-to-wav" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square "></i>&nbsp;WAV Converter</a>
+            </p>
+        </div>
+    </div>
+    <hr>
+</div>
+
+
+@using (Html.BeginForm("UploadFile", "FileGallery", FormMethod.Post, new { enctype = "multipart/form-data", id = "AddEditFileForm" }))
+{
+    <div class="row">
+        @if ((role == (int)EnumUserRoles.Admin) || (role == (int)EnumUserRoles.Reseller))
+        {
+            <div class="col-md-3">
+                <label class="form-label">UserName</label>
+                <select name="UserId" id="UserId" class="form-control form-select" asp-items="@(new SelectList(ViewBag.UsersList, "Value", "Text"))">
+                    <option value="@workContext.CurrentUser.UserId">Select UserName</option>
+                </select>
+
+                @* <select name="UserId" class="form-control form-select" required>
+                    <option value="">Select UserName</option>
+                    @foreach (var user in ViewBag.UsersList)
+                    {
+                        <option value="@user.Value">@user.Text</option>
+                    }
+                </select> *@
+
+            </div>
+        }
+        else
+        {
+            <input type="hidden" id="UserId" name="UserId" value="@workContext.CurrentUser.UserId" />
+        }
+
+        <div class="col-md-4 col-12">
+            <label class="form-label">Upload Voice File</label>
+            <input type="file" class="form-control" name="uploadfile" id="uploadfile" onchange="validateFile()" required
+                   data-errormessage="Please select File for Upload" />
+            <p class="float-end text-danger" style="font-size: 11px;">File uploaded in WAV format only</p>
+        </div>
+        <div class="col-md-2 col-6 mt-1 mt-md-4 mb-2 mb-md-0">
+            @* <br> *@
+            <button type="submit" class="btn btn-outline-info mt-1">
+                <i class="fa-solid fa-file-invoice"></i> &nbsp; Upload Voice File
+
+            </button>
+
+        </div>
+
+        <div class="col-md-3 col-6">
+
+            <div class="info-icon">
+                <span class="text-danger">
+
+                    <i class="fa fa-info-circle fs-xl"></i>
+                    <span>
+                        File Instructions
+                    </span>
+                </span>
+
+                <div class="info-content  ">
+                    <i style="translate: -1px 67px;float: inline-end;" class="fa-solid fa-caret-down text-dark"></i>
+                    <div class=" text-white border-info">
+                        <p class="text-white fs-xs">File will be uploaded in only WAV format.</p>
+                        <p class="text-white fs-xs">
+                            For WAV file <a href="https://audio.online-convert.com/convert-to-wav" style="text-decoration: none;" class="text-info fw-bold" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square "></i> link</a> (Bitrate=
+                            128 kbps, Sampling Rate= 8000 Hz, and Audio Channels= Mono)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+}
+<!-- Info card -->
+@* <div class=" border-0 bg-info bg-opacity-10 mt-4 mb-4">
+<div class=" text-info border-info">File Instructions</div>
+<div class="">
+
+<p class="card-title text-info">File will be uploaded in only WAV format.</p>
+<p class="card-title text-info">For WAV file <a href="https://audio.online-convert.com/convert-to-wav" target="_blank">
+link. </a> (Bitrate= 128 kbps,Sampling Rate= 8000 htz and Audio Channels=Mono) </p>
+
+</div>
+
+</div> *@
+
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne"
+                    aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i> Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
+             data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row mt-2">
+                    <div class="col-md-3">
+                        <label for="validationDefault01" class="form-label">UserName</label>
+                        <input type="text" class="form-control" id="FilterUserName" value="" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="SoundFileName" class="form-label">Sound File Name</label>
+                        <input type="text" class="form-control" id="FilterSoundFileName" value="" required>
+                    </div>
+
+                    <div class="col-3 mt-3 mt-md-4">
+                        @* <br> *@
+                        <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button">
+                            <i class="fa-solid fa-filter mb-1"></i> &nbsp; Filter
+                        </button>
+                        <button class="btn btn-outline-info mb-1" id="btnClear" type="button">
+                            <i class="fa-solid fa-filter-circle-xmark"></i> &nbsp; Clear Filter
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+@Html.AjaxGrid(Url.Action("FileGalleryList", "FileGallery"))
+
+<script src="~/projectlibs/voice/filegallery.js"></script>
+<!-- Include JavaScript files  -->
+<script>
+    $(document).ready(function () {
+        $('#AddEditFileForm').on('submit', function (event) {
+            event.preventDefault();
+
+            var form = $(this)[0]; // get raw DOM element
+            var formData = new FormData(form);
+
+            $.ajax({
+                url: $(this).attr('action'),
+                type: 'POST',
+                data: formData,
+                contentType: false, // Important: Let jQuery set this correctly
+                processData: false, // Important: Prevent jQuery from processing the data
+                success: function (response) {
+                    if (response.success) {
+                        $('#AddEditFileForm').trigger('reset');
+                        showNotification('success', response.message);
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                    } else {
+                        showNotification('danger', response.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    showNotification('danger', "Error: " + xhr.responseText || error);
+                }
+            });
+        });
+    });
+</script>

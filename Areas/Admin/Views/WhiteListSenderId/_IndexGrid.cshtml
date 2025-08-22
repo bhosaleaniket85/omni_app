@@ -1,0 +1,30 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+
+@model IQueryable<Viewwhitelistedsenderid>
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.UserName).Titled("Username").Sortable(true);
+        columns.Add(model => model.SenderId).Titled("SenderId").Sortable(true);
+        columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-info btn-icon \" aria-label=\"Bookmark\" onclick=\"OnEditActoinClicked({model.WhiteListedSenderId})\"> <i class=\"fa fa-pencil\"></i></button> &nbsp; <button type=\"button\" class=\"btn btn-outline-danger btn-icon \" aria-label=\"Bookmark\" onclick=\"OnDeleteActionClicked({model.WhiteListedSenderId}); \"> <i class=\"fa fa-trash-can\"></i></button>").Encoded(false).Titled("Action");
+
+    })
+     .UsingUrl(Url.Action("SenderIdList", "WhiteListSenderId", new { area = "Admin" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

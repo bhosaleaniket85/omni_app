@@ -1,0 +1,243 @@
+﻿@model OmniApp.Domain.OutboundModel.BotModels.WebHookUrlModel
+
+<form id="frmWebHookUrlBot">
+    @if (Model != null)
+    {
+        @Html.HiddenFor(a => a.CallBackUrl)
+        @Html.HiddenFor(a => a.NodeId)
+        @Html.HiddenFor(a => a.FlowType)
+        @Html.HiddenFor(a => a.FlowChatBotId)
+        @Html.HiddenFor(a => a.FromNodeId)
+        @Html.HiddenFor(a => a.ToNodeId)
+        @Html.HiddenFor(a => a.FromOptionId)
+        @Html.HiddenFor(a => a.ToOptionId)
+    }
+    <!-- Node Info -->
+    <div class="alert alert-info d-flex" role="alert">
+        <i class="fa-solid fa-circle-info lead me-2 me-sm-3"></i>
+        <div class="text-break">
+            <p class="mb-2" style="text-align: justify;">Enables<span class="fw-semibold"> one application </span>to send <span class="fw-semibold">real-time data</span> to <span class="fw-semibold">another application</span> when certain events occur.</p>
+        </div>
+    </div>
+    <!-- Node Text Title -->
+    <div class="mb-3 mt-3">
+        <label>Node Text Title To Be Display :<code>*</code></label>
+        @Html.TextBoxFor(a => a.BotTitle, new { @class = "form-control"})
+        <div class="form-text">The header name of the node.</div>
+    </div>
+    <!-- CallBackUrl -->
+    <div class="mb-3 mt-3">
+        <label>CallBackUrl :<code>*</code></label>
+        @Html.TextArea("WebHookUrl", "", new
+            {
+                @class = "form-control",
+                @name = "WebHookUrl",
+                @placeholder = "http://www.abc.com/handler?action=%action%&action=%action%&caller=%caller%&time=%time%&channel=%channel%&callstatus=%callstatus%&circle=%circle%&operator=%operator%" })
+        <div class="form-text">The callback url of the node.</div>
+            </div>
+    <hr />
+    <div class="col-sm-12">
+        <button class="btn btn-outline-primary w-100 mb-3" type="button" data-bs-toggle="modal" data-bs-target="#mdlUrlParams" id="addFile">Params Info</button>
+    </div>
+    <div class="clearfix"></div>
+    <footer class="stickyFooter border-top">
+        <button class="btn btn-primary" data-bind='click: saveWebHookUrlNode.bind($data)'>Save</button>
+    </footer>
+</form>
+
+<div class="modal fade" id="mdlUrlParams" data-bs-backdrop="false" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true" aria-modal="true" role="dialog">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Url Params Info</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="table-responsive">
+                <br />
+                <div class="alert alert-info d-flex" role="alert">
+                    <i class="fa-solid fa-circle-info lead me-2 me-sm-3"></i>
+                    <div class="text-break">
+                        <p class="mb-2" style="text-align: justify;">You can now get a message with<span class="fw-semibold"> actual live values </span>by simply <span class="fw-semibold">replacing below dynamic</span> place holder in your message template.</p>
+                    </div>
+                </div>
+                <table class="table" style="--ar-table-bg: transparent;">
+                    <thead>
+                        <tr>
+                            <th scope="col">Place Holder</th>
+                            <th scope="col">Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="bg-primary bg-opacity-10">
+                            <td>%action%</td>
+                            <td>An action selected by caller. E.g DTMF, Phone, Missed Call etc.</td>
+                        </tr>
+                        <tr class="bg-secondary">
+                            <td>%caller%</td>
+                            <td>Caller number information like 9898XXXXXX.</td>
+                        </tr>
+                        <tr class="bg-success bg-opacity-10">
+                            <td>%time%</td>
+                            <td>Call date and time 12-12-2014 12:00:00 on which its originate.</td>
+                        </tr>
+                        <tr class="bg-info bg-opacity-10">
+                            <td>%channel%</td>
+                            <td>Called channel number like 793XXXXXXX etc.</td>
+                        </tr>
+                        <tr class="bg-warning bg-opacity-10">
+                            <td>%callstatus%</td>
+                            <td>Call status like e.g BUSY,NOANSWER,CANCEL,ANSWER.</td>
+                        </tr>
+                        <tr class="bg-danger bg-opacity-10">
+                            <td>%circle%</td>
+                            <td>Caller MSISDN circle information like GUJARAT, PUNJAB, KERALA, UTTAR PRADESH(E) etc.</td>
+                        </tr>
+                        <tr class="bg-primary bg-opacity-10">
+                            <td>%operator%</td>
+                            <td>Caller MSISDN operator information like VODAFONE, RELIANCE, BSNL, STEL etc.</td>
+                        </tr>
+                        <tr class="bg-secondary">
+                            <td>%destination%</td>
+                            <td>Agent number information like 9898XXXXXX.</td>
+                        </tr>
+                        <tr class="bg-success bg-opacity-10">
+                            <td>%starttime%</td>
+                            <td>Call StartTime and time 12-12-2014 12:00:00 on which its start.</td>
+                        </tr>
+                        <tr class="bg-info bg-opacity-10">
+                            <td>%endtime%</td>
+                            <td>Call EndTime and time 12-12-2014 12:00:00 on which its end.</td>
+                        </tr>
+                        <tr class="bg-warning bg-opacity-10">
+                            <td>%cdrid%</td>
+                            <td>Call Session CDRId.</td>
+                        </tr>
+                        <tr class="bg-danger bg-opacity-10">
+                            <td>%invalue%</td>
+                            <td>User DTMF Input Value.</td>
+                        </tr>
+                        <tr class="bg-primary bg-opacity-10">
+                            <td>%dtmfinputkeys%</td>
+                            <td>User DTMF Input String Value.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var dvBoxId = $('#NodeId').val();
+    var CallBackUrl = $('#CallBackUrl').val();
+
+    // Region: saveWebHookUrl
+    function WebHookUrlViewModel() {
+        var self = this;
+
+        self.Id = ko.observable(''); // Assuming Id() returns a unique identifier
+
+        $('#WebHookUrl').val(CallBackUrl)
+
+        self.saveWebHookUrlNode = function () {
+            var flowChatBotId = getUrlVars()["id"].replace('#', '');
+            var FromNodeId = $('#FromNodeId').val();
+            var ToNodeId = $('#ToNodeId').val();
+            var FromOptionId = $('#FromOptionId').val();
+            var ToOptionId = $('#ToOptionId').val();
+            var ParentNodeId = $('#parentId_' + dvBoxId).val();
+            var BotTitle = $('#BotTitle').val();
+            var FlowType = $('#FlowType').val();
+            var CallBackUrl = $('#WebHookUrl').val();
+            // Collect form data into modelToPass
+            var modelToPass = {
+                FlowChatBotId: flowChatBotId,
+                NodeId: dvBoxId,
+                ParentNodeId: ParentNodeId,
+                BotTitle: BotTitle,
+                FlowType: FlowType,
+                FromNodeId: FromNodeId,
+                ToNodeId: ToNodeId,
+                FromOptionId: FromOptionId,
+                ToOptionId: ToOptionId,
+                CallBackUrl: CallBackUrl,
+            };
+            // field with validation
+            if (BotTitle == null || BotTitle == "") {
+                Swal.fire({ title: 'Data Missing', html: 'Enter Bot Title Name.' });
+                return;
+            }
+            if (CallBackUrl == null || CallBackUrl == "") {
+                Swal.fire({ title: 'Data Missing', html: 'Enter CallBack Url.' });
+                return;
+            }
+            // Method to handle form submission
+            $.ajax({
+                url: '@Url.Action("SaveWebHookUrlNodeData", "FlowBuilder")',
+                type: "POST",
+                data: JSON.stringify(modelToPass),
+                contentType: "application/json",
+                success: function (data) {
+                    var _dvBoxItems = document.getElementById('dvBoxWebhookConfig_' + dvBoxId);
+                    _dvBoxItems.innerHTML = "";
+
+                    // Step 1: Create the parent <div> element
+                    const parentDiv = document.createElement('div');
+                    parentDiv.classList.add('pt-2', 'mt-1');
+
+                    // Step 1a: Add inline styles to the parent <div>
+                    parentDiv.style.textAlign = 'center';
+
+                    // Step 2: Create the <h3> element
+                    const heading = document.createElement('h3');
+                    heading.classList.add('h5', 'mb-1');
+                    heading.textContent = BotTitle;
+
+                    // Step 3: Create the <p> element
+                    const paragraph = document.createElement('p');
+                    paragraph.classList.add('fs-sm', 'text-body-secondary', 'mb-0');
+                    paragraph.textContent = 'Post CDRs data to CallBackUrl.';
+
+                    // Step 4: Append the <h3> and <p> elements to the parent <div>
+                    parentDiv.appendChild(heading);
+                    parentDiv.appendChild(paragraph);
+
+                    // Step 5: Append the parent <div> to the DOM
+                    _dvBoxItems.appendChild(parentDiv);
+
+                    editor.drawflow.drawflow.Home.data[dvBoxId].html = '<div id="dvWebHookUrlBox_' + dvBoxId + '">' + document.getElementById('dvWebHookUrlBox_' + dvBoxId).innerHTML + '</div>';
+                    flowChat.UpdateFlowData();
+                    Swal.fire({ title: 'WebHookUrl', html: data.message });
+                },
+                failure: function (response) {
+                    Swal.fire({ title: 'WebHookUrl', html: response.responseText });
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    Swal.fire({ title: 'WebHookUrl', html: xhr.status });
+                }
+            });
+        };
+
+        self.updateConnectionNodeLine = function () {
+            try {
+                editor.updateConnectionNodes('node-' + dvBoxId);
+            } catch (e) {
+                console.error('Error updating connection node line:', e);
+            }
+        };
+    }
+    // End Region: saveWebHookUrl
+
+    // Region: Apply Binding
+    var viewModel = new WebHookUrlViewModel();
+
+    var domElement = document.getElementById('frmWebHookUrlBot');
+    ko.cleanNode(domElement);
+    ko.applyBindings(viewModel, domElement);
+    var dvBoxItemsElement = document.getElementById('dvBoxWebhookConfig_' + dvBoxId);
+    if (dvBoxItemsElement != null) {
+        ko.applyBindings(viewModel, dvBoxItemsElement);
+    }
+    viewModel.updateConnectionNodeLine();
+    // End Region: Apply Binding
+</script>

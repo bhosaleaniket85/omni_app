@@ -1,0 +1,452 @@
+﻿@using Newtonsoft.Json
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.SmsModels
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+
+@{
+    ViewData["Title"] = "Gateway Report";
+        @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+
+        var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+    List<Gateways> listtwo = null;
+    if (TempData["ActiveGateways"] != null)
+    {
+        var columnListJson = TempData["ActiveGateways"] as string;
+        if (columnListJson != null)
+        {
+            listtwo = JsonConvert.DeserializeObject<List<Gateways>>(columnListJson);
+        }
+    }
+    <h3 hidden>@ViewBag.dvDisplay;</h3>
+    var currentMonth = DateTime.Now.ToString("MMMM yyyy");
+}
+
+
+<div>
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Gateway Report</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Reports</a></li>
+
+                    <li class="breadcrumb-item"><a href="#">Gateway Report</a></li>
+                </ol>
+            </nav>
+        </div>
+
+    </div>
+    <hr>
+</div>
+
+
+<div class="row overflow-hidden d-flex justify-content-end">
+            <div class="rounded-end mt-0 mb-2 mb-md-0 transformEffect" style="background-color: rgb(237 237 237) !important;padding: 9px;border-left: 0.25rem solid black; width: 510px;">
+               
+                <p class="mb-0">
+                        <i class="bi bi-info-square ms-1 me-2"></i>&nbsp;<code style="font-style:italic;">Please-note:Reports are available for max.30 days period.</code>
+                </p>
+            </div>
+       </div>
+<div class="col-lg-12">
+    <div class="">
+        <form class="row row-cols-sm-auto g-3 align-items-center" method="post" asp-area="Reports"
+            asp-controller="GatewayReport" asp-action="GatewayWiseReport">
+                <div class="col-md-2">
+                    <div class="mb-1">
+                        <label class="">Start Date <span class="text-info" data-bs-toggle="tooltip"
+                                data-bs-placement="right" title="Fields are mandatory to fill"> <i
+                                    class="fa-solid fa-circle-exclamation"></i></span></label>
+                        <input id="FromDate" name="FromDate" type="date" class="form-control"
+                            data-errormessage="Select From-Date" required />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="mb-1">
+                        <label class="">End Date <span class="text-info" data-bs-toggle="tooltip"
+                                    data-bs-placement="right" title="Fields are mandatory to fill"> <i
+                                        class="fa-solid fa-circle-exclamation"></i></span></label>
+                        <input id="ToDate" name="ToDate" type="date" class="form-control" data-errormessage="Select To-Date"
+                            required />
+                    </div>
+                </div>
+            <div class="col-md-2">
+                <div class="mb-1">
+                    <label class="">Gateways<span class="text-info" data-bs-toggle="tooltip" data-bs-placement="right"
+                            title="Fields are mandatory to fill"> <i
+                                class="fa-solid fa-circle-exclamation"></i></span></label>
+                    <select id="ddlGateways" name="ddlGateways" class="form-select" data-errormessage="Select Gateways"
+                        required>
+                        <option value="">Choose gateways...</option>
+                        @if (listtwo != null)
+                        {
+                            @foreach (var item in listtwo)
+                            {
+                                <option value="@item.GatewayId">@item.GatewayName</option>
+                            }
+                        }
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-4 d-flex ">
+                
+                <div class="">
+
+
+                    <button type="button" class="btn btn-outline-primary mt-3" onclick="StatisticsData();">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        &nbsp;&nbsp;Show Analysis
+                    </button>&nbsp;
+                </div>
+                <div >
+
+
+                    <button type="button" class="btn btn-outline-info mt-3" onclick="DownloadData();">
+                        <span id="beforedownload">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                            &nbsp;&nbsp;Download </span>
+                        <span id="duringdownload">
+                            <span class="spinner-border spinner-border-sm" role="status"
+                                aria-hidden="true"></span>&nbsp;&nbsp;Downloading....
+                            <span class="visually-hidden">Loading...</span></span>
+                    </button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+<br />
+
+    <div class="col-md-12 text-center" style="display:none;" id="loader">
+        <lord-icon src="https://cdn.lordicon.com/rqptwppx.json" trigger="loop" state="loop-cycle"
+            style="width:58px;height:58px"></lord-icon>
+    </div>
+<div class="">
+    <div class="" >
+<br>
+        <div id="fullContainer">
+        <div class="col-md-12" id="statusText">
+
+
+            <h5 style="margin-bottom:1px;">
+
+                Gateway Report Highlights
+            </h5>
+            <p class="text-body-tertiary fs-xs ">Detailed insights on each gateways</p>
+
+        </div>
+
+            <div class="row">
+                <div class="col-sm-7 col-md-8 col-xxl-8" id="status-container">
+
+                    <div class="row g-0" id="status-row">
+
+                        <!-- Status blocks will be inserted here -->
+                    </div>
+                </div>
+                <div class="col-sm-4 col-md-4 col-xxl-4">
+                    <div class="" style="margin-top: -28px;">
+                        <canvas id="yourCanvasID" style="width: 300px; height: 300px;"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+<br />
+<div id="AlertContainer"></div>
+</div>
+
+
+
+<!-- Error toast notification -->
+<div class="toast notification" id="toast" role="alert" aria-live="assertive" aria-atomic="true"
+    data-bs-autohide="false">
+    <div class="toast-header bg-danger text-white">
+        <lord-icon src="https://cdn.lordicon.com/jqnbdcqr.json" trigger="loop"
+            colors="primary:#e83a30,secondary:#ffffff" style="width:20px;height:20px"></lord-icon>
+        &nbsp; <span class="me-auto">&nbsp;Error</span>
+        <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast"
+            aria-label="Close"></button>
+    </div>
+    <div class="toast-body text-danger" id="toastData"></div>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+@section Scripts {
+    <script>
+        $('#statusText').addClass('d-none');
+    
+
+
+        function StatisticsData() {
+
+            $('#loader').css('display', 'block');
+            $('#fullContainer').css('display', 'none');
+           
+
+            var tabNew = $('#messagesTableCount');
+            var url = '@Url.Action("GatewayWiseReport", "GatewayReport", new { area = "Reports" })';
+            var ddlGateways = document.getElementById('ddlGateways').value;
+            var FromDate = document.getElementById('FromDate').value;
+            var ToDate = document.getElementById('ToDate').value;
+            let formData = {
+                ddlGateways: ddlGateways,
+                FromDate: FromDate,
+                ToDate: ToDate,
+            };
+
+            $.post(url, formData, function (response) {
+                if (response.success === false) {
+                    $('#toastData').text(response.errorMessage);
+                    //var toast = new bootstrap.Toast(document.querySelector('.toast.notification'));
+                    // toast.show();
+                    $('#toast').css('display', 'block');
+                    setTimeout(function () {
+                        $('#toast').css('display', 'none'); // Hide the toast after 3 seconds (3000 milliseconds)
+                    }, 3000);
+
+
+                    $('#loader').css('display', 'none');
+
+                    $('#dvTable').hide();
+                } else {
+                    $('#statusText').removeClass('d-none');
+                    $('#loader').css('display', 'none');
+                    $('#fullContainer').css('display', 'block');
+                    var dataList = JSON.parse(response.data);
+                    tabNew.empty();
+
+                    dataList.forEach(function (item) {
+                        var newRow = $('<tr></tr>');
+                        var deliveryStatus = item.DeliveryStatus.charAt(0).toUpperCase() + item.DeliveryStatus.slice(1).toLowerCase();
+                        var deliveryStatusCell = $('<td class="text-align:center"></td>').text(item.DeliveryStatus.toLowerCase())
+                        newRow.append(deliveryStatusCell);
+                        var formattedStatusCount = formatStatusCount(item.StatusCount);
+                        newRow.append($('<td class="text-align:right"></td>').text(formattedStatusCount));
+                        tabNew.append(newRow);
+                    });
+
+                    function formatStatusCount(value) {
+                        if (value >= 1000) {
+                            return (value / 1000).toFixed(1) + 'k';
+                        }
+                        return value.toString();
+                    }
+
+                    updateStatusBlocks(dataList);
+
+                    var chartData = dataList;
+                    var labels = [];
+                    var values = [];
+                    var backgroundColors = [];
+                    $.each(chartData, function (index, item) {
+                        labels.push(item.DeliveryStatus.toLowerCase());
+                        values.push(item.StatusCount);
+
+                        var status = item.DeliveryStatus.toLowerCase();
+                        if (status === 'delivered') {
+                            backgroundColors.push('#36A2EB');
+                        } else if (status === 'sent') {
+                            backgroundColors.push('#059212');
+                        } else if (status === 'blacklist') {
+                            backgroundColors.push('#686D76');
+                        } else if (status === 'rejected') {
+                            backgroundColors.push('#C40C0C');
+                        } else if (status === 'pending') {
+                            backgroundColors.push('#FFCD56');
+                        } else {
+                            backgroundColors.push(getRandomColor());
+                        }
+                    });
+
+                    var canvas = document.getElementById('yourCanvasID');
+                    var ctx = canvas.getContext('2d');
+                    if (window.myPieChart) {
+                        window.myPieChart.destroy();
+                    }
+
+                    window.myPieChart = new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                data: values,
+                                backgroundColor: backgroundColors,
+                                borderWidth: 8,
+                                borderRadius: 2
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false, // Allows you to set a custom aspect ratio
+                            aspectRatio: 1,
+                            plugins: {
+                                legend: {
+                                    //     position: 'right',
+                                    //     labels: {
+                                    //         usePointStyle: true,
+                                    //         boxWidth: 12,
+                                    //         boxHeight: 12,
+                                    //         useBorderRadius: true,
+                                    //         borderRadius: 8,
+                                    //         padding: 20,
+                                    //         font: {
+                                    //             size: 15
+                                    //         }
+                                    //     }
+                                    display: false
+                                },
+                                emptyDoughnut: {
+                                    color: 'rgba(255, 128, 0, 0.5)',
+                                    width: 2,
+                                    radiusDecrease: 20
+                                },
+                                // title: {
+                                //     display: true,
+                                //     text: 'Gateway Wise Chart'
+                                // }
+                            }
+                        }
+                    });
+
+                    $('#dvTable').show();
+                    $('#AlertContainer').hide();
+                }
+            }).fail(function () {
+                $('#toastData').text('An error occurred while processing your request.');
+                var toast = new bootstrap.Toast(document.querySelector('.toast.notification'));
+                toast.show();
+            });
+        }
+
+        function updateStatusBlocks(dataList) {
+            const statusRow = document.getElementById('status-row');
+            statusRow.innerHTML = '';
+
+            dataList.forEach((item, index) => {
+                const deliveryStatus = item.DeliveryStatus.charAt(0).toUpperCase() + item.DeliveryStatus.slice(1).toLowerCase();
+                const colorClass = getColorClass(deliveryStatus.toLowerCase());
+
+                // Determine if the block should have no end border
+                const isThirdBlock = (index + 1) % 3 === 0;
+                const endBorderClass = isThirdBlock ? 'no-end-border' : '';
+
+                const statusBlock = `
+                                                        <div class="col-6 col-xl-4 ${endBorderClass}">
+                                                            <div class="d-flex align-items-center justify-content-between p-3 ps-sm-3 ps-md-4 p-md-3 h-100 border-1 border-bottom ${isThirdBlock ? '' : 'border-end'} border-translucent">
+                                                                <span>
+                                                                <i class="fa-solid fa-square text-${colorClass}" style="font-size: 0.525rem;"></i>
+                                                                <span class="mb-0 fs-9 text-body ms-2">${deliveryStatus}</span></span>
+                                                                <h5 class="fw-bold ms-3 mb-0" style="padding-right:10px;">${item.StatusCount}</h5>
+                                                            </div>
+                                                        </div>
+                                            `;
+                statusRow.innerHTML += statusBlock;
+            });
+        }
+
+
+        function getColorClass(status) {
+            switch (status) {
+                case 'delivered': return 'primary';
+                case 'sent': return 'success';
+                case 'rejected': return 'danger';
+                case 'undelivered': return 'warning';
+                case 'expired': return 'danger';
+                case 'others': return 'dark';
+                default: return 'secondary';
+            }
+        }
+
+        var usedColors = [];
+        function getRandomColor() {
+            var letters = '0123456789ABCDEF';
+            var color = '#';
+            var newColor;
+
+            do {
+                for (var i = 0; i < 6; i++) {
+                    color += letters[Math.floor(Math.random() * 16)];
+                }
+                newColor = color;
+            } while (usedColors.includes(newColor));
+
+            usedColors.push(newColor);
+            return newColor;
+        }
+
+        var toast = $('#toastData');
+        $(document).ready(function () {
+            $('#dvTable').hide();
+        });
+
+        $('#beforedownload').css('display', 'block');
+        $('#duringdownload').css('display', 'none');
+        function DownloadData() {
+            var url = '@Url.Action("ExportCsvFile", "GatewayReport", new { area = "Reports" })';
+            var fromDate = document.getElementById('FromDate').value;
+            var toDate = document.getElementById('ToDate').value;
+            var ddlGateways = document.getElementById('ddlGateways').value;
+            $('#beforedownload').css('display', 'none');
+            $('#duringdownload').css('display', 'block');
+            let formData = {
+                FromDate: fromDate,
+                ToDate: toDate,
+                ddlGateways: ddlGateways
+            };
+
+            $.ajax({
+                type: "POST",
+                url: url,
+                data: formData,
+                success: function (response) {
+                    if (response.success) {
+                        var fileName = response.fileName;
+                        var fileContent = response.fileContent;
+
+                        var byteCharacters = atob(fileContent);
+                        var byteNumbers = new Array(byteCharacters.length);
+                        for (var i = 0; i < byteCharacters.length; i++) {
+                            byteNumbers[i] = byteCharacters.charCodeAt(i);
+                        }
+                        var byteArray = new Uint8Array(byteNumbers);
+                        var blob = new Blob([byteArray], { type: 'application/zip' });
+                        var link = document.createElement('a');
+                        link.href = window.URL.createObjectURL(blob);
+                        link.download = fileName;
+                        document.body.appendChild(link);
+                        link.click();
+                        document.body.removeChild(link);
+                        $('#beforedownload').css('display', 'block');
+                        $('#duringdownload').css('display', 'none');
+                    } else {
+                        $('#beforedownload').css('display', 'block');
+                        $('#duringdownload').css('display', 'none');
+                        $('#toastData').text(response.errorMessage);
+                        //  var toast = new bootstrap.Toast(document.querySelector('.toast.notification'));
+                        // toast.show();
+                        $('#toast').css('display', 'block');
+                        setTimeout(function () {
+                            $('#toast').css('display', 'none'); // Hide the toast after 3 seconds (3000 milliseconds)
+                        }, 3000);
+                        $('#dvTable').hide();
+                    }
+                },
+                error: function (jqXHR, textStatus, errorThrown) {
+                    console.error("AJAX error: ", textStatus, errorThrown);
+                    alert('Failed to download the ZIP file.');
+                }
+            });
+        }
+    </script>
+}

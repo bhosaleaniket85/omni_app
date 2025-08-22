@@ -1,0 +1,43 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model IQueryable<Schedulesmscampaigns>
+
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.CampaignDate.ToString("dd-MMM-yyyy hh:mm:ss tt")).Titled("Date").Sortable(true);
+        columns.Add(model => model.CampaignName).Titled("Name").Sortable(true);
+        columns.Add(model => model.SenderId).Titled("SenderId");
+        columns.Add(model => model.Message).Titled("Message").Css("w-25");
+        columns.Add(model => model.Interface).Titled("Interface");
+        columns.Add(model => model.DataCoding).Titled("DataCoding");
+        columns.Add(model => Enum.GetName(typeof(EnumScheduleCampaignStatus), model.CampaignStatus)).Titled("CampaignStatus");
+        columns.Add(model => model.ScheduleDate.ToString("dd-MMM-yyyy hh:mm:ss tt")).Titled("ScheduleDate");
+        columns.Add(model => model.SmsChannel).Titled("Channel");
+        columns.Add(model => model.CreditUsed).Titled("CreditUsed").RenderedAs(model => model.CreditUsed.ToString("0.000")).Sortable(true);
+
+        columns.Add(model => model.Error).Titled("Error");
+        columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-info btn-icon \" aria-label=\"Bookmark\" onclick=\"ReScheduleActoinClicked({model.ScheduleSmsCampaignsId}, '{model.ScheduleDate}')\" title=\"ScheduleCampaign\"> <i class='fa-solid fa-calendar-days'></i></button> &nbsp; <button type=\"button\" class=\"btn btn-outline-danger btn-icon \" aria-label=\"Bookmark\" onclick=\"OnDeleteActionClicked({model.ScheduleSmsCampaignsId}); \"title=\"Delete\"><i class='fa fa-trash-can'></i></button>")
+            .Titled("Action")
+            .Encoded(false)
+            .Css("min-width-column");
+    })
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String>
+    { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+    )

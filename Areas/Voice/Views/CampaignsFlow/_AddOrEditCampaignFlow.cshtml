@@ -1,0 +1,60 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model CampaignsFlow
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-controller="CampaignsFlow" asp-action="AddOrEditCampaignFlow" class="needs-validation" method="post" id="AddOrEditForm">
+    <div class="modal-body pb-3">
+        <div class="col-md-12">
+            <input type="hidden" class="form-control" asp-for="CampaignFlowId">
+        </div>
+        <div class="mb-2 mt-2">
+            <label asp-for="CampaignFlowName" class="pb-1">Campaign Name :</label>
+            <input type="text" asp-for="CampaignFlowName" class="form-control" />
+        </div>
+        <div class="d-flex">
+            <label asp-for="Status" class="">Status:</label> &nbsp;
+            <div class="form-check form-switch mt-1">
+                <input type="hidden" asp-for="Status" id="hiddenStatus" value="false" />
+                <input class="form-check-input" type="checkbox" role="switch" asp-for="Status" id="checkboxStatus" onclick="updateHiddenField('Status')">
+            </div>
+        </div>
+        <div class="mb-2">
+            <label asp-for="CampaignFlowType" class="pb-1">FlowType :</label>
+            <select asp-for="CampaignFlowType" class="form-select form-control" required data-errormessage="select campaign flow type" asp-items="Html.GetEnumSelectList<EnumFlowType>()">
+                <option value="">Please Select Camapign FlowType</option>
+            </select>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Save</button> &nbsp;
+        <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+
+<script>
+     $(document).ready(function () {
+
+        $('#AddOrEditForm').on('submit', function (event) {
+            event.preventDefault();
+
+            var form = $(this);
+            var url = form.attr('action');
+            var formData = form.serialize();
+
+            $.post(url, formData, function (response) {
+                if (response.success) {
+                    $('#mdlAddEditCampaignFlow').modal('hide');
+                    form.trigger('reset');
+                    showNotification('success', response.message);
+                    const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                    grid.reload();
+                } else {
+                    showNotification('danger', response.message);
+                }
+            }).fail(function (error) {
+                alert('Error: ' + error.responseText);
+            });
+        });
+    });
+</script>

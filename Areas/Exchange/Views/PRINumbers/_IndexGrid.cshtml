@@ -1,0 +1,68 @@
+﻿@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@using OmniApp.Services.RepoInterfaces
+@inject IUsersService usersService
+
+@model IQueryable<ViewPriNumbers>
+@(
+    
+Html.Grid(Model)
+        .Build(columns =>
+        {
+            columns.Add(model => model.Number)
+                .Titled("Number Details")
+                .RenderedAs(model =>
+                {
+                    return $@"
+                        <b style='font-size:16px;'>{model.Number} ({model.MaskNumber})</b>
+                       <table class='table table-bordered'>
+                            <tr>
+                                <th><b>Number Info</b></th>
+                                <td><b>Status</b><br/>{EnumHelper.GetEnumNumberStatus()[model.Status]}
+                                <td><b>TypeNumber</b><br/><font color='green'>{EnumHelper.GetEnumNumberType()[model.NumberType]}</font></td>                 
+                                <td><b>Calling Channel</b><br/><font color='green'>{model.CallingChannel}</td>
+                                <td><b>ServerName</b><br/>{model.ServerName}</td>
+                                <td><b>RingWait</b><br/>{model.RingingWait}</td>
+                                <td><b>ChannelAllowed</b><br/>{model.ChannelAllowed}</td>
+                            </tr>
+                            <tr>
+                                <th><b>Subscription</b></th>     
+                                <td><b>UserName</b><br/>{usersService.GetUserNameByUserIdAsync(int.Parse(model.ResellerUserId)).Result}</td>
+                                <td><b>StartDate</b><br/>{model.StartDate}</td>
+                                <td><b>EndDate</b><br/>{model.EndDate}</td>
+                                <td><b>Product</b><br/><font color='Info'>{EnumHelper.GetEnumProducts()[model.ProductId]}</font></td>
+                                <td><b>Last Released</b><br/>{model.LastReleaseDate}</td>
+                            </tr>
+                        </table>";
+                })
+                .Encoded(false);
+
+            columns.Add(model => "")
+                .Titled("Action")
+                .RenderedAs(model =>
+                {
+                    return $@"
+
+                      <button type='button' class='btn btn-outline-info btn-icon mb-1' aria-label='Bookmark' onclick='OnEditActoinClicked({model.PriNumberId})'> <i class='fa fa-pencil'></i></button> &nbsp;<br/>
+                      <button type='button' class='btn btn-outline-danger btn-icon mb-1' aria-label='Bookmark' onclick='OnDeleteActionClicked({model.PriNumberId});'> <i class='fa fa-trash-can'></i></button>";
+
+                })
+                .Encoded(false);
+        })
+        .UsingUrl(Url.Action("PRINumbersList", "PRINumbers", new { area = "Exchange" }))
+        .Empty("No data found")
+        .Using(GridProcessingMode.Manual)
+        .Pageable(pager =>
+        {
+            pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+            pager.TotalRows = ViewBag.TotalRows;
+            pager.ShowPageSizes = true;
+            pager.PagesToDisplay = 5;
+            pager.RowsPerPage = 2;
+        })
+        .Sortable()
+)
+
+

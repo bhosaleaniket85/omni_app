@@ -1,0 +1,1611 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+
+<head>
+    <meta charset="utf-8">
+
+    <!-- Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover">
+
+    <!-- SEO meta tags -->
+    <title>Omni App</title>
+    <meta name="description" content="Around - Multipurpose Bootstrap HTML Template">
+    <meta name="keywords" content="bootstrap, business, corporate, coworking space, services, creative agency, dashboard, e-commerce, mobile app showcase, saas, multipurpose, product landing, shop, software, ui kit, web studio, landing, light and dark mode, html5, css3, javascript, gallery, slider, touch, creative">
+    <meta name="author" content="Createx Studio">
+    <!-- bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+
+
+    <!-- Webmanifest + Favicon / App icons -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="~/themes/default/ssets/app-icons/icon-32x32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="~/themes/default/assets/app-icons/icon-180x180.png">
+
+
+    <!-- Theme switcher (color modes) -->
+    <script src="~/themes/default/assets/js/theme-switcher.js"></script>
+    <!-- Import Google font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" id="google-font">
+
+
+
+    <link href="~/css/site.css" rel="stylesheet" />
+    <link href="~/css/mvc-lookup/mvc-lookup.css" rel="stylesheet">
+    <!-- Font icons -->
+    <link rel="stylesheet" href="~/themes/default/assets/icons/around-icons.min.css">
+
+    <!-- Customizer generated styles -->
+    @* <style id="customizer-styles"></style> *@
+    <!-- Theme styles + Bootstrap -->
+    <link rel="stylesheet" media="screen" href="~/themes/default/assets/css/theme.min.css">
+
+
+
+    <!-- Include Select2 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/themes/default/assets/css/customtheme.css">
+    <link rel="stylesheet" href="~/css/theme-body.css">
+
+    <style>
+        .close:hover {
+            background-color: #37715d;
+            color: white;
+        }
+
+        .close:hover::after {
+            translate: 0;
+        }
+
+        .close {
+            border-radius: 0.9rem;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+
+        .page-loading {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-transition: all .4s .2s ease-in-out;
+            transition: all .4s .2s ease-in-out;
+            background-color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 9999;
+        }
+
+        [data-bs-theme="dark"] .page-loading {
+            background-color: #121519;
+        }
+
+        .page-loading.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .page-loading-inner {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            -webkit-transform: translateY(-50%);
+            transform: translateY(-50%);
+            -webkit-transition: opacity .2s ease-in-out;
+            transition: opacity .2s ease-in-out;
+            opacity: 0;
+        }
+
+        .page-loading.active>.page-loading-inner {
+            opacity: 1;
+        }
+
+        .page-loading-inner>span {
+            display: block;
+            font-family: "Inter", sans-serif;
+            font-size: 1rem;
+            font-weight: normal;
+            color: #6f788b;
+        }
+
+        [data-bs-theme="dark"] .page-loading-inner>span {
+            color: #fff;
+            opacity: .6;
+        }
+
+        .page-spinner {
+            display: inline-block;
+            width: 2.75rem;
+            height: 2.75rem;
+            margin-bottom: .75rem;
+            vertical-align: text-bottom;
+            background-color: #d7dde2;
+            border-radius: 50%;
+            opacity: 0;
+            -webkit-animation: spinner .75s linear infinite;
+            animation: spinner .75s linear infinite;
+        }
+
+        [data-bs-theme="dark"] .page-spinner {
+            background-color: rgba(255, 255, 255, .25);
+        }
+
+        @@-webkit-keyframes spinner {
+            0% {
+                -webkit-transform: scale(0);
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                -webkit-transform: none;
+                transform: none;
+            }
+        }
+
+        @@keyframes spinner {
+            0% {
+                -webkit-transform: scale(0);
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                -webkit-transform: none;
+                transform: none;
+            }
+        }
+
+        .ribbon {
+            padding-left: 60%;
+            width: auto;
+        }
+    </style>
+    <style>
+        .progress-bar {
+            height: 3px;
+            background-color: red;
+            animation: progressBar 2s ease-out;
+        }
+    </style>
+
+
+    <!-- Page loading scripts -->
+    <script>
+        (function() {
+            window.onload = function() {
+                const preloader = document.querySelector('.page-loading')
+                preloader.classList.remove('active')
+                setTimeout(function() {
+                    preloader.remove()
+                }, 1500)
+            }
+        })()
+    </script>
+    <link href="~/css/mvc-grid/mvc-grid.css" rel="stylesheet">
+    <!-- Page loading scripts -->
+    <!-- Google Tag Manager -->
+    <script>
+        (function(w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+            });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-WKV3GT5');
+    </script>
+</head>
+
+
+<body class="bg-secondary">
+
+    <noscript>
+        <iframe src="http://www.googletagmanager.com/ns.html?id=GTM-WKV3GT5" height="0" width="0" style="display: none; visibility: hidden;" title="Google Tag Manager"></iframe>
+    </noscript>
+    <!-- Page loading spinner -->
+    <div class="page-loading active">
+        <div class="page-loading-inner">
+            <div class="page-spinner"></div>
+            <span>Loading...</span>
+        </div>
+    </div>
+
+
+    <main class="page-wrapper">
+        <header class="navbar navbar-expand-lg fixed-top navbar-stuck">
+            <div class="container px-2">
+                <!-- Navbar brand (Logo) -->
+                <a class="navbar-brand pe-sm-3" href="">
+                    <span class="text-primary flex-shrink-0 me-2 ">
+                        <img width="150" src="~/themes/default/assets/img/omni_logo.png" alt="" >
+                    </span>
+                   
+                </a>
+                <!-- Theme switcher -->
+                <div class="form-check form-switch mode-switch order-lg-2 me-3 me-lg-4 ms-auto" data-bs-toggle="mode">
+                    <input class="form-check-input mt-1" type="checkbox" id="theme-mode">
+                    <label class="form-check-label" for="theme-mode">
+                        <i class="ai-sun fs-lg fa-spin"></i>
+                    </label>
+                    <label class="form-check-label" for="theme-mode">
+                        <i class="ai-moon fs-lg"></i>
+                    </label>
+                </div>
+                
+                   
+                            <!-- Notification -->
+                                <div class=" dropdown order-lg-2 me-lg-4 ms-auto me-3 d-none d-sm-block">
+
+                                    <a href="#" class="" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" aria-label="Dribbble">
+                                        <i class="fa fa-bell  "></i>
+                                        <span class="position-absolute top-0 start-100 translate-middle bg-danger border border-light rounded-circle" style="padding: 3px;margin-top: 5px;">
+                                            <span class="visually-hidden">New alerts</span>
+                                        </span>
+                                    </a>
+                                    <div class="dropdown-menu dropdown-menu-end mt-3">
+                                        <a href="#" class="dropdown-item">Action</a>
+                                        <a href="#" class="dropdown-item">Another action</a>
+                                        <div class="dropdown-divider"></div>
+                                        <a href="#" class="dropdown-item">Something else here</a>
+                                    </div>
+                                </div>
+                       
+                <!-- User signed in state. Account dropdown on screens > 576px -->
+                <div class="dropdown nav d-none d-sm-block order-lg-3">
+                    <a class="nav-link d-flex align-items-center p-0" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img class="border rounded-circle" src="~/themes/default/assets/img/avatar/01.jpg" width="48" alt="Isabella Bocouse">
+                        <div class="ps-2">
+
+                            <div class="fs-sm ">Isabella</div>
+                        </div>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end my-1">
+                        <h6 class="dropdown-header fs-xs fw-medium text-body-secondary text-uppercase pb-1">Account</h6>
+                        <a class="dropdown-item" asp-area="Client" asp-controller="MyProfile" asp-action="Index">
+                            <i class="ai-user-check fs-lg opacity-70 me-2"></i> My Profile
+                        </a>
+                        <a class="dropdown-item" asp-area="Client" asp-controller="ChangePassword" asp-action="Index">
+                            <i class="ai-settings fs-lg opacity-70 me-2"></i>
+                            Change Password
+                        </a>
+                        <a class="dropdown-item" href="#">
+                            <i class="ai-globe fs-base opacity-70 me-2 mt-n1"></i>
+                            System Support
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="~/Views/AuthService/SignIn.cshtml">
+                            <i class="ai-logout fs-lg opacity-70 me-2"></i>
+                            Sign out
+                        </a>
+                    </div>
+                </div>
+                <!-- Mobile menu toggler (Hamburger) -->
+                <button class="navbar-toggler ms-sm-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <!-- Navbar collapse (Main navigation) -->
+                <nav class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="nav nav-tabs mb-0 pt-1" id="myTab" role="tablist" style="margin-left: auto;">
+                      
+                        <li class="nav-item ">
+                            <a class="nav-link nav-link1 active" href="#SMS" aria-current="page" data-bs-toggle="tab" role="tab" >
+                              SMS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link1" href="#voicecall" data-bs-toggle="tab" role="tab">Voice Call</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link1" href="#Inbound" data-bs-toggle="tab" role="tab">
+
+                                IVR
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link1" aria-current="page" href="#Whatsapp" data-bs-toggle="tab" role="tab">
+
+                                Whatsapp
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link1" href="#Exchange" data-bs-toggle="tab" role="tab">Exchange</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link1" href="#EMAIL" data-bs-toggle="tab" role="tab">
+
+                                Email
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link nav-link1" href="#RCSMessage" data-bs-toggle="tab" role="tab">
+
+                                RCS
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link1" href="#SMPP" data-bs-toggle="tab" role="tab">
+
+                                SMPP
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link nav-link1" href="#ClickToCall" data-bs-toggle="tab" role="tab">
+
+                                Click To Call
+                            </a>
+                        </li>
+
+                        <!-- User signed in state. Account dropdown on screens > 576px -->
+                        <li class="nav-item dropdown d-sm-none ">
+                            <a class="nav-link" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img class="border rounded-circle" src="~/themes/default/assets/img/avatar/01.jpg" width="48" alt="Isabella Bocouse">
+                                <div class="ps-2">
+                             
+                                    <div class="fs-sm ">Isabella</div>
+                                </div>
+                            </a>
+                            <div class="dropdown-menu">
+                                <h6 class="dropdown-header fs-xs fw-medium text-body-secondary text-uppercase pb-1">
+                                    Account</h6>
+                                <a class="dropdown-item" asp-area="Client" asp-controller="MyProfile" asp-action="Index">
+                                    <i class="fa fa-user-check fs-lg opacity-70 me-2"></i> My Profile
+                                </a>
+                                <a class="dropdown-item" asp-area="Client" asp-controller="ChangePassword" asp-action="Index">
+                                    <i class="fa fa-cog fs-lg opacity-70 me-2"></i>
+                                    Change Password
+                                </a>
+                                <a class="dropdown-item" href="#">
+                                    <i class="fa fa-globe fs-base opacity-70 me-2 mt-n1"></i>
+                                    System Support
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" href="account-signin.html">
+                                    <i class="ai-logout fs-lg opacity-70 me-2"></i>
+                                    Sign out
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <!-- Page container -->
+        <div class="container py-5 mt-4 mt-lg-5 mb-lg-4 my-xl-4">
+            <div class="row pt-sm-2 pt-lg-2">
+                <aside class="card border-0  col-lg-2 pe-lg-4 sideheight" >
+                    <div class=" top-0" >
+                        <div class="offcanvas-lg offcanvas-start" id="sidebarAccount" >
+                            <button class="btn-close position-absolute top-0 end-0 mt-3 me-3 d-lg-none" type="button" data-bs-dismiss="offcanvas" data-bs-target="#sidebarAccount" aria-label="Close"></button>
+                            <div class="offcanvas-body"  >
+                                <div class="text-center"  style=" padding:9px 0px 16px 0px;margin-top: 6px;border-radius: 12px;">
+                                    <span class="fw-bolder text-primary">Hi, UserName </span>
+                                </div>
+                                <hr>
+                                <nav class="navbar-collapse " >
+                                    <div class="tab-content " id="myTabContent">
+                                        <div class="tab-pane fade show active" id="SMS" role="tabpanel">
+                                            <ul class="navbar-nav ">
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        SMS &nbsp;<i class="fa fa-angle-up pl-3"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li class="dropdown">
+                                                            <a class="dropdown-item  dropdown-item1 " href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                SMS
+                                                                &nbsp;<i class="fa fa-angle-right pl-3 float-end"></i>
+                                                            </a>
+                                                            <ul class="dropdown-menu  sub-menu">
+                                                                <li> <a class="dropdown-item " asp-area="SMS" asp-controller="" asp-action="index">Compose SMS</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown">
+                                                            <a class="dropdown-item dropdown-item1   " href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                Transactional
+                                                                &nbsp; <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                            </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item " asp-area="SMS" asp-controller="ManageSenderId" asp-action="Index">My SenderId</a></li>
+                                                                <li><a class="dropdown-item " asp-area="SMS" asp-controller="ManageTemplate" asp-action="Index">MyTemplate</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="MyRoute" asp-action="Index">MyRoutes</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown">
+                                                            <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                Phone-Book
+                                                                &nbsp; <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                            </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="Client" asp-controller="Groups" asp-action="Index">Manage Group </a></li>
+                                                                <li><a class="dropdown-item" asp-area="Client" asp-controller="ImportGroup" asp-action="Index">Import Contacts</a></li>
+                                                                <li><a class="dropdown-item" asp-area="Client" asp-controller="ExportContacts" asp-action="Index">Export Contacts </a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="BlackListNumbers" asp-action="Index">Blacklist Numbers </a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown">
+                                                            <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">Reports &nbsp; <i class="fa fa-angle-right pl-3 float-end"></i> </a>
+                                                            <ul class="dropdown-menu sub-menu">
+
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="CampaignReport" asp-action="Index">Campaign Report</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="DeliveryReport" asp-action="Index">Delivery Report</a></li>
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index"> File Campaign Report*</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="ScheduleCampaign" asp-action="Index">Schedule Report</a></li>
+                                                                <li><a class="dropdown-item" asp-area="Admin" asp-controller="DeliveryStatisticsInfo" asp-action="Index">Delivery Statistics</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="CreditHistory" asp-action="Index">CreditHistory</a>
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">SenderId Report*</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="ArchiveReport" asp-action="Index">Archive Report</a></li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">Live Analysis &nbsp;<i class="fa fa-angle-up pl-3"></i></a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li class="dropdown">
+                                                            <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                Administrator &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                            </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item " asp-area="" asp-controller="" asp-action="Index">Pause Campaigns*</a></li>
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="">SystemTraffic</a></li>
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="">Credit History</a></li>
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="">Archive Report</a></li>
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Statistics Report*</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown">
+                                                            <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                Approvals &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                            </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="Admin" asp-controller="UserSenderIdRequest" asp-action="Index">Sender ID Request</a></li>
+                                                                <li><a class="dropdown-item" asp-area="Admin" asp-controller="UserTemplateRequest" asp-action="Index">Template Request</a></li>
+                                                                <li><a class="dropdown-item" asp-area="Admin" asp-controller="ContentRequest" asp-action="Index">Content Request</a></li>
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">DLT Bulk Uploads</a></li>
+                                                                <li><a class="dropdown-item" asp-area="Admin" asp-controller="ManageUserRoute" asp-action="Index">Manage User Route</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown">
+                                                            <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                Manage Channels &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                            </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="Admin" asp-controller="ManageChannel" asp-action="Index"> Mo Channels</a></li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+
+
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link  " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        System Analysis &nbsp;
+                                                        <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+
+                                                        <li>
+                                                            <a class="dropdown-item" asp-area="Reports" asp-controller="MessageStatistics" asp-action="Index">Message Statistics</a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item" asp-area="Reports" asp-controller="DeliveryBaseUserRefund" asp-action="Index">DeliveryBase-User Refund</a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item" asp-area="Reports" asp-controller="UserDeliveryRefund" asp-action="Index">User Delivery Refund</a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Search Report*</a>
+                                                        </li>
+
+                                                        <li>
+                                                            <a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Refund DLR</a>
+                                                        </li>
+
+                                                        <li>
+                                                            <a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">SMPP Logs*</a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item" asp-area="Reports" asp-controller="GatewayReport" asp-action="Index">Gateway Report</a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item" asp-area="Admin" asp-controller="SystemCreditHistory" asp-action="Index">
+                                                                System Credit
+                                                                History
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Download SenderId*</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link  " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        API Managment &nbsp;
+                                                        <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li class="dropdown">
+                                                            <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                API
+                                                                Documents &nbsp; <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                            </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="SMS" asp-controller="ManageAPI" asp-action="ManageHTTPAPI">
+                                                                        HTTP
+                                                                        API
+                                                                    </a>
+                                                                </li>
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="SMS" asp-controller="ManageAPI" asp-action="ManageXMLAPI">
+                                                                        XML
+                                                                        API
+                                                                    </a>
+                                                                </li>
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="SMS" asp-controller="ManageAPI" asp-action="ManageAPICodes">
+                                                                        API
+                                                                        Codes
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown">
+                                                            <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                Code
+                                                                Sample
+                                                                &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                            </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="Client" asp-controller="ManageAPI" asp-action="ASPNETScript">
+                                                                        ASP
+                                                                        NET
+                                                                        Script
+                                                                    </a>
+                                                                </li>
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="Client" asp-controller="ManageAPI" asp-action="PHPScript">
+                                                                        PHP
+                                                                        Script
+                                                                    </a>
+                                                                </li>
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="Client" asp-controller="ManageAPI" asp-action="CSHARPScript">
+                                                                        C#
+                                                                        Script
+                                                                    </a>
+                                                                </li>
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="Client" asp-controller="ManageAPI" asp-action="JavaScript">
+                                                                        JAVA
+                                                                        Script
+                                                                    </a>
+                                                                </li>
+
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown">
+                                                            <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                Generate
+                                                                API
+                                                                &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                            </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">
+                                                                        Swagger
+                                                                        UI*
+                                                                    </a>
+                                                                </li>
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="BalanceAPI">
+                                                                        Balance
+                                                                        API
+                                                                    </a>
+                                                                </li>
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="SendSmAPI">
+                                                                        Send
+                                                                        Sms
+                                                                        API
+                                                                    </a>
+                                                                </li>
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="DeliveryAPI">
+                                                                        Delivery
+                                                                        API
+                                                                    </a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link  " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Settings &nbsp;
+                                                        <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a></a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="">Master SenderId</a></li>
+                                                        <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="">User Header Routing</a></li>
+                                                        <li><a class="dropdown-item" asp-area="Admin" asp-controller="WhiteListSenderId" asp-action="Index"> WhiteList SenderId</a></li>
+                                                        <li><a class="dropdown-item" asp-area="Admin" asp-controller="GlobalNumbers" asp-action="Index">Global Numbers</a></li>
+                                                        <li><a class="dropdown-item" asp-area="Admin" asp-controller="SpamKeywords" asp-action="Index">Spam Keyword</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Administrator &nbsp;<i class="fa fa-angle-up pl-3"></i>
+                                                    </a>
+
+                                                    <ul class="dropdown-menu main-menu">
+
+                                                        <li class="dropdown">
+                                                            <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                Settings &nbsp; <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                            </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="Admin" asp-controller="UserManagement" asp-action="Index">Manage User</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="SiteBranding" asp-action="Index">Site Branding</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="ManageAlerts" asp-action="Index">Manage Alert</a></li>@*
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="SpamKeywords" asp-action="Index">Spam Keyword</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="ManageGlobalNumbers" asp-action="Index">Manage Global Numbers</a></li> *@@*
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="" asp-action="Index">More</a></li> *@
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown">
+                                                            <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                Client
+                                                                List &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                            </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="Admin" asp-controller="ClientLists" asp-action="Index">Client List</a></li>
+                                                                <li><a class="dropdown-item" asp-area="Admin" asp-controller="ClientTreeList" asp-action="Index">Client Tree View</a></li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown">
+                                                            <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                Manage Channels &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                            </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="Admin" asp-controller="ManageChannel" asp-action="Index">Mo Channels</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown">
+                                                            <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                                Silo
+                                                                Orleans &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                            </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="" asp-controller="" asp-action="">
+                                                                        Queue
+                                                                        Logger
+                                                                    </a>
+                                                                </li>
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="" asp-controller="" asp-action="">Silo Queue Manager</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                          <div class="tab-pane fade" id="Inbound" role="tabpanel">
+                                            <ul class="navbar-nav ">
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        IVR
+                                                        &nbsp;<i class="fa fa-angle-up pl-3"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li>
+                                                            <a class="dropdown-item">
+                                                                My
+                                                                IVRs
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown ">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Live
+                                                        Monitoring
+                                                        &nbsp;<i class="fa fa-angle-up pl-3"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li>
+                                                            <a class="dropdown-item">CDRs</a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item">CDRs Statistics</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        IVR Campaigns &nbsp;<i class="fa fa-angle-up pl-3"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">View Campaigns</a></li>
+                                                        <li><a class="dropdown-item">Manage Campaigns</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown ">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Settings<i class="fa fa-angle-up pl-3"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item" asp-area="IVR" asp-controller="Agents" asp-action="Index">Agents</a></li>
+
+                                                        <li>
+                                                            <a class="dropdown-item" asp-area="IVR" asp-controller="Remarks" asp-action="Index">
+                                                                Remarks
+                                                            </a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item" asp-area="IVR" asp-controller="Department" asp-action="Index">Department</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                 <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Administrator &nbsp;<i class="fa fa-angle-up pl-3"></i>
+                                                    </a>
+                                                        
+                                                 <ul class="dropdown-menu main-menu">
+                                                        
+                                                    <li class="dropdown">
+                                                        <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            Settings &nbsp; <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                        </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                               <li><a class="dropdown-item" asp-area="Admin" asp-controller="ManageUser" asp-action="Index">Manage User</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="" asp-action="Index">Site Branding</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="ManageAlerts" asp-action="Index">Manage Alert</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="SpamKeywords" asp-action="Index">Spam Keyword</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="ManageGlobalNumbers" asp-action="Index">Manage Global Numbers</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="" asp-action="Index">More</a></li>
+                                                               </ul>
+                                                        </li>
+                                                        <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">Client
+                                                                List &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Client
+                                                                        List</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="BalanceAPI">Balance API</a></li>
+                                                                <li><a class="dropdown-item" asp-area=" " asp-controller="GenerateAPI" asp-action="SendSmAPI">Client Tree View</a></li>
+                                                            </ul>
+                                                        </li>
+                                                          <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            Manage Channels &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="Admin" asp-controller="ManageChannel" asp-action="Index">Mo Channels</a>
+                                                                </li>
+                                                          
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">Silo
+                                                                Orleans &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Queue
+                                                                        Logger</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="BalanceAPI">Silo Queue Manager</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="tab-pane fade" id="voicecall" role="tabpanel">
+                                            <ul class="navbar-nav ">
+                                                <li class="nav-item dropdown ">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Sound
+                                                        Albums
+                                                        <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li class="">
+                                                            <a class="dropdown-item" asp-area="Voice" asp-controller="FileGallery" asp-action="Index">Voice
+                                                                Files</a>
+                                                        </li>
+                                                        <li class="">
+                                                            <a class="dropdown-item" asp-area="Voice" asp-controller="ManageSoundResources" asp-action="Index">Manage
+                                                                Files
+                                                            </a>
+                                                        </li>
+                                                        <li class="">
+                                                            <a class="dropdown-item" asp-area="Voice" asp-controller="ManageVoicePlan" asp-action="Index">Manage
+                                                                VoicePlans</a>
+                                                        </li>
+
+
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Campaigns
+                                                        <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">Voice
+                                                                Campaign</a>
+                                                        </li>
+                                                        <li><a class="dropdown-item">Resend
+                                                                VoiceCalls</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Live
+                                                        Monitoring
+                                                        <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">Pushed
+                                                                Campaigns</a>
+                                                        </li>
+                                                        <li><a class="dropdown-item">Campaigns
+                                                                Report</a>
+                                                        </li>
+                                                        <li><a class="dropdown-item">CDRs</a>
+                                                        </li>
+                                                        <li><a class="dropdown-item">Userwise
+                                                                Report</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Schedule
+                                                        Report
+                                                        <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li>
+                                                            <a class=" dropdown-item" asp-area="Voice" asp-controller="VoiceSchedule" asp-action="Index">Schedule
+                                                                Report</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Treasury
+                                                        Report
+                                                        <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">Archive
+                                                                Report</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Analytics
+                                                        <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">System
+                                                                Traffic</a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item" asp-area="Voice" asp-controller="VoiceStatistics" asp-action="Index">Voice
+                                                                Statistics</a>
+                                                        </li>
+                                                        <li><a class="dropdown-item">Archive
+                                                                Statistics</a>
+                                                        </li>
+                                                        <li>
+                                                            <a class="dropdown-item" asp-area="Voice" asp-controller="ServerStatisticReport" asp-action="Index">Server
+                                                                Statistics</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Manage
+                                                        Refunds
+                                                        <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">Non-DeliveryBase
+                                                                Refund</a>
+                                                        </li>
+                                                        <li><a class="dropdown-item">Cutting
+                                                                Refund</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Text-To-Speech
+                                                        <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">My
+                                                                Templates</a>
+                                                        </li>
+                                                        <li><a class="dropdown-item">Template
+                                                                Config</a>
+                                                        </li>
+                                                        <li><a class="dropdown-item">TTS
+                                                                CDRs</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                 <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Administrator &nbsp;<i class="fa fa-angle-up pl-3"></i>
+                                                    </a>
+                                                        
+                                                 <ul class="dropdown-menu main-menu">
+                                                        
+                                                    <li class="dropdown">
+                                                        <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            Settings &nbsp; <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                        </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                               <li><a class="dropdown-item" asp-area="Admin" asp-controller="ManageUser" asp-action="Index">Manage User</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="" asp-action="Index">Site Branding</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="ManageAlerts" asp-action="Index">Manage Alert</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="SpamKeywords" asp-action="Index">Spam Keyword</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="ManageGlobalNumbers" asp-action="Index">Manage Global Numbers</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="" asp-action="Index">More</a></li>
+                                                               </ul>
+                                                        </li>
+                                                        <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">Client
+                                                                List &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Client
+                                                                        List</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="BalanceAPI">Balance API</a></li>
+                                                                <li><a class="dropdown-item" asp-area=" " asp-controller="GenerateAPI" asp-action="SendSmAPI">Client Tree View</a></li>
+                                                            </ul>
+                                                        </li>
+                                                          <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            Manage Channels &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="Admin" asp-controller="ManageChannel" asp-action="Index">Mo Channels</a>
+                                                                </li>
+                                                          
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">Silo
+                                                                Orleans &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Queue
+                                                                        Logger</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="BalanceAPI">Silo Queue Manager</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+
+                                        <div class="tab-pane fade" id="ClickToCall" role="tabpanel">
+                                            <ul class="navbar-nav ">
+                                                <li class="nav-item dropdown  ">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        ClickToCall <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">My ClickToCall</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown ">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Originate Call <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">Originate ClickToCall</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown ">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Live Monitoring <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">ClickToCall CDRs</a></li>
+                                                        <li><a class="dropdown-item">PushedCampaigns Report</a></li>
+                                                        <li><a class="dropdown-item">Campaigns Report</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown ">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Agent Reports <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                            
+                                                        <li><a class="dropdown-item">Agent Followup Report</a></li>
+                                                    </ul>
+                                                </li>
+                                                  <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Administrator &nbsp;<i class="fa fa-angle-up pl-3"></i>
+                                                    </a>
+                                                        
+                                                 <ul class="dropdown-menu main-menu">
+                                                        
+                                                    <li class="dropdown">
+                                                        <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            Settings &nbsp; <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                        </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                               <li><a class="dropdown-item" asp-area="Admin" asp-controller="ManageUser" asp-action="Index">Manage User</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="" asp-action="Index">Site Branding</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="ManageAlerts" asp-action="Index">Manage Alert</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="SpamKeywords" asp-action="Index">Spam Keyword</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="ManageGlobalNumbers" asp-action="Index">Manage Global Numbers</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="" asp-action="Index">More</a></li>
+                                                               </ul>
+                                                        </li>
+                                                        <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">Client
+                                                                List &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Client
+                                                                        List</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="BalanceAPI">Balance API</a></li>
+                                                                <li><a class="dropdown-item" asp-area=" " asp-controller="GenerateAPI" asp-action="SendSmAPI">Client Tree View</a></li>
+                                                            </ul>
+                                                        </li>
+                                                          <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            Manage Channels &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="Admin" asp-controller="ManageChannel" asp-action="Index">Mo Channels</a>
+                                                                </li>
+                                                          
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">Silo
+                                                                Orleans &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Queue
+                                                                        Logger</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="BalanceAPI">Silo Queue Manager</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="tab-pane fade" id="Whatsapp" role="tabpanel">
+                                            <ul class="navbar-nav ">
+
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Message <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">Send Wp SMS</a></li>
+                                                        <li><a class="dropdown-item">Send Wp From File</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        My Channels <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">Channel</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Reporting <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">Campaigns Report</a></li>
+                                                        <li><a class="dropdown-item">Delivery Report</a></li>
+                                                        <li><a class="dropdown-item">Schedule Report</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Approvals <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">Requested Channel</a></li>
+                                                        <li><a class="dropdown-item">Delivery Report</a></li>
+                                                        <li><a class="dropdown-item">Schedule Report</a></li>
+                                                        <li><a class="dropdown-item">Statistics Report</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Credit Report <i class="fa fa-angle-up pl-3 float-end"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item">Refund History</a></li>
+                                                        <li><a class="dropdown-item">Credit History</a></li>
+                                                    </ul>
+                                                </li>
+                                                 <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Administrator &nbsp;<i class="fa fa-angle-up pl-3"></i>
+                                                    </a>
+                                                        
+                                                 <ul class="dropdown-menu main-menu">
+                                                        
+                                                    <li class="dropdown">
+                                                        <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            Settings &nbsp; <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                        </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                               <li><a class="dropdown-item" asp-area="Admin" asp-controller="ManageUser" asp-action="Index">Manage User</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="" asp-action="Index">Site Branding</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="ManageAlerts" asp-action="Index">Manage Alert</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="SpamKeywords" asp-action="Index">Spam Keyword</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="ManageGlobalNumbers" asp-action="Index">Manage Global Numbers</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="" asp-action="Index">More</a></li>
+                                                               </ul>
+                                                        </li>
+                                                        <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">Client
+                                                                List &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Client
+                                                                        List</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="BalanceAPI">Balance API</a></li>
+                                                                <li><a class="dropdown-item" asp-area=" " asp-controller="GenerateAPI" asp-action="SendSmAPI">Client Tree View</a></li>
+                                                            </ul>
+                                                        </li>
+                                                          <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            Manage Channels &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="Admin" asp-controller="ManageChannel" asp-action="Index">Mo Channels</a>
+                                                                </li>
+                                                          
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">Silo
+                                                                Orleans &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Queue
+                                                                        Logger</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="BalanceAPI">Silo Queue Manager</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="tab-pane fade" id="Exchange" role="tabpanel">
+                                            <ul class="navbar-nav ">
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " asp-area="Exchange" asp-controller="AsteriskServer" asp-action="Index">
+                                                        Asterisk Servers
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " asp-area="Exchange" asp-controller="CallingChannels" asp-action="Index">
+                                                        Calling Channels
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " asp-area="Exchange" asp-controller="PRINumbers" asp-action="Index">
+                                                        PRI Numbers
+                                                    </a>
+                                                </li>
+                                                  <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Administrator &nbsp;<i class="fa fa-angle-up pl-3"></i>
+                                                    </a>
+                                                        
+                                                 <ul class="dropdown-menu main-menu">
+                                                        
+                                                    <li class="dropdown">
+                                                        <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            Settings &nbsp; <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                        </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                               <li><a class="dropdown-item" asp-area="Admin" asp-controller="ManageUser" asp-action="Index">Manage User</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="" asp-action="Index">Site Branding</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="ManageAlerts" asp-action="Index">Manage Alert</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="SpamKeywords" asp-action="Index">Spam Keyword</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="ManageGlobalNumbers" asp-action="Index">Manage Global Numbers</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="" asp-action="Index">More</a></li>
+                                                               </ul>
+                                                        </li>
+                                                        <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">Client
+                                                                List &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Client
+                                                                        List</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="BalanceAPI">Balance API</a></li>
+                                                                <li><a class="dropdown-item" asp-area=" " asp-controller="GenerateAPI" asp-action="SendSmAPI">Client Tree View</a></li>
+                                                            </ul>
+                                                        </li>
+                                                          <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            Manage Channels &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="Admin" asp-controller="ManageChannel" asp-action="Index">Mo Channels</a>
+                                                                </li>
+                                                          
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">Silo
+                                                                Orleans &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Queue
+                                                                        Logger</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="BalanceAPI">Silo Queue Manager</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                        <div class="tab-pane fade" id="RCSMessage" role="tabpanel">
+                                            <ul class="navbar-nav ">
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " asp-area="RCSMessage" asp-controller="ManageRCSFlow" asp-action="Index">
+                                                        Manage RCS Flow
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " asp-area="RCSMessage" asp-controller="" asp-action="Index">
+                                                        Media Upload
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " asp-area="RCSMessage" asp-controller="RCSAgents" asp-action="Index">
+                                                        RCS Agents
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " asp-area="RCSMessage" asp-controller="RCSTemplate" asp-action="Index">
+                                                        RCS Template
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " asp-area="RCSMessage" asp-controller="" asp-action="Index">
+                                                        RCS Campaign Report
+                                                    </a>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link " asp-area="RCSMessage" asp-controller="" asp-action="Index">
+                                                        RCS Dialog Flow
+                                                    </a>
+                                                </li>
+                                                   <li class="nav-item dropdown">
+                                                    <a class="nav-link " href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Administrator &nbsp;<i class="fa fa-angle-up pl-3"></i>
+                                                    </a>
+                                                        
+                                                 <ul class="dropdown-menu main-menu">
+                                                        
+                                                    <li class="dropdown">
+                                                        <a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            Settings &nbsp; <i class="fa fa-angle-right pl-3 float-end"></i>
+                                                        </a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                               <li><a class="dropdown-item" asp-area="Admin" asp-controller="ManageUser" asp-action="Index">Manage User</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="" asp-action="Index">Site Branding</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="ManageAlerts" asp-action="Index">Manage Alert</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="SpamKeywords" asp-action="Index">Spam Keyword</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="ManageGlobalNumbers" asp-action="Index">Manage Global Numbers</a></li>
+                                                                <li><a class="dropdown-item " asp-area="Admin" asp-controller="" asp-action="Index">More</a></li>
+                                                               </ul>
+                                                        </li>
+                                                        <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">Client
+                                                                List &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Client
+                                                                        List</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="BalanceAPI">Balance API</a></li>
+                                                                <li><a class="dropdown-item" asp-area=" " asp-controller="GenerateAPI" asp-action="SendSmAPI">Client Tree View</a></li>
+                                                            </ul>
+                                                        </li>
+                                                          <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                                            Manage Channels &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li>
+                                                                    <a class="dropdown-item" asp-area="Admin" asp-controller="ManageChannel" asp-action="Index">Mo Channels</a>
+                                                                </li>
+                                                          
+                                                            </ul>
+                                                        </li>
+                                                        <li class="dropdown"><a class="dropdown-item dropdown-item1" href="#" data-bs-toggle="dropdown" aria-expanded="false">Silo
+                                                                Orleans &nbsp;
+                                                                <i class="fa fa-angle-right pl-3 float-end"></i></a>
+                                                            <ul class="dropdown-menu sub-menu">
+                                                                <li><a class="dropdown-item" asp-area="" asp-controller="" asp-action="Index">Queue
+                                                                        Logger</a></li>
+                                                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="GenerateAPI" asp-action="BalanceAPI">Silo Queue Manager</a>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="tab-pane fade" id="SMPP" role="tabpanel">
+                                            <ul class="navbar-nav ">
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+                                                        Smpp Gateway &nbsp;
+                                                        <i class="fa fa-angle-up pl-3"></i></a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item" asp-area="SmppConfig" asp-controller="SmscConfigs" asp-action="Index">SMPP Server</a></li>
+                                                        <li><a class="dropdown-item" asp-area="SmppConfig" asp-controller="EsmeConfig" asp-action="Index">SMPP Gateway</a></li>
+                                                        <li><a class="dropdown-item">SMPP Service</a></li>
+                                                        <li><a class="dropdown-item" asp-area="SmppConfig" asp-controller="TrafficRouting" asp-action="Index">Traffic Routing</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li class="nav-item dropdown"><a class="dropdown-item " href="#" data-bs-toggle="dropdown" aria-expanded="false">Setting &nbsp;
+                                                        <i class="fa fa-angle-up pl-3 float-end"></i></a>
+                                                    <ul class="dropdown-menu main-menu">
+                                                        <li><a class="dropdown-item" asp-area="SmppConfig" asp-controller="GatewayErrorCodes" asp-action="Index">Gateway Error Codes</a></li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                            </ul>
+                                        </div>
+
+
+                                  
+
+                                    </div>
+                                    <hr>
+                                    <div class="mt-5">
+                                        <img style="height: 33vh;width: 100vw;border-radius: 20px;" src="/images/Cell_phone.gif" alt="">
+                                    </div>
+                                     <div class="Typing">
+                                            <p style="font-family: ui-monospace; margin-bottom: -4px; margin-top: 8px;"> <span style="font-size: 21px !important;">Our Product</span>  <br> <span class="typed-text"></span><span class="cursor"></span></p>
+                                    </div>
+                                    <br><br>
+                                </nav> 
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+
+                <!-- Page content -->
+                <div class="col-lg-10 ">
+
+                    <div class="mx-1 row py-1 p-md-2 ">
+                     <marquee><b> <i class="fa fa-truck" style="transform: scaleX(-1);"></i> -:  New Update </b></marquee>
+                        <div class="pt-0">
+                            <partial name="_Notifications" />
+                            @RenderBody()
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+            
+        </div>
+     
+        <button class="d-lg-none btn btn-sm fs-sm btn-primary w-100 rounded-0 fixed-bottom" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarAccount">
+            <i class="ai-menu me-2"></i>
+            Account menu
+        </button>
+    </main>
+    <!-- Customizer toggler -->
+    <a class="position-fixed bottom-5 bg-light text-dark fw-medium border rounded-pill shadow text-decoration-none d-none d-sm-block" href="#"  style="right: 1.5rem; margin-top: 1rem; padding: .25rem .75rem;  font-size: calc(var(--ar-body-font-size) * .8125); letter-spacing: .075rem; z-index: 1030;">
+ 
+      <span id="current-time" ></span>
+    </a>
+
+    <!-- Back to top button -->
+    <a class="btn-scroll-top" href="#top" data-scroll aria-label="Scroll back to top">
+        <svg viewBox="0 0 40 40" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10">
+            </circle>
+        </svg>
+        <i class="ai-arrow-up"></i>
+    </a>
+    <!-- Bootstrap + Theme scripts -->
+
+    <div class="container">
+        <main role="main" class="pb-3">
+        </main>
+    </div>
+    <footer class="border-top footer text-muted">
+        <div class="container text-center">
+            &copy; 2024 - OmniChannelApp -<a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+
+    <script src="~/js/mvc-grid/mvc-grid.js"></script>
+    <script>
+        document.querySelectorAll(".mvc-grid").forEach(element => new MvcGrid(element));
+    </script>
+
+
+    <script src="~/themes/default/assets/js/theme.min.js"></script>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <!-- Customizer -->
+
+    <script src="~/themes/default/assets/js/customizer.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @RenderBody()
+    @Html.Partial("MvcLookup/_Dialog")
+    <script src="~/js/mvc-lookup/mvc-lookup.js"></script>
+   
+
+    <script>
+        document.querySelectorAll(".mvc-lookup").forEach(element => new MvcLookup(element));
+    </script>
+   
+    <script>
+        $("input[required], select[required]").each(function() {
+            var errorMessage = $(this).data('errormessage') || 'Please fill out this field. This field is required and cannot be empty.';
+
+            // Set custom validity message for oninvalid
+            $(this).attr("oninvalid", "this.setCustomValidity('" + errorMessage + "')");
+
+            // Clear custom validity message for oninput
+            $(this).attr("oninput", "setCustomValidity('')");
+        });
+    </script>
+
+
+ <!-- left Navbar Icon -->
+    <script>
+        $(document).ready(function() {
+            $('.nav-link').click(function(e) {
+
+                var icon = $(this).find('i');
+                if (icon.hasClass('fa-angle-up')) {
+                    icon.removeClass('fa-angle-up').addClass('fa-angle-down');
+                } else {
+                    icon.removeClass('fa-angle-down').addClass('fa-angle-up');
+                }
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            $('.dropdown-item').click(function(e) {
+
+                var icon = $(this).find('i');
+                if (icon.hasClass('fa-angle-down')) {
+                    icon.removeClass('fa-angle-down').addClass('fa-angle-right');
+                } else {
+                    icon.removeClass('fa-angle-right').addClass('fa-angle-down');
+                }
+            });
+        });
+    </script>
+
+ <!-- Hover leftTab -->
+    <script>
+    $(document).ready(function(){
+        $('.dropdown-item1').hover(function(){
+            $(this).next('.sub-menu').addClass('show');
+        }, function(){
+            $(this).next('.sub-menu').removeClass('show');
+        });
+    });
+    </script>
+     <!-- Typing -->
+    <script>
+        const typedTextSpan = document.querySelector(".typed-text");
+    const cursorSpan = document.querySelector(".cursor");
+
+    const textArray = ["SMS","VOICE CALL", "IVR", "WHATSAPP", "SMPP","EMAIL","RCS","EXCHANGE","CLICK TO CALL"];
+    const typingDelay = 200;
+    const erasingDelay = 100;
+    const newTextDelay = 2000; // Delay between current and next text
+    let textArrayIndex = 0;
+    let charIndex = 0;
+
+    function type() {
+    if (charIndex < textArray[textArrayIndex].length) {
+        if(!cursorSpan.classList.contains("typing")) cursorSpan.classList.add("typing");
+        typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(type, typingDelay);
+    } 
+    else {
+        cursorSpan.classList.remove("typing");
+        setTimeout(erase, newTextDelay);
+    }
+    }
+
+    function erase() {
+        if (charIndex > 0) {
+        if(!cursorSpan.classList.contains("typing")) cursorSpan.classList.add("typing");
+        typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex-1);
+        charIndex--;
+        setTimeout(erase, erasingDelay);
+    } 
+    else {
+        cursorSpan.classList.remove("typing");
+        textArrayIndex++;
+        if(textArrayIndex>=textArray.length) textArrayIndex=0;
+        setTimeout(type, typingDelay + 1100);
+    }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() { // On DOM Load initiate the effect
+    if(textArray.length) setTimeout(type, newTextDelay + 250);
+    });
+    </script>
+ <!-- Time Now -->
+    <script>
+      function showTime() {
+	document.getElementById('current-time').innerHTML = new Date().toUTCString();
+}
+showTime();
+setInterval(function () {
+	showTime();
+}, 1000);
+    </script>
+</body>
+</html>

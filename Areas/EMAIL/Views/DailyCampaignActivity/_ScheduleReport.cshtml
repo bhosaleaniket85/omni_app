@@ -1,0 +1,167 @@
+﻿@* @using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@model IQueryable<OmniApp.Data.DBModels.Schedulesmscampaigns>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+
+@{
+}
+
+<div class="tab-content">
+    <div id="tabScheduleReport" class="tab-pane active">
+        <div id="scheduleReportGrid">
+            <div class="accordion" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter_" class="row mt-2">
+                                <div class="col-md-2">
+                                    <label for="FilterCampaignName_" class="form-label">Campaign name:</label>
+                                    <input type="text" class="form-control" id="FilterCampaignName_" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="FilterSenderId_" class="form-label">SenderId:</label>
+                                    <input type="text" class="form-control" id="FilterSenderId_" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="FilterCreditUsed_" class="form-label">Credit used:</label>
+                                    <input type="text" class="form-control" id="FilterCreditUsed_" required>
+                                </div>
+                                <div class="col-md-6 d-flex align-items-end mt-3 mt-md-0">
+                                    <button class="btn btn-outline-primary me-2" id="btnFilterSchedule" type="button">
+                                        <i class="fa fa-filter"></i> &nbsp; Filter
+                                    </button>
+                                    <button class="btn btn-outline-info" id="btnClearSchedule" type="button">
+                                        <i class="fa-solid fa-rotate-left"></i> &nbsp; Clear Filter
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @Html.AjaxGrid(Url.Action("ScheduleReportList","DailyCampaignActivity", new { area = "SMS" }))
+        </div> 
+    </div>
+</div> *@
+
+
+@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@model IQueryable<OmniApp.Data.DBModels.Schedulesmscampaigns>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<div class="tab-content">
+    <div id="tabScheduleReport" class="tab-pane active">
+        <div id="scheduleReportGrid">
+            <div class="accordion" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter_" class="row mt-2">
+                                <div class="col-md-2">
+                                    <label for="FilterScheduleCampaignName" class="form-label">Campaign name:</label>
+                                    <input type="text" class="form-control" id="FilterScheduleCampaignName" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="FilterScheduleSenderId" class="form-label">SenderId:</label>
+                                    <input type="text" class="form-control" id="FilterScheduleSenderId" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="FilterScheduleCreditUsed" class="form-label">Credit used:</label>
+                                    <input type="text" class="form-control" id="FilterScheduleCreditUsed" required>
+                                </div>
+                                <div class="col-md-6 d-flex align-items-end mt-3 mt-md-0">
+                                    <button class="btn btn-outline-primary me-2" id="btnFilterSchedule" type="button">
+                                        <i class="fa fa-filter"></i> &nbsp; Filter
+                                    </button>
+                                    <button class="btn btn-outline-info" id="btnClearSchedule" type="button">
+                                        <i class="fa-solid fa-rotate-left"></i> &nbsp; Clear Filter
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @Html.AjaxGrid(Url.Action("ScheduleReportList", "DailyCampaignActivity", new { area = "SMS" }))
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="mdlRescheduleSms" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header" style="padding-bottom: 6px;">
+                <h5 class="modal-title" id="staticBackdropLabel">Change date & time</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvRescheduleSms">
+                @await Html.PartialAsync("_ReScheduleSms")
+            </div>
+        </div>
+    </div>
+</div>
+
+
+ @section Scripts {
+<script>
+    
+
+    // $(function () {
+    //     var start = moment().subtract(2, 'days');
+    //     var end = moment();
+
+    //     function cb(start, end) {
+    //         $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY'));
+    //         startDate = start.format('YYYY-MM-DD'); 
+    //         endDate = end.format('YYYY-MM-DD'); 
+    //         updateGridData(startDate, endDate);
+    //     }
+
+    //     $('#reportrange').daterangepicker({
+    //         "showDropdowns": true,
+    //         "linkedCalendars": false,
+    //         startDate: start,
+    //         endDate: end,
+    //         ranges: {
+    //             'Today': [moment(), moment()],
+    //             'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+    //             'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+    //             'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+    //             'This Month': [moment().startOf('month'), moment().endOf('month')],
+    //             'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+    //         },
+    //         "cancelClass": "btn-warning",
+    //     }, cb);
+
+    //     cb(start, end);
+    //     $('#reportrange').on('apply.daterangepicker', function (ev, picker) {
+    //         var selectedOption = $('#reportrange').val();
+    //         // GetDateRange(selectedOption); // Check if this function is needed
+    //         updateGridData(picker.startDate.format('YYYY-MM-DD'), picker.endDate.format('YYYY-MM-DD'));
+    //     });
+    // });
+
+    // function updateGridData(startDate, endDate, selectedOption) {
+    //     // Encode the date values
+    //     startDate = encodeURIComponent(startDate);
+    //     endDate = encodeURIComponent(endDate);
+    //     const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+    //     grid.url.searchParams.set("startDate", startDate);
+    //     grid.url.searchParams.set("endDate", endDate);
+    //     grid.reload();
+    // }
+
+</script>
+}

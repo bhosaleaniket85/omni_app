@@ -1,0 +1,62 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Services.RepoServices
+@using OmniApp.Domain.Commons
+@model IQueryable<ViewSmppClients>
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => "").Titled("SMPP Config").RenderedAs(model => $@"
+            <strong>IP:</strong> {model.WhiteListedIP} </br>
+            <strong>SystemId:</strong> {model.SystemId} </br>
+            <strong>UserName:</strong> {model.UserName} </br>
+            <strong>Password:</strong> {model.Password}{$"<a href='#' onclick='showPassword(\"{model.SystemId}\");' class='link-muted'>Show</a>"} ").Encoded(false);
+       
+        columns.Add(model => Enum.GetName(typeof(EnumCallType), model.Status)).Titled("Type");
+        columns.Add(model => model.RouteName).Titled("Route").Sortable(false);
+
+        columns.Add(model => model.Status).Titled("Status")
+             .RenderedAs(model =>
+             {
+                 if (model.Status == (int)EnumStatus.Active)
+                 {
+                     return "<span class='text-primary fs-xl'><i class='fa-solid fa-circle-check'></i></span>";
+                 }
+                 else
+                 {
+                     return "<span class=' text-danger fs-xl'><i class='fa-solid fa-circle-xmark'></i></span>";
+                 }
+             }).Sortable(false)
+             .Encoded(false);
+
+        columns.Add(model => "").Titled("Sessions").RenderedAs(model => $@"
+             <strong>TX: </strong> {model.Tx}</br>    <strong>RX:</strong> {model.Rx} </br>   <strong>TXRX:</strong> {model.TxRx}").Encoded(false);
+
+        columns.Add(model => "").Titled("Settings").RenderedAs(model => $@"
+            <strong>Logging:</strong> {model.IsLoggingEnabled} </br>  <strong>Cutting:</strong> {model.IsCuttingEnabled} </br>  <strong>TmId:</strong> {model.TmId}").Encoded(false);
+
+        columns.Add(model => "").Titled("SMPP").RenderedAs(model => $@"
+            <strong>LowCredit:</strong> {(model.NotifyOnLowCredit).ToString()}</br>   <strong>TPS:</strong> {model.TPS}").Encoded(false);
+
+        columns.Add(model => "").Titled("Connection").Encoded(false).RenderedAs(model => $"<a class='' onclick='#({model.SystemId});'><span class='badge bg-primary bg-opacity-10 text-primary fs-xs ms-3'>TCPState(Pending)</span></a>");
+        columns.Add(model => "").Titled("Actions").Encoded(false).RenderedAs(model => $@"
+        <button class='btn btn-outline-info btn-icon btn-sm mb-1' title='Edit' onclick='EditSMPPClient({@model.SmppClientId});'><i class='fa fa-pencil'></i></button>
+        <button class='btn btn-outline-danger btn-icon btn-sm mb-1' title='Delete' onclick='DeleteSMPPClient({model.SmppClientId});'><i class='fa fa-trash-can'></i></button>"
+       );
+    })
+    .UsingUrl(Url.Action("SMPPClientList", "SmsConfiguration", new { area = "Admin" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

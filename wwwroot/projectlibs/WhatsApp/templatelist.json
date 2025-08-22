@@ -1,0 +1,753 @@
+{
+  "data": [
+    {
+        "name": "account_creation_confirmation_3",
+        "language": "en",
+        "category": "Utility",
+        "subtype": "Account creation confirmation",
+        "components": [
+            {
+                "type": "HEADER",
+                "format": "TEXT",
+                "text": "Finalize account set-up"
+            },
+            {
+                "type": "BODY",
+                "text": "Dear {{1}}, Your Account has been {{2}} with units of {{3}}.",
+                "example": {
+                    "body_text": [
+                        [
+                            "Anish",
+                            "credited",
+                            "3"
+                        ]
+                    ]
+                }
+            },
+            {
+                "type": "BUTTONS",
+                "buttons": [
+                    {
+                        "type": "URL",
+                        "text": "Verify account",
+                        "url": "https://www.example.com"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "delivery_failure_notification_1",
+        "language": "en",
+        "category": "Utility",
+        "subtype": "Delivery failed",
+        "components": [
+            {
+                "type": "HEADER",
+                "format": "TEXT",
+                "text": "Could not deliver your order"
+            },
+            {
+                "type": "BODY",
+                "text": "Hi {{1}},\n\nWe attempted to deliver your order on {{2}} but were not successful.\n\nPlease contact us at {{3}} to arrange re-delivery.\n\nThank you.",
+                "example": {
+                    "body_text": [
+                        [
+                            "John",
+                            "29 July 2025",
+                            "+1-555-123-4567"
+                        ]
+                    ]
+                }
+            },
+            {
+                "type": "BUTTONS",
+                "buttons": [
+                    {
+                        "type": "URL",
+                        "text": "Manage delivery",
+                        "url": "https://www.example.com"
+                    },
+                    {
+                        "type": "PHONE_NUMBER",
+                        "text": "Call us",
+                        "phone_number": "911231231231"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+      "name": "appointment_reminder",
+      "language": "en",
+      "category": "Utility",
+      "subtype": "Appointment reminder",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Reminder: Our technician will visit your location on {{1}} at {{2}} for your broadband installation. Please be available.",
+          "example": {
+            "body_text": [
+              [
+                "2025-12-31",
+                "10:00 AM"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "renewal_reminder",
+      "language": "en",
+      "category": "Utility",
+      "subtype": "Renewal reminder",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "text",
+          "text": "Service renewal reminder"
+        },
+        {
+          "type": "BODY",
+          "text": "Your {{1}} plan is scheduled to renew on {{2}}. Please maintain sufficient balance to keep the service active.",
+          "example": {
+            "body_text": [
+              [
+                "FibreMax 100",
+                "2025-12-31"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "recharge_reminder",
+      "language": "en",
+      "category": "Utility",
+      "subtype": "Renewal reminder",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "text",
+          "text": "Pack expiry reminder"
+        },
+        {
+          "type": "BODY",
+          "text": "Hi {{1}}, your {{2}} is ending tonight. To continue using without interruption, please recharge.",
+          "example": {
+            "body_text": [
+              [
+                "John",
+                "Sky Pack"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Recharge",
+              "url": "https://www.example.com"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cancellation_confirmation",
+      "language": "en",
+      "category": "Utility",
+      "subtype": "Cancellation confirmation",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Hi {{1}}, we've received a cancellation request for your {{2}}. Reply with YES to be assigned a new agent or NO to cancel.",
+          "example": {
+            "body_text": [
+              [
+                "John",
+                "xyz"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Yes"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "No"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verify_password_recovery",
+      "language": "en",
+      "category": "AUTHENTICATION",
+      "library_template_name": "verify_password_recovery",
+      "subtype": "In-person verification",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "*{{1}}* is your password recovery code.\n\nIf you have any concerns or questions, contact us at {{2}}.",
+          "example": {
+            "body_text": [
+              [
+                "123456",
+                "1800-555-1234"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Copy code"
+            }
+          ]
+        }
+      ]
+    },
+
+    {
+      "name": "network_troubleshooting",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "network_troubleshooting",
+      "subtype": "Network troubleshooting",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "text",
+          "text": "Network troubleshooting steps"
+        },
+        {
+          "type": "BODY",
+          "text": "*{{1}}* is your password recovery code.\n\nIf you have any concerns or questions, contact us at {{2}}.\n\nHi, we understand you might be experiencing network troubles at {{3}}.\nYou can try these simple steps:\nStep 1: {{4}},\nStep 2: {{5}},\nStep 3: {{6}}.\nNeed more help? Contact: {{7}} or view details.",
+          "example": {
+            "body_text": [
+              [
+                "Paris",
+                "Restart phone",
+                "Switch to 2G/3G/LTE/4G (Not on 5G)",
+                "Try manual network selection",
+                "+123456789"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "View details",
+              "url": "https://www.example.com"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "renewal_successful",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "renewal_successful",
+      "subtype": "Renewal confirmation",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Hi {{1}},\n\nYour {{2}} plan has been successfully renewed.\nYour new plan details are:\n\nPlan name: {{3}}\nData limit: {{4}}\nValidity: {{5}}\n\nThank you for choosing us!",
+          "example": {
+            "body_text": [
+              [
+                "Alex",
+                "Premium",
+                "SuperSaver 499",
+                "100 GB",
+                "30 days"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "roaming_reminder",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "roaming_cost_advisory",
+      "subtype": "Roaming reminder",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Hi {{1}}, your number is currently on a network outside {{2}}. To avoid high pay-as-you-go charges, you can activate an international roaming pack.",
+          "example": {
+            "body_text": [
+              [
+                "Alex",
+                "India"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Activate",
+              "url": "https://www.example.com"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "service_disruption",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "service_disruption",
+      "subtype": "Service disruption",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Dear Customer, we have scheduled network updates on {{1}} between {{2}} and {{3}}. You may experience temporary service disruption. Thank you for your understanding.",
+          "example": {
+            "body_text": [
+              [
+                "2025-08-01",
+                "02:00 AM",
+                "05:00 AM"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "upgrade_confirmation",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "upgrade_confirmation",
+      "subtype": "Upgrade confirmation",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "text",
+          "text": "Speed-upgrade notice"
+        },
+        {
+          "type": "BODY",
+          "text": "We are pleased to inform you that your internet speed has been upgraded to {{1}} Mbps. Thank you for choosing our services.",
+          "example": {
+            "body_text": [
+              [
+                "200"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "feedback_collection",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "feedback_collection",
+      "subtype": "Feedback Request",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Hi {{1}}, the service request we completed on {{2}} is now closed. Please rate your experience from 1-5 and share any feedback to help us improve.",
+          "example": {
+            "body_text": [
+              [
+                "Alex",
+                "2025-07-26"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "feedback_survey_1",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "feedback_survey_1",
+      "subtype": "Feedback survey",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Hi {{1}},\n\nThank you for your recent {{2}} with us.\n\nWe value your feedback and would appreciate you sharing more about your experience with us at the link below.\n\nThis should only take 5 minutes. We appreciate your time.",
+          "example": {
+            "body_text": [
+              [
+                "Alex",
+                "conversation"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Leave feedback",
+              "url": "https://example.com/feedback"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "feedback_survey_2",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "feedback_survey_2",
+      "subtype": "Feedback survey",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "text",
+          "text": "How did we do?"
+        },
+        {
+          "type": "BODY",
+          "text": "Thank you for visiting us at {{1}} on {{2}}.\n\nWe value your feedback.\n\nPlease fill out this short survey to let us know how we can continue to improve.",
+          "example": {
+            "body_text": [
+              [
+                "123 Main Street, Springfield",
+                "2025-07-27"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Fill out survey",
+              "url": "https://example.com/feedback"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "feedback_survey_3",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "feedback_survey_3",
+      "subtype": "Feedback survey",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "text",
+          "text": "How did we do?"
+        },
+        {
+          "type": "BODY",
+          "text": "How did we do?\n\nAt {{1}}, we value customer feedback and use it to continually improve our {{2}}.\n\nPlease fill out a short {{3}}, linked below, to let us know more about your recent {{4}} with us.\n\nThank you in advance.",
+          "example": {
+            "body_text": [
+              [
+                "Tech Solutions",
+                "services",
+                "survey",
+                "interaction"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Provide feedback",
+              "url": "https://example.com/feedback"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "followup_missed_calls",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "followup_missed_calls",
+      "subtype": "Follow up missed calls",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "text",
+          "text": "Missed call"
+        },
+        {
+          "type": "BODY",
+          "text": "Hi {{1}}, we missed your call. Please let us know if you're available to reschedule.",
+          "example": {
+            "body_text": [
+              [
+                "Alex"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Reschedule Call"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "appointment_scheduling",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "followup_missed_calls",
+      "subtype": "Appointment scheduling",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "text",
+          "text": "Technician visit"
+        },
+        {
+          "type": "BODY",
+          "text": "Hi {{1}}, we're scheduling a technician visit for your {{2}} on {{3}} between {{4}} and {{5}}. Please confirm if this time slot works for you.",
+          "example": {
+            "body_text": [
+              [
+                "Alex",
+                "internet connection",
+                "2025-07-28",
+                "10:00 AM",
+                "12:00 PM"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Reschedule"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Confirm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "appointment_scheduling_address",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "appointment_scheduling_address",
+      "subtype": "Appointment scheduling",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "text",
+          "text": "Technician visit"
+        },
+        {
+          "type": "BODY",
+          "text": "Hi {{1}}, we're scheduling a technician visit to {{2}} on {{3}} between {{4}} and {{5}}. Please confirm if this time slot works for you.",
+          "example": {
+            "body_text": [
+              [
+                "Alex",
+                "123 Park Avenue, Springfield",
+                "2025-07-29",
+                "2:00 PM",
+                "4:00 PM"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "QUICK_REPLY",
+              "text": "Reschedule"
+            },
+            {
+              "type": "QUICK_REPLY",
+              "text": "Confirm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "statement_available_1",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "statement_available_1",
+      "subtype": "Statement available",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "text",
+          "text": "Statement available"
+        },
+        {
+          "type": "BODY",
+          "text": "Hi {{1}},\n\nYour {{2}} statement for your account ending in {{3}} is now available.\n\nClick below to see your statement.",
+          "example": {
+            "body_text": [
+              [
+                "Alex",
+                "monthly",
+                "7890"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "View statement",
+              "url": "https://example.com/feedback"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "statement_available_2",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "statement_available_2",
+      "subtype": "Statement available",
+      "components": [
+        {
+          "type": "HEADER",
+          "format": "text",
+          "text": "Statement available"
+        },
+        {
+          "type": "BODY",
+          "text": "This is to notify you that your latest statement for your {{1}} account is now available.\n\nPlease log into your account to view your statement.",
+          "example": {
+            "body_text": [
+              [
+                "savings"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "View statement",
+              "url": "https://example.com/feedback"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "fraud_alert_1",
+      "language": "en",
+      "category": "Utility",
+      "library_template_name": "fraud_alert_1",
+      "subtype": "Fraud alert",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "Hello {{1}},\n\nWe noticed a {{2}} transaction on your {{3}} from {{4}} for {{5}}.\n\nIf you didn't make this transaction, please call us {{6}} at {{7}}.\n\nYou can also click below to freeze your {{8}}.\n\nThank you!",
+          "example": {
+            "body_text": [
+              [
+                "Alex",
+                "suspicious",
+                "credit card",
+                "XYZ Store",
+                "$249.99",
+                "immediately",
+                "1800-555-1234",
+                "credit card"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Freeze card",
+              "url": "https://example.com/feedback"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verify_code_1",
+      "language": "en",
+      "category": "AUTHENTICATION",
+      "library_template_name": "verify_code_1",
+      "subtype": "Verify user",
+      "components": [
+        {
+          "type": "BODY",
+          "text": "*{{1}}* is your verification code.",
+          "example": {
+            "body_text": [
+              [
+                "123456"
+              ]
+            ]
+          }
+        },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            {
+              "type": "URL",
+              "text": "Copy code"
+            }
+          ]
+        }
+      ]
+    }
+
+
+
+
+
+  ]
+}

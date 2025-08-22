@@ -1,0 +1,49 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<SmsSentBox>
+@using OmniApp.Data.Services
+@using OmniApp.Domain.Commons
+@using OmniApp.UI.Models
+@inject OmniApp.Services.RepoInterfaces.ISmppGatewayService gatewayservice
+
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.ReceivedDate).Titled("Sent Date").Sortable(true);
+        columns.Add(model => model.SenderId).Titled("SenderId").Sortable(true);
+        columns.Add(model => model.Number).Titled("Number").Sortable(true);
+        columns.Add(model => model.Message).Titled("Message").Sortable(true);
+        columns.Add(model => model.DeliveryStatus).Titled("DeliveryStatus").Sortable(true);
+        columns.Add(model => ((EnumChannelType)model.SmsType).ToString()).Titled("SmsType").Sortable(true);
+        columns.Add(model => model.DeliveryDate).Titled("Delivery Date").Sortable(true);
+        columns.Add(column => "").Titled("Identification").Encoded(false).RenderedAs(model => $@"
+        <label class='form-label' style='color:grey'>MaskId : {model.MaskId}</label></br>
+        <label class=form-label'>MessageId : {model.MessageId}</label>"
+       );
+        columns.Add(column => "").Titled("DLT Details").Encoded(false).RenderedAs(model => $@"
+        <label class='form-label' style='color:grey'>DLTTemplateId : {model.DLTTemplateID}</label></br>
+        <label class=form-label'>DLTSenderId : {model.DLTEntityID}</label>"
+       );
+        columns.Add(model => Enum.GetName(typeof(EnumInterfaceType), model.Interface)).Titled("Interface").Sortable(true);
+        columns.Add(model => model.SmsCost).Titled("SmsCost").Sortable(true);
+        columns.Add(model => model.ErrorCode).Titled("ErrorCode").Sortable(true);
+        columns.Add(model => gatewayservice.GetGatewayName(model.GatewayId)).Titled("Gateway").Sortable(true);
+
+    }).UsingUrl(Url.Action("GetSearchReport", "SearchReport", new { area = "Reports", ddlSearchValue = ViewBag.DdlSearchValue, searchvalue = ViewBag.SearchValue, FromDate = ViewBag.FromDate, ToDate = ViewBag.ToDate }))
+
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> {{ int.MaxValue, "All" },{ 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+)
+

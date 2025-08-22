@@ -1,0 +1,199 @@
+﻿@model OmniApp.Data.DBModels.AsteriskServers
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+@{
+    @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+           var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+}
+
+<style>
+    table {
+        text-align: center;
+    }
+
+</style>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div>
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Asterisk Server </h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Asterisk Server</a></li>
+                </ol>
+            </nav>
+        </div>
+
+    </div>
+    <hr>
+</div>
+
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-outline-info btn-sm mb-2" data-bs-toggle="modal" id="addServer" data-bs-target="#mdlAddEditServer">
+    <i class="fa fa-plus pe-lg-2"></i> Add Server Details
+</button>
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row mt-2">
+                    <div class="col-md-3">
+                        <label for="validationDefault01" class="form-label">ServerName</label>
+                        <input type="text" class="form-control" id="FilterServer" value="" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="validationDefault02" class="form-label">ServerIpAddress</label>
+                        <input type="text" class="form-control" id="FilterServerIp" value="" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="validationDefault03" class="form-label">CallerIdPrefix</label>
+                        <input type="text" class="form-control" id="FilterCallerIdPrefix" value="" required>
+                    </div>
+                    <div class="col-md-3 mt-1">
+                        <br>
+                        <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                        <button class="btn btn-outline-info mb-1" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+@Html.AjaxGrid(Url.Action("ManageAsteriskServerList", "AsteriskServer", new { area = "Exchange" }))
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditServer" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Asterisk Server</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditServer">
+                @await Html.PartialAsync("_AddEditAsteriskServer")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+        function clearForm($form) {
+            $form.find(':input').val('');
+            $form.find(':checkbox, :radio').prop('checked', false);
+        }
+        $('#addServer').click(function () {
+            debugger;
+            clearForm($("#AddOrEditServer"));
+            $('#mdlAddEditServer').modal('show');
+        });
+        const btnFilter = document.getElementById('btnFilter');
+        const btnClear = document.getElementById('btnClear');
+        const FilterServer = document.getElementById('FilterServer');
+        const FilterServerIp = document.getElementById('FilterServerIp');
+        const FilterCallerIdPrefix = document.getElementById('FilterCallerIdPrefix');
+
+        btnFilter.addEventListener('click', e => {
+            debugger;
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.url.searchParams.set("ServerName", FilterServer.value);
+            grid.url.searchParams.set("ServerIpAddress", FilterServerIp.value);
+            grid.url.searchParams.set("CallerIdPrefix", FilterCallerIdPrefix.value);
+            grid.reload();
+        })
+        btnClear.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            FilterServer.value = "";
+            grid.url.searchParams.set("ServerName", FilterServer.value);
+            grid.reload();
+        });
+        function OnEditActoinClicked(id) {
+            debugger;
+            var PlaceHolderElement = $('#dvAddEditServer');
+            var url = "@Url.Action("GetAsteriskServer", "AsteriskServer", new { area = "Exchange" })";
+            PlaceHolderElement.empty();
+            let formData = {
+                AsteriskServerId: id,
+            };
+            $.get(url, formData, function (data) {
+                PlaceHolderElement.html(data);
+                var passwordInput = $('#Password');
+                var hiddenPasswordInput = $('#HiddenPassword');
+                passwordInput.val(hiddenPasswordInput.val()); // Set the password field value
+                $('#mdlAddEditServer').modal('show');
+
+                $('.password-toggle-check').on('change', function () {
+                    var isChecked = $(this).is(':checked');
+                    if (isChecked) {
+                        passwordInput.attr('type', 'text');
+                    } else {
+                        passwordInput.attr('type', 'password');
+                    }
+                });
+            });
+        }
+
+        // Toggle password visibility for existing elements
+        $(document).on('change', '.password-toggle-check', function () {
+            var isChecked = $(this).is(':checked');
+            var passwordInput = $(this).closest('.password-toggle').find('input[type="password"]');
+            if (isChecked) {
+                passwordInput.attr('type', 'text');
+            } else {
+                passwordInput.attr('type', 'password');
+            }
+        });
+
+        $("input[type=checkbox]").change(function () {
+            if ($(this).prop("checked")) {
+                $(this).val(true);
+            } else {
+                $(this).val(false);
+            }
+        })
+
+    function OnDeleteActionClicked(id) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Do you want to delete ?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                DeleteSenderId(id);
+            }
+        });
+    }
+        function DeleteSenderId(id) {
+            var url = "@Url.Action("DeleteAsteriskServer", "AsteriskServer", new { area = "Exchange" })";
+            let formData = {
+                AsteriskServerId: id,
+            };
+
+
+            $.post(url, formData, function (data, status) {
+                showNotification('success', data.message);
+                const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                grid.reload();
+            }).fail(function (error) {
+                 showNotification('danger', 'Error : ' + error.responseText);
+
+            });
+        }
+
+</script>

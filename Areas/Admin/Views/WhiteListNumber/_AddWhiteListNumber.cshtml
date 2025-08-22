@@ -1,0 +1,22 @@
+﻿@model OmniApp.Data.DBModels.WhiteListNumbers;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-area="Admin" asp-controller="WhiteListNumber" asp-action="AddWhiteListNumber" id="WhiteListNumberForm">
+    <div class="modal-body pb-2">
+        <input type="hidden" class="form-control" asp-for="WhiteListNumberId">
+        <div class="mb-3 mb-sm-4 mt-2">
+            <label asp-for="Number" class="form-label">WhiteList Number</label>
+            <input type="text" asp-for="Number" class="form-control" maxlength="32" placeholder="Enter Number" data-errormessage="Number cannot be blank"  />
+            <span class="float-end text-info">ex. 9979988788, 8878899799, 7787799899</span>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Bulk Upload </label>
+            <input type="file" class="form-control" name="UploadFile" id="UploadFile" accept=".xlsx, .xls" />
+        </div>
+        
+    </div>
+    <div class="modal-footer">
+        <input type="submit" class="btn btn-primary" value="Save" />&nbsp;
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>

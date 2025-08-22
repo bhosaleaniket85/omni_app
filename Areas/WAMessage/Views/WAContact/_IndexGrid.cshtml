@@ -1,0 +1,39 @@
+﻿@model IEnumerable<OmniApp.Data.DBModels.WAContacts>
+@using NonFactors.Mvc.Grid
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Name).Titled("Name").Sortable(true);
+        columns.Add(model => model.CellNumber).Titled("Mobile Number").Sortable(true);
+        columns.Add(model => model.EmailId).Titled("Email ID").Sortable(true);
+        columns.Add(model => $@"
+            <button type='button' class='btn btn-link p-0 me-2' title='Edit' onclick='OnEditContactClicked({model.WAContactId})'>
+                <i class='fa-solid fa-pen-to-square text-info'></i>
+            </button>
+            <button type='button' class='btn btn-link p-0 me-2' title='Delete' onclick='OnDeleteContactClicked({model.WAContactId})'>
+                <i class='fa-solid fa-trash text-danger'></i>
+            </button>
+            <button type='button' class='btn btn-link p-0' title='Chat' onclick='OnChatClicked({model.WAContactId})'>
+                <i class='fa-solid fa-comment-dots text-primary'></i>
+            </button>")
+            .Encoded(false).Titled("Action").Sortable(false);
+    })
+    .Using(GridProcessingMode.Manual)
+    .Empty("No WhatsApp contacts found.")
+    .Pageable(pager =>
+    {
+        pager.TotalRows = ViewBag.TotalRows ?? 0;
+        pager.ShowPageSizes = true;
+        pager.RowsPerPage = 10;
+        pager.PageSizes = new Dictionary<int, string>
+            {
+                { 10, "10" },
+                { 20, "20" },
+                { 50, "50" },
+                { 100, "100" }
+            };
+        pager.PagesToDisplay = 5;
+    })
+    .Sortable()
+)

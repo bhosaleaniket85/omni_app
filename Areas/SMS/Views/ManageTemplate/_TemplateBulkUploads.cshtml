@@ -1,0 +1,62 @@
+﻿@model OmniApp.Domain.SmsModels.DLTBulkUploadModel
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using System.Data
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form class="row row-cols-sm-auto g-3 align-items-center" enctype="multipart/form-data" method="post" asp-area="SMS" asp-controller="ManageTemplate" asp-action="UploadExcelData">
+    <div class="card-header">
+        <div class="col-mb-12">
+            <div class="mb-2">
+                <label asp-for="SenderId" class="col-form-label">SenderId:</label>
+                <select class="form-control" asp-for="SenderId">
+                    @await Html.PartialAsync("_ColumnDropdown", "SenderId")
+                </select>
+            </div>
+            <div class="mb-2">
+                <label asp-for="TemplateName" class="col-form-label">TemplateName:</label>
+                <select class="form-control" asp-for="TemplateName">
+                    @await Html.PartialAsync("_ColumnDropdown", "TemplateName")
+                </select>
+            </div>
+            <div class="mb-2">
+                <label asp-for="Template" class="col-form-label">TemplateText:</label>
+                <select class="form-control" asp-for="Template">
+                    @await Html.PartialAsync("_ColumnDropdown", "Template")
+                </select>
+            </div>
+            <div class="mb-2">
+                <label asp-for="DLTTemplateId" class="col-form-label">DLTTemplateId:</label>
+                <select class="form-control" asp-for="DLTTemplateId">
+                    @await Html.PartialAsync("_ColumnDropdown", "DLTTemplateId")
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TemplateType" class="col-form-label">TemplateType:</label>
+                <select class="form-control" asp-for="TemplateType">
+                    @await Html.PartialAsync("_ColumnDropdown", "TemplateType")
+                </select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="TemplateMode" class="col-form-label">TemplateMode:</label>
+                <select class="form-control" asp-for="TemplateMode">
+                    @await Html.PartialAsync("_ColumnDropdown", "TemplateMode")
+                </select>
+            </div>
+            <b style="color: #448c74">Note: This is for Overewrite the existing Records</b>
+            &nbsp;&nbsp; &nbsp;
+            <br />
+            <!-- Checkbox to overwrite records -->
+            <input id="overwriteRecordsCheckbox" type="checkbox" name="overwriteRecords" />&nbsp; &nbsp;<b style="color:red">Overwrite the Records *</b>
+            <!-- Hidden input field to store the checkbox value -->
+            <input id="overwriteRecordsValue" type="hidden" name="IsOverride" value="false" />
+            <br />
+            <hr />
+            <br />
+            <input type="submit" value="Upload" class="btn btn-primary" />
+        </div>
+    </div>
+</form>
+<script src="~/projectlibs/SMS/TemplateBulkUpload.js"></script>
+

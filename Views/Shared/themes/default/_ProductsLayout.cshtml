@@ -1,0 +1,627 @@
+﻿@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@inject OmniApp.Services.RepoInterfaces.IUsersService userservice
+
+@inject OmniApp.Services.RepoInterfaces.IResellerService resellerService
+@using OmniApp.Domain.UserModels
+
+@{
+    int role = workContext.CurrentUser.RoleId;
+    var SuccessMsg = string.Empty;
+    if (TempData["SuccessMsg"] != null)
+    {
+        SuccessMsg = TempData["SuccessMsg"].ToString();
+        TempData["SuccessMsg"] = string.Empty;
+    }
+    var ErrorMsg = string.Empty;
+    if (TempData["ErrorMsg"] != null)
+    {
+        ErrorMsg = TempData["ErrorMsg"].ToString();
+        TempData["ErrorMsg"] = string.Empty;
+    }
+    var Username = workContext.CurrentUser.UserName;
+    var ipAddress = Context.Connection.RemoteIpAddress?.ToString();
+    string displayAddress = !string.IsNullOrEmpty(ipAddress) ? ipAddress : "No IP Address Available";
+    var logoFileName = "";
+    var footerNote = "";
+    var supportEmailId = "";
+    var supportNumber = "";
+    var domain = "";
+    int resellerUserId = 0;
+    if (workContext.CurrentUser.RoleId == (int)EnumUserRoles.User)
+    {
+        var parentDetails = await userservice.GetParentIdByUserId(workContext.CurrentUser.UserId);
+        resellerUserId = parentDetails;
+    }
+    else
+    {
+        resellerUserId = workContext.CurrentUser.UserId;
+    }
+
+    var existingReseller = await resellerService.GetResellerByUserIdAsync(resellerUserId);
+    if (existingReseller != null)
+    {
+        logoFileName = existingReseller.LogoName ?? logoFileName;
+        footerNote = existingReseller.FooterNote ?? footerNote;
+        supportEmailId = existingReseller.SupportEmailId ?? supportEmailId;
+        supportNumber = existingReseller.SupportNumber ?? supportNumber;
+        domain = (existingReseller.Domain ?? domain)?.Split(',').FirstOrDefault()?.Trim();
+    }
+
+    var Profilepic = "";
+    var pic = await userservice.GetUserProfilePicByIdAsync(workContext.CurrentUser.UserId);
+    if (pic != null && !string.IsNullOrEmpty(pic.ProfilePic))
+    {
+        Profilepic = pic.ProfilePic;
+    }
+    else
+    {
+        Profilepic = "Image/ProfilePic/Admin.jpg";
+    }
+}
+<!DOCTYPE html>
+<html lang="en" id="theme-container">
+<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+
+<head>
+    <meta charset="utf-8">
+
+    <!-- Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover">
+
+    <!-- SEO meta tags -->
+    <title>Omni App</title>
+    <meta name="description" content="Around - Multipurpose Bootstrap HTML Template">
+    <meta name="keywords" content="bootstrap, business, corporate, coworking space, services, creative agency, dashboard, e-commerce, mobile app showcase, saas, multipurpose, product landing, shop, software, ui kit, web studio, landing, light and dark mode, html5, css3, javascript, gallery, slider, touch, creative">
+    <meta name="author" content="Createx Studio">
+    <!-- bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Webmanifest + Favicon / App icons -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="~/themes/default/ssets/app-icons/icon-32x32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="~/themes/default/assets/app-icons/icon-180x180.png">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Theme switcher (color modes) -->
+    <script src="~/themes/default/assets/js/theme-switcher.js"></script>
+    <!-- Import Google font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" id="google-font">
+
+    <script src="https://cdn.lordicon.com/lordicon.js"></script>
+
+
+    <link href="~/css/site.css" rel="stylesheet" />
+    <link href="~/css/mvc-lookup/mvc-lookup.css" rel="stylesheet">
+
+    <!-- Vendor styles -->
+    <link href="~/themes/default/assets/vendor/swiper/swiper-bundle.min.css" media="screen" rel="stylesheet" />
+
+    <!-- Font icons -->
+    <link rel="stylesheet" href="~/themes/default/assets/icons/around-icons.min.css">
+
+    <!-- Customizer generated styles -->
+    @* <style id="customizer-styles"></style> *@
+    <!-- Theme styles + Bootstrap -->
+    <link rel="stylesheet" media="screen" href="~/themes/default/assets/css/theme.min.css">
+
+
+
+    <!-- Include Select2 CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/themes/default/assets/css/customtheme.css">
+    <link rel="stylesheet" href="~/css/theme-body.css">
+
+    <style>
+        .password-toggle-btn {
+            border-left: 1px solid;
+        }
+
+        .select2-results {
+            color: black;
+        }
+
+        .select2-container--default .select2-selection--single {
+            background-color: transparent;
+            border: 1px solid #767676;
+            border-radius: 4px;
+            line-height: 41px;
+            height: 40px;
+        }
+
+            .select2-container--default .select2-selection--single .select2-selection__rendered {
+                line-height: 36px;
+            }
+
+            .select2-container--default .select2-selection--single .select2-selection__arrow {
+                top: 7px;
+                right: 9px;
+            }
+
+        .select2-container--default .select2-selection--multiple .select2-selection__rendered {
+            color: black;
+        }
+
+
+
+        a {
+            text-decoration: auto;
+        }
+
+        /* From Uiverse.io by ke1221 */ 
+.button-style {
+color: #6f6f6f;
+    padding: 2px 25px;
+    font-size: 18px;
+    border-radius: 0.5em;
+    background: #e8e8e8;
+    cursor: pointer;
+    border: 1px solid #e8e8e8;
+    transition: all 0.3s;
+    box-shadow: 4px 4px 5px #c5c5c5, 2px -1px 0px #ffffff;
+    margin-right: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.button-style:active {
+  color: #666;
+  box-shadow: inset 4px 4px 12px #c5c5c5, inset -4px -4px 12px #ffffff;
+}
+   @@media(max-width:570px) {
+            .button-style {
+                margin-right: 5px;
+                padding: 2px 12px;
+                font-size: 13px;
+            }
+
+         
+        }
+        
+	::-webkit-scrollbar {
+		width: 3px; /* Adjust this to change the scrollbar width */
+        height: 3px;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background-color: #5c5c5c;
+		border-radius: 6px;
+	}
+
+    </style>
+    <!-- Page loading scripts -->
+    <script>
+        (function () {
+            window.onload = function () {
+                const preloader = document.querySelector('.page-loading')
+                preloader.classList.remove('active')
+                setTimeout(function () {
+                    preloader.remove()
+                }, 1500)
+            }
+        })()
+    </script>
+    <link href="~/css/mvc-grid/mvc-grid.css" rel="stylesheet">
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+            });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s),
+                dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-WKV3GT5');
+    </script>
+</head>
+
+
+<body class="bg-secondary">
+    <input type="hidden" name="SuccessMsg" id="SuccessMsg" value="@SuccessMsg" />
+    <input type="hidden" name="ErrorMsg" id="ErrorMsg" value="@ErrorMsg" />
+    <noscript>
+        <iframe src="http://www.googletagmanager.com/ns.html?id=GTM-WKV3GT5" height="0" width="0" style="display: none; visibility: hidden;" title="Google Tag Manager"></iframe>
+    </noscript>
+    <!-- Page loading spinner -->
+    <div class="page-loading active">
+        <div class="page-loading-inner">
+
+            <lord-icon src="https://cdn.lordicon.com/tyjstsbr.json"
+                       trigger="loop" ,
+                       delay="100"
+                       style="width:100px;height:100px">
+            </lord-icon>
+        </div>
+    </div>
+    <main class="page-wrapper">
+        <div class="progress" style="width: 100%;position: fixed;top: 0;left: 0;z-index: 9999;display: block;transition: width .1s;height: 6px;">
+            <div id="globalProgressBar" class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+        <header class="navbar navbar-expand-lg fixed-top navbar-stuck">
+            <div class="container p-2">
+                <div class="d-flex">
+                    <a class="navbar-brand pe-sm-3" asp-controller="ProductsHome" asp-action="Index">
+                        @if (!string.IsNullOrEmpty(logoFileName) && !string.IsNullOrEmpty(domain) && !string.IsNullOrEmpty(displayAddress))
+                        {
+                            <span class="text-primary flex-shrink-0 me-2">
+                                <img id="logoImage" style="height:35px;width: auto;" src="~/Logo/@logoFileName" alt="Logo">
+                            </span>
+                        }
+                        else if (string.IsNullOrEmpty(logoFileName) && !string.IsNullOrEmpty(domain) && !string.IsNullOrEmpty(displayAddress))
+                        {
+                            <h5 style="text-shadow: 1px 1px #9571ee;">@domain</h5>
+                        }
+                        else if (string.IsNullOrEmpty(logoFileName) && string.IsNullOrEmpty(domain) && !string.IsNullOrEmpty(displayAddress))
+                        {
+                            <h5 style="text-shadow: 1px 1px #9571ee;">@displayAddress</h5>
+                        }
+                        else if (!string.IsNullOrEmpty(logoFileName) && !string.IsNullOrEmpty(displayAddress))
+                        {
+                            <span class="text-primary flex-shrink-0 me-2">
+                                <img id="logoImage" style="height:35px;width: 184px;" src="~/Logo/@logoFileName" alt="Logo">
+                            </span>
+                        }
+                    </a>
+                
+                </div>
+                <div class="form-check form-switch mode-switch order-lg-2 me-3 me-lg-4 ms-auto">
+
+                   
+                    @if (role == (int)EnumUserRoles.Admin || role == (int)EnumUserRoles.Reseller)
+                    {
+                        <a asp-action="Index" asp-controller="AdminHome" class="button-style" data-nav="Admin">
+                            <i class="fa-solid fa-user-tie"></i>
+                       
+                            <span class="d-none d-md-inline-block " style="font-family: sans-serif;">Admin</span>
+                        </a>
+
+                        <a asp-action="Index" asp-controller="Approval" class="button-style " data-nav="Approval">
+                            <i class="fa-regular fa-calendar-check"></i>
+                         
+                            <span class=" d-none d-md-inline-block" style="font-family: sans-serif;">Approval</span>
+                        </a>
+                    }
+             
+                
+                </div>
+                <!-- User signed in state. Account dropdown on screens > 576px -->
+                <div class="dropdown   order-lg-3">
+                    <a class="nav-link d-flex align-items-center p-0" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img class="border rounded-circle color-border" src="~/Image/ProfilePic/@Profilepic" width="48" alt="user">
+                        <div class="ps-2 d-none d-sm-block">
+
+                            <div class="fs-sm ">@Username</div>
+                        </div>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end my-1">
+                        <h6 class="dropdown-header fs-xs fw-medium text-body-secondary text-uppercase pb-1">Account</h6>
+                        <a class="dropdown-item" asp-area="Client" asp-controller="MyProfile" asp-action="Index">
+                            <i class="ai-user-check fs-lg opacity-70 me-2"></i> My Profile
+                        </a>
+                        <a class="dropdown-item" asp-area="Client" asp-controller="ChangePassword" asp-action="Index">
+                            <i class="ai-settings fs-lg opacity-70 me-2"></i>
+                            Change Password
+                        </a>
+                        <a class="dropdown-item" asp-controller="Home" asp-action="Service_Unavailable">
+                            <i class="ai-globe fs-base opacity-70 me-2 mt-n1"></i>
+                            System Support
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" asp-controller="AuthService" asp-action="Logout">
+                            <i class="ai-logout fs-lg opacity-70 me-2"></i>
+                            Sign out
+                        </a>
+                    </div>
+                </div>
+                <!-- Navbar collapse (Main navigation) -->
+                <nav class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="nav nav-tabs mb-0 pt-1" id="myTab" role="tablist" style="margin-left: auto;">
+
+
+                        <!-- User signed in state. Account dropdown on screens > 576px -->
+                        <li class="nav-item dropdown d-sm-none ">
+                            <a class="nav-link" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img class="border rounded-circle" src="~/themes/default/assets/img/avatar/01.jpg" width="48" alt="Isabella Bocouse">
+                                <div class="ps-2">
+
+                                    <div class="fs-sm ">@Username</div>
+                                </div>
+                            </a>
+                            <div class="dropdown-menu">
+                                <h6 class="dropdown-header fs-xs fw-medium text-body-secondary text-uppercase pb-1">
+                                    Account
+                                </h6>
+                                <a class="dropdown-item" asp-area="Client" asp-controller="MyProfile" asp-action="Index">
+                                    <i class="fa fa-user-check fs-lg opacity-70 me-2"></i> My Profile
+                                </a>
+                                <a class="dropdown-item" asp-area="Client" asp-controller="ChangePassword" asp-action="Index">
+                                    <i class="fa fa-cog fs-lg opacity-70 me-2"></i>
+                                    Change Password
+                                </a>
+                                <a class="dropdown-item" asp-controller="Home" asp-action="Service_Unavailable">
+                                    <i class="fa fa-globe fs-base opacity-70 me-2 mt-n1"></i>
+                                    System Support
+                                </a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item" asp-controller="AuthService" asp-action="Logout">
+                                    <i class="ai-logout fs-lg opacity-70 me-2"></i>
+                                    Sign out
+                                </a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <!-- Page container -->
+        <div class="container pt-5">
+            <div class="row mt-3">
+
+
+                <div class="col-lg-12">
+                    @(await Component.InvokeAsync("ProductNotification"))
+                    <div class="card">
+                        @* <marquee><b> <i class="fa fa-truck" style="transform: scaleX(-1);"></i>  </b></marquee>  *@
+                        <div class="card-body">
+                            @if (SuccessMsg != null && SuccessMsg != "")
+                            {
+                                <div id="liveToast" class="toast notification top-0 end-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+                                    <div class="toast-header bg-success text-white">
+                                        <lord-icon src="https://cdn.lordicon.com/guqkthkk.json" colors="primary:#ffffff" trigger="loop" style="width:20px;height:20px"></lord-icon>
+                                        <span class="me-auto">Success</span>
+                                        <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
+                                    </div>
+                                    <div class="toast-body text-success" id="toastSuccessMsg"> </div>
+
+                                </div>
+                                <script>
+                                    document.addEventListener('DOMContentLoaded', function () {
+                                        var toastEl = document.getElementById('liveToast');
+                                        var toast = new bootstrap.Toast(toastEl);
+                                        toast.show();
+
+
+                                        setTimeout(function () {
+                                            toast.hide();
+                                        }, 3000);
+                                    });
+                                </script>
+                            }
+                            @if (ErrorMsg != null && ErrorMsg != "")
+                            {
+                                <div id="liveToast1" class="toast notification top-0 end-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+                                    <div class="toast-header bg-danger text-white">
+                                        <i class="ai-circle-slash fs-lg me-2"></i>
+                                        <span class="me-auto">Danger</span>
+                                        <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
+                                    </div>
+                                    <div class="toast-body text-danger" id="toastErrorMsg"></div>
+                                </div>
+                                <script>
+                                    document.addEventListener('DOMContentLoaded', function () {
+                                        var toastEl = document.getElementById('liveToast1');
+                                        var toast = new bootstrap.Toast(toastEl);
+                                        toast.show();
+
+                                        // Automatically hide the toast after 3 seconds
+                                        setTimeout(function () {
+                                            toast.hide();
+                                        }, 3000);
+                                    });
+                                </script>
+                            }
+                            <partial name="_Notifications" />
+
+                            @RenderBody()
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </main>
+
+
+
+    <div class="form-check form-switch mode-switch bg-light  fw-medium border rounded-pill shadow text-decoration-none" style="margin-left: auto;position:fixed;top:10%;right: 7px;display: flex;flex-direction: column;height: 87px;gap: 9px;align-items: center;width: 38px;padding-top: 5px;
+    " data-bs-toggle="mode">
+                    <input class="form-check-input" type="checkbox" style="transform: rotate(90deg);" id="theme-mode">
+                    <label class="form-check-label mr-0" style="margin-right: 0;" for="theme-mode">
+                        <i class="ai-sun fs-lg fa-spin text-info"></i>
+                    </label>
+                    <label class="form-check-label ml-0" style="margin-left:0 ;" for="theme-mode">
+                        <i class="ai-moon fs-lg"></i>
+                    </label>
+                </div>
+    <!-- Back to top button -->
+    <a class="btn-scroll-top" href="#top" data-scroll aria-label="Scroll back to top">
+        <svg viewBox="0 0 40 40" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10">
+            </circle>
+        </svg>
+        <i class="ai-arrow-up"></i>
+    </a>
+    <!-- Bootstrap + Theme scripts -->
+
+    <div class="container">
+        <main role="main" class="pb-3">
+        </main>
+    </div>
+    <footer class="border-top footer text-dark">
+        <div class="container text-center" style="font-size: 12px;">
+            <b>Email Id:</b> @supportEmailId |<b> Mobile Number :</b>@supportNumber  |  <b>@footerNote</b> - <a class="text-info" asp-area="" asp-controller="Home" asp-action="">Privacy</a>
+        </div>
+    </footer>
+
+
+    <!-- Vendor scripts: JS libraries and plugins -->
+    <script src="~/themes/default/assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="~/js/mvc-grid/mvc-grid.js"></script>
+    <script>
+        document.querySelectorAll(".mvc-grid").forEach(element => new MvcGrid(element));
+    </script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+    <!-- Customizer -->
+
+    <script src="~/themes/default/assets/js/customizer.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @RenderBody()
+    @Html.Partial("MvcLookup/_Dialog")
+    <script src="~/js/mvc-lookup/mvc-lookup.js"></script>
+
+    <script>
+        document.querySelectorAll(".mvc-lookup").forEach(element => new MvcLookup(element));
+    </script>
+    <!-- Customizer toggler -->
+    <a onclick="goBack()" class="position-fixed bottom-5 bg-white  fw-medium border rounded-pill shadow text-decoration-none" href="#" style="right: 1.5rem; margin-top: 1rem; padding: 5px;  font-size: calc(var(--ar-body-font-size) * .8125); z-index: 1030;">
+        <lord-icon src="https://cdn.lordicon.com/dznelzdk.json"
+                   trigger="hover"
+                   delay="2000"
+                   style="width:35px;height:30px">
+        </lord-icon>
+
+    </a>
+    <script>
+        function goBack() {
+                  window.history.back();
+                }
+                $(document).ready(function () {
+
+                    if ($('#SuccessMsg').val() != "" && $('#SuccessMsg').val() != null) {
+                        var msg = $('#SuccessMsg').val();
+                        $('#toastSuccessMsg').text(msg);
+                        $('.toast').toast('show');
+                        $('#SuccessMsg').val('');
+                    }
+                    if ($('#ErrorMsg').val() != "" && $('#ErrorMsg').val() != null) {
+                        var msg = $('#ErrorMsg').val();
+                        $('#toastErrorMsg').text(msg);
+                        $('.toast').toast('show');
+                        $('#ErrorMsg').val('');
+                    }
+                });
+    </script>
+
+    <script>
+        $("input[required], select[required]").each(function () {
+            var errorMessage = $(this).data('errormessage') || 'Please fill out this field. This field is required and cannot be empty.';
+
+            // Set custom validity message for oninvalid
+            $(this).attr("oninvalid", "this.setCustomValidity('" + errorMessage + "')");
+
+            // Clear custom validity message for oninput
+            $(this).attr("oninput", "setCustomValidity('')");
+        });
+    </script>
+    <script>
+        // Page Load Progress Bar
+        document.onreadystatechange = function () {
+            var progressBar = document.getElementById('globalProgressBar');
+            var progressContainer = progressBar.closest('.progress');
+            progressContainer.style.display = 'block'; // Ensure progress bar is visible
+
+            if (document.readyState === 'loading') {
+                progressBar.style.width = '20%';
+            } else if (document.readyState === 'interactive') {
+                progressBar.style.width = '50%';
+            } else if (document.readyState === 'complete') {
+                progressBar.style.width = '100%';
+                setTimeout(function () {
+                    progressContainer.style.display = 'none'; // Hide the progress bar
+                }, 500);
+            }
+        };
+
+        // AJAX Request Progress Bar
+        $(document).ready(function () {
+            var progressBar = $('#globalProgressBar');
+            var progressContainer = progressBar.closest('.progress');
+
+            $(document).ajaxStart(function () {
+                progressBar.attr('aria-valuenow', 30).css('width', '30%');
+                progressContainer.show();
+            });
+
+            $(document).ajaxSend(function () {
+                progressBar.attr('aria-valuenow', 50).css('width', '50%');
+            });
+
+            $(document).ajaxSuccess(function () {
+                progressBar.attr('aria-valuenow', 80).css('width', '80%');
+            });
+            $(document).ajaxComplete(function () {
+                setTimeout(function () {
+                    progressBar.attr('aria-valuenow', 100).css('width', '100%');
+                    setTimeout(function () {
+                        progressContainer.hide();
+                    }, 1000); // wait 1 second before hiding the progress bar
+                }, 1000);
+            });
+
+            $(document).ajaxError(function (event, jqxhr, ajaxSettings, thrownError) {
+                progressContainer.hide();
+                console.error('AJAX request failed:', {
+                    event: event,
+                    jqxhr: jqxhr,
+                    ajaxSettings: ajaxSettings,
+                    thrownError: thrownError
+                });
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            fetch('/SiteBranding/GetCurrentLogo')
+                .then(response => response.json())
+                .then(data => {
+                    if (data) {
+                        var footerNoteElement = document.getElementById('footerNote');
+                        if (footerNoteElement) {
+                            footerNoteElement.textContent = data.footerNote;
+                        }
+                        var supportEmailElement = document.getElementById('supportEmail');
+                        if (supportEmailElement) {
+                            supportEmailElement.textContent = data.supportEmailId;
+                            supportEmailElement.href = 'mailto:' + data.supportEmailId;
+                        }
+                        var supportNumberElement = document.getElementById('supportNumber');
+                        if (supportNumberElement) {
+                            supportNumberElement.textContent = data.supportNumber;
+                            supportNumberElement.href = 'tel:' + data.supportNumber;
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching logo data:', error);
+                });
+        });
+
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,153 @@
+﻿@using Newtonsoft.Json
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.SmsModels;
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using OmniApp.Common;
+@using OmniApp.Common.Infrastructure;
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@using OmniApp.Domain.UserModels;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+            <div class="col-lg-12" style="padding-top:0px;">
+                <div style="padding-top:2px;">
+                    <h3 style="padding-top: 20px;">Campaign Summary </h3>
+                    <!-- Breadcrumb navigation -->
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                            <li class="breadcrumb-item"><a href="#">Reports</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Campaign Summary</li>
+                        </ol>
+                    </nav>
+                    <hr />
+                </div>
+            </div>
+
+<div class="row">
+    <form id="frmFilter" class="col-md-12 row">
+        <div class="col-md-3">
+            <label for="validationDefaultFromDate" class="form-label">Select From  Date</label><span style="color:red;">*</span> :
+            <input id="FilterFromDate" name="FromDate" type="date" class="form-control" data-errormessage="Please select from date" required />
+            <div class="form-text">Date format: MM/DD/YYYY</div>
+        </div>
+        <div class="col-md-3">
+            <label for="validationDefaultToDate" class="form-label">Select To Date</label><span style="color:red;">*</span> :
+            <input id="FilterToDate" name="ToDate" type="date" class="form-control" data-errormessage="Please select to date" required />
+            <div class="form-text">Date format: MM/DD/YYYY</div>
+        </div>
+        <div class="col-md-4" ><br />
+            <button class="btn btn-primary" id="btnFilter" type="button"><i class="fa-solid fa-magnifying-glass-chart"></i>&nbsp;Search</button>
+            <button class="btn btn-danger" id="btnClear" type="button"><i class="fa-solid fa-arrows-rotate"></i>&nbsp;Reset</button>
+            <button id="downloadButton" type="button" class="btn btn-info" onclick="DownloadFile($('#FilterFromDate').val(), $('#FilterToDate').val());">
+                <i class="fa-regular fa-file-zipper"></i>
+                &nbsp;&nbsp;Download
+            </button>
+        </div>
+    </form>
+</div> 
+<br />
+<br />
+@Html.AjaxGrid(Url.Action("CampaignSummaryList", "CampaignSummary", new { area = "Reports" }))
+
+
+
+
+@section Scripts {
+    <script>
+        const btnFilter = document.getElementById('btnFilter');
+        const btnClear = document.getElementById('btnClear');
+        const FilterFromDate = document.getElementById('FilterFromDate');
+        const FilterToDate = document.getElementById('FilterToDate');
+        btnFilter.addEventListener('click', e => {
+            debugger;
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.url.searchParams.set("startdate", FilterFromDate.value);
+            grid.url.searchParams.set("enddate", FilterToDate.value);
+            grid.reload();
+        })
+        btnClear.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            FilterFromDate.value = "";
+            FilterToDate.value = "";
+            grid.url.searchParams.set("startdate", FilterFromDate.value);
+            grid.url.searchParams.set("enddate", FilterToDate.value);
+            grid.reload();
+        });
+
+        $(document).ready(function () {
+            $('#FromDate').change(function () {
+                var fromDate = $('#FromDate').val();
+                var toDate = $('#ToDate').val();
+                if (fromDate && toDate) {
+                    var formattedFromDate = formatDate(new Date(fromDate));
+                    var formattedToDate = formatDate(new Date(toDate));
+                    $('#ToDate').attr('min', formattedFromDate);
+                    var lastDayOfMonth = new Date(new Date(fromDate).getFullYear(), new Date(fromDate).getMonth() + 1, 0);
+                    var formattedLastDayOfMonth = formatDate(lastDayOfMonth);
+                    $('#ToDate').attr('max', formattedLastDayOfMonth);
+                }
+            });
+        });
+
+        function formatDate(date) {
+            var dd = String(date.getDate()).padStart(2, '0');
+            var mm = String(date.getMonth() + 1).padStart(2, '0'); 
+            var yyyy = date.getFullYear();
+            return yyyy + '-' + mm + '-' + dd;
+        }
+
+        function DownloadFile(startDate, endDate) {
+            try {
+                $.ajax({
+                    url: `@Url.Action("ExportCsv", "CampaignSummary", new { Area = "Reports" })`,
+                    data: { startDate: startDate, endDate: endDate },
+                    type: 'GET',
+                    xhrFields: {
+                        responseType: 'blob'
+                    },
+                    success: function (data, status, xhr) {
+                        var disposition = xhr.getResponseHeader('Content-Disposition');
+                        var fileName = '';
+                        if (disposition) {
+                            var filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
+                            var matches = filenameRegex.exec(disposition);
+                            if (matches != null && matches[1]) {
+                                fileName = matches[1].replace(/['"]/g, '');
+                            }
+                        }
+
+                        var a = document.createElement('a');
+                        var url = window.URL.createObjectURL(data);
+                        a.href = url;
+                        a.download = fileName || 'download';
+                        document.body.appendChild(a);
+                        a.click();
+                        window.URL.revokeObjectURL(url);
+                        document.body.removeChild(a);
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error downloading file:', error);
+                        alert('An error occurred while downloading the file. Please try again later.');
+                    }
+                });
+            } catch (error) {
+                console.error('Error downloading file:', error);
+                alert('An error occurred while downloading the file. Please try again later.');
+            }
+        }
+    </script>
+}
+
+
+
+
+
+                       
+

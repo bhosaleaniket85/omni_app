@@ -1,0 +1,135 @@
+﻿@model OmniApp.Domain.OutboundModel.CtcModel.RemarkDetailModel
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using OmniApp.Common;
+@using OmniApp.Common.Infrastructure;
+@using OmniApp.Domain.UserModels;
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    int role = workContext.CurrentUser.RoleId;
+    int currentUserId = workContext.CurrentUser.UserId;
+
+    ViewData["Title"] = "FollowupRemark Report";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<div class="">
+    <div class="col-lg-12">
+        <div class="">
+            <div class="">
+                <div>
+                    <h5 class="mb-0">Agent Followup Remark Report </h5>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#">Home</a></li>
+                            <li class="breadcrumb-item"><a href="#">IVR</a></li>
+                            <li class="breadcrumb-item"><a href="#">Followup Report </a></li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            <hr>
+        </div>
+        <div class="">
+            <div class="">
+                <div class="">
+                    <div class="row">
+                        @if (role != (int)EnumUserRoles.Agent)
+                        {
+                            <div class="col-sm-3">
+                                <label asp-for="UserId" class="form-label">Select Agent</label>
+                                <select name="UserId"
+                                        asp-for="UserId " class="form-control form-select" required
+                                        asp-items="@(new SelectList(ViewBag.AgentList,"Value","Text"))">
+                                    <option value="">Select Agent</option>
+                                </select>
+                            </div>
+                        }
+                        else
+                        {
+                            <input type="hidden" id="UserId" name="UserId" value="@currentUserId" />
+                        }
+
+                        <div class="col-md-3">
+                            <label asp-for="FromDate" class="form-label">From Date</label>
+                            <input type="date" asp-for="FromDate" class="form-control" required data-errormessage="FromDate can not be blank">
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="ToDate" class="form-label">To Date</label>
+                            <input type="date" asp-for="ToDate" class="form-control" required data-errormessage="ToDate can not be blank">
+                        </div>
+
+                        <div class="col-md-3">
+                            <br>
+                            <button class="btn btn-outline-primary" id="GetReport" onclick="GetReportDetails();" type="button"> <i class="fa-regular fa-address-book"></i> &nbsp; Get Report</button>
+
+
+                            <button class="btn btn-outline-info" id="btnDownload" onclick="exportData();" type="button"><i class="fa-solid fa-download"></i>&nbsp Export</button>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+            <br>
+            <div class="accordion" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row pt-3">
+                                <div class="col-md-3">
+                                    <label for="validationDefault01" class="form-label">Agent Number</label>
+                                    <input type="number" class="form-control" id="FilterAgentNumber" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="CallerNumber" class="form-label">Receiver Number</label>
+                                    <input type="number" class="form-control" id="FilterCallerNumber" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="Remarks" class="form-label">Remarks</label>
+                                    <input type="text" class="form-control" id="FilterRemarks" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <br>
+
+                                    <button class="btn btn-outline-primary" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                                    <button class="btn btn-outline-info" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<div id="gridContainer">
+    @Html.AjaxGrid(Url.Action("GetFollowUpRemarkReport", "FollowupRemarkReport", new { area = "Voice" }))
+</div>
+
+<!-- Error toast notification -->
+<div class="toast notification" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+    <div class="toast-header bg-danger text-white">
+        <i class="ai-circle-check fs-lg me-2"></i>
+        <span class="me-auto">Error</span>
+        <button type="button" class="btn-close btn-close-white ms-2" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body text-danger" id="toastData"></div>
+</div>
+
+<script src="~/projectlibs/IVR/FollowupRemarkReport.js"></script>
+@* <script src="~/projectlibs/IVR/FollowupRemarkReport.js"></script>
+ *@

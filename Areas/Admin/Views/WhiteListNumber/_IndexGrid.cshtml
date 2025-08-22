@@ -1,0 +1,31 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<WhiteListNumbers>
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add().Encoded(false).RenderedAs(model => Html.CheckBox("checked", new { @class = "check-item form-check-input", ID = model.WhiteListNumberId}));
+        columns.Add(model => model.Number).Titled("Number").Sortable(false);
+        columns.Add(model => "").Titled("Action").Encoded(false).RenderedAs(model => $@"
+        <button class='btn btn-outline-danger btn-icon btn-sm DeleteBtnOnGrid' title='Delete' onclick='DeleteWhiteListNumber({model.WhiteListNumberId});'><i class='fa fa-trash-can'></i></button>"
+      );
+    })
+    @* .UsingUrl(Url.Action("NumbersList", "WhiteListNumber", new { area = "Admin" })) *@
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        @*
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewData.ContainsKey("TotalRows") ? (int)ViewData["TotalRows"] : 0; *@
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

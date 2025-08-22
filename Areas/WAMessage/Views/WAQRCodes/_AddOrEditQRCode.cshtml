@@ -1,0 +1,44 @@
+﻿@model OmniApp.Domain.WhatsAppModels.WAQRCodeModel
+
+<form id="AddOrEditForm">
+	<input type="hidden" name="WAQRCodeId" id="WAQRCodeId" value="@Model.WAQRCodeId" />
+	<input type="hidden" name="Code" id="Code" value="@Model.Code" />
+	<div class="modal-body">
+		<div class="mb-3">
+			<label class="form-label">Channels</label>
+			<select name="WABANumber" class="form-select" required>
+				<option value="">Select Channel</option>
+				@if (ViewBag.Channels != null)
+				{
+					foreach (var channel in ViewBag.Channels)
+					{
+						<option value="@channel.Value" @(Model.WABANumber?.Trim() == channel.Value?.ToString().Trim() ? "selected" : "")>
+							@channel.Text
+						</option>
+
+					}
+				}
+			</select>
+		</div>
+
+		<div class="mb-3">
+			<label class="form-label">QR Type</label>
+			<select name="Type" id="ddlQRType" class="form-select select2" style="width: 100%;" required>
+				<option value="PNG" @(Model.Type == "PNG" ? "selected" : "")>PNG</option>
+				<option value="SVG" @(Model.Type == "SVG" ? "selected" : "")>SVG</option>
+			</select>
+		</div>
+
+		<div class="mb-3">
+			<label class="form-label">Message Text</label>
+			<input type="text" name="MessageText" id="txtMessageText" class="form-control" placeholder="Enter Text" value="@Model.MessageText" />
+		</div>
+	</div>
+
+	<div class="modal-footer">
+		<button type="submit" class="btn btn-primary">Save</button>
+		<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+	</div>
+</form>
+
+<script src="~/projectlibs/whatsapp/QRCode.js"></script>

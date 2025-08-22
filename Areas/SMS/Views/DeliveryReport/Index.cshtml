@@ -1,0 +1,326 @@
+﻿@model OmniApp.Data.DBModels.SmsSentBox
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+    // Retrieve SmsCampaignId from session
+    var SmsCampaignId = (int?)Context.Session.GetInt32("SmsCampaignId");
+}
+
+  <style>
+    
+    #loader-wrapper {
+        display: none;
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    #loader-text {
+        font-size: 16px;
+        font-weight: 700;
+        translate: 56px 8.5rem;
+    }
+
+    #loader {
+        display: block;
+        position: fixed;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        border: 16px solid #f3f3f3;
+        border-top: 16px solid #0f8fdf;
+        border-radius: 50%;
+        width: 100px;
+        height: 100px;
+        animation: spin 2s linear infinite;
+    }
+
+    @@keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+
+    #dots {
+        animation: blink 1s steps(3, end) infinite;
+    }
+
+    @@keyframes blink {
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0;
+        }
+    }
+
+</style>
+  
+
+  <div class="d-flex justify-content-between">
+        <div>
+             <h5>Delivery Report </h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">SMS</a></li>
+                    <li class="breadcrumb-item"><a href="#">Reports</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Delivery Report</li>
+                </ol>
+            </nav>
+        </div>
+    
+    </div> 
+            <hr />
+            <div class="">
+                <div class="row">
+                    <div class="col-md-6">
+                        <button type="button" class="btn btn-outline-info float-start btn-sm" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date range </button>
+                    </div>
+                    <div class="col-md-6">
+                        <button type="button" class="btn btn-outline-info float-end btn-sm" id="btnDownload" style="display: none;" onclick="OnDownloadClicked()">
+                            <i class="fa-solid fa-download"></i>&nbsp;To CSV
+                        </button>
+                    </div>
+                </div>
+    <div class="accordion" id="DataFilter" style="margin-top:7px;">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                <div class="accordion-body">
+                    <form id="frmFilter" class="row mt-2">
+                        <div class="col-md-4">
+                            <label for="validationDefault01" class="form-label">Number </label>
+                            <input type="text" class="form-control" id="FilterNumber" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationDefault01" class="form-label">SenderId </label>
+                            <input type="text" class="form-control" id="FilterSenderId" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="validationDefault01" class="form-label">DeliveryStatus </label>
+                            <input type="text" class="form-control" id="FilterDeliveryStatus" required>
+                        </div> 
+                        <div class="col-md-4">
+                            <label for="validationDefault01" class="form-label">Message </label>
+                            <input type="text" class="form-control" id="FilterMessage" required>
+                        </div>
+                        <div class="col-md-4" >
+                            <br>
+                            <button class="btn btn-outline-primary" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                            <button class="btn btn-outline-info" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            <div id="DeliveryGridContainer">
+                @Html.AjaxGrid(Url.Action("DeliveryList", "DeliveryReport", new { area = "SMS" }))
+            </div>
+        </div>
+    <div id="loader-wrapper" class="" style="width:35%;">
+    <div id="loader"></div>
+<br><br>
+    <p id="loader-text" class="text-info"> Downloading<span id="dots">.....</span> </p>
+    <div class="progress mb-3" style="translate:3.5rem 8.4rem;">
+        <div class="progress-bar progress-bar-striped progress-bar-animated bg-info fw-semibold" aria-valuenow="75"
+            aria-valuemin="0" role="progressbar" style="width:10%" aria-valuenow="45" aria-valuemax="100">
+            <span id="progressPercentage">10%</span>
+        </div>
+
+    </div>
+
+</div>
+@section Scripts {
+    <script>
+        btnFilter.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.url.searchParams.set("Number", FilterNumber.value);
+            grid.url.searchParams.set("SenderId", FilterSenderId.value);
+            grid.url.searchParams.set("DeliveryStatus", FilterDeliveryStatus.value);
+            grid.url.searchParams.set("Message", FilterMessage.value);
+            grid.reload();
+        })
+        //filter button
+
+        //clear button
+        btnClear.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            FilterNumber.value = "";
+            FilterSenderId.value = "";
+            FilterDeliveryStatus.value = "";
+            FilterMessage.value = "";
+
+            grid.url.searchParams.set("Number", FilterNumber.value);
+            grid.url.searchParams.set("SenderId", FilterSenderId.value);
+            grid.url.searchParams.set("DeliveryStatus", FilterDeliveryStatus.value);
+            grid.url.searchParams.set("Message", FilterMessage.value);
+            grid.reload();
+        });
+        //clear button
+
+        // This function for getting data on the basis of DateRange and SmsCampaignId getting from sessoin
+        $(function () {
+            var start = moment().subtract(2, 'days');
+            var end = moment();
+
+            function cb(start, end) {
+                $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY') + @Json.Serialize(SmsCampaignId));
+                var startDate = start.format('YYYY-MM-DD');
+                var endDate = end.format('YYYY-MM-DD');
+                updateGridData(start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'), @Json.Serialize(SmsCampaignId));
+            }
+
+            $('#reportrange').daterangepicker({
+                "showDropdowns": true,
+                "linkedCalendars": false,
+                startDate: start,
+                endDate: end,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+                },
+                "cancelClass": "btn-warning",
+            }, cb);
+
+            cb(start, end);
+
+            $('#reportrange').on('apply.daterangepicker', function (ev, picker) {
+                var selectedOption = $('#reportrange').val();
+                updateGridData(picker.startDate.format('YYYY-MM-DD'), picker.endDate.format('YYYY-MM-DD'), @Json.Serialize(SmsCampaignId));
+                 $('#btnDownload').css('display', 'block');
+            });
+        });
+        // This function is used for Reload Grid on the basis of DateaRange
+        function updateGridData(startDate, endDate, SmsCampaignId) {
+            // Encode the date values
+            startDate = encodeURIComponent(startDate);
+            endDate = encodeURIComponent(endDate);
+            SmsCampaignId = encodeURIComponent(SmsCampaignId);
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.url.searchParams.set("startDate", startDate);
+            grid.url.searchParams.set("endDate", endDate);
+            grid.url.searchParams.set("SmsCampaignId", SmsCampaignId);
+            grid.reload();
+        }
+        // This function is used for Reload Grid on the basis of DateaRange
+
+        function OnDownloadClicked() {
+            var SmsCampaignId = @Json.Serialize(SmsCampaignId);
+                var UserId = parseInt('@TempData["UserId"]', 10);
+
+            if (SmsCampaignId !== null && SmsCampaignId !== 0) {
+                exportData('SmsCampaignId', SmsCampaignId);
+            } else if (UserId !== null && UserId !== 0) {
+                exportData('UserId', UserId);
+            } else {
+                console.error("SmsCampaignId and UserId are not available. No ID found.");
+            }
+        }
+ 
+       function exportData(idType, idValue) {
+        if (idValue !== null && idValue !== 0) {
+        var startDate = $('#reportrange').data('daterangepicker').startDate.format('YYYY-MM-DD');
+        var endDate = $('#reportrange').data('daterangepicker').endDate.format('YYYY-MM-DD');
+        var url = `/SMS/DeliveryReport/ExportReport?${idType}=${idValue}&Fromdate=${startDate}&Todate=${endDate}`;
+
+        // Show loader
+        $('#loader-wrapper').css('display', 'block');
+        $('#progressPercentage').text('10%'); // Reset percentage
+        $('#DeliveryGridContainer').css('filter', 'blur(2px)');
+        $('#btnDownload').css('display', 'none');
+
+        // Create XHR object
+        var xhr = new XMLHttpRequest();
+
+        // Progress event listener
+        xhr.addEventListener('progress', function (e) {
+            if (e.lengthComputable) {
+                var percentage = Math.floor((e.loaded / e.total) * 100);
+                $('#progressPercentage').text(percentage + '%'); // Update percentage text
+                $('.progress-bar').css('width', percentage + '%'); // Update progress bar width
+                $('.progress-bar').attr('aria-valuenow', percentage); // Update aria-valuenow
+            }
+        });
+
+        // Load event listener
+        xhr.addEventListener('load', function () {
+            if (xhr.status === 200) {
+                var contentType = xhr.getResponseHeader('Content-Type');
+                if (contentType === 'application/zip' || contentType === 'text/csv') {
+                    $('#loader-wrapper').css('display', 'none');
+                    $('#DeliveryGridContainer').css('filter', 'none');
+                    $('#btnDownload').css('display', 'block');
+                    location.reload();
+
+                    // Trigger the download programmatically
+                    var blob = new Blob([xhr.response], { type: 'text/csv' });
+                  
+                    var link = document.createElement('a');
+                    link.href = window.URL.createObjectURL(blob);
+                    link.download = 'DeliveryReport.zip';
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                } else {
+                    console.error("Unexpected response content type.");
+                    $('#loader-wrapper').css('display', 'none');
+                    $('#DeliveryGridContainer').css('filter', 'none');
+                    $('#btnDownload').css('display', 'block');
+                    
+                    
+                }
+            } else {
+                console.error("Error occurred while exporting CSV:", xhr.statusText);
+                $('#loader-wrapper').css('display', 'none');
+                $('#DeliveryGridContainer').css('filter', 'none');
+                $('#btnDownload').css('display', 'block');
+                alert("Error occurred while exporting CSV.");
+            }
+        });
+
+        // Error event listener
+        xhr.addEventListener('error', function () {
+            console.error("Request failed.");
+            $('#loader-wrapper').css('display', 'none');
+            $('#DeliveryGridContainer').css('filter', 'none');
+            $('#btnDownload').css('display', 'block');
+            alert("Error occurred while exporting CSV.");
+        });
+
+        // Open and send AJAX request
+        xhr.open('GET', url);
+        xhr.responseType = 'blob'; // Set response type to blob for file download
+        xhr.send();
+    } else {
+        console.error(`${idType} is null or 0. No ID found.`);
+    }
+}
+
+      
+
+
+    </script>
+}

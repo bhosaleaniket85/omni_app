@@ -1,0 +1,116 @@
+﻿@using OmniApp.Common.Infrastructure
+@using OmniApp.Domain.UserModels
+@inject IWorkContext workContext
+<style>
+    table{
+        text-align: center;
+    }
+    ul#InnerSMSTab .nav-item i{
+        width: 17px;
+    }
+</style>
+
+<div class="col-lg-12">
+    <div class="row  tab-pane active" id="tabSMS">
+        <input type="hidden" name="tab" value="SMS" />
+        <!--SMS header tab start-->
+        <div class="col-md-2" >
+            <ul class="nav nav-tabs mx-2" id="InnerSMSTab" role="tablist" >
+                <li id="liAccountSettings" class="nav-item">
+                    <a href="#tabAccountSettings" id="AccountSettings-tab" class="nav-link active" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabAccountSettings" aria-selected="true">
+                        <i class="fa fa-sun me-2"></i>
+                        <span class="hidden-xs">Account Settings</span>
+                    </a>
+                </li>
+                <li id="liTrafficRouting" class="nav-item">
+                    <a href="#tabTrafficRouting" id="TrafficRouting-tab" class="nav-link" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabTrafficRouting" aria-selected="false">
+                        <i class="fa fa-registered me-2"></i>
+                        <span class="hidden-xs">Traffic Routing</span>
+                    </a>
+                    
+                </li>
+                <li id="liSenderIdAndTemplate" class="nav-item">
+                    <a href="#tabSenderIdAndTemplate" id="SenderIdAndTemplate-tab" class="nav-link" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabSenderIdAndTemplate" aria-selected="false">
+                        <i class="fa fa-mobile me-2"></i>
+                        <span class="hidden-xs">SenderId & Template</span>
+                    </a>
+                </li>
+                 @if (workContext.CurrentUser.RoleId == (int)EnumUserRoles.Admin)
+            {
+                <li id="liMessageManagement" class="nav-item">
+                    <a href="#tabMessageManagement" id="MessageManagement-tab" class="nav-link" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabMessageManagement" aria-selected="false">
+                        <i class="fa fa-mail-bulk me-2"></i>
+                        <span class="hidden-xs">SMS Management</span>
+                    </a>
+                </li>
+            }
+                <li id="liSMPPClientAccount" class="nav-item">
+                    <a href="#tabSMPPClientAccount" id="SMPPClientAccount-tab" class="nav-link" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabSMPPClientAccount" aria-selected="false">
+                        <i class="fa fa-user-check me-2"></i>
+                        <span class="hidden-xs">SMPP Account</span>
+                    </a>
+                </li>
+                <li id="liLowCredit" class="nav-item">
+                    <a href="#tabLowCredit" id="LowCredit-tab" class="nav-link" data-toggle="tab" style="border-radius: 0;" role="tab" aria-controls="tabLowCredit" aria-selected="false">
+                        <i class="fa fa-calendar-minus me-2"></i>
+                        <span class="hidden-xs">Low Credit</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <!--SMS body start-->
+        <div class="col-md-10 tab-content" id="InnerSMSTabContent" style="border-left: 1px solid #c9c3c3;" >
+            <!-- Inner SMS Profile Tab Panel-->
+            <div class="tab-pane fade show active" id="tabAccountSettings" role="tabpanel" aria-labelledby="tabAccountSettings-tab">
+                <div id="divAccountSettingContent">
+                    @await Html.PartialAsync("_AccountSetting")
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tabTrafficRouting" role="tabpanel" aria-labelledby="tabTrafficRouting-tab">
+                <div id="divTrafficRoutingContent">
+                    @await Html.PartialAsync("_TrafficRouting")
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tabSenderIdAndTemplate" role="tabpanel" aria-labelledby="tabSenderIdAndTemplate-tab">
+                <div id="divSenderIdAndTemplateContent">
+                    @await Html.PartialAsync("_SenderIdAndTemplate")
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="tabMessageManagement" role="tabpanel" aria-labelledby="tabMessageManagement-tab">
+                <div id="divMessageManagementContent">
+                    @await Html.PartialAsync("_MessageManagement")
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tabSMPPClientAccount" role="tabpanel" aria-labelledby="tabSMPPClientAccount-tab">
+                <div id="divSMPPClientAccountContent">
+                    @await Html.PartialAsync("_SMPPClientAccount")
+                </div>
+            </div>
+            <div class="tab-pane fade" id="tabLowCredit" role="tabpanel" aria-labelledby="tabLowCredit-tab">
+                <div id="divlowCreditContent">
+                    @await Html.PartialAsync("_LowCredit")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+
+<script>
+    //On tab click 
+    $(document).ready(function () {
+        // Or initialize all grids on the page
+        document.querySelectorAll(".mvc-grid").forEach(function(element) {
+            new MvcGrid(element);
+        });
+        $('#InnerSMSTab a').on('click', function (e) {
+            e.preventDefault();
+            $(this).tab('show');
+        })
+        $('#InnerSMSTab li:first-child a').tab('show'); // Select first tab
+
+    });
+
+</script>

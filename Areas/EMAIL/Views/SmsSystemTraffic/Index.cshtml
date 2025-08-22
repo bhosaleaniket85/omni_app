@@ -1,0 +1,115 @@
+﻿@model OmniApp.Domain.SmsModels.SystemTrafficModel
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+@{
+    ViewData["Title"] = "Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<style>
+    table {
+        text-align: center;
+    }
+
+    .mvc-grid-table .sortable {
+        padding-right: 0.5em;
+    }
+
+</style>
+
+<div class="col-lg-12">
+    <div>
+        <h5>
+            System Traffic Analysis
+        </h5>
+        <!-- Breadcrumb navigation -->
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="#">SMS</a></li>
+                <li class="breadcrumb-item active" aria-current="page">System Traffic</li>
+            </ol>
+        </nav>
+        <hr />
+    </div>
+</div>
+
+@await Html.PartialAsync("_SMSSystemTrafficPartial")
+
+
+@section Scripts {
+
+
+
+    <script>
+        $(document).ready(function () {
+            // Hide table_Container by default
+            $("#table_Container").hide();
+
+            // Function to check if FromDate field is empty and toggle btnShowTraffic button state
+            $("#FromDate").on('change', function () {
+                var fromDateIsEmpty = $(this).val().trim() === '';
+                $("#btnShowTraffic").prop('disabled', fromDateIsEmpty);
+            });
+
+            $("#btnReset").click(function () {
+                $("#FromDate").val('');
+                $("#table_Container").hide();
+            });
+
+            // Show table_Container on btnShowTraffic click if FromDate is not empty
+            $("#btnShowTraffic").click(function () {
+                if ($("#FromDate").val().trim() !== '') {
+                    $('#spinner').show();
+                    $("#table_Container").hide();
+
+                    BindReport();
+                } else {
+                    $('#toastData').text("Please choose a valid date.");
+                    $('.toast').toast('show');
+                }
+            });
+
+            function BindReport() {
+                var fromDate = new Date(document.getElementById('FromDate').value);
+                var year = fromDate.getFullYear();
+                var month = pad(fromDate.getMonth() + 1);
+                var day = pad(fromDate.getDate());
+
+                var startDateString = year + '-' + month + '-' + day;
+
+                $.ajax({
+                    url: '../SmsSystemTraffic/SystemTrafficList',
+                    type: 'GET',
+                    data: { startDate: startDateString },
+                    success: function (response) {
+                        $('#data_Container').html(response);
+                        $('#spinner').hide();
+                        $("#table_Container").show();
+                    },
+                    error: function (xhr, status, error) {
+                        $('#spinner').hide();
+                        $('#toastData').text("Error loading data. Please try again.");
+                        $('.toast').toast('show');
+                    }
+                });
+            }
+
+            // Function to pad single-digit numbers with leading zeros
+            function pad(number) {
+                return (number < 10 ? '0' : '') + number;
+            }
+
+        });
+
+         function ViewSentSmsReport(username) {
+            const encodedUser = btoa(username);
+            window.open('/Admin/SmsConfiguration/SentSMSReport?userName=' + encodeURIComponent(encodedUser), '', 'width=1250,height=700,scrollbars=yes');
+        }
+    </script>
+
+
+}

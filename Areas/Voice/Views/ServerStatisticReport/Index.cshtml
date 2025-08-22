@@ -1,0 +1,96 @@
+﻿@using OmniApp.Data.DBModels
+@model OmniApp.Domain.OutboundModel.StatisticsModels.ServerStatisticModel
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Server Statistics";
+    @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+           var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+}
+<div class="">
+    <div class="col-lg-12">
+        <div class="">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h5 class="mb-0">Server Statistics Report</h5>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="#">Voice</a></li>
+                                <li class="breadcrumb-item"><a href="#">Server Statistics Report</a></li>
+                            </ol>
+                        </nav>
+                    </div>
+
+                </div>
+                <hr>
+
+            <div class="">
+                <div class="row">
+                    <div class="row mb-3 d-flex align-items-end">
+                        <input type="hidden" class="form-control" id="AsteriskServerId" />
+
+                        <div class="me-3 col-md-3 mb-2 mb-md-0">
+                            <label asp-for="FromDate" class="form-label">From Date:</label>
+                            <input type="date" asp-for="FromDate" class="form-control" data-errormessage="FromDate can not be blank" required>
+                        </div>
+                        <div class="me-3 col-md-3 mb-2 mb-md-0">
+                            <label asp-for="ToDate" class="form-label">To Date:</label>
+                            <input type="date" asp-for="ToDate" class="form-control" data-errormessage="ToDate can not be blank" required>
+                        </div>
+
+                        <div class="me-3 col-md-3 mt-1">
+                            <button class="btn btn-outline-info" id="btnSearch" onclick="OnSearchClicked();" type="button"><i class="fa-solid fa-magnifying-glass"></i> &nbsp; Search</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@* <br />
+<br /> *@
+<div id="gridContainer" class="mt-2">
+    @Html.AjaxGrid(Url.Action("ServerStatisticsReportList", "ServerStatisticReport", new { area = "Voice" }))
+</div>  
+@section Scripts
+{
+    <script>
+
+        function OnSearchClicked() {
+          
+            var FromDate = $('#FromDate').val();
+            var ToDate = $('#ToDate').val();
+            var id = $('AsteriskServerId').val();
+            
+            
+            $.ajax({
+                url: '@Url.Action("Search", "ServerStatisticReport", new { area = "Voice" })',
+                type: 'POST',
+                data: {
+                    FromDate: FromDate,
+                    ToDate: ToDate,
+                    AsteriskServerId:id,
+                },
+                
+            success: function (response) {
+                if (response.success === false) {
+                    location.reload();
+                }
+                else 
+                {
+                    $('#gridContainer').html(response);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error(error);
+            },
+            });
+       
+        }
+    </script>
+
+}

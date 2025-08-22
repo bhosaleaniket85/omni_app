@@ -1,0 +1,76 @@
+
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+}
+
+.input-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-field {
+    padding: 10px;
+    border-radius: 20px;
+    /* background-color: #fff; */
+    transition: box-shadow 0.3s;
+    font-size: 16px;
+    outline: none;
+}
+
+.input-label {
+    position: absolute;
+    color: #999;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    transition: top 0.3s, font-size 0.3s, color 0.3s;
+}
+
+.input-field:focus + .input-label, .input-field:not(:placeholder-shown) + .input-label {
+    top: 0%;
+    font-size: 12px;
+    color: #fff;
+    padding: 3px;
+    background-color: #4aa385;
+    border-radius: 10px;
+    font-weight: 700;
+}
+
+/*Write css form Password show form hide*/
+.eye-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 20px;
+    color: #333;
+}
+
+.eye-icon:before {
+   content: '\1F441';
+}
+
+.input-container {
+    position: relative;
+}
+
+.input-field {
+    padding-right: 30px;
+}
+/*End*/

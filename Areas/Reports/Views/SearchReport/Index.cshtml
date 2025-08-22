@@ -1,0 +1,133 @@
+﻿@model OmniApp.Data.DBModels.SmsSentBox
+@using NonFactors.Mvc.Grid
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "SearchReport";
+    @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+        var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+}
+<div>
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Search Report</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Search Report</a></li>
+                </ol>
+            </nav>
+        </div>
+
+    </div>
+    <hr>
+</div>
+
+
+<div>
+    <form id="searchForm" method="get" action="@Url.Action("GetSearchReport", "SearchReport", new { area = "Reports" })">
+        <div class="row">
+            <div class="col-md-1" style="margin-right: 46px;">
+                <button type="button" class="btn btn-outline-info" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date Range </button>
+            </div>&nbsp;&nbsp;
+            <div class="col-md-3">
+                <select id="ddlSearchValue" class="form-control form-select">
+                    <option value="0">--Select--</option>
+                    <option value="Number">Number</option>
+                    <option value="SenderId">SenderId</option>
+@*                     <option value="Message">Message</option>
+ *@                    <option value="MessageId">MessageId</option>
+                    <option value="MaskId">MaskId</option>
+                    <option value="DltTemplateId">DltTemplateId</option>
+                    <option value="DltPeId">DltPeId</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control" id="searchvalue" placeholder="Enter Search Value" data-errormessage="Please Enter Search Value.">
+            </div>
+            <div class="col-md-3">
+                <input type="submit" class="btn btn-outline-primary w-100 w-sm-auto" id="btnSearch" value="Search" />
+            </div>
+        </div>
+    </form>
+</div>
+<br />
+<br />
+<div id="SearchdataGrid"></div>
+<script>
+    $(document).ready(function () {
+        var startDate, endDate;
+
+        function initializeDateRangePicker() {
+            var start = moment().subtract(2, 'days');
+            var end = moment();
+
+            function cb(start, end) {
+                $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY'));
+                startDate = start.format('YYYY-MM-DD');
+                endDate = end.format('YYYY-MM-DD');
+            }
+
+            $('#reportrange').daterangepicker({
+                showDropdowns: true,
+                linkedCalendars: false,
+                startDate: start,
+                endDate: end,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')]
+                },
+                cancelClass: "btn-warning"
+            }, cb);
+            cb(start, end);
+        }
+
+        function search(page = 1) {
+            var ddlSearchValue = $('#ddlSearchValue').val();
+            var searchvalue = $('#searchvalue').val();
+            var FromDate = $('#FromDate').val();
+            var ToDate = $('#ToDate').val();
+
+            $.ajax({
+                url: '@Url.Action("GetSearchReport", "SearchReport", new { area = "Reports" })',
+                type: 'GET',
+                data: {
+                    ddlSearchValue: ddlSearchValue,
+                    searchvalue: searchvalue,
+                    FromDate: startDate,
+                    ToDate: endDate,
+                    page: page  
+                },
+                success: function (data) {
+                    $('#SearchdataGrid').html(data);
+                    new MvcGrid(document.querySelector(".mvc-grid"));
+                    attachPaginationHandlers();
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error: ', error);
+                    alert('Error: ' + error);
+                }
+            });
+        }
+        $('#btnSearch').click(function (event) {
+            event.preventDefault();  
+            search();  
+        });
+        function attachPaginationHandlers() {
+            $('.mvc-grid-pagination a').click(function (e) {
+                e.preventDefault();
+                var page = $(this).data('page');
+                search(page);  
+            });
+        }
+        attachPaginationHandlers();
+        initializeDateRangePicker();
+    });
+
+</script>

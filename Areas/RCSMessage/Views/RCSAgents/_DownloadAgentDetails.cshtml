@@ -1,0 +1,141 @@
+﻿@model OmniApp.Domain.RCSModels.RCSAgentModel
+
+<div class="agent-details">
+    <h2>Agent Details</h2>
+    <table class="table table-bordered">
+        <tr>
+            <th>Agent Name</th>
+            <td id="agent-name">@Model.AgentName</td>
+        </tr>
+
+        <tr>
+            <th>Display Name</th>
+            <td>@Model.AgentDisplayName</td>
+        </tr>
+        <tr>
+            <th>User Name</th>
+            <td>@Model.UserName</td>
+        </tr>
+        <tr>
+            <th>Provider Name</th>
+            <td>@Model.RCSProviderName</td>
+        </tr>
+        <tr>
+            <th>Agent Key</th>
+            <td>@Model.AgentKey</td>
+        </tr>
+        <tr>
+            <th>Agent ID</th>
+            <td>@Model.AgentID</td>
+        </tr>
+        <tr>
+            <th>Description</th>
+            <td>@Model.AgentDescription</td>
+        </tr>
+        <tr>
+            <th>Image</th>
+            <td>
+                <img src="@($"/RCSMediaLib/AgentImage/{Model.AgentImage}")"
+                     alt="Agent Image"
+                     class="img-thumbnail mt-1"
+                     style="max-height: 100px;" />
+            </td>
+
+
+        </tr>
+        <tr>
+            <th>Logo</th>
+            <td>
+                <img src="@($"/RCSMediaLib/AgentLogo/{Model.AgentLogo}")"
+                     alt="Agent Logo"
+                     class="img-thumbnail mt-1"
+                     style="max-height: 100px;" />
+            </td>
+
+        </tr>
+        <tr>
+            <th>Brand Color</th>
+            <td><span style="background:@Model.BrandColor; padding:5px 10px;">@Model.BrandColor</span></td>
+        </tr>
+        <tr>
+            <th>Use Case</th>
+            <td>@Model.AgentUseCaseName</td>
+        </tr>
+        <tr>
+            <th>Billing Category</th>
+            <td>@Model.BillingCategoryName</td>
+        </tr>
+        <tr>
+            <th>Phone Number</th>
+            <td>@Model.PhoneNumber</td>
+        </tr>
+        <tr>
+            <th>Email</th>
+            <td>@Model.EmailAddress</td>
+        </tr>
+        <tr>
+            <th>Website</th>
+            <td><a href="@Model.Website" target="_blank">@Model.Website</a></td>
+        </tr>
+        <tr>
+            <th>Message</th>
+            <td>@Model.Message</td>
+        </tr>
+        <tr>
+            <th>Privacy Policy URL</th>
+            <td><a href="@Model.PrivacyPolicyURL" target="_blank">@Model.PrivacyPolicyURL</a></td>
+        </tr>
+        <tr>
+            <th>Cutting Limit</th>
+            <td>@Model.RcsCuttingLimit</td>
+        </tr>
+        <tr>
+            <th>Cutting Percentage</th>
+            <td>@Model.RcsCuttingPercentage%</td>
+        </tr>
+        <tr>
+            <th>Cutting on API</th>
+            <td>@(Model.RcsCuttingOnAPI == 1 ? "Yes" : "No")</td>
+        </tr>
+        <tr>
+            <th>Webhook Type</th>
+            <td>@Model.UserWebhookTypeName</td>
+        </tr>
+        <tr>
+            <th>Webhook URL</th>
+            <td><a href="@Model.RCSWebhookURL" target="_blank">@Model.RCSWebhookURL</a></td>
+        </tr>
+        <tr>
+            <th>TC URL</th>
+            <td><a href="@Model.TCURL" target="_blank">@Model.TCURL</a></td>
+        </tr>
+        <tr>
+            <th>Obtin URL</th>
+            <td><a href="@Model.ObtinURL" target="_blank">@Model.ObtinURL</a></td>
+        </tr>
+        <tr>
+            <th>Aggregator Name</th>
+            <td>@Model.AggregatorName</td>
+        </tr>
+        <tr>
+            <th>POC Name</th>
+            <td>@Model.POCName</td>
+        </tr>
+        <tr>
+            <th>POC Mail ID</th>
+            <td>@Model.POCMailId</td>
+        </tr>
+        <tr>
+            <th>Status</th>
+            <td>@Model.StatusName</td>
+        </tr>
+        <tr>
+            <th>Last Modified</th>
+            <td>@Model.LastModifyDate.ToString("dd-MM-yyyy HH:mm")</td>
+        </tr>
+    </table>
+</div>
+
+
+
+

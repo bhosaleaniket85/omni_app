@@ -1,0 +1,530 @@
+﻿@model OmniApp.Domain.DashboardModels.TTSDashboardModel
+@using OmniApp.Domain.UserModels
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@{
+    int role = workContext.CurrentUser.RoleId;
+}
+<style>
+  #tablechart {
+    background-color: transparent !important;
+  }
+
+  .google-visualization-table-table {
+    background-color: transparent !important;
+  }
+
+  .google-visualization-table-td {
+    background-color: transparent !important;
+  }
+
+  .google-visualization-table-tr,.table-header {
+    background-color: transparent !important;
+  }
+  .google-visualization-table{
+    border:1px solid rgb(181, 181, 181);
+  }
+</style>
+<style>
+    /* ✅ Center align header text */
+    .table-header {
+        font-size: 16px !important;
+        font-weight: bold;
+        background-color: #f8f9fa;
+        text-align: center !important;
+    }
+
+    /* ✅ Center align row text */
+    .table-row, .table-row-odd, .table-row-selected, .table-row-hover {
+        font-size: 14px !important;
+        height: 40px !important;
+        text-align: center !important;
+    }
+
+        /* ✅ Hover effect */
+        .table-row-hover:hover {
+            background-color: #f1f1f1 !important;
+        }
+
+    /* ✅ Force center alignment inside table */
+    #tablechart table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: center !important;
+    }
+
+    #tablechart td, #tablechart th {
+        text-align: center !important;
+        padding: 10px;
+    }
+
+    /* ✅ Bold Total Row */
+    #tablechart tr:last-child td {
+        font-weight: bold !important;
+        background-color: #e9ecef; /* Light gray */
+    }
+
+    @* -----------------------------------------------------------------  *@
+
+    .chart-icon i{
+        font-size: 25px;
+    }
+    span.h4{
+        font-size: 1.2rem;
+    }
+
+    .card-stats .card-body:hover .icon {
+    transform: scaleX(-1);
+    }
+
+    .card-stats .card-body .icon {
+    transition: 0.5s ease-in-out;
+    }
+
+    .form-select-chart {
+        width: 100%;
+        max-width: 150px;
+        padding: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-select-chart option {
+        background-color: #ffffff;
+        color: #333;
+    }
+
+    @@media (max-width: 576px) {
+        .form-select-chart {
+            max-width: 140px;
+        }
+    }
+    .chart-icon img{
+        width: 35px;
+        height: 36px;
+    }
+    .chart-icon{
+        padding: 13px;
+        background: #fff;
+        border-radius: 50px;
+    }
+ 
+    span.h4{
+        font-size: 1.4rem;
+    }
+</style>
+
+<h5>Welcome to the TTS Dashboard!</h4>
+<hr>
+<div class="d-flex align-items-center justify-content-end gap-3 mb-4  flex-wrap" role="alert">
+    <div>
+        <button class="btn btn-outline-primary btn-sm" id="daterange" type="button">
+            <i class="fa-solid fa-calendar-days"></i>&nbsp;
+            <span id="selectedDateRange">Select Date Range</span>
+        </button>
+    </div>
+    @if ((role == (int)(EnumUserRoles.Admin)) || (role == (int)(EnumUserRoles.Reseller)))
+    {
+        <div>
+            @Html.DropDownListFor(model => model.CampaignsList, Model.CampaignsList, "Select a Campaign",
+                     new { @class = "form-control form-select pe-5", id = "UserId", onchange = "loadDashboardData()" })
+        </div>
+    }
+</div>
+
+<div class="row">
+ 
+      <div class="col-xl-3 col-lg-6">
+        <div class="card card-stats mb-4"style="cursor: pointer;border-radius: 12px;">
+            <div class="card-body" style="padding: 22px;background:linear-gradient(45deg, #107d8c, #b7e4e3de);border-radius: 12px;">
+                <div class="row align-items-center">
+ 
+                    <div class="col">
+                        <span class="h4 font-weight-bold mb-0 text-light" id="dvAnsweredCount">0</span>
+                        <h6 class="card-title mb-0 mt-1 text-light">Answered</h6>
+                    </div>
+ 
+                     <div class="col-auto">
+                        <div class="icon icon-shape chart-icon">
+                            <img src="/Image/ProductImages/answered.png" alt="Answered">
+                        </div>
+                    </div>
+ 
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+    <div class="col-xl-3 col-lg-6">
+        <div class="card card-stats mb-4"style="cursor: pointer;border-radius: 12px;">
+            <div class="card-body" style="padding: 22px;background:linear-gradient(45deg, #5b5fd9, #b9baed);border-radius: 12px;">
+                <div class="row align-items-center">
+ 
+                    <div class="col">
+                        <span class="h4 font-weight-bold mb-0 text-light" id="dvBusyCount">0</span>
+                        <h6 class="card-title mb-0 mt-1 text-light">Busy</h6>
+                    </div>
+ 
+                     <div class="col-auto">
+                        <div class="icon icon-shape chart-icon">
+                            <img src="/Image/ProductImages/busy-image.png" alt="Busy">
+                        </div>
+                    </div>
+ 
+                </div>
+            </div>
+        </div>
+    </div>
+    
+ 
+    <div class="col-xl-3 col-lg-6">
+        <div class="card card-stats mb-4"style="cursor: pointer;border-radius: 12px;">
+            <div class="card-body" style="padding: 22px;background: linear-gradient(45deg, #2565b3, #b1d1eb);border-radius: 12px;">
+                <div class="row align-items-center">
+ 
+                    <div class="col">
+                        <span class="h4 font-weight-bold mb-0 text-light" id="dvNoAnswerCount">0</span>
+                        <h6 class="card-title mb-0 mt-1 text-light">No Answer</h6>
+                    </div>
+ 
+                     <div class="col-auto">
+                        <div class="icon icon-shape chart-icon">
+                            <img src="/Image/ProductImages/no-answered.png" alt="no answer">
+                        </div>
+                    </div>
+ 
+                </div>
+            </div>
+        </div>
+    </div>
+ 
+<div class="col-xl-3 col-lg-6">
+        <div class="card card-stats mb-4"style="cursor: pointer;border-radius: 12px;">
+            <div class="card-body" style="padding: 22px;background:linear-gradient(45deg, #5f32c1, #d6cdef);border-radius: 12px;">
+                <div class="row align-items-center">
+ 
+                    <div class="col">
+                        <span class="h4 font-weight-bold mb-0 text-light" id="dvOtherCount">0</span>
+                        <h6 class="card-title mb-0 mt-1 text-light">A_Answered</h6>
+                    </div>
+ 
+                     <div class="col-auto">
+                        <div class="icon icon-shape chart-icon">
+                            <img src="/Image/ProductImages/sms-logo.png" alt="A-answered">
+                        </div>
+                    </div>
+ 
+                </div>
+            </div>
+        </div>
+    </div>
+
+     
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class=" h-100 py-lg-6">
+            @* <div class="card-header m-0 w-100 text-center d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">TTSCampaigns Statistics - Pie Chart</h5>
+                <select id="chartTypeSelector" class="form-select form-select-sm w-auto"></select>
+                <option value="pie">Pie Chart</option>
+                <option value="line">Line Chart</option>
+                </select>
+            </div>
+
+            <div class="card-body w-100 mx-auto text-center">
+                <div id="chartContainer" style="width: 100%; height: 450px;"></div>
+            </div> *@
+            <div class="card-header m-0 w-100 text-center d-flex justify-content-between align-items-center" style="padding: 10px 20px;">
+                <h6 class="mb-0">TTSCampaigns Statistics</h5>
+                <select id="chartTypeSelector" class="form-select form-select-chart">
+                    <option value="line" selected>Line Chart</option>
+                    <option value="pie">Pie Chart</option>
+                </select>
+            </div>
+            <div class="card-body w-100 mx-auto text-center position-relative">
+                <div id="chartArea" style="width: 100%; height: 300px;"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class=" h-100">
+            <div class="card-header" style="padding: 18px">
+                <h6 class="mb-0">TTSCampaigns Statistics - Table</h5>
+            </div>
+            <div class="card-body w-100 mx-auto text-center">
+                <div id="tablechart" style="width: 100%;"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="http://www.gstatic.com/charts/loader.js"></script>
+<script>
+    $(function () {
+        var start = moment().startOf('day');
+        var end = moment().endOf('day');
+        function updateButtonText(start, end) {
+            $('#selectedDateRange').text(start.format('YYYY-MM-DD') + ' - ' + end.format('YYYY-MM-DD'));
+        }
+        $('#daterange').daterangepicker({
+            showDropdowns: true,
+            linkedCalendars: false,
+            startDate: start,
+            endDate: end,
+            ranges: {
+                'Today': [moment().startOf('day'), moment().endOf('day')],
+                'Yesterday': [moment().subtract(1, 'days').startOf('day'), moment().subtract(1, 'days').endOf('day')],
+                'Last 7 Days': [moment().subtract(6, 'days').startOf('day'), moment().endOf('day')],
+                'This Month': [moment().startOf('month'), moment().endOf('month')],
+                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+            },
+            cancelClass: "btn-info"
+        });
+        $('#daterange').on('apply.daterangepicker', function (ev, picker) {
+            updateButtonText(picker.startDate, picker.endDate);
+            loadDashboardData();
+        });
+        updateButtonText(start, end);
+    });
+
+    function GetDateRange() {
+        var picker = $('#daterange').data('daterangepicker');
+        if (!picker) {
+            console.error("Daterangepicker not initialized yet.");
+            return { From: "", To: "" };
+        }
+        return {
+            From: picker.startDate.format('YYYY-MM-DD'),
+            To: picker.endDate.format('YYYY-MM-DD')
+        };
+    }
+
+    // Load Dashboard Data
+    google.charts.load('current', { 'packages': ['corechart', 'table'] });
+    google.charts.setOnLoadCallback(loadDashboardData);
+
+    function loadDashboardData() {
+        var userid = $('#UserId').val() || 0;
+        var dateR = GetDateRange();
+        $.ajax({
+            url: '/Dashboard/LoadTTSDashboardData',
+            type: 'POST',
+            data: {
+                product: 'texttospeech',
+                startDate: dateR.From,
+                endDate: dateR.To,
+                UserId: userid
+            },
+            success: function (response) {
+                var dropdown = $('#UserId');
+                var previouslySelectedCampaign = dropdown.val();
+                dropdown.empty();
+                if (response?.campaignsList?.length > 0) {
+                    dropdown.append($('<option>').val('').text('Select a Campaign'));
+                    response.campaignsList.forEach(item => {
+                        dropdown.append($('<option>').val(item.value).text(item.text));
+                    });
+                    dropdown.val(previouslySelectedCampaign);
+                } else {
+                    dropdown.append($('<option>').val('').text('No Campaign Available'));
+                }
+                if (response?.campaignStatistics?.length > 0) {
+                    let answeredCount = 0, busyCount = 0, noAnswerCount = 0, pendingCount = 0, rejectedCount = 0, otherCount = 0;
+                    response.campaignStatistics.forEach(stat => {
+                        switch (stat.callStatus) {
+                            case 'ANSWERED': answeredCount = stat.statusCount; break;
+                            case 'BUSY': busyCount = stat.statusCount; break;
+                            case 'PENDING': pendingCount = stat.statusCount; break;
+                            case 'REJECTED': rejectedCount = stat.statusCount; break;
+                            case 'NOANSWER': noAnswerCount = stat.statusCount; break;
+                            default: otherCount += stat.statusCount;
+                        }
+                    });
+                    otherCount += rejectedCount + pendingCount;
+                    const totalCount = answeredCount + busyCount + noAnswerCount + otherCount;
+                    $('#dvAnsweredCount').text(answeredCount);
+                    $('#dvBusyCount').text(busyCount);
+                    $('#dvNoAnswerCount').text(noAnswerCount);
+                    $('#dvOtherCount').text(otherCount);
+                    drawCharts(answeredCount, otherCount, busyCount, noAnswerCount, totalCount);
+                } else {
+                    $('#dvAnsweredCount, #dvBusyCount, #dvNoAnswerCount, #dvOtherCount').text('0');
+                    drawCharts(0, 0, 0, 0, 0);
+                }
+            },
+            error: function () {
+                alert("Failed to load data.");
+            }
+        });
+    }
+
+    function loadCampaignsDropdown() {
+        var dateR = GetDateRange();
+        $.ajax({
+            url: '/Dashboard/GetCampaigns',
+            type: 'POST',
+            data: { startDate: dateR.From, endDate: dateR.To },
+            success: function (response) {
+                var dropdown = $('#UserId');
+                dropdown.empty();
+                var previouslySelectedCampaign = dropdown.val();
+
+                if (response && response.length > 0) {
+                    dropdown.append($('<option>').val('').text('Select a Campaign'));
+
+                    $.each(response, function (index, item) {
+                        var match = item.name.match(/\((\d+)\)$/);
+                        var userid = match ? match[1] : '';
+                        dropdown.append($('<option>').val(userId).text(item.name));
+                    });
+                } else {
+                    dropdown.append($('<option>').val('').text('No Campaign Available'));
+                }
+                dropdown.trigger("change");
+            },
+            error: function () {
+                alert("Failed to load campaigns.");
+            }
+        });
+    }
+
+    @* --------------------------------------------- *@
+
+       let currentChartType = 'line';
+
+    // Dropdown change handler
+    $('#chartTypeSelector').on('change', function () {
+        currentChartType = $(this).val();
+        loadDashboardData(); // Redraw with selected chart
+    });
+
+      function drawCharts(answered, otherCount, busy, noAnswer, totalCount) {
+        if (currentChartType === 'pie') {
+            drawPieChart(answered, otherCount, busy, noAnswer, totalCount);
+        } else {
+            drawLineChart(answered, otherCount, busy, noAnswer, totalCount);
+        }
+        drawTableChart(answered, otherCount, busy, noAnswer, totalCount);
+    }
+
+    @* function drawCharts(answered, otherCount, busy, noAnswer, totalCount) {
+        drawPieChart(answered, otherCount, busy, noAnswer, totalCount);
+        drawTableChart(answered, otherCount, busy, noAnswer, totalCount);
+    } *@
+
+    // Line chart 
+
+    // Draw Line Chart
+    function drawLineChart(answered, otherCount, busy, noAnswer, totalCount) {
+        var chartContainer = document.getElementById('chartArea');
+        chartContainer.innerHTML = '';
+        if (totalCount === 0) {
+            chartContainer.innerHTML = '<div style="text-align:center; font-size:16px; color:#777;">No stats are available</div>';
+            return;
+        }
+
+        var data = google.visualization.arrayToDataTable([
+            ['Call Status', 'Count'],
+            ['Answered', answered],
+            ['Others', otherCount],
+            ['Busy', busy],
+            ['No Answer', noAnswer]
+        ]);
+
+        var options = {
+            hAxis: {
+                title: 'Call Status',
+                textStyle: { fontSize: 12 },
+                titleTextStyle: { fontSize: 14, bold: true }
+            },
+            vAxis: {
+                title: 'Count',
+                textStyle: { fontSize: 12 },
+                titleTextStyle: { fontSize: 14, bold: true }
+            },
+            colors: ['#007bff'],
+                backgroundColor: 'transparent',
+            legend: { position: 'none' },
+            chartArea: { width: '80%', height: '70%' },
+            pointSize: 6,
+            lineWidth: 2
+        };
+
+        var chart = new google.visualization.LineChart(chartContainer);
+        chart.draw(data, options);
+    }
+
+
+    // Google Pie Chart
+    
+     function drawPieChart(answered, otherCount, busy, noAnswer, totalCount) {
+        var chartContainer = document.getElementById('chartArea');
+        chartContainer.innerHTML = '';
+        if (totalCount === 0) {
+            chartContainer.innerHTML = '<div style="text-align:center; font-size:16px; color:#777;">No stats are available</div>';
+            return;
+        }
+
+        var data = google.visualization.arrayToDataTable([
+            ['Call Status', 'Count'],
+            ['Answered (' + calculatePercentage(answered, totalCount) + ')', answered],
+            ['Others (' + calculatePercentage(otherCount, totalCount) + ')', otherCount],
+            ['Busy (' + calculatePercentage(busy, totalCount) + ')', busy],
+            ['No Answer (' + calculatePercentage(noAnswer, totalCount) + ')', noAnswer]
+        ]);
+
+        var options = {
+            pieHole: 0.4,
+            colors: ['#28a745', '#dc3545', '#ffc107', '#6c757d'],
+            pieSliceText: 'percentage',
+            chartArea: { width: '70%', height: '70%' },
+            legend: { position: 'top' }
+        };
+
+        var chart = new google.visualization.PieChart(chartContainer);
+        chart.draw(data, options);
+    }
+    
+    //drwa table chart
+    function drawTableChart(answered, otherCount, busy, noAnswer, totalCount) {
+        var tableContainer = document.getElementById('tablechart');
+        tableContainer.innerHTML = ''; // Clear previous content
+        if (totalCount === 0) {
+            tableContainer.innerHTML = '<div style="text-align:center; font-size:16px; color:#777;">No data found</div>';
+            return;
+        }
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'Call Status');
+        data.addColumn('number', 'Count');
+        data.addColumn('string', 'Statistics (%)');
+        data.addRows([
+            ['Answered', answered, calculatePercentage(answered, totalCount)],
+            ['Others', otherCount, calculatePercentage(otherCount, totalCount)],
+            ['Busy', busy, calculatePercentage(busy, totalCount)],
+            ['No Answer', noAnswer, calculatePercentage(noAnswer, totalCount)],
+            [{ v: 'Total', p: { 'style': 'font-weight: bold;' } }, totalCount, '100%']
+        ]);
+        var table = new google.visualization.Table(tableContainer);
+        var cssClassNames = {
+            'headerRow': 'table-header',
+            'tableRow': 'table-row',
+            'oddTableRow': 'table-row-odd',
+            'selectedTableRow': 'table-row-selected',
+            'hoverTableRow': 'table-row-hover'
+        };
+        table.draw(data, {
+            showRowNumber: true,
+            width: '100%',
+            height: 'auto',
+            cssClassNames: cssClassNames
+        });
+    }
+    function calculatePercentage(value, total) {
+        return total === 0 ? '0%' : (value / total * 100).toFixed(2) + '%';
+    }
+</script>
+
+

@@ -1,0 +1,935 @@
+﻿@using Newtonsoft.Json
+@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons;
+@model OmniApp.Domain.RCSModels.RCSTemplateModel
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@{
+	bool isEdit = Model?.RCSTemplateId != null && Model.RCSTemplateId > 0;
+	string pageTitle = isEdit ? "Edit Template" : "Add Template";
+	ViewData["Title"] = pageTitle;
+	Layout = "~/Views/Shared/themes/default/_Layout.cshtml";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+<link id="transliterationcss" rel="stylesheet" type="text/css" href="/gtrans/transliteration.css">
+<script src="https://www.google.com/jsapi"></script>
+<script src="~/gtrans/transliteration.js"></script>
+<script src="~/gtrans/jsapi.js"></script>
+
+<style>
+	.content ::-webkit-scrollbar {
+		width: 3px; /* Adjust this to change the scrollbar width */
+	}
+
+	::-webkit-scrollbar-thumb {
+		background-color: #5c5c5c;
+		border-radius: 6px;
+	}
+
+	.text-container {
+		text-align: left;
+	}
+
+	.phone__indicators {
+		display: flex;
+		justify-content: space-between;
+		padding: 22px 38px 0px 38px;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.phone__icons {
+		display: flex;
+		gap: 10px;
+	}
+
+	.my-custom-scrollbar {
+		position: relative;
+		overflow-y: auto;
+		height: 311px;
+	}
+
+	@* .container {
+		border-radius: 10px; /* Radius border */
+		margin-top: 20px; /* Thoda niche */
+	} *@
+
+	.custom-card {
+		border-radius: 10px;
+		margin-top: 20px;
+		padding: 20px;
+		box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
+	}
+
+	#suggestionContainer {
+		border-radius: 8px;
+	}
+
+	#suggestionForm1 .form-control {
+		border: 1px solid;
+	}
+
+	.d-flex.justify-content-center {
+		display: flex;
+		justify-content: center;
+		gap: 15px;
+	}
+
+	.mb-4 {
+		margin-bottom: 10.5rem !important;
+	}
+
+
+
+
+
+	.page-container {
+		position: relative;
+		display: block;
+		margin-left: 0;
+	}
+
+	.btn-primarys {
+		color: white;
+		background-color: #0651a2;
+		border: none;
+		padding: 7px 20px;
+		border-radius: 6px;
+		cursor: pointer;
+		font-size: 16px;
+		transition: background 0.3s ease;
+		margin: 10px;
+		margin-left: 0px;
+	}
+
+		.btn-primarys:hover {
+			background-color: #3776ba;
+		}
+
+	.headers {
+		font-size: 20px;
+		font-weight: bold;
+		margin-bottom: 15px;
+		display: none; /* Hide header initially */
+	}
+
+		.headers span {
+			cursor: pointer;
+			padding: 6px 12px;
+			border: 1px solid #007bff;
+			border-radius: 6px;
+			transition: background 0.3s ease, transform 0.2s ease;
+		}
+
+	.cards {
+		margin-left: 0; /* Aligns the card to the left */
+		width: auto;
+		border: 1px solid #ddd;
+		border-radius: 10px;
+		padding: 20px;
+		box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+		margin-bottom: 20px;
+		display: none; /* Hide all cards initially */
+		transition: all 0.3s ease-in-out;
+	}
+
+	#mainCard {
+		display: block; /* Show main card initially */
+	}
+
+	.card-inputs {
+		width: 100%;
+		padding: 12px;
+		margin: 10px 0;
+		border: 1px solid;
+		border-radius: 6px;
+		font-size: 14px;
+		transition: border-color 0.3s ease;
+	}
+
+		.card-inputs:focus {
+			border-color: #007bff;
+			outline: none;
+			box-shadow: 0 0 5px rgba(0, 123, 255, 0.2);
+		}
+
+	.card-file-input {
+		margin: 12px 0;
+		display: block;
+	}
+
+	.card-tab {
+		display: inline-flex;
+		align-items: center;
+		padding: 5px 10px;
+		margin: 5px;
+		border: 2px solid transparent;
+		border-radius: 5px;
+		cursor: pointer;
+		position: relative;
+		background-color: #f1f1f1;
+	}
+
+		.card-tab.active-card {
+			border-color: #007bff; /* Active card border */
+			background-color: #e3f2fd;
+			font-weight: bold;
+			border-bottom: 3px solid blue; /* Active tab underline */
+		}
+
+	.close-btn {
+		background: none;
+		border: none;
+		color: red;
+		font-size: 13px;
+		margin-left: 8px;
+		cursor: pointer;
+		padding: 0 5px;
+	}
+
+	.modal-footers {
+		margin-top: 25px;
+		border-top: 1px solid #ddd;
+		padding: 10px;
+	}
+</style>
+<style>
+	.modal {
+		display: none;
+		position: fixed;
+		z-index: 1000;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		background: rgba(0, 0, 0, 0.6);
+	}
+
+	.modal-content {
+		background: #333;
+		color: white;
+		margin: 10% auto;
+		padding: 15px;
+		border-radius: 5px;
+		width: 30%;
+		box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+	}
+
+	.modal-header {
+		display: flex;
+		justify-content: space-between;
+		padding: 10px;
+		font-size: 18px;
+		font-weight: bold;
+	}
+
+	.close {
+		font-size: 22px;
+		cursor: pointer;
+	}
+
+	.media-container {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		height: 300px;
+	}
+
+	.modal-footer {
+		display: flex;
+		justify-content: center;
+		padding: 10px;
+	}
+
+	.btnn {
+		background: #555;
+		color: white;
+		padding: 8px 15px;
+		margin: 5px;
+		border: none;
+		cursor: pointer;
+		border-radius: 3px;
+	}
+
+	.btn.apply {
+		background: #007bff;
+	}
+
+	.btn:hover {
+		background: #666;
+	}
+</style>
+
+@* mobile view css *@
+<style>
+	.mobile-container {
+		width: 100%;
+		max-width: 414px;
+		height: 80vh;
+		margin: 0 auto;
+		border: 12px solid #d1d1d1;
+		border-radius: 30px;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		background-color: white;
+		position: relative;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+	/* Status Bar */
+	.status-bar {
+		height: 35px;
+		width: 100%;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding: 4px 10px;
+		background-color: #e4e3e3;
+		font-size: 12px;
+		font-weight: bold;
+		color: #000;
+		border-bottom: 1px solid #ddd;
+	}
+
+	.cam {
+		width: 125px;
+		margin-top: -10px;
+		margin-left: 12px;
+		border-bottom-left-radius: 12px;
+		height: 25px;
+		background: #d1d1d1;
+		border-bottom-right-radius: 12px;
+	}
+	/* .status-time {
+								flex: 1;
+							} */
+
+	.status-icons {
+		display: flex;
+		gap: 8px;
+	}
+
+	.mobileheader {
+		height: 53px;
+		width: 100%;
+		border-bottom: 1px solid #e0e0e0;
+		display: flex;
+		align-items: center;
+		background-color: #efefef;
+		justify-content: space-between;
+	}
+
+	.back-button {
+		margin-left: 10px;
+		font-size: 18px;
+		color: #333;
+		flex-shrink: 0;
+	}
+
+	.title {
+		margin-left: 10px;
+		flex-grow: 1;
+		font-size: 18px;
+		font-weight: bold;
+		color: #333;
+		/* text-align: center; */
+	}
+
+		.title span {
+			color: #ff8c00;
+		}
+
+	#preview-card {
+		/* background-color: #f0f0f0; */
+	@* border: 1px solid #b0b0b0; /* Softer border color */ *@
+		border-radius: 12px; /* Slightly more rounded corners */
+		text-align: center;
+		font-size: 16px;
+		font-weight: bold;
+		color: #333; /* Darker text for better readability */
+		display: none; /* Hide by default */
+		background-size: cover; /* Ensure background covers the preview area */
+		background-position: center; /* Center the image */
+		background-repeat: no-repeat; /* Prevent image repetition */
+		width: 100%; /* Full width inside mobile preview */
+		height: 200px; /* Default height, will adjust dynamically */
+		overflow: hidden; /* Prevent any overflow issues */
+	}
+
+	.header-icons {
+		margin-right: 10px;
+		display: flex;
+		align-items: center;
+	}
+
+	.header-icon {
+		margin: 3px;
+		font-size: 16px;
+		color: #333;
+	}
+
+	.content {
+		flex-grow: 1;
+		padding: 10px;
+		/*  border: 1px solid #ddd;
+								border-radius: 10px;
+								box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+								display: flex;
+								flex-direction: column;  */
+		width: 100%;
+	}
+
+
+	.text-container {
+		padding: 8px 0px 0px 11px;
+		margin-bottom: 10px;
+		color: #333;
+	}
+
+	.btn-container {
+		padding: 10px;
+	}
+
+
+	.mobilefooter {
+		width: 100%;
+		padding: 8px 5px;
+		border-top: 1px solid #e0e0e0;
+		display: flex;
+		align-items: center;
+		background-color: white;
+	}
+
+	.footer-left, .footer-right {
+		display: flex;
+		align-items: center;
+	}
+
+	.footer-left {
+		margin-right: 10px;
+	}
+
+	.footer-icon {
+		margin: 2px;
+		font-size: 16px;
+		color: #333;
+	}
+
+	.chat-container {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		background-color: #f0f8ff;
+		padding: 5px 10px;
+		border-radius: 18px;
+		flex-grow: 1;
+		height: 36px;
+		font-size: 14px;
+	}
+
+		.chat-container span {
+			color: #333;
+		}
+
+	.chat-text {
+		margin-left: 6px;
+		color: #333;
+	}
+
+	#horizontal-card {
+		transition: height 0.2s ease-in-out;
+		background-color: #f0f0f0;
+	@* border: 1px solid #b0b0b0; *@
+		border-radius: 12px;
+		text-align: center;
+		font-size: 16px;
+		font-weight: bold;
+		color: #333;
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+		width: 50%;
+		overflow: hidden;
+		height: 218.667px;
+		display: block;
+	}
+
+	.card-preview-container {
+		display: flex; /* Use flexbox to arrange cards side by side */
+		overflow-x: auto; /* Enable horizontal scrolling */
+		white-space: nowrap; /* Prevent cards from wrapping to the next line */
+	}
+
+	.card-preview {
+		border-radius: 12px;
+		border: 2px solid #ddd;
+		margin-right: 10px; /* Add spacing between cards */
+		flex: 0 0 auto; /* Allow cards to shrink but not grow */
+		width: 250px; /* Set a fixed width for the cards */
+	}
+
+	.image-container {
+		background-image: url('https://www.smaroadsafety.com/wp-content/uploads/2022/06/no-pic.png');
+		border: 1px solid #b0b0b0;
+		border-radius: 12px;
+		text-align: center;
+		font-size: 16px;
+		font-weight: bold;
+		color: #333;
+		background-size: cover;
+		background-position: center;
+		background-repeat: no-repeat;
+		width: 100%;
+		height: 204px;
+		overflow: hidden;
+		margin-bottom: 10px;
+	}
+
+	.horicontainer {
+		display: flex;
+		flex-direction: column; /* Stack items vertically */
+		width: 50%;
+	}
+
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<!-- Cropper.js CSS & JS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/grapheme-splitter"></script>
+
+
+
+<!-- intl-tel-input CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css" />
+<!-- intl-tel-input JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+
+
+<div class="d-flex justify-content-between">
+	<div>
+		<h5 class="mb-0">@pageTitle</h5> <!-- Dynamically sets heading -->
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="/RCSMessage/RCSTemplate/Index">RCS Template List</a></li>
+				<li class="breadcrumb-item"><a href="#">@pageTitle</a></li> <!-- Breadcrumb dynamically changes -->
+			</ol>
+		</nav>
+	</div>
+	<div>
+	</div>
+</div>
+<hr>
+
+<form id="myForm" method="post">
+
+	<input type="hidden" id="RCSTemplateId" asp-for="RCSTemplateId">
+	<!-- Pass component JSON inside a hidden field or data-attribute -->
+	<input type="hidden" id="componentJson" value='@Html.Raw(Model.Component)' />
+	<input type="hidden" id="currentUserId" value="@User.Identity.Name" />
+
+
+
+	<div class="row" id="contentHolder">
+		<div class="col-lg-9 col-md-12 row col-12">
+
+			<div class="mb-3 col-md-6">
+				<span id="templateNamecount" class="text-muted float-end">0/40</span>
+				<label asp-for="TemplateName" class="form-label">Template name</label>
+				<input class="form-control" placeholder="Enter Template Name.." type="text" id="TemplateName" name="TemplateName" asp-for="TemplateName" data-errormessage="Template Name is not null accepted." required maxlength="40" />
+				<span id="templateNameError" class="text-danger small"></span>
+			</div>
+
+			<div class="mb-3 col-md-6">
+				<label class="form-label">Agent Id</label>
+				<select class="form-control form-select" asp-for="AgentID" id="agentid" data-errormessage="Please Select Agent." required>
+					<option value="">Select Agent</option>
+					@if (ViewBag.Agents != null && (ViewBag.Agents as List<Tuple<string, string, string>>)?.Any() == true)
+					{
+						foreach (var agentTuple in ViewBag.Agents as List<Tuple<string, string, string>>)
+						{
+							<option value="@agentTuple.Item1">@agentTuple.Item2 (@agentTuple.Item1) - @agentTuple.Item3</option>
+						}
+					}
+					else
+					{
+						<option disabled selected>Data is not available</option>
+					}
+				</select>
+				<span id="agent" style="color: red;"></span>
+			</div>
+
+			<div class="mb-3 col-md-6">
+				<label asp-for="TemplateType" class="form-label">Template Type</label>
+				<select class="form-control form-select" asp-for="TemplateType" id="TemplateType" data-errormessage="Please Select Template Type." required>
+					<option value="">Select Template Type</option>
+					<option value="1" selected>Rich Card</option>
+					<option value="2">Carousel</option>
+					<option value="3">Text Meassage</option>
+				</select>
+			</div>
+			<div class="mb-3 col-md-6">
+				<label asp-for="CardOrientation" class="form-label">Card Orientation</label>
+				<select class="form-control form-select" asp-for="CardOrientation" id="CardOrientation" data-errormessage="Please Select Template Type." required>
+					<option value="">Select Card Orientation</option>
+					<option value="1" selected>Vertical</option>
+					<option value="2">Horizontal</option>
+				</select>
+			</div>
+
+			<div class="mb-3 col-md-6">
+				<label asp-for="MediaSize" class="form-label">Media Size</label>
+				<select class="form-control form-select" asp-for="MediaSize" id="MediaSize" data-errormessage="Please Select Template Type." required>
+					<option value="">Select Media Size</option>
+					<option value="1" selected>Medium</option>
+					<option value="2">Short</option>
+					<option value="3">Tall</option>
+				</select>
+			</div>
+
+			<div class="mb-3 col-md-6">
+				<label asp-for="CardAlignment" class="form-label">Select Card Alignment</label>
+				<select class="form-control form-select" asp-for="CardAlignment" id="CardAlignment" data-errormessage="Please Select Template Type." required>
+					<option value="">Select Card Alignment</option>
+					<option value="1" selected>Left</option>
+					<option value="2">Right</option>
+				</select>
+			</div>
+
+			<div class="col-md-6">
+				<div class="mb-3">
+					<label class="form-label">Image/Video</label>
+					<div style="display: flex; align-items: center; gap: 10px;">
+						<input id="MediaUploadInput" class="form-control" type="file" accept="image/jpeg, image/png, image/jpg, image/gif, video/mp4, video/webm, video/ogg">
+						<button id="mediaUploadBtn" type="submit" class="btn btn-primary" style="display: none;">Upload Media</button>
+					</div>
+
+					<!-- Default note -->
+					<span id="defaultNote" class="note text-primary" style="font-size: 0.875rem;">
+
+						<!-- Vertical + Medium note -->
+						<span id="verticalMediumNote" class="note text-info" style="display: none; font-size: 0.875rem;">
+							The image you specify must be <strong>2:1 aspect ratio</strong>, max size <strong>2MB</strong>, resolution <strong>1440x720px</strong>, JPEG, JPG, PNG, or GIF.
+							If not valid, you’ll have the opportunity to edit it. Videos: max <strong>10MB</strong>.
+						</span>
+
+						<!-- Vertical + Small note -->
+						<span id="verticalSmallNote" class="note text-info" style="display: none; font-size: 0.875rem;">
+							The image you specify must be <strong>3:1 aspect ratio</strong>, max size <strong>2MB</strong>, resolution <strong>1440x480px</strong>, JPEG, JPG, PNG, or GIF.
+							If not valid, you’ll have the opportunity to edit it. Videos: max <strong>10MB</strong>.
+						</span>
+
+						<!-- Vertical + Tall note -->
+						<span id="verticalTallNote" class="note text-info" style="display: none; font-size: 0.875rem;">
+							The image you specify must be <strong>1:1 aspect ratio</strong>, max size <strong>2MB</strong>, resolution <strong>1440x1440px</strong>, JPEG, JPG, PNG, or GIF.
+							If not valid, you’ll have the opportunity to edit it. Videos: max <strong>10MB</strong>.
+						</span>
+
+						<span id="horizontalNote" class="note text-info" style="display: none; font-size: 0.875rem;">
+							The image you specify must be <strong>3:4 aspect ratio</strong>, max size <strong>2MB</strong>, optimal resolution <strong>768x1024px</strong>, JPEG, JPG, PNG, or GIF, and be located at a publicly available URL.
+							If not valid, you’ll have the opportunity to edit it.
+						</span>
+
+
+					</span>
+					<span id="fileError" style="color: red; display: none;"></span>
+				</div>
+
+				<div class="mb-3" style="display: none;">
+					<label class="form-label">Video Thumbnail</label>
+					<input id="thumbnailimage" class="form-control" type="file" accept="image/jpeg, image/png, image/jpg">
+					<span id="thumbError" style="color: red; display: none;"></span>
+				</div>
+
+				<!-- Custom Modal -->
+				<div id="customModal" class="modal">
+					<div class="modal-content">
+						<div class="modal-header">
+							<span class="modal-title">Media Editor</span>
+
+							<!-- Color Picker -->
+							<div class="color-picker-container" style="margin-bottom: 10px; display: flex; align-items: center; gap: 10px;">
+								<label for="bgColorPicker" style="font-weight: bold;">Background color:</label>
+								<input type="color" id="bgColorPicker" value="#FFFFFF">
+							</div>
+
+							<span class="close">&times;</span>
+						</div>
+						<div class="modal-body">
+							<div class="media-container">
+								<img id="cropperImage" style="max-width: 100%; display: none;">
+								<video id="videoPlayer" controls style="max-width: 100%; display: none;"></video>
+							</div>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="btnn" id="rotateLeft">↺</button>
+							<button type="button" class="btnn" id="rotateRight">↻</button>
+							<button type="button" class="btnn" id="flipHorizontal">⇆</button>
+							<button type="button" class="btnn" id="flipVertical">⇅</button>
+							<button type="button" class="btnn" id="zoomIn">+</button>
+							<button type="button" class="btnn" id="zoomOut">-</button>
+							<button type="button" class="btnn" id="refreshMedia">⟳</button>
+							<button type="button" class="btn apply" id="applyCrop">Apply</button>
+						</div>
+
+					</div>
+				</div>
+			</div>
+
+
+			<div class="page-container mb-2">
+				<div class="card-controls" style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+					<button id="addCardBtn" type="button" class="btn-primarys" style="display: none;">
+						Add Card
+					</button>
+					<div id="cardValidationMsg" style="color: red; font-size: 14px;">
+						Minimum 2 cards are required.
+					</div>
+				</div>
+
+				<div class="cards" id="mainCard">
+					<div id="header" class="headers"></div>
+					<hr class="divider">
+				</div>
+
+			</div>
+
+			<div class="col-md-12 mb-3">
+				<label class="form-label">Card Title</label>
+				<span id="charCount" class="text-muted float-end">0/120</span>
+				<div class="mb-3">
+					@Html.TextAreaFor(model => model.Cards[0].CardTitle, new
+						{
+							@class = "form-control text-area",
+							maxlength = 120,
+							id = "textcard"
+						})
+				</div>
+				<div class="text-end">
+					<button type="button" class="btn btn-sm btn-outline-primary" id="addVariable">
+						+ Add Variable
+					</button>
+					<button type="button" class="btn btn-sm btn-outline-secondary emojiBtn" data-target="textcard">😀</button>
+				</div>
+				<!-- Emoji Picker for Card Title -->
+				<div class="emojiPickerContainer" id="emojiPickerTitle" style="display: none; position: absolute; top: 38px; right: 380px; z-index: 1000;"></div>
+
+			</div>
+
+			<div class="col-md-12 mb-3">
+				<label class="form-label">Card Description</label>
+				<span id="descCharCount" class="text-muted float-end">0/2500</span>
+				<div class="mb-3">
+					@Html.TextAreaFor(model => model.Cards[0].CardDescription, new
+						{
+							@class = "form-control text-area",
+							maxlength = 2500,
+							id = "CardDescription"
+						})
+				</div>
+				<div class="text-end">
+					<button type="button" class="btn btn-sm btn-outline-primary" id="addVar">
+						+ Add Variable
+					</button>
+					<button type="button" class="btn btn-sm btn-outline-secondary emojiBtn" data-target="CardDescription">😀</button>
+				</div>
+				<!-- Emoji Picker for Card Description -->
+				<div class="emojiPickerContainer" id="emojiPickerDesc" style="display: none; position: absolute; top: 203px; right: 380px; z-index: 1000;"></div>
+			</div>
+
+			<div class="col-md-12 mb-4" id="textMessageField" style="display: none;">
+				<label class="form-label">Text Message</label>
+				<span id="textMessageCharCount" class="text-muted float-end">0/1000</span>
+				<div class="mb-3">
+					<textarea class="form-control text-area" id="TextMessage" rows="3" maxlength="1000">@Model?.TextMessage</textarea>
+				</div>
+				<div class="text-end">
+					<button type="button" class="btn btn-sm btn-outline-primary" id="addTextVar">
+						+ Add Variable
+					</button>
+					<button type="button" class="btn btn-sm btn-outline-secondary emojiBtn" data-target="TextMessage">😀</button>
+				</div>
+				<!-- Emoji Picker for Text Message -->
+				<div class="emojiPickerContainer" id="emojiPickerTextMessage" style="display: none; position: absolute; z-index: 1000;"></div>
+			</div>
+
+
+			<div class="container col-md-12">
+				<div class="custom-card">
+					<div class="d-flex justify-content-between align-items-center">
+						<h6 class="text-primary">Suggested Action/Reply Button</h6>
+						<button type="button" class="btn btn-sm btn-outline-primary" id="addSuggestion">+ Add Suggestion</button>
+					</div>
+					<hr style="margin:6px;">
+					<div class="text-center py-3 border rounded" id="suggestionContainer">
+						<p class="mb-0" id="noActions">There are no suggested actions yet</p>
+
+					</div>
+					<div class="d-flex justify-content-center mt-3 gap-3">
+						<button type="button" class="btn btn-sm btn-outline-primary" id="cancelSuggestion">Cancel</button>
+					</div>
+				</div>
+			</div>
+			<div class="modal-footers d-flex justify-content-end">
+				<button type="button" name="saveBtn" id="saveBtn" class="btn btn-primary" style="height:fit-content;">Submit For Approval</button>
+				<button type="button" class="btn btn-danger ms-2" id="resetBtn" style="height:fit-content;">Reset</button>
+			</div>
+		</div>
+
+
+		<div class="col-md-12 col-lg-3  col-12">
+			<div style="background-image: url('/image/ProductImages/mobile-preview.png'); height: 670px;  width: 350px; background-repeat: no-repeat; background-size: contain; margin: auto;">
+
+				<br>
+				<!-- Body -->
+				<div class="body" style=" background-image: url('/image/ProductImages/mobile-preview-bg.jpeg');  height: 91%; background-size: cover; width: 310px; border-radius: 20px;  margin-left: 15px;">
+					<div class="d-flex justify-content-between mx-2 " style="font-size: 11px;">
+						<div class="status-time " style="color: #000000;" id="status-time"></div>
+
+						<div class="status-icons">
+							<!-- WiFi Icon -->
+							<svg class="wifi-icon" width="14" height="14" viewBox="0 0 24 24">
+								<path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z" fill="#555" />
+							</svg>
+
+							<!-- Network Signal Icon -->
+							<svg class="network-icon" width="14" height="14" viewBox="0 0 24 24">
+								<path d="M2 22h20V2L2 22z" fill="#555" />
+							</svg>
+
+							<!-- Battery Icon -->
+							<svg class="battery-icon" width="18" height="14" viewBox="0 0 24 24">
+								<path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z" fill="#555" />
+								<path d="M7 10.5h10v3H7z" fill="#555" />
+							</svg>
+						</div>
+
+					</div>
+					<div class="header d-flex justify-content-between py-1 px-2" style="
+                    font-size: 12px;
+                    background: #ebebeb;color:rgb(0, 0, 0);">
+						<div class="">
+
+							<div class="chat-title">
+								<i class="fa-solid fa-arrow-left"></i>  <img class="border rounded-circle color-border" src="/image/ProductImages/cleaver-tap.png" width="48" alt="Isabella Bocouse"> &nbsp; Template Privew
+							</div>
+						</div>
+						<div class="pt-1">
+							<div class="actions">
+								<span class="action-icon">
+									<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check-icon lucide-shield-check"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
+								</span>
+								<span class="action-icon">
+									<svg width="18" height="18" viewBox="0 0 24 24">
+										<path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" fill="#555"></path>
+									</svg>
+								</span>
+							</div>
+						</div>
+					</div>
+
+					<div class="content">
+						<div class="mobilecard" style="width: 100%; max-height: 390px; overflow-y: auto;">
+							<div class="vertical">
+								<div id="preview-card" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRi7Z6nS0paslUx7X-rSOyNqmhge_ugyoMcFA&s');"></div>
+								<div class="text-container"></div>
+								<div class="btn-container"></div>
+							</div>
+							<div class="horizontal" style="border-radius: 15px; border: 1px solid #c6bfbf;">
+								<div id="horizontal-card" style="background-image: url('https://persib.co.id/images/No-Image-Placeholder.png');"></div>
+								<div class="horicontainer">
+									<div class="text-container">
+									</div>
+									<div class="btn-container">
+									</div>
+								</div>
+							</div>
+							<div class="richcards">
+								<div id="pre-card" style="text-align: center; margin: 2px;"></div>
+
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+	</div>
+</form>
+
+<script src="~/projectlibs/RCS/RcsTemplate.js" defer></script>
+<script src="~/projectlibs/RCS/TemplateMobile.js"></script>
+
+<script>
+	// Make the model available to JavaScript
+	window.templateModel = @Html.Raw(Json.Serialize(Model));
+</script>
+<script>
+	function updateTime() {
+		const now = new Date();
+		const hours = now.getHours();
+		const minutes = now.getMinutes();
+		const formattedTime =
+			(hours < 10 ? '0' : '') + hours + ':' +
+			(minutes < 10 ? '0' : '') + minutes;
+		document.getElementById('status-time').textContent = formattedTime;
+	}
+
+	updateTime();
+	setInterval(updateTime, 60000); // update every 60 seconds
+</script>
+<script>
+	function updateValidationNote() {
+		const templateType = document.getElementById("TemplateType").value;
+		const cardOrientation = document.getElementById("CardOrientation").value;
+		const mediaSize = document.getElementById("MediaSize")?.value;
+		const cardAlignment = document.getElementById("CardAlignment")?.value;
+
+		const verticalMediumNote = document.getElementById("verticalMediumNote");
+		const verticalSmallNote = document.getElementById("verticalSmallNote");
+		const verticalTallNote = document.getElementById("verticalTallNote");
+		const horizontalNote = document.getElementById("horizontalNote");
+
+		// Hide all notes first
+		verticalMediumNote.style.display = "none";
+		verticalSmallNote.style.display = "none";
+		verticalTallNote.style.display = "none";
+		horizontalNote.style.display = "none";
+
+		// Show vertical notes
+		if (templateType === "1" && cardOrientation === "1") {
+			if (mediaSize === "1") {
+				verticalMediumNote.style.display = "inline";
+			} else if (mediaSize === "2") {
+				verticalSmallNote.style.display = "inline";
+			} else if (mediaSize === "3") {
+				verticalTallNote.style.display = "inline";
+			}
+		}
+
+		// Show horizontal note for either alignment
+		if (cardOrientation === "2" && (cardAlignment === "1" || cardAlignment === "2")) {
+			horizontalNote.style.display = "inline";
+		}
+	}
+
+	document.getElementById("TemplateType").addEventListener("change", updateValidationNote);
+	document.getElementById("CardOrientation").addEventListener("change", updateValidationNote);
+	document.getElementById("MediaSize")?.addEventListener("change", updateValidationNote);
+	document.getElementById("CardAlignment")?.addEventListener("change", updateValidationNote);
+
+	window.addEventListener("DOMContentLoaded", updateValidationNote);
+</script>

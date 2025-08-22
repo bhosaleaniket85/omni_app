@@ -1,0 +1,224 @@
+﻿@model OmniApp.Data.DBModels.viewttscampaign
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using Microsoft.AspNetCore.Html
+@using OmniApp.Common.Infrastructure;
+@using OmniApp.Domain.UserModels
+
+
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@{
+
+    int role = workContext.CurrentUser.RoleId;
+    string currentUsername = workContext.CurrentUser.UserName;
+
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "PushedXMLHttpRequest";
+    Layout = isAjax ? null : $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<style>
+
+    table{
+    text-align: center;
+    }
+
+    .modal-content {
+    width: 112%
+    }
+</style>
+
+<div class="">
+
+    @if (role == (int)EnumUserRoles.Admin || role == (int)EnumUserRoles.Reseller)
+    {
+        @if (!isAjax)
+        {
+            <h6>TTS Pushed Campaign Report</h6>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Voice</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">TTS Pushed Campaign Report</li>
+                </ol>
+            </nav>
+        }
+        else
+        {
+            <h6>TTS Pushed Campaign Report</h6>
+        }
+        <hr />
+    }
+    else
+    {
+        <h5>TTS Campaign Report</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Voice</a></li>
+                <li class="breadcrumb-item active" aria-current="page">TTS Campaign Report</li>
+            </ol>
+        </nav>
+        <hr />
+    }
+
+   
+    <div class="">
+        <button type="button" class="btn btn-outline-info" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date Range </button>
+    </div>
+    <br>
+    <div class="accordion" id="DataFilter">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                <div class="accordion-body">
+                    <form id="frmFilter" class="row g-5">                   
+                        <div class="col-md-4">
+                            <label for="validationDefault01" class="form-label">Campaign Name </label>
+                            <input type="text" class="form-control" id="FilterTTSCampaignName" required>
+                        </div>
+
+                        <div class="col-md-4">
+                           <br>
+                            <button class="btn btn-outline-primary" id="btnTTSFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                            <button class="btn btn-outline-info" id="btnTTSClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                     
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+<div id="spinner-container" class="d-flex justify-content-center align-items-center ">
+    <div id="spinner" role="status" class="mt-5">
+        <span class="visually-hidden">Loading...</span>
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
+    </div>
+</div>
+    <div id="ttscampaignGridContainer">
+        @Html.AjaxGrid(Url.Action("TTSCampaignList", "TTSCampaignReport", new { area = "Voice" }),new {id="tts-campaignGrid"})
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditCampaign" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Campaign Info </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row" id="dvTable">
+                    <div class="col-md-6" style="border: 1px solid gray;border-radius: 9px 0 0 9px">
+                        <div class="col-md-12 text-center py-4">
+                            <h5>TTSCampaignDetail</h5>
+                        </div>
+                        <div class="">
+                            <table class="table table-bordered table-striped" id="tblOptionList" style="font-size: small;">
+                                <tr style="border:1px solid gray;"></tr>
+                                <tbody id="messagesTableCount" class="table" style="width:100%"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-6" style="border: 1px solid;border-radius:0 9px 9px 0 ">
+                        <div class="col-md-12 text-center py-4">
+                            <h5>Complete Status</h5>
+                        </div>
+                        <div class="">
+                            <div class="text-center">
+                                <div id="yourCanvasID" style="width: 50%; height: 300px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- this div displays the alert -->
+                <div id="noDataAlert" class="alert alert-danger" style="display: none;">
+                    <strong>For this ID, stats are not available!</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="mdlEditCallerId" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="">Update CallerID</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEdit">
+                <div class="modal-body">
+                    <div class="col-md-12">
+                        <input type="hidden" class="form-control" id="VoiceCampaignId" name="VoiceCampaignId">
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="lblCallerId" class="col-form-label">Caller Id :</label>
+                        <input type="text" id="CallerId" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="lblCallerId" class="col-form-label">New Caller Id:</label>
+                        <input type="text" id="newcallerid" class="form-control" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" onclick="SaveCallerId()" class="btn btn-primary">Save</button> &nbsp;
+                    <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<script src="~/projectlibs/voice/ttscamapigndetailreport.js"></script>
+<script>
+
+    $(function () {
+        var start = moment().subtract(2, 'days');
+        var end = moment().endOf('day');
+
+        function cb(start, end) {
+            $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY'));
+            updateGridData(start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'));
+        }
+
+        $('#reportrange').daterangepicker({
+            "showDropdowns": true,
+            "linkedCalendars": false,
+            startDate: start,
+            endDate: end,
+            ranges: {
+                'Today': [moment(), moment()],
+                'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                'This Month': [moment().startOf('month'), moment().endOf('month')],
+                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+            },
+            "cancelClass": "btn-info",
+        }, cb);
+
+        cb(start, end);
+        $('#reportrange').on('apply.daterangepicker', function (ev, picker) {
+            var selectedOption = $('#reportrange').val();
+        });
+    });
+
+    function updateGridData(startDate, endDate, selectedOption) {
+        // Encode the date values
+        startDate = encodeURIComponent(startDate);
+        endDate = encodeURIComponent(endDate);
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("startDate", startDate);
+        grid.url.searchParams.set("endDate", endDate);
+        grid.reload();
+    }
+
+
+</script>

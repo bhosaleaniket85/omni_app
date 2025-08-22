@@ -1,0 +1,631 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@{
+    ViewData["Title"] = "Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+    var SmsCampaignId = (int?)Context.Session.GetInt32("SmsCampaignId");
+    TempData["UserId"] = workContext.CurrentUser?.UserId ?? 0;
+
+}
+<style>
+    @* .spent-column {
+        width: 150px;
+    } *@
+     .voice-reports-container .nav-tabs {
+        border-bottom: none;
+        display: flex;
+        width: 100%;
+    }
+
+        .voice-reports-container .nav-tabs .nav-item {
+            flex: 1;
+            margin-right: 0 !important;
+        }
+
+        .voice-reports-container .nav-tabs .nav-link {
+            width: 100%;
+            background-color: #e0e0e0;
+            color: #333;
+       
+            transition: background-color 1s ease, color 1s ease;
+            justify-content: center;
+        }
+
+            .voice-reports-container .nav-tabs .nav-link.active {
+                background-color: #37715d !important;
+                color: #fff !important;
+                border-radius: 5px;
+            }
+            .nav-tabs .nav-link {
+    border-radius: 0;
+  
+}
+</style>
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5>Daily Campaigns</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Reports</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Daily Campaigns</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<hr />
+
+<div class="row align-items-center">
+    <!-- Date Range Picker -->
+    <div class="col-auto mb-4">
+        <button type="button" class="btn btn-outline-info btn-sm" id="reportrange">
+            <i class="fa-solid fa-calendar-days"></i>&nbsp; Date Range
+        </button>
+    </div>
+
+    <!-- SMS Header Tabs -->
+    <div class="col voice-reports-container">
+        <ul class="nav nav-tabs d-flex justify-content-around" id="InnerSMSTab" role="tablist">
+            <li id="liCampaignReport" class="nav-item">
+                <a href="#tabCampaignReport" id="tabCampaignReport-tab" class="nav-link active" data-toggle="tab" role="tab" aria-controls="tabCampaignReport" aria-selected="true" style="">
+                    <span class="fa-solid fa-bullhorn"></span>&nbsp;&nbsp;
+                    <span class="hidden-xs" style=" display: block; ">Campaign Report</span>
+                </a>
+            </li>
+            <li id="liDeliveryReport" class="nav-item">
+                <a href="#tabDeliveryReport" id="tabDeliveryReport-tab" class="nav-link" data-toggle="tab" role="tab" aria-controls="tabDeliveryReport" aria-selected="false" style="">
+                    <span class="fa-solid fa-envelope-circle-check fa-beat"></span>&nbsp;&nbsp;
+                    <span class="hidden-xs" style=" display: block; ">Delivery Report</span>
+                </a>
+            </li>
+            <li id="liScheduleReport" class="nav-item">
+                <a href="#tabScheduleReport" id="tabScheduleReport-tab" class="nav-link" data-toggle="tab" role="tab" aria-controls="tabScheduleReport" aria-selected="false" style="">
+                    <span class="fa-regular fa-calendar-check fa-beat"></span>&nbsp;&nbsp;
+                    <span class="hidden-xs" style=" display: block; ">Schedule Report</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- SMS body start -->
+<div class="row">
+    <div class="col-12 tab-content" id="InnerSMSTabContent">
+        <!-- Inner SMS Profile Tab Panel-->
+        <div class="tab-pane fade show active" id="tabCampaignReport" role="tabpanel" aria-labelledby="tabCampaignReport-tab">
+            <div id="divCampaignReport">
+                @await Html.PartialAsync("_CampaignReport")
+            </div>
+        </div>
+        <div class="tab-pane fade" id="tabDeliveryReport" role="tabpanel" aria-labelledby="tabDeliveryReport-tab">
+            <div id="divDeliveryReport">
+                @await Html.PartialAsync("_DeliveryReport")
+            </div>
+        </div>
+        <div class="tab-pane fade" id="tabScheduleReport" role="tabpanel" aria-labelledby="tabScheduleReport-tab">
+            <div id="divScheduleReport">
+                @await Html.PartialAsync("_ScheduleReport")
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#InnerSMSTab a').on('click', function (e) {
+                e.preventDefault();
+                $(this).tab('show');
+            })
+            $('#InnerSMSTab li:first-child a').tab('show');
+        });
+
+
+        $(function () {
+            //var start = moment().subtract(2, 'days');
+            var start = moment()
+            var end = moment();
+
+            // Retrieve stored values from session storage
+            const storedStartDate = sessionStorage.getItem('startDate');
+            const storedEndDate = sessionStorage.getItem('endDate');
+            const storedSmsCampaignId = sessionStorage.getItem('SmsCampaignId');
+
+            // Use stored values if available
+            if (storedStartDate && storedEndDate) {
+                start = moment(decodeURIComponent(storedStartDate), 'YYYY-MM-DD');
+                end = moment(decodeURIComponent(storedEndDate), 'YYYY-MM-DD');
+            }
+
+            // If SmsCampaignId is not already stored, store it
+            if (!storedSmsCampaignId) {
+                const SmsCampaignId = @Json.Serialize(SmsCampaignId); // Get the initial value from server-side
+                sessionStorage.setItem('SmsCampaignId', SmsCampaignId);
+            }
+
+            function cb(start, end) {
+                $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY'));
+
+                // Call updateGridData with selected dates and SmsCampaignId
+                updateGridData(start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'), sessionStorage.getItem('SmsCampaignId'));
+            }
+
+            $('#reportrange').daterangepicker({
+                "showDropdowns": true,
+                "linkedCalendars": false,
+                startDate: start,
+                endDate: end,
+                ranges: {
+                    'Today': [moment(), moment()],
+                    'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                    'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                    'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                    'This Month': [moment().startOf('month'), moment().endOf('month')],
+                    'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+                },
+                "cancelClass": "btn-warning",
+            }, cb);
+
+            // Initial call to set the date range and update the grid
+            cb(start, end);
+
+            // Event listener for when the date range is applied
+            $('#reportrange').on('apply.daterangepicker', function (ev, picker) {
+                // Store the new dates and SmsCampaignId in session storage
+                sessionStorage.setItem('startDate', encodeURIComponent(picker.startDate.format('YYYY-MM-DD')));
+                sessionStorage.setItem('endDate', encodeURIComponent(picker.endDate.format('YYYY-MM-DD')));
+
+                // Call updateGridData with the selected dates and SmsCampaignId
+                updateGridData(picker.startDate.format('YYYY-MM-DD'), picker.endDate.format('YYYY-MM-DD'), sessionStorage.getItem('SmsCampaignId'));
+                $('#btnDownload').css('display', 'block'); // Show download button if applicable
+            });
+        });
+
+        // This function is used for Reloading Grid on the basis of Date Range
+        function updateGridData(startDate, endDate, smsCampaignId) {
+            // Encode the date values and SmsCampaignId
+            startDate = encodeURIComponent(startDate);
+            endDate = encodeURIComponent(endDate);
+            SmsCampaignId = encodeURIComponent(smsCampaignId);
+
+            // Update the grid for Campaign Report
+            const campaignGrid = new MvcGrid(document.querySelector("#divCampaignReport .mvc-grid"));
+            campaignGrid.url.searchParams.set("startDate", startDate);
+            campaignGrid.url.searchParams.set("endDate", endDate);
+            campaignGrid.reload();
+
+            // Update the grid for Delivery Report
+            const deliveryGrid = new MvcGrid(document.querySelector("#divDeliveryReport .mvc-grid"));
+            deliveryGrid.url.searchParams.set("startDate", startDate);
+            deliveryGrid.url.searchParams.set("endDate", endDate);
+            deliveryGrid.url.searchParams.set("SmsCampaignId", smsCampaignId); // Include SmsCampaignId
+            deliveryGrid.reload();
+
+            // Update the grid for Schedule Report
+            const scheduleGrid = new MvcGrid(document.querySelector("#divScheduleReport .mvc-grid"));
+            scheduleGrid.url.searchParams.set("startDate", startDate);
+            scheduleGrid.url.searchParams.set("endDate", endDate);
+            scheduleGrid.reload();
+        }
+
+
+
+        function OnDeliveryReportClicked(smsCampaignId) {
+            debugger;
+            sessionStorage.setItem('smsCampaignId', smsCampaignId);
+            // Store the smsCampaignId in a hidden input field or a global variable if needed
+            $('#smsCampaignId').val(smsCampaignId);
+
+            // Switch to the second tab (index 1)
+            $('a[href="#tabDeliveryReport"]').tab('show');
+
+            // Optionally, you can handle further actions with smsCampaignId here
+            console.log("Selected SMS Campaign ID: " + smsCampaignId);
+            // Retrieve the date range from session storage or set default values
+            const startDate = sessionStorage.getItem('startDate') || moment().subtract(2, 'days').format('YYYY-MM-DD');
+            const endDate = sessionStorage.getItem('endDate') || moment().format('YYYY-MM-DD');
+
+            // Call updateGridData with the current date range and smsCampaignId
+            updateGridData(startDate, endDate, smsCampaignId);
+        }
+
+        function OnViewClicked(id) {
+            var tabNew = $('#messagesTableCount');
+            var canvas = document.getElementById('yourCanvasID');
+            var url = "@Url.Action("CampaignStatCountByCampaignId", "DailyCampaignActivity", new { area = "SMS" })";
+
+            $.get(url, { SmsCampaignId: id })
+                .done(function (data) {
+                    var a2 = JSON.parse(data);
+                    tabNew.empty();
+                    var ctx = canvas.getContext('2d');
+                    if (a2.length === 0) {
+                        $('#noDataAlert').show();
+                        $('#dvTable').hide();
+                        $('#mdlAddEditCampaign').modal('hide');
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    } else {
+                        $('#noDataAlert').hide();
+                        $('#dvTable').show();
+                        $.each(a2, function (key, value) {
+                            tabNew.append('<tr><td>' + value.DeliveryStatus + '</td><td>' + value.StatusCount + '</td></tr>');
+                        });
+                        var chartData = a2;
+                        var labels = [];
+                        var values = [];
+                        var backgroundColors = [];
+                        $.each(chartData, function (index, item) {
+                            labels.push(item.DeliveryStatus);
+                            values.push(item.StatusCount);
+                            if (item.DeliveryStatus === 'delivered') {
+                                backgroundColors.push('#2563eb');
+                            }
+                            else if (item.DeliveryStatus === 'sent') {
+                                backgroundColors.push('#16a34a');
+                            }
+                            else if (item.DeliveryStatus === 'rejected') {
+                                backgroundColors.push('#e11d48');
+                            }
+                        else {
+                                backgroundColors.push(getRandomColor());
+                            }
+                        });
+                        if (window.myPieChart) {
+                            window.myPieChart.destroy();
+                        }
+                        // Draw the pie chart only if there is data
+                        window.myPieChart = new Chart(ctx, {
+                            type: 'doughnut',
+                            data: {
+                                labels: labels,
+                                datasets: [{
+                                    data: values,
+                                    backgroundColor: backgroundColors
+                                }]
+                            },
+                            options: {
+                                responsive: false,
+                                plugins: {
+                                    legend: {
+                                        position: 'right',
+                                        labels: {
+
+                                            usePointStyle: true,
+                                            boxWidth: 10,
+                                            boxHeight: 10,
+                                            useBorderRadius: true,
+                                            borderRadius: 8,
+                                            padding: 20,
+                                            font: {
+                                                size: 12
+                                            }
+                                        },
+                                        chartArea: {
+                                            height: "50%",
+                                            width: "50%"
+                                        }
+                                    },
+                                    title: {
+                                        display: true,
+                                        text: 'Campaign Report'
+                                    }
+                                }
+                            }
+                        });
+                    }
+                    $('#mdlAddEditCampaign').modal('show');
+                })
+                .fail(function (xhr, status, error) {
+                    console.error(xhr.responseText);
+                });
+        }
+
+        var usedColors = [];
+
+        function getRandomColor() {
+            var letters = '0123456789ABCDEF';
+            var color = '#';
+            var newColor;
+            do {
+                for (var i = 0; i < 6; i++) {
+                    color += letters[Math.floor(Math.random() * 16)];
+                }
+                newColor = color;
+            } while (usedColors.includes(newColor));
+            usedColors.push(newColor);
+            return newColor;
+        }
+
+
+                  function exportData(SmsCampaignId, fileType) {
+                var url = `/SMS/CampaignReport/Export${fileType}?SmsCampaignId=${SmsCampaignId}`;
+                  $.ajax({
+                url: url,
+                type: 'GET',
+                success: function (response) {
+                    if (typeof response === "object" && response.success === false) {
+                         document.getElementById('download').style.display = 'none';
+                        showNotification('danger', response.message);
+                    } else {
+                        // File response - trigger download
+                        window.location.href = url;
+                        showNotification('success', 'File downloaded successfully.');
+                    }
+                },
+                error: function () {
+                     document.getElementById('download').style.display = 'none';
+                    showNotification('danger', 'Export failed. Please try again later.');
+                }
+            });
+            }
+
+                function OnDownloadClicked(SmsCampaignId) {
+                    exportData(SmsCampaignId, 'Csv');
+                }
+
+
+        function ReScheduleActoinClicked(id, date) {
+            debugger;
+            var selectedDate = new Date(date);
+            var localDate = new Date(selectedDate.getTime() - (selectedDate.getTimezoneOffset() * 60000)); // Convert to local time zone
+            var date = localDate.toISOString().split('T')[0];
+            var hours = selectedDate.getHours().toString().padStart(2, '0');
+            var minutes = selectedDate.getMinutes().toString().padStart(2, '0');
+            var time = hours + ':' + minutes;
+            $("#txtScheduleDate").val(date);
+            $("#txtScheduleTime").val(time);
+            $("#ScheduleSmsCampaignsId").val(id);
+            $('#mdlRescheduleSms').modal('show');
+        }
+
+        function ReScheduleSms() {
+            debugger;
+            var scheduleDate = $('#txtScheduleDate').val();
+            var scheduleTime = $('#txtScheduleTime').val();
+            var scheduleSmsCampaignsId = $('#ScheduleSmsCampaignsId').val();
+            var scheduleDateTime = scheduleDate + 'T' + scheduleTime;
+            $.ajax({
+                url: '@Url.Action("ScheduleSmsCampaign", "DailyCampaignActivity", new { area = "SMS" })',
+                type: 'POST',
+                data: {
+                    ScheduleSmsCampaignsId: scheduleSmsCampaignsId,
+                    ScheduleDate: scheduleDateTime
+                },
+                 success: function (response) {
+                    if(response.success){
+                         $('#mdlRescheduleSms').modal('hide');
+                         showNotification('success', response.message);
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                    }else{
+                             showNotification('danger', response.message);
+                    }
+                },
+                error: function (xhr, status, error) {
+                      showNotification('danger', error.message);
+                }
+            });
+        }
+
+             function OnDeleteActionClicked(id) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "Do you really want to delete this item?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        type: "POST",
+                        url: '@Url.Action("DeleteScheduledSms", "DailyCampaignActivity", new { area = "SMS" })',
+                        data: {
+                            ScheduleSmsCampaignsId: id,
+                        },
+                        success: function (data) {
+                            if (data.success) {
+
+                                  showNotification('success', data.message);
+                                const grid = new MvcGrid(document.querySelector("#divScheduleReport .mvc-grid"));
+                                grid.reload();
+                            } else {
+                                // Swal.fire('Failed!', data.message || 'Unable to delete the record.', 'error');
+                              showNotification('danger',  data.message || 'Unable to delete the record.');
+
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            // Swal.fire('Error', "Something went wrong: " + error, 'error');
+                              showNotification('danger',  "Something went wrong: " + error);
+                        }
+                    });
+                }
+            });
+        }
+
+
+        $(document).ready(function () {
+            // Handling filter and clear for the Campaign Report Grid
+            const campaignBtnFilter = document.getElementById('btnFilter');
+            const campaignBtnClear = document.getElementById('btnClear');
+
+            campaignBtnFilter.addEventListener('click', e => {
+                const campaignGrid = new MvcGrid(document.querySelector("#divCampaignReport .mvc-grid"));
+                campaignGrid.url.searchParams.set("CampaignName", document.getElementById('FilterCampaignName').value);
+                campaignGrid.url.searchParams.set("SenderId", document.getElementById('FilterSenderId').value.trim());
+                campaignGrid.url.searchParams.set("CreditUsed", document.getElementById('FilterCreditUsed').value);
+                campaignGrid.reload();
+            });
+
+            campaignBtnClear.addEventListener('click', e => {
+                const campaignGrid = new MvcGrid(document.querySelector("#divCampaignReport .mvc-grid"));
+                document.getElementById('FilterCampaignName').value = "";
+                document.getElementById('FilterSenderId').value = "";
+                document.getElementById('FilterCreditUsed').value = "";
+                campaignGrid.url.searchParams.set("CampaignName", "");
+                campaignGrid.url.searchParams.set("SenderId", "");
+                campaignGrid.url.searchParams.set("CreditUsed", "");
+                campaignGrid.reload();
+            });
+
+           
+            // Handling filter and clear for the Delivery Report Grid
+            const deliveryBtnFilter = document.getElementById('btnFilterDelivery');
+            const deliveryBtnClear = document.getElementById('btnClearDelivery');
+
+            deliveryBtnFilter.addEventListener('click', e => {
+                const deliveryGrid = new MvcGrid(document.querySelector("#divDeliveryReport .mvc-grid"));
+                deliveryGrid.url.searchParams.set("Number", document.getElementById('FilterNumber').value);
+                deliveryGrid.url.searchParams.set("SenderId", document.getElementById('FilterDeliverySenderId').value.trim());
+                deliveryGrid.url.searchParams.set("DeliveryStatus", document.getElementById('FilterDeliveryStatus').value);
+                deliveryGrid.url.searchParams.set("Message", document.getElementById('FilterMessage').value);
+                deliveryGrid.reload();
+            });
+
+            deliveryBtnClear.addEventListener('click', e => {
+                const deliveryGrid = new MvcGrid(document.querySelector("#divDeliveryReport .mvc-grid"));
+                document.getElementById('FilterNumber').value = "";
+                document.getElementById('FilterDeliverySenderId').value = "";
+                document.getElementById('FilterDeliveryStatus').value = "";
+                document.getElementById('FilterMessage').value = "";
+                deliveryGrid.url.searchParams.set("Number", "");
+                deliveryGrid.url.searchParams.set("SenderId", "");
+                deliveryGrid.url.searchParams.set("DeliveryStatus", "");
+                deliveryGrid.url.searchParams.set("Message", "");
+                deliveryGrid.reload();
+            });
+
+            // Handling filter and clear for the Schedule Report Grid
+                const scheduleBtnFilter = document.getElementById('btnFilterSchedule');
+                const scheduleBtnClear = document.getElementById('btnClearSchedule');
+
+                scheduleBtnFilter.addEventListener('click', e => {
+                    debugger;
+                const scheduleGrid = new MvcGrid(document.querySelector("#divScheduleReport .mvc-grid"));
+                    scheduleGrid.url.searchParams.set("CampaignName", document.getElementById('FilterScheduleCampaignName').value);
+                    scheduleGrid.url.searchParams.set("SenderId", document.getElementById('FilterScheduleSenderId').value);
+                    scheduleGrid.url.searchParams.set("CreditUsed", document.getElementById('FilterScheduleCreditUsed').value);
+                    scheduleGrid.reload();
+                });
+
+                scheduleBtnClear.addEventListener('click', e => {
+                const scheduleGrid = new MvcGrid(document.querySelector("#divScheduleReport .mvc-grid"));
+                    document.getElementById('FilterScheduleCampaignName').value = "";
+                    document.getElementById('FilterScheduleSenderId').value = "";
+                    document.getElementById('FilterScheduleCreditUsed').value = "";
+                    scheduleGrid.url.searchParams.set("CampaignName", "");
+                    scheduleGrid.url.searchParams.set("SenderId", "");
+                    scheduleGrid.url.searchParams.set("CreditUsed", "");
+                    scheduleGrid.reload();
+                });
+        });
+
+        // $(document).ready(function () {
+        //     // Handling filter and clear for the Schedule Report Grid
+        //     const scheduleBtnFilter = document.getElementById('btnFilterSchedule');
+        //     const scheduleBtnClear = document.getElementById('btnClearSchedule');
+
+        //     scheduleBtnFilter.addEventListener('click', e => {
+        //         debugger;
+        //         alert('Filtering Schedule Report');
+        //         const scheduleGrid = new MvcGrid(document.querySelector("#divScheduleReport .mvc-grid"));
+        //         scheduleGrid.url.searchParams.set("CampaignName", document.getElementById('FilterCampaignName_').value);
+        //         scheduleGrid.url.searchParams.set("SenderId", document.getElementById('FilterSenderId_').value.trim());
+        //         scheduleGrid.url.searchParams.set("CreditUsed", document.getElementById('FilterCreditUsed_').value);
+        //         scheduleGrid.reload();
+        //     });
+
+        //     scheduleBtnClear.addEventListener('click', e => {
+        //         debugger;
+        //         alert('Clearing Schedule Report Filters');
+        //         const scheduleGrid = new MvcGrid(document.querySelector("#divScheduleReport .mvc-grid"));
+        //         document.getElementById('FilterCampaignName_').value = "";
+        //         document.getElementById('FilterSenderId_').value = "";
+        //         document.getElementById('FilterCreditUsed_').value = "";
+        //         scheduleGrid.url.searchParams.set("CampaignName", "");
+        //         scheduleGrid.url.searchParams.set("SenderId", "");
+        //         scheduleGrid.url.searchParams.set("CreditUsed", "");
+        //         scheduleGrid.reload();
+        //     });
+        // });
+
+
+
+        function OnDeliveryDownloadClicked() {
+            debugger;
+            var UserId = parseInt('@TempData["UserId"]', 10);
+            var startDate = $('#reportrange').data('daterangepicker').startDate.format('YYYY-MM-DD' + " 00:00:00.000");
+            var endDate = $('#reportrange').data('daterangepicker').endDate.format('YYYY-MM-DD') + " 23:59:59.999";
+
+            var SmsCampaignId = sessionStorage.getItem('smsCampaignId');
+
+            if (SmsCampaignId !== null && SmsCampaignId !== "0") {
+                exportDeliveryData('SmsCampaignId', SmsCampaignId, startDate, endDate);
+            } else if (UserId !== null && UserId !== 0) {
+                exportDeliveryData('userId', UserId, startDate, endDate);
+            } else {
+                console.error("UserId is not available. No ID found.");
+            }
+        }
+        function exportDeliveryData(idType, idValue, startDate, endDate) {
+            debugger;
+            if (idValue !== null && idValue !== 0) {
+                var url = `/SMS/DailyCampaignActivity/ExportReport?${idType}=${idValue}&Fromdate=${startDate}&Todate=${endDate}`;
+                var xhr = new XMLHttpRequest();
+                xhr.addEventListener('load', function () {
+                    if (xhr.status === 200) {
+                        var contentType = xhr.getResponseHeader('Content-Type');
+                        var contentDisposition = xhr.getResponseHeader('Content-Disposition');
+
+                        if (contentType === 'application/zip') {
+                            var fileName = contentDisposition && contentDisposition.indexOf('filename=') !== -1
+                                ? contentDisposition.split('filename=')[1].trim().replace(/"/g, '')
+                                : `${idType === 'smsCampaignId' ? 'DeliveryReport.zip' : 'UserReport.zip'}`;
+
+                            var blob = new Blob([xhr.response], { type: 'application/zip' });
+                            var link = document.createElement('a');
+                            link.href = window.URL.createObjectURL(blob);
+                            link.target = '_blank';
+                            link.download = fileName;
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                        } else {
+                            console.error("Unexpected response content type.");
+                        }
+                    } else {
+                        console.error("Error occurred while exporting:", xhr.statusText);
+                        alert("Error occurred while exporting.");
+                    }
+                });
+
+                xhr.addEventListener('error', function () {
+                    console.error("Request failed.");
+                    alert("Error occurred while exporting.");
+                });
+
+                xhr.open('GET', url);
+                xhr.responseType = 'blob';
+                xhr.send();
+            } else {
+                console.error(`${idType} is null or 0. No ID found.`);
+            }
+        }
+
+    </script>
+}

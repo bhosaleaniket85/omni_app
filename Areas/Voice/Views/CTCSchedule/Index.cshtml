@@ -1,0 +1,192 @@
+﻿@model IQueryable<OmniApp.Data.DBModels.ScheduleCtcCampaign>
+@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Schedule Report";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+
+}
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">Schedule CTC Campaign Report</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Voice</a></li>
+                <li class="breadcrumb-item"><a href="#">Schedule CTC Campaign Reports</a></li>
+            </ol>
+        </nav>
+    </div>
+
+</div>
+<hr>
+<div id="DataFilter">
+    <div>
+        <h2 id="headingOne">
+            <button type="button" class="btn btn-outline-info float-start btn-sm" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date range </button></br>
+        </h2>
+
+    </div>
+</div>
+<div class="">
+    <div class="accordion" id="DataFilter">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    @* <i class="ai-collapse pe-lg-3"></i>  Filter Records *@
+                </button>
+            </h2>
+
+        </div>
+    </div>
+
+    <div id="campaignGridContainer">
+        @Html.AjaxGrid(Url.Action("CTCScheduleReportList", "CTCSchedule"))
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlRescheduleCTC" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">ReSchedule CTC</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvRescheduleCTC">
+                @await Html.PartialAsync("_ReScheduleCTC")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function ReScheduleActoinClicked(id, date) {
+        debugger;
+
+        var selectedDate = new Date(date);
+        var date = selectedDate.toISOString().split('T')[0];
+        var hours = selectedDate.getHours().toString().padStart(2, '0');
+        var minutes = selectedDate.getMinutes().toString().padStart(2, '0');
+        var time = hours + ':' + minutes;
+
+        $("#txtScheduleDate").val(date);
+        $("#txtScheduleTime").val(time);
+        $("#CtcCampaignId").val(id);
+        $('#mdlRescheduleCTC').modal('show');
+    }
+    function ReScheduleCTC() {
+        debugger;
+        var scheduleDate = $('#txtScheduleDate').val();
+        var scheduleTime = $('#txtScheduleTime').val();
+        var ctcCampaignId = $('#CtcCampaignId').val();
+        var scheduleDateTime = scheduleDate + 'T' + scheduleTime;
+
+        $.ajax({
+            url: '@Url.Action("CTCScheduleCampaign", "CTCSchedule", new { area = "Voice" })',
+            type: 'POST',
+            data: {
+                CtcCampaignId: ctcCampaignId,
+                ScheduleDate: scheduleDateTime
+            },
+            success: function (response) {
+                if(response.success){
+                    $('#mdlRescheduleCTC').modal('hide');
+                    showNotification('success', response.message);
+                    const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                    grid.reload();
+                }else{
+                     showNotification('danger', response.message);
+                }         
+            },
+            error: function (xhr, status, error) {
+                showNotification('danger', 'Error: ' + error);
+            }
+        });
+    }
+    function OnCTCDeleteActionClicked(id, userId) {
+             Swal.fire({
+        title: 'Are you sure?',
+        text: 'Do you really want to delete this item?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it!',
+        cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("DeleteScheduledCTC", "CTCSchedule", new { area = "Voice" })',
+                    data: {
+                        CtcCampaignId: id,
+                        UserId: userId
+                    },
+                    success: function (data) {
+                        if(data.success){
+                            showNotification('success', data.message);
+                            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                            grid.reload();
+                        }else{
+                            showNotification('danger', error.responseText);
+                        }                       
+                    },
+                    error: function (xhr, status, error) {
+                        showNotification('danger', 'Error: ' + error);
+                    }
+                });
+             }
+        });
+    }
+
+    $(function () {
+        var start = moment().subtract(2, 'days');
+        var end = moment();
+
+        function cb(start, end) {
+            $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY'));
+            updateGridData(start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'));
+        }
+
+        $('#reportrange').daterangepicker({
+            "showDropdowns": true,
+            "linkedCalendars": false,
+            startDate: start,
+            endDate: end,
+            ranges: {
+                'Today': [moment(), moment()],
+                'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                'This Month': [moment().startOf('month'), moment().endOf('month')],
+                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+            },
+            "cancelClass": "btn-warning",
+        }, cb);
+
+        cb(start, end);
+        $('#reportrange').on('apply.daterangepicker', function (ev, picker) {
+            var selectedOption = $('#reportrange').val();
+            GetDateRange(selectedOption);
+        });
+    });
+
+    function updateGridData(startDate, endDate, selectedOption) {
+        // Encode the date values
+        startDate = encodeURIComponent(startDate);
+        endDate = encodeURIComponent(endDate);
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("startDate", startDate);
+        grid.url.searchParams.set("endDate", endDate);
+        grid.reload();
+    }
+</script>
+
+
+
+

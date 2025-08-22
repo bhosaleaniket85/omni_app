@@ -1,0 +1,101 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@using OmniApp.Data.DBModels
+@using OmniApp.Services.RepoInterfaces
+@inject IRemarksService remarksService
+@using static OmniApp.Core.Utilities.Helper
+
+@model IQueryable<CtcCdr>
+
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.CallDateTime).Titled("Call Date");
+        columns.Add(model => model.AgentCallInitDateTime).Titled("Agent InitDate");
+        columns.Add(model => model.AgentNumber).Titled("Agent Number");
+        columns.Add(model => model.AgentCallStatus).Titled("Agent CallStatus");
+        columns.Add(model => model.CallerCallStatus).Titled("Caller CallStatus");
+        columns.Add(model => model.AgentCallInitDateTime).Titled("Agent InitDate");
+        columns.Add(model => model.CallerCallInitDateTime).Titled("Receiver InitDate");
+        columns.Add(model => model.CallerNumber).Titled("Receiver Number");
+        columns.Add(model => model.CallerCallStatus).Titled("Receiver CallStatus");
+        columns.Add(model => model.AgentDuration).Titled("Agent Duration");
+        columns.Add(model => model.CallerDuration).Titled("Duration");
+        columns.Add(model => model.CreditUsed).Titled("Credit");
+        columns.Add(model => model.ChannelNumber).Titled("Channel");
+        columns.Add(model => model.RequestId)
+            .Titled("Download")
+            .RenderedAs(model =>
+            {
+                if (model.CallerCallStatus == "ANSWERED")
+                {
+                    var data = model.RequestId + ".wav";
+                    if (data != null)
+                    {
+                        var path = "/TempRecordFile/" + data;
+                        var link = $"<div style='display: flex; align-items: center;'>";
+                        link += $"<input type='checkbox' name='ID' value='{data}' class='flat-red chkCheckBoxId' />&nbsp";
+                        link += $"<audio id='audio-{data}' controls='controls' style='margin-right: 5px;'><source src='{path}' type='audio/wav'></audio>";
+                        link += $"<a href='#' onclick='GetDownloadLink(\"{model.RequestId}\");'><i class='fa-solid fa-download' aria-hidden='true'></i></a>";
+                        link += $"</div>";
+                        return link;
+                    }
+                }
+                return "-";
+            })
+            .Encoded(false);
+        columns.Add()
+            .Titled("Remarks")
+            .RenderedAs(model =>
+            {
+                if (model.RequestId != null)
+                {
+                    return $"<a href='#' onclick=\"GetRemarks({model.CtcCdrId}, '{model.RequestId}', '{model.AgentNumber}', '{model.CallerNumber}', '{model.ChannelNumber}')\"><u>Remark</u></a>";
+                }
+                return "-";
+            })
+            .Encoded(false);
+
+        columns.Add(model => remarksService.GetCTCRemarks(model.CtcCdrId).Result)
+       .Titled("RemarksStatus")
+       .RenderedAs(model =>
+       {
+           var remarksList = remarksService.GetCTCRemarks(model.CtcCdrId).Result;
+           if (remarksList != null && remarksList.Any())
+           {
+               var remarks = remarksList.Select(r => r.RemarksStatus);
+               return string.Join("<br />", remarks);
+           }
+           return "-";
+       })
+       .Encoded(false);
+
+        columns.Add()
+            .Titled("Action")
+            .RenderedAs(model =>
+            {
+                if (model.CallerCallStatus != "ANSWERED")
+                {
+                    return $"<button type='button' class='btn btn-circle btn-primary' onclick=\"MakeCall({model.UserId}, {model.RequestId}, '{model.CallerNumber}', '{model.AgentNumber}', '{model.ChannelNumber}', {model.CtcCdrId})\">MakeCall</button>";
+                }
+                else
+                {
+                    return "<label class='badge bg-primary bg-opacity-10 text-primary fs-xs ms-3' ><b>CallOriginated</b></label>";
+                }
+            })
+            .Encoded(false);
+    })
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+    .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)

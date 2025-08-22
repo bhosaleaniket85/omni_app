@@ -1,0 +1,170 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Common.Infrastructure
+@using OmniApp.Domain.Commons
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject IWorkContext workContext
+
+<script src="~/js/site.js"></script>
+@{
+    var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+    var allowedProducts = await workContext.GetAllowedProductIdsAsync();
+}
+
+<!-- Move these to the head section to load before any partial content -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<style>
+    /* From Uiverse.io by shah1345 */
+    .button2 {
+        display: inline-block;
+        transition: all 0.2s ease-in !important;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+        color: #090909;
+        padding: 0.7em 1.7em;
+        cursor: pointer !important;
+        font-size: 18px;
+        border-radius: 13px !important;
+        background: #e8e8e8;
+        border: 1px solid #e8e8e8;
+        box-shadow: 1px 4px 14px #c5c5c5, 3px 2px 4px #ffffff !important;
+    }
+
+        .button2:active {
+            color: #666;
+            box-shadow: inset 4px 4px 12px #c5c5c5, inset -4px -4px 12px #ffffff;
+        }
+
+        .button2:before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%) scaleY(1) scaleX(1.25);
+            top: 100%;
+            width: 140%;
+            height: 180%;
+            background-color: rgba(0, 0, 0, 0.05);
+            border-radius: 50%;
+            display: block;
+            transition: all 0.5s 0.1s cubic-bezier(0.55, 0, 0.1, 1);
+            z-index: -1;
+        }
+
+        .button2:after {
+            content: "";
+            position: absolute;
+            left: 55%;
+            transform: translateX(-50%) scaleY(1) scaleX(1.45);
+            top: 180%;
+            width: 160%;
+            height: 190%;
+            background-color: rgb(120, 238, 230);
+            border-radius: 50%;
+            display: block;
+            transition: all 0.5s 0.1s cubic-bezier(0.55, 0, 0.1, 1);
+            z-index: -1;
+        }
+
+        .button2:hover {
+            color: #ffffff;
+            border: 1px solid #009087;
+        }
+
+            .button2:hover:before {
+                top: -35%;
+                background-color: #009087;
+                transform: translateX(-50%) scaleY(1.3) scaleX(0.8);
+            }
+
+            .button2:hover:after {
+                top: -45%;
+                background-color: #009087;
+                transform: translateX(-50%) scaleY(1.3) scaleX(0.8);
+            }
+
+    .nav-link.active {
+        border-bottom: none !important;
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    }
+
+    .nav-tabs {
+        gap: 8px;
+    }
+
+    .offcanvas.offcanvas-end {
+        max-width: 400px;
+    }
+      .voice-reports-container .nav-tabs {
+        border-bottom: none;
+        display: flex;
+        width: 100%;
+            gap: 2px;
+    }
+
+        .voice-reports-container .nav-tabs .nav-item {
+            flex: 1;
+            margin-right: 0 !important;
+        }
+
+        .voice-reports-container .nav-tabs .nav-link {
+            width: 100%;
+            background-color: #e0e0e0;
+            color: #333;
+       
+            transition: background-color 1s ease, color 1s ease;
+            justify-content: center;
+        }
+
+            .voice-reports-container .nav-tabs .nav-link.active {
+                background-color: #37715d !important;
+                color: #fff !important;
+                border-radius: 5px;
+            }
+            .nav-tabs .nav-link {
+  border-radius: 5px;
+  
+}
+</style>
+<div class="voice-reports-container">
+
+
+<ul class="nav nav-tabs pt-2" id="productTabs" role="tablist">
+    @if (allowedProducts.Contains((int)EnumProducts.SMS))
+    {
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-tab="sms" onclick="activateTab(this, 'sms')" type="button" role="tab"><i class="fa-regular fa-message"></i> &nbsp; SMS Statistics</button>
+        </li>
+    }
+    @if (allowedProducts.Contains((int)EnumProducts.RCSMessage))
+    {
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-tab="rcs" onclick="activateTab(this, 'rcs')" type="button" role="tab"><i class="fa-brands fa-google"></i> &nbsp; RCS Statistics</button>
+        </li>
+    }
+    @if (allowedProducts.Contains((int)EnumProducts.Voice))
+    {
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-tab="voice" onclick="activateTab(this, 'voice')" type="button" role="tab"><i class="fa-solid fa-voicemail"></i> &nbsp; Voice Statistics</button>
+        </li>
+    }
+    @if (allowedProducts.Contains((int)EnumProducts.ClickToCall))
+    {
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-tab="ctc" onclick="activateTab(this, 'ctc')" type="button" role="tab"><i class="fa-solid fa-chart-bar"></i> &nbsp;CTC Statistics</button>
+        </li>
+    }
+    @if (allowedProducts.Contains((int)EnumProducts.TextToSpeech))
+    {
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-tab="tts" onclick="activateTab(this, 'tts')" type="button" role="tab"><i class="fa-solid fa-chart-line"></i> &nbsp; TTS Statistics</button>
+        </li>
+    }
+</ul>
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+<div id="tab-content-holder" class="mt-3"></div>
+</div>
+<script src="~/projectlibs/admin/datewisestatisticscommonjs.js"></script>

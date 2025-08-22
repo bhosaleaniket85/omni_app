@@ -1,0 +1,69 @@
+﻿@model OmniApp.Data.DBModels.viewivrcampaigns
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<div class="">
+    <h5>CampaignInfo</h5>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">IVR</a></li>
+            <li class="breadcrumb-item"><a href="#">IVR Campaigns</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Campaign Info</li>
+        </ol>
+    </nav>
+    <hr />
+
+    <div class="accordion mt-2" id="DataFilter">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                <div class="accordion-body">
+                    <form id="frmFilter" class="row">
+                        <div class="col-md-3 mt-2">
+                            <label for="validationDefault01" class="form-label">CampaignName :</label>
+                            <input type="text" class="form-control" id="FilterCampaignName" required>
+                        </div>
+                        <div class="col-md-3 mt-2">
+                            <label for="validationDefault01" class="form-label">ChannelNumber :</label>
+                            <input type="text" class="form-control" id="FilterChannelNumber" required>
+                        </div>
+                        <div class="col-md-3 mt-2">
+                            <label for="validationDefault01" class="form-label">UserName :</label>
+                            <input type="text" class="form-control" id="FilterUserName" required>
+                        </div>
+                        <div class="col-md-3 mt-0 mt-md-2" >
+                            <br>
+                            <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                            <button class="btn btn-outline-info mb-1" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                        
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="campaignGridContainer">
+        @Html.AjaxGrid(Url.Action("CampaignInfoList", "CampaignInfo", new { area = "IVR" }))
+    </div>
+</div>
+
+<script src="~/projectlibs/IVR/CampaignInfo.js"></script>
+<script>
+    function redirectToVoiceFlowBuilder(UserId) {
+        window.location.href = `/Voice/VoiceFlowBuilder/Index?id=${UserId}`;
+    }
+
+</script>

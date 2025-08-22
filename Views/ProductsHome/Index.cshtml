@@ -1,0 +1,867 @@
+﻿@{
+    var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+
+}
+<style>
+    .custom-tooltip-container {
+        position: relative;
+        display: inline-block;
+    }
+
+    /* Tooltip content inside button */
+    .custom-tooltip-content {
+        position: absolute;
+        bottom: 140%;
+        left: 50%;
+        transform: translateX(-50%);
+        visibility: hidden;
+        opacity: 0;
+        width: 240px;
+    @* background: linear-gradient(135deg, #007bff 0%, #00c6ff 100%); *@
+  color: #fff;
+        text-align: center;
+        padding: 15px;
+        font-size: 14px;
+        border-radius: 15px;
+        transition: all 0.4s ease;
+        z-index: 10;
+        box-shadow: 0px 10px 20px rgba(0, 123, 255, 0.3);
+        clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+    }
+
+    /* Show tooltip on hover */
+    .custom-tooltip-btn:hover .custom-tooltip-content {
+        visibility: visible;
+        opacity: 1;
+        transform: translateX(-50%) translateY(-10px);
+    }
+
+    /* Tooltip arrow */
+    .custom-tooltip-arrow {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        margin-left: -10px;
+        width: 0;
+        height: 0;
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-top: 10px solid #007bff;
+    }
+
+    /* Tooltip text */
+    .custom-tooltip-text {
+        font-size: 14px;
+        line-height: 1.5;
+        letter-spacing: 0.5px;
+    }
+
+    /* Optional: style the badge */
+    .status-badge {
+        float: right !important;
+        background-color: red;
+        color: white;
+        padding: 3px 7px;
+        border-radius: 50%;
+        font-size: 12px;
+        margin-right: 8px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+
+        .status-badge.active {
+            background-color: #2ecc71; /* green */
+        }
+        .card-body{
+            padding: 0;
+        }
+</style>
+
+<style>
+    @* .text-green {
+        color: #37715d;
+    } *@
+
+    .h-120 {
+        height: 145px;
+        width: 145px;
+    }
+
+
+
+    .div {
+        font-family: sans-serif;
+        display: flex;
+        justify-content: start;
+        align-items: start;
+        height: fit-content;
+    @* overflow: hidden; *@
+    }
+
+    .carousel {
+        padding: 25px 20px;
+    }
+
+    .carousel-content {
+        display: flex;
+        flex-flow: row wrap;
+        justify-content: flex-start;
+        gap: 13px;
+    }
+
+    .cards {
+        display: flex;
+        flex-flow: column nowrap;
+        width: 194px;
+        padding: 12px 10px;
+        border-radius: 10px;
+    }
+
+    .card-photo img {
+        width: 50px;
+        margin-bottom: .5rem;
+        pointer-events: none;
+        margin: 0 auto;
+        padding-bottom: 8px;
+    }
+
+    .cards p {
+        font-size: 13px;
+    }
+
+    /* CSS */
+    .button-62 {
+        background: linear-gradient(to right, #576a81, #45a29e);
+        border: 0;
+        border-radius: 12px;
+        color: #FFFFFF;
+        cursor: pointer;
+        display: inline-block;
+        font-family: -apple-system, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 2.5;
+        outline: transparent;
+        padding: 0 1rem;
+        text-align: center;
+        text-decoration: none;
+        transition: box-shadow .2s ease-in-out;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: manipulation;
+        white-space: nowrap;
+    }
+
+        .button-62:not([disabled]):focus {
+            box-shadow: 0 0 .25rem rgba(0, 0, 0, 0.5), -.125rem -.125rem 1rem rgba(71, 225, 239, 0.5), .125rem .125rem 1rem rgba(90, 159, 255, 0.5);
+        }
+
+        .button-62:not([disabled]):hover {
+            box-shadow: 0 0 0.15rem rgb(0 0 0 / 23%), -0.1rem -0.1rem 0.5rem #576a8140, 0.1rem 0.1rem 0.5rem #45a29e42;
+        }
+
+    .cardShadow {
+        box-shadow: inset 0 8px 12px 0 rgb(185 198 203 / 30%);
+        border-radius: 12px;
+        ";
+    }
+
+        .cardShadow h6 {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+
+        .cardShadow p {
+            line-height: 18px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+    .card {
+        border-radius: 12px;
+    }
+
+    .cardHeader {
+        background: #d3d7db;
+        padding: 10px 20px;
+        margin-bottom: 0;
+    }
+
+    .card-body.pt-0 {
+        padding: 0;
+    }
+
+    @@media(max-width:728px) {
+        .carousel-content {
+            justify-content: center;
+        }
+    }
+
+</style>
+
+<div class="mb-3">
+    <div class="">
+        <div class="card-body p-0">
+            <div class="d-flex justify-content-between cardHeader align-items-center" style="border-top-left-radius: 12px;border-top-right-radius: 12px;">
+                <div>
+                    <h5 class="card-title text-green mb-0"> Channels <i class="fa-solid fa-chalkboard"></i></h5>
+                </div>
+                <div>
+                    <a class="btn btn-info btn-sm" title="Daily Consumption" asp-controller="DailyConsumption"
+                       asp-action="Index" style="padding: 7px !important;">
+                        <i class="fa-solid fa-money-bill-transfer"></i> &nbsp; <span class="d-none d-md-block"> Daily Consumption</span>
+                    </a>
+                </div>
+            </div>
+            <div>
+
+                <div class="div">
+                    <div class="carousel">
+                        <div class="carousel-content">
+                            <div class="cards card-photo border cardShadow" data-product="SMS">
+
+                                <div class="custom-tooltip-container">
+                                    <span class="custom-tooltip-btn">
+                                        <span class="status-badge"></span>
+                                        <div class="custom-tooltip-content">
+                                            <span class="custom-tooltip-arrow"></span>
+                                            <p class="custom-tooltip-text"></p>
+                                        </div>
+                                    </span>
+                                </div>
+
+
+
+                                <img src="~/Image/ProductImages/sms-logo.png" style="width: 54px;" alt="A person's hand holding a sparkler"
+                                     title="Photo by Cristian Escobar for Unsplash">
+                                <h6>SMS</h6>
+                                <p>Instant, reliable messaging to any phone !</p>
+                                <a href="javascript:void(0);" class="button-62">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    Campaign
+                                </a>
+                            </div>
+
+
+                            <div class="cards card-photo border cardShadow" data-product="RCSMessage">
+                                <div class="custom-tooltip-container">
+                                    <span class="custom-tooltip-btn">
+                                        <span class="status-badge"></span>
+                                        <div class="custom-tooltip-content">
+                                            <span class="custom-tooltip-arrow"></span>
+                                            <p class="custom-tooltip-text"></p>
+                                        </div>
+                                    </span>
+                                </div>
+                                <img src="~/Image/ProductImages/rcs-logo.png" style="width: 54px;" alt=""
+                                     title="Photo by Cristian Escobar for Unsplash">
+                                <h6>RCS</h6>
+                                <p>Rich, interactive messaging with media support !</p>
+                                <a href="javascript:void(0);" class="button-62">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    Campaign
+                                </a>
+
+                            </div>
+                            <div class="cards card-photo border cardShadow" data-product="Voice">
+
+                                <div class="custom-tooltip-container">
+                                    <span class="custom-tooltip-btn">
+                                        <span class="status-badge"></span>
+                                        <div class="custom-tooltip-content">
+                                            <span class="custom-tooltip-arrow"></span>
+                                            <p class="custom-tooltip-text"></p>
+                                        </div>
+                                        </button>
+                                </div>
+                                <img src="~/Image/ProductImages/voice.png" alt=""
+                                     title="Photo by Cristian Escobar for Unsplash">
+                                <h6>Voice</h6>
+                                <p>Connect customers instantly through high-quality voice !</p>
+                                <a href="javascript:void(0);" class="button-62">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    Campaign
+                                </a>
+
+                            </div>
+                            <div class="cards card-photo border cardShadow" data-product="IVR">
+                                <div class="custom-tooltip-container">
+                                    <span class="custom-tooltip-btn">
+                                        <span class="status-badge"></span>
+                                        <div class="custom-tooltip-content">
+                                            <span class="custom-tooltip-arrow"></span>
+                                            <p class="custom-tooltip-text"></p>
+                                        </div>
+                                        </button>
+                                </div>
+                                <img src="~/Image/ProductImages/ivr-tech.png" alt=""
+                                     title="Photo by Cristian Escobar for Unsplash">
+                                <h6>IVR</h6>
+                                <p>Smart call routing with voice menus !</p>
+                                <a href="javascript:void(0);" class="button-62">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    Campaign
+                                </a>
+
+                            </div>
+                            <div class="cards card-photo border cardShadow" data-product="TextToSpeech">
+                                <div class="custom-tooltip-container">
+                                    <span class="custom-tooltip-btn">
+                                        <span class="status-badge"></span>
+                                        <div class="custom-tooltip-content">
+                                            <span class="custom-tooltip-arrow"></span>
+                                            <p class="custom-tooltip-text"></p>
+                                        </div>
+                                        </button>
+                                </div>
+                                <img src="~/Image/ProductImages/test-to-speech.png" alt=""
+                                     title="Photo by Cristian Escobar for Unsplash">
+                                <h6>Text-to-Speech</h6>
+                                <p>Convert text into natural-sounding voice !</p>
+                                <a href="javascript:void(0);" class="button-62">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    Campaign
+                                </a>
+
+                            </div>
+                            <div class="cards card-photo border cardShadow" data-product="ClickToCall">
+                                <div class="custom-tooltip-container">
+                                    <span class="custom-tooltip-btn">
+                                        <span class="status-badge"></span>
+                                        <div class="custom-tooltip-content">
+                                            <span class="custom-tooltip-arrow"></span>
+                                            <p class="custom-tooltip-text"></p>
+                                        </div>
+                                        </button>
+                                </div>
+                                <img src="~/Image/ProductImages/ctc.png" alt="ctc"
+                                     title="Photo by Cristian Escobar for Unsplash">
+                                <h6>ClickToCall</h6>
+                                <p>Simplify customer outreach with click-to-call !</p>
+                                <a href="javascript:void(0);" class="button-62">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    Campaign
+                                </a>
+
+                            </div>
+                            <div class="cards border cardShadow card-photo" data-product="WhatsApp">
+                                <div class="custom-tooltip-container">
+                                    <span class="custom-tooltip-btn">
+                                        <span class="status-badge"></span>
+                                        <div class="custom-tooltip-content">
+                                            <span class="custom-tooltip-arrow"></span>
+                                            <p class="custom-tooltip-text"></p>
+                                        </div>
+                                        </button>
+                                </div>
+                                <img src="~/Image/ProductImages/whatsapp-logo.png"
+                                     alt=""
+                                     title="Photo by Cristian Escobar for Unsplash">
+
+                                <h6>WhatsApp</h6>
+                                <p>Secure, trusted messaging on WhatsApp Business !</p>
+                                <a href="javascript:void(0);" class="button-62">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    Campaign
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mb-3">
+    <div class="">
+        <div class="card-body p-0">
+            <h5 class="card-title text-green cardHeader"> Utilities <i class="fa-solid fa-screwdriver-wrench"></i></h5>
+            @* <hr /> *@
+            <div class="d-flex flex-wrap gap-3  justify-content-center justify-content-md-start carousel">
+
+                <div class="cards card-photo border cardShadow" data-product="URLShortener">
+                    <div class="custom-tooltip-container">
+                        <span class="custom-tooltip-btn">
+                            <span class="status-badge"></span>
+                            <div class="custom-tooltip-content">
+                                <span class="custom-tooltip-arrow"></span>
+                                <p class="custom-tooltip-text"></p>
+                            </div>
+                            </button>
+                    </div>
+                    <img src="~/Image/ProductImages/yrl-shorter.png" width="50" alt="url" />
+                    <h6>URL Shortener</h6>
+                    <p>Used for sharing links on social media.</p>
+                    <a href="javascript:void(0);" class="button-62">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Visit
+                    </a>
+                </div>
+
+                <div class="cards card-photo border cardShadow" data-product="Workflow">
+                    <div class="custom-tooltip-container">
+                        <span class="custom-tooltip-btn">
+                            <span class="status-badge"></span>
+                            <div class="custom-tooltip-content">
+                                <span class="custom-tooltip-arrow"></span>
+                                <p class="custom-tooltip-text"></p>
+                            </div>
+                            </button>
+                    </div>
+                    <img src="~/Image/ProductImages/workflow.png" width="50" alt="workflow" />
+                    <h6>Workflow</h6>
+                    <p>Manual, automated, or a combination of both.</p>
+                    <a href="javascript:void(0);" class="button-62">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Visit
+                    </a>
+                </div>
+
+
+                <div class="cards card-photo border cardShadow" data-product="TemplateCategory">
+                    <div class="custom-tooltip-container">
+                        <span class="custom-tooltip-btn">
+                            <span class="status-badge"></span>
+                            <div class="custom-tooltip-content">
+                                <span class="custom-tooltip-arrow"></span>
+                                <p class="custom-tooltip-text"></p>
+                            </div>
+                            </button>
+                    </div>
+                    <img src="~/Image/ProductImages/template.png" width="50" alt="Template Category" />
+                    <h6>Template Category</h6>
+                    <p>Manual, automated, or a combination of both.</p>
+                    <a href="javascript:void(0);" class="button-62">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Visit
+                    </a>
+                </div>
+                <div class="cards card-photo border cardShadow" data-product="APIs">
+                    <div class="custom-tooltip-container">
+                        <span class="custom-tooltip-btn">
+                            <span class="status-badge"></span>
+                            <div class="custom-tooltip-content">
+                                <span class="custom-tooltip-arrow"></span>
+                                <p class="custom-tooltip-text"></p>
+                            </div>
+                            </button>
+                    </div>
+                    <img src="~/Image/ProductImages/api.png" style="width: 46px;" alt="API" />
+                    <h6>API's</h6>
+                    <p>Converts written text into sounding spoken audio</p>
+                    <a class="button-62">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Visit
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="mb-3">
+    <div class="">
+        <div class="card-body p-0">
+            <h5 class="card-title text-green cardHeader"> Plugins <i class="fa-solid fa-link"></i></h5>
+            @* <hr /> *@
+            <div class="d-flex flex-wrap gap-3  justify-content-center justify-content-md-start carousel">
+
+                @* -----Shopify----  *@
+
+                <div class="cards card-photo border cardShadow" data-product="Shopify">
+                    <div class="custom-tooltip-container">
+                        <span class="custom-tooltip-btn">
+                            <span class="status-badge"></span>
+                            <div class="custom-tooltip-content">
+                                <span class="custom-tooltip-arrow"></span>
+                                <p class="custom-tooltip-text"></p>
+                            </div>
+                            </button>
+                    </div>
+                    <img src="~/Image/ProductImages/shopify-image.png" width="50" alt="shopify" />
+                    <h6>Shopify</h6>
+                    <p>With Shopify, users can manage everything.</p>
+                    <a href="javascript:void(0);" class="button-62">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Plugins
+                    </a>
+
+                </div>
+
+                @* -----Cleaver Tap----  *@
+
+                <div class="cards card-photo border cardShadow" data-product="CleaverTap">
+                    <div class="custom-tooltip-container">
+                        <span class="custom-tooltip-btn">
+                            <span class="status-badge"></span>
+                            <div class="custom-tooltip-content">
+                                <span class="custom-tooltip-arrow"></span>
+                                <p class="custom-tooltip-text"></p>
+                            </div>
+                            </button>
+                    </div>
+                    <img src="~/Image/ProductImages/cleaver-tap.png" width="50" alt="cleavertap" />
+                    <h6>Cleaver Tap</h6>
+                    <p>CleverTap is widely used by Product.</p>
+                    <a href="javascript:void(0);" class="button-62">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Plugins
+                    </a>
+                </div>
+
+                @* ----- Zoho Flow ----  *@
+
+                <div class="cards card-photo border cardShadow" data-product="ZohoFlow">
+                    <div class="custom-tooltip-container">
+                        <span class="custom-tooltip-btn">
+                            <span class="status-badge"></span>
+                            <div class="custom-tooltip-content">
+                                <span class="custom-tooltip-arrow"></span>
+                                <p class="custom-tooltip-text"></p>
+                            </div>
+                            </button>
+                    </div>
+                    <img src="~/Image/ProductImages/quabe.png" style="width: 47px;" alt="zohoflow" />
+                    <h6>Zoho Flow</h6>
+                    <p>It is supports a wide range of apps.</p>
+                    <a href="javascript:void(0);" class="button-62">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Plugins
+                    </a>
+                </div>
+
+                @* -----Plabbly----  *@
+
+                <div class="cards card-photo border cardShadow" data-product="Plabbly">
+                    <div class="custom-tooltip-container">
+                        <span class="custom-tooltip-btn">
+                            <span class="status-badge"></span>
+                            <div class="custom-tooltip-content">
+                                <span class="custom-tooltip-arrow"></span>
+                                <p class="custom-tooltip-text"></p>
+                            </div>
+                            </button>
+                    </div>
+                    <img src="~/Image/ProductImages/pabbly-image.png" width="50" alt="plabbly" />
+                    <h6>Plabbly</h6>
+                    <p>Pabbly helps businesses streamline repetitive tasks.</p>
+                    <a href="javascript:void(0);" class="button-62">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Plugins
+                    </a>
+                </div>
+
+                @* -----Freshworks----  *@
+
+                <div class="cards card-photo border cardShadow" data-product="Freshworks">
+                    <div class="custom-tooltip-container">
+                        <span class="custom-tooltip-btn">
+                            <span class="status-badge"></span>
+                            <div class="custom-tooltip-content">
+                                <span class="custom-tooltip-arrow"></span>
+                                <p class="custom-tooltip-text"></p>
+                            </div>
+                            </button>
+                    </div>
+                    <img src="~/Image/ProductImages/lines-munu.png" width="50" alt="freshworks" />
+                    <h6>Freshworks</h6>
+                    <p>customer engagement and software company.</p>
+                    <a href="javascript:void(0);" class="button-62">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Plugins
+                    </a>
+                </div>
+
+                @* -----Moengage----  *@
+
+                <div class="cards card-photo border cardShadow" data-product="Moengage">
+                    <div class="custom-tooltip-container">
+                        <span class="custom-tooltip-btn">
+                            <span class="status-badge"></span>
+                            <div class="custom-tooltip-content">
+                                <span class="custom-tooltip-arrow"></span>
+                                <p class="custom-tooltip-text"></p>
+                            </div>
+                            </button>
+                    </div>
+                    <img src="~/Image/ProductImages/spam-keyword.png" width="50" alt="moengage" />
+                    <h6>Moengage</h6>
+                    <p>mobile-first and digital-first businesses.</p>
+                    <a href="javascript:void(0);" class="button-62">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Plugins
+                    </a>
+                </div>
+
+                @* -----Google Sheets----  *@
+
+                <div class="cards card-photo border cardShadow" data-product="GoogleSheets">
+                    <div class="custom-tooltip-container">
+                        <span class="custom-tooltip-btn">
+                            <span class="status-badge"></span>
+                            <div class="custom-tooltip-content">
+                                <span class="custom-tooltip-arrow"></span>
+                                <p class="custom-tooltip-text"></p>
+                            </div>
+                            </button>
+                    </div>
+                    <img src="~/Image/ProductImages/google-sheets.png" width="50" alt="gsheet" />
+                    <h6>Google Sheets</h6>
+                    <p>Widely used by individuals and businesses.</p>
+                    <a href="javascript:void(0);" class="button-62">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Plugins
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+        const productRoutes = {
+            "SMS": { controller: "ComposeSMS", area: "SMS" },
+            "RCSMessage": { controller: "RCSSendMessage", area: "RCSMessage" },
+            "Voice": { controller: "OriginateCall", area: "Voice" },
+            "IVR": { controller: "CampaignsFlow", area: "Voice" },
+            "TextToSpeech": { controller: "OriginateTtsCall", area: "Voice" },
+            "ClickToCall": { controller: "OriginateClickToCall", area: "Voice" },
+        };
+
+    //     document.addEventListener("DOMContentLoaded", function () {
+    //         fetch('/ProductsHome/GetAssignedProducts')
+    //             .then(response => response.json())
+    //             .then(assignedProducts => {
+    //                 document.querySelectorAll(".cards").forEach(card => {
+    //                     const product = card.getAttribute("data-product");
+    //                     const badge = card.querySelector(".status-badge");
+    //                     const CustomTooltipText = card.querySelector(".custom-tooltip-text");
+    //                     const goButton = card.querySelector("a");
+    //                     debugger;
+    //                     if (assignedProducts.includes(product)) {
+    //                         CustomTooltipText.textContent = `You have access to the ${product} product.`;
+    //                         badge.textContent = "✓";
+    //                         badge.classList.add("active");
+    //     const tooltipContent = card.querySelector(".custom-tooltip-content");
+    // tooltipContent.style.background = "linear-gradient(135deg, #007bff 0%, #00c6ff 100%)"; // blue gradient
+    //                         goButton.onclick = function () {
+    //                             debugger;
+    //                             const route = productRoutes[product];
+    //                             if (route) {
+    //                                 localStorage.setItem("selectedProduct", product);
+    //                                 loadComposePage(route.area, route.controller, product);
+    //                             }
+    //                             else if (product == "TemplateCategory") {
+    //                                 showSweetAlertTemplateCategory();
+    //                             }
+    //                             else if (product == "APIs") {
+    //                                 window.location.href = '/ApiHome/Index';
+    //                             }
+    //                             else {
+    //                                 showSweetAlert();
+    //                             }
+    //                         };
+    //                     } else {
+    //                         badge.textContent = "✕";
+    //                         CustomTooltipText.textContent = `You do not have access to the ${product} product.`;
+
+    //                         badge.classList.remove("active");
+    // const tooltipContent = card.querySelector(".custom-tooltip-content");
+    // tooltipContent.style.background = "linear-gradient(135deg, #ff4e50 0%, #f9d423 100%)";
+    //                         goButton.onclick = function () {
+    //                             showSweetAlert(product);
+    //                         };
+    //                     }
+
+    //                 });
+    //             })
+    //             .catch(error => console.error('Error fetching assigned products:', error));
+    //     });
+             document.addEventListener("DOMContentLoaded", function () {
+                fetch('/ProductsHome/GetAssignedProducts')
+        function showSweetAlert(product) {
+            console.log(`You do not have access to the "${product}" product.`);
+            if (typeof product !== 'undefined') {
+                Swal.fire({
+                    icon: 'warning',
+                       html: `<h3 style="font-size:20px; margin:0;color:black;">💻 Please Update Your Plan ...</h3>
+               <p style="font-size:13px;padding-top:8px;">Reach out to the administrator for access.</p>`,
+
+                    confirmButtonText: 'OK'
+                });
+            } else {
+              Swal.fire({
+                  html: `<h3 style="font-size:20px; margin:0;color:black;">🚧 Product Under Development...</h3>
+               <p style="font-size:13px;padding-top:8px;">Coming Soon...</p>`,
+                icon: "warning",
+                confirmButtonText: "OK"
+            });
+            }
+        }
+    @* function showSweetAlert() {
+        Swal.fire({
+            title: "🚧 Product Under Development",
+            text: "Coming Soon...",
+            icon: "warning",
+            confirmButtonText: "OK"
+        });
+    } *@
+        function showSweetAlertTemplateCategory() {
+            Swal.fire({
+
+                html: `<h3 style="font-size:20px;color:black;">📱 Select Template Category </h3> <hr> <br>
+                                <a class=" button-62 me-2 mb-2" href="SMS/ManageTemplate/Index" target="_self">Sms Template <i class="fa-regular fa-message"></i></a>|
+                                <a  class="button-62 me-2 mb-2" href="RCSMessage/RCSTemplate/Index" target="_self">RCS Template <i class="fa-solid fa-g"></i></a>|
+                                <a  class="button-62 me-2 mb-2" href="#" target="_self">Whatsapp Template <i class="fa-brands fa-whatsapp"></i></a> `,
+
+                confirmButtonText: "OK"
+            });
+        }
+        function loadComposePage(area, controller, product) {
+            localStorage.setItem("selectedProduct", product);
+            localStorage.setItem("activeNav","Campaign")
+            const url = `/${area}/${controller}/Index`;
+            window.location.href = url;
+        }
+</script>
+
+@* 
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        fetch('/ProductsHome/GetAssignedProducts')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Failed to fetch assigned products.");
+                }
+                return response.json();
+            })
+            .then(products => {
+                // Loop through and log each product
+                products.forEach(product => {
+                    console.log("Product Name:", product.productName);
+                    console.log("Is Product Show:", product.isProductShow);
+                });
+            })
+            .catch(error => {
+                console.error("Error fetching products:", error);
+            });
+    });
+</script> *@
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        fetch('/ProductsHome/GetAssignedProducts')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Failed to fetch assigned products.");
+                }
+                return response.json();
+            })
+            .then(assignedProducts => {
+
+                // Loop through all product cards
+             document.querySelectorAll(".cards").forEach(card => {
+                const product = card.getAttribute("data-product");
+                const badge = card.querySelector(".status-badge");
+                const tooltipText = card.querySelector(".custom-tooltip-text");
+                const goButton = card.querySelector("a");
+                const tooltipContent = card.querySelector(".custom-tooltip-content");
+
+                const matchedProduct = assignedProducts.find(p => p.productName === product);
+                // If no match, we still show if visibility is not explicitly true
+                const isVisible = matchedProduct?.isProductHide == true;
+                if (!isVisible) {
+                    // ✅ Show card
+                    card.classList.remove("d-none");
+
+                    if (matchedProduct) {
+                        tooltipText.textContent = `You have access to the ${product} product.`;
+                        badge.textContent = "✓";
+                        badge.classList.add("active");
+                        tooltipContent.style.background = "linear-gradient(135deg, #007bff 0%, #00c6ff 100%)";
+
+                        goButton.onclick = function () {
+                            const route = productRoutes[product];
+                            if (route) {
+                                localStorage.setItem("selectedProduct", product);
+                                loadComposePage(route.area, route.controller, product);
+                            } else if (product === "TemplateCategory") {
+                                showSweetAlertTemplateCategory();
+                            } else if (product === "APIs") {
+                                window.location.href = '/ApiHome/Index';
+                            } else {
+                                showSweetAlert(); // Product under development
+                            }
+                        };
+                    } else {
+                        tooltipText.textContent = `${product} is available but not assigned.`;
+                        badge.textContent = "✗";
+                        badge.classList.remove("active");
+                        tooltipContent.style.background = "linear-gradient(135deg, #ff4e50 0%, #f9d423 100%)";
+                            goButton.onclick = function () {
+                                showSweetAlert(product);
+                            };
+                    }
+
+                } else {
+                    // ❌ Hide card
+                    card.classList.add("d-none");
+                }
+            });
+
+            })
+            .catch(error => {
+                console.error("Error fetching assigned products:", error);
+            });
+    });
+
+    const productRoutes = {
+        "SMS": { controller: "ComposeSMS", area: "SMS" },
+        "RCSMessage": { controller: "RCSSendMessage", area: "RCSMessage" },
+        "Voice": { controller: "OriginateCall", area: "Voice" },
+        "IVR": { controller: "CampaignsFlow", area: "Voice" },
+        "TextToSpeech": { controller: "OriginateTtsCall", area: "Voice" },
+        "ClickToCall": { controller: "OriginateClickToCall", area: "Voice" }
+    };
+
+    function showSweetAlert(product) {
+        if (typeof product !== 'undefined') {
+            Swal.fire({
+                icon: 'warning',
+                html: `<h3 style="font-size:20px; margin:0;color:black;">💻 Please Update Your Plan ...</h3>
+                       <p style="font-size:13px;padding-top:8px;">Reach out to the administrator for access.</p>`,
+                confirmButtonText: 'OK'
+            });
+        } else {
+            Swal.fire({
+                html: `<h3 style="font-size:20px; margin:0;color:black;">🚧 Product Under Development...</h3>
+                       <p style="font-size:13px;padding-top:8px;">Coming Soon...</p>`,
+                icon: "warning",
+                confirmButtonText: "OK"
+            });
+        }
+    }
+
+    function showSweetAlertTemplateCategory() {
+        Swal.fire({
+            html: `<h3 style="font-size:20px;color:black;">📱 Select Template Category </h3><hr><br>
+                   <a class="button-62 me-2 mb-2" href="SMS/ManageTemplate/Index" target="_self">Sms Template <i class="fa-regular fa-message"></i></a> |
+                   <a class="button-62 me-2 mb-2" href="RCSMessage/RCSTemplate/Index" target="_self">RCS Template <i class="fa-solid fa-g"></i></a> |
+                   <a class="button-62 me-2 mb-2" href="#" target="_self">Whatsapp Template <i class="fa-brands fa-whatsapp"></i></a>`,
+            confirmButtonText: "OK"
+        });
+    }
+
+    function loadComposePage(area, controller, product) {
+        localStorage.setItem("selectedProduct", product);
+        localStorage.setItem("activeNav", "Campaign");
+        window.location.href = `/${area}/${controller}/Index`;
+    }
+</script>
+
+

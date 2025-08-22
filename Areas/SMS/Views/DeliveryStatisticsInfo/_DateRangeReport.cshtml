@@ -1,0 +1,127 @@
+﻿<div class="" id="dvTable">
+    <div class="">
+        <table class=" table mt-2 table-hover table-striped" id="tblOptionList">
+            <tr>
+                <th >Date</th>
+                <th >Delivered</th>
+                <th >Undelivered</th>
+                <th >Expired</th>
+                <th >Sent</th>
+                <th >Rejected</th>
+                <th >Other</th>
+                <th >Total Submit</th>
+            </tr>
+            <tbody id="messagesTableCount" class="table" style="width:100%"></tbody>
+        </table>
+        <button class="btn btn-primary" onclick="DownloadFile()" style="position: absolute; right:0;margin-right:85px;bottom:36px;"><i class="ai-download"></i>&nbsp;Download</button>
+    <br />
+    </div>
+</div>
+
+<script>
+    var dateWiseData;
+    $(document).ready(function () {
+        try {
+            var jsoDateWiseData = '@Html.Raw(TempData["DateWiseData"])';
+            var noData = '@ViewData["NoData"]' === 'True';
+            var tabnew = $('#messagesTableCount');
+
+            $('#ErrorContainer').hide().empty(); // Clear previous errors
+            tabnew.empty(); // Clear table rows
+
+            if (noData || !jsoDateWiseData || jsoDateWiseData === "[]") {
+                // No data: Show message inside table
+                tabnew.html('<tr><td colspan="8" class="text-center"><b>No data found for the selected date range.</b></td></tr>');
+            } else {
+                var a2 = JSON.parse(jsoDateWiseData);
+                console.log(a2);
+
+                if (a2.length > 0) {
+                    $.each(a2, function (key, value) {
+                        const ReceivedDate = new Date(value.ReceivedDate);
+                        const day = ReceivedDate.getDate().toString().padStart(2, '0');
+                        const month = (ReceivedDate.getMonth() + 1).toString().padStart(2, '0');
+                        const year = ReceivedDate.getFullYear();
+                        const formattedDate = `${day}-${month}-${year}`;
+
+                        tabnew.append('<tr>' +
+                            '<td>' + formattedDate + '</td>' +
+                            '<td>' + value.Delivered + '<a href="#" onclick="ViewDelstatus(\'delivered\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-success"></i></a></td>' +
+                            '<td>' + value.Undelivered + '<a href="#" onclick="ViewDelstatus(\'undelivered\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-info"></i></a></td>' +
+                            '<td>' + value.Expired + '<a href="#" onclick="ViewDelstatus(\'expired\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-info"></i></a></td>' +
+                            '<td>' + value.Sent + '<a href="#" onclick="ViewDelstatus(\'sent\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-success"></i></a></td>' +
+                            '<td>' + value.Rejected + '<a href="#" onclick="ViewDelstatus(\'rejected\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-danger"></i></a></td>' +
+                            '<td>' + value.Other + '<a href="#" onclick="ViewDelstatus(\'blacklist\',\'' + value.ReceivedDate + '\')"><i class="ai-bar-chart-2 text-dark"></i></a></td>' +
+                            '<td>' + value.TotalSubmit + '</td>' +
+                            '</tr>');
+                    });
+                } else {
+                    tabnew.html('<tr><td colspan="8" class="text-center"><b>No data found for the selected date range.</b></td></tr>');
+                }
+            }
+
+            $('#dvTable').show(); // Always show the container
+        } catch (err) {
+            console.log(err);
+            var alertHtml = '<center><div role="alert" class="text-danger">' +
+                '<div><b>Error loading data. Please try again.</b></div>' +
+                '</div></center>';
+            if ($('#ErrorContainer').length === 0) {
+                $('#dvTable').before('<div id="ErrorContainer"></div>');
+            }
+            $('#ErrorContainer').html(alertHtml);
+            $('#ErrorContainer').show();
+        }
+    });
+
+
+    function DownloadFile() {
+        const table = document.getElementById("tblOptionList");
+        const rows = table.querySelectorAll("tr");
+        let csv = [];
+
+        for (let i = 0; i < rows.length; i++) {
+            const row = [], cols = rows[i].querySelectorAll("td, th");
+            for (let j = 0; j < cols.length; j++) {
+                row.push(cols[j].innerText);
+            }
+            csv.push(row.join(","));
+        }
+
+        const csvData = new Blob([csv.join("\n")], { type: "text/csv" });
+        const downloadLink = document.createElement("a");
+        downloadLink.href = URL.createObjectURL(csvData);
+        downloadLink.download = "Delivery_Stats_Report.csv";
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+    }
+    // function DownloadFile() {
+    //     debugger;
+    //     $.ajax({
+    //         url: '/SMS/DeliveryStatisticsInfo/DownloadCSV',
+    //         type: 'POST',
+    //         success: function (data) {
+    //             // Create a Blob containing the CSV data
+    //             const csvData = new Blob([data], { type: "text/csv" });
+
+    //             // Create a link element to download the CSV file
+    //             const downloadLink = document.createElement("a");
+    //             downloadLink.href = URL.createObjectURL(csvData);
+    //             downloadLink.download = "Delivery_Statistics_Report.csv";
+    //             document.body.appendChild(downloadLink);
+    //             downloadLink.click();
+    //         },
+    //         error: function (xhr, status, error) {
+    //             console.error(xhr.responseText);
+    //         }
+    //     });
+    // }
+
+    function BindSMSAllData() {
+        var tbodySMSTodayReport = $('#tbodySMSTodayReport');
+        tbodySMSTodayReport.empty();
+        $.each(dateWiseData, function (key, value) {
+            tbodySMSTodayReport.append('<tr>' + '<td>' + value.DeliveryStatus + '</td>' + '<td>' + value.StatusCount + '</td></tr>');
+        });
+    }
+</script>

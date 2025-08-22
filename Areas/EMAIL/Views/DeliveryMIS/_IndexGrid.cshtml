@@ -1,0 +1,141 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.SmsModels
+@model IQueryable<DeliveryStatisticModel>
+@using OmniApp.Domain.Commons
+
+@{
+    var currentArea = ViewContext.RouteData.Values["area"]?.ToString();
+    bool isRedirected =ViewBag.IsRedirected;
+} 
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        @* columns.Add(model => model.ReceivedDate).Titled("Date").Sortable(true).Encoded(false); *@
+        @* columns.Add(model => model.ReceivedDate.ToString("dd-MMM-yyyy")).Titled("ReceivedDate").Sortable(true); *@
+        columns.Add(model => model.ReceivedDate)
+                .Titled("ReceivedDate")
+                .Sortable(true)
+                .RenderedAs(model => model.ReceivedDate.ToString("dd-MMM-yyyy"));
+        columns.Add(model => model.Delivered).Titled("Delivered").Sortable(true)
+           .RenderedAs(model =>
+           {
+               if (model.Delivered == 0)
+               {
+                   return $"<div style=\"text-align:center;\">0</div>";
+               }
+               @* else if (currentArea == "Admin") *@
+               else if (isRedirected)
+               {
+                   // Hide icon for the Admin area
+                   return $"<div style=\"text-align:center;\">{model.Delivered}</div>";
+               }
+               else
+               {
+                   return $"<div style=\"text-align:center;\">{model.Delivered}&nbsp;<a href=\"#\" onclick=\"ViewDelstatus('delivered', '{model.ReceivedDate:yyyy-MM-dd HH:mm:ss}')\"><i class=\"fa fa-chart-simple text-success\"></i></a></div>";
+               }
+           }).Encoded(false);
+        columns.Add(model => model.Undelivered).Titled("Undelivered").Sortable(true)
+         .RenderedAs(model =>
+         {
+             if (model.Undelivered == 0)
+             {
+                 return $"<div style=\"text-align:center;\">0</div>";
+             }
+             else if (isRedirected)
+             {
+                 // Hide icon for the Admin area
+                 return $"<div style=\"text-align:center;\">{model.Undelivered}</div>";
+             }
+             else
+             {
+                 return $"<div style=\"text-align:center;\">{model.Undelivered}&nbsp;<a href=\"#\" onclick=\"ViewDelstatus('undelivered', '{model.ReceivedDate:yyyy-MM-dd HH:mm:ss}')\"><i class=\"fa fa-chart-simple text-info\"></i></a></div>";
+             }
+         }).Encoded(false);
+        columns.Add(model => model.Expired).Titled("Expired").Sortable(true)
+           .RenderedAs(model =>
+           {
+               if (model.Expired == 0)
+               {
+                   return $"<div style=\"text-align:center;\">0</div>";
+               }
+               else if (isRedirected)
+               {
+                   // Hide icon for the Admin area
+                   return $"<div style=\"text-align:center;\">{model.Expired}</div>";
+               }
+               else
+               {
+                   return $"<div style=\"text-align:center;\">{model.Expired}&nbsp;<a href=\"#\" onclick=\"ViewDelstatus('expired', '{model.ReceivedDate:yyyy-MM-dd HH:mm:ss}')\"><i class=\"fa fa-chart-simple text-warning\"></i></a></div>";
+               }
+           }).Encoded(false);
+        columns.Add(model => model.Sent).Titled("Sent").Sortable(true)
+           .RenderedAs(model =>
+           {
+               if (model.Sent == 0)
+               {
+                   return $"<div style=\"text-align:center;\">0</div>";
+               }
+               else if (isRedirected)
+               {
+                   // Hide icon for the Admin area
+                   return $"<div style=\"text-align:center;\">{model.Sent}</div>";
+               }
+               else
+               {
+                   return $"<div style=\"text-align:center;\">{model.Sent}&nbsp;<a href=\"#\" onclick=\"ViewDelstatus('sent', '{model.ReceivedDate:yyyy-MM-dd HH:mm:ss}')\"><i class=\"fa fa-chart-simple text-primary\"></i></a></div>";
+               }
+           }).Css("text-center").Encoded(false);
+        columns.Add(model => model.Rejected).Titled("Rejected").Sortable(true)
+           .RenderedAs(model =>
+           {
+               if (model.Rejected == 0)
+               {
+                   return $"<div style=\"text-align:center;\">0</div>";
+               }
+               else if (isRedirected)
+               {
+                   // Hide icon for the Admin area
+                   return $"<div style=\"text-align:center;\">{model.Rejected}</div>";
+               }
+               else
+               {
+                   return $"<div style=\"text-align:center;\">{model.Rejected}&nbsp;<a href=\"#\" onclick=\"ViewDelstatus('rejected', '{model.ReceivedDate:yyyy-MM-dd HH:mm:ss}')\"><i class=\"fa fa-chart-simple text-danger\"></i></a></div>";
+               }
+           }).Encoded(false);
+        columns.Add(model => model.Other).Titled("Other").Sortable(true)
+           .RenderedAs(model =>
+           {
+               if (model.Other == 0)
+               {
+                   return $"<div style=\"text-align:center;\">0</div>";
+               }
+               else if (isRedirected)
+               {
+                   // Hide icon for the Admin area
+                   return $"<div style=\"text-align:center;\">{model.Other}</div>";
+               }
+               else
+               {
+                   return $"<div style=\"text-align:center;\">{model.Other}&nbsp;<a href=\"#\" onclick=\"ViewDelstatus('others', '{model.ReceivedDate:yyyy-MM-dd HH:mm:ss}')\"><i class=\"fa fa-chart-simple text-dark\"></i></a></div>";
+               }
+           }).Css("text-center").Encoded(false);
+        columns.Add(model => model.TotalSubmit).Titled("Total").RenderedAs(model => "<span style='color: #CC4444'>" + model.TotalSubmit + "</span>").Sortable(true).Encoded(false);
+    })
+    .UsingUrl(Url.Action("DeliveryMISGridList", "DeliveryMIS"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+    .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<int, string> { { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = Model.Any() ? Model.Count() : 10;
+    })
+    .Sortable()
+)
+
+

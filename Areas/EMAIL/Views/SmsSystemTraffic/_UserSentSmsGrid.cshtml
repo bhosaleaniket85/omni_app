@@ -1,0 +1,50 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<ViewSentBox>
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.SmsModels;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    Layout = "~/Views/Shared/_PartialViewLayout.cshtml";
+}
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.ReceivedDate.ToString("dd-MM-yyyy")).Titled("Sent Date").Sortable(true);
+        columns.Add(model => model.SenderId).Titled("Sender Id").Sortable(true);
+        columns.Add(model => model.Number).Titled("Number").Sortable(true);
+        columns.Add(model => model.Message).Titled("Message").Sortable(true);
+        columns.Add(model => model.DeliveryStatus).Titled("Delivery Status").Sortable(true);
+        columns.Add(model => model.DeliveryDate.ToString("dd-MM-yyyy")).Titled("Delivery Date").Sortable(true);
+        columns.Add(model => model.DataCoding).Titled("Data Coding").Sortable(true).RenderedAs(model => model.DataCoding == 0 ? "Normal" : model.DataCoding == 240 ? "Flash" : model.DataCoding == 8 ? "Unicode" : "Normal");
+        columns.Add(model => model.MaskId).Titled("Mask Id").Sortable(true);
+        columns.Add(model => Enum.GetName(typeof(EnumInterfaceType), model.Interface)).Titled("Interface").Sortable(true);
+        columns.Add(model => model.SmsCost).Titled("Sms Cost").Sortable(true).RenderedAs(model => string.Format("{0:0.00}", model.SmsCost));
+        columns.Add(model => model.ErrorCode).Titled("Error Code").Sortable(true);
+        columns.Add(column => "").Titled("Gateway").Encoded(false).RenderedAs(model => $@"<span class='badge bg-primary fs-sm'>{model.GatewayId}</span>");
+        columns.Add(column => "").Titled("DLT Params").Encoded(false).RenderedAs(model => $@"
+        <label class='form-label'>Template Id: {model.DLTTemplateId} </label></br>
+        <label class='form-label'>Sender Id: {model.DLTSenderId}</label>"
+        );
+    })
+
+    .UsingUrl(Url.Action("SentSmsReportList", "SystemTraffic", new { area = "Admin" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)
+

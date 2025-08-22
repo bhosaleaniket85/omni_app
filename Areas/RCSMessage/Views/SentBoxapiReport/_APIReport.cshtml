@@ -1,0 +1,77 @@
+﻿@model OmniApp.Data.DBModels.RCSSentBox
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@{
+	var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+	Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<div class="tab-content">
+	<div id="tabAPIReport" class="tab-pane active">
+		<button type="button" class="btn btn-outline-info btn-sm" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date Range </button>
+		<button type="button" class="btn btn-outline-info float-end btn-sm" id="btnDownload" onclick="OnDownloadClicked()">
+			<i class="fa-solid fa-download"></i>&nbsp;To CSV
+		</button>
+
+	</div>
+	<div class="accordion" id="DataFilter">
+		<div class="accordion-item">
+			<h2 class="accordion-header" id="headingOne">
+				<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+					<i class="ai-collapse pe-lg-3"></i>  Filter Records
+				</button>
+			</h2>
+			<div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+				<div class="accordion-body">
+					<form id="frmFilter" class="row mt-2">
+						<div class="col-md-3">
+							<label for="FilterTemplateName" class="form-label">Template Name :</label>
+							<input type="text" class="form-control" id="FilterTemplateName" value="" required>
+						</div>
+						<div class="col-md-3">
+							<label for="FilterAgentName" class="form-label">Agent Name :</label>
+							<input type="text" class="form-control" id="FilterAgentName" required>
+						</div>
+						<div class="col-md-3">
+							<label for="FilterMaskId" class="form-label">Postback Data :</label>
+							<input type="text" class="form-control" id="FilterMaskId" required>
+						</div>
+						<div class="col-md-3">
+							<label for="FilterNumber" class="form-label">Number :</label>
+							<input type="text" class="form-control" id="FilterNumber" required>
+						</div>
+						<div class="col-md-3">
+							<label for="FilterReferenceId" class="form-label">Reference Id :</label>
+							<input type="text" class="form-control" id="FilterReferenceId" required>
+						</div>
+						<div class="col-md-3">
+							<label for="FilterTemplateType" class="form-label">Message Type</label>
+							<select class="form-control form-select" id="FilterTemplateType">
+								<option value="">Select Template Type</option>
+								<option value="RCSRichText">Rich Card</option>
+								<option value="Carousel">Carousel</option>
+								<option value="RCSText">Text Meassage</option>
+							</select>
+						</div>
+						<div class="col-md-3 mt-1">
+							<br>
+							<button class="btn btn-outline-primary" id="btnFilter" type="button"> <i class="fa fa-filter"></i> &nbsp; Filter</button>
+							<button class="btn btn-outline-info" id="btnClear" type="button"><i class="fa-solid fa-rotate-left"></i> &nbsp; Clear Filter</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div id="campaignGridContainer">
+		@Html.AjaxGrid(Url.Action("SentboxList", "SentBoxapiReport", new { area = "RCSMessage" }))
+	</div>
+</div>
+
+@section Scripts {
+	<script>
+		function switchToTab(tabId) {
+			$('#InnerRCSTab a[href="#' + tabId + '"]').tab('show');
+		}
+	</script>
+}

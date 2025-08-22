@@ -1,0 +1,209 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Common.Infrastructure
+@using OmniApp.Domain.UserModels
+@model OmniApp.UI.Areas.Client.Models.UserProfileViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject IWorkContext workContext
+<script src="~/js/site.js"></script>
+
+<div class="tab-content">
+    <div id="tabAccountSetting" class="tab-pane active">
+
+        <div class="col-md-12" style="translate: 0px -21px;">
+            <div class="row px-3">
+                <div class="col-12 col-md-4 form-check form-switch mb-2 mt-2">
+                    <br>
+
+                    <input id="IsRcsApiEnabled" class="form-check-input" type="checkbox" role="switch"
+                           onchange="UpdateSettings(this);" />
+                    <label class=" "></label>
+                    Rcs Api Enabled  <span class="info-icon">
+                        <i class="fa fa-circle-question text-info "></i>
+                        <span class="info-content">Your hover text content here</span>
+                    </span>
+                    </label>
+
+                </div>
+                <div class="col-12 col-md-6 form-control-sm mb-2 mt-2" id="isRcsApiEnabledDiv" style="display:none;">
+                    <label class="">RCS Webhook </label>
+                    <div class="input-group" style="--ar-input-group-padding-y:none;">
+                        <input id="RCSWebhook" type="text" placeholder="e.g 127.0.0.1, 192.168.1.1, 192.168.1.2"
+                               class="form-control" />
+                        <button type="submit" class="btn btn-primary" style="width:8%;margin:auto;"
+                                onclick="SaveIpOrUrl('RCSWebhook');">
+                            <i class="fa fa-save"></i>
+                        </button>
+                    </div>
+                </div>
+                @if (workContext.CurrentUser.RoleId == (int)EnumUserRoles.Admin)
+                {
+                    <div class="col-md-12">
+                        <div class="row">
+                            <hr class="mt-4">
+                            <div class="text-center">
+                                <h6 class="badge  fs-sm  me-2 badge  text-info" style="translate: 0px -30px;filter: drop-shadow(2px 3px 2px gray);background-color:aliceblue  !important;">
+                                    RCS Cutting
+                                </h6>
+                            </div>
+                            <div class="row" style="translate: 0px -27px;">
+                                <div class="col-12 col-md-6 form-control-sm">
+                                    <label class="">RCS Cutting Percentage </label>
+                                    <div class="input-group" style="--ar-input-group-padding-y:none;">
+                                        <input id="RcsCuttingPercentage" placeholder="0" type="number" class="form-control" min="0" />
+                                        <button type="submit" class="btn btn-primary" style="width:8%;margin:auto;"
+                                                onclick="SaveIpOrUrl('RcsCuttingPercentage');">
+                                            <i class="fa fa-save"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 form-control-sm">
+                                    <label class="">Rcs Cutting Limit</label>
+                                    <div class="input-group" style="--ar-input-group-padding-y:none;">
+                                        <input id="RcsCuttingLimit" placeholder="0" type="number" class="form-control" min="0" />
+                                        <button type="submit" class="btn btn-primary" style="width:8%;margin:auto;"
+                                                onclick="SaveIpOrUrl('RcsCuttingLimit');">
+                                            <i class="fa fa-save"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        function toggleDiv(checkboxId, divId) {
+            $('#' + checkboxId).change(function () {
+                if ($(this).is(':checked')) {
+                    $('#' + divId).show();
+                } else {
+                    $('#' + divId).hide();
+                }
+            });
+        }
+        toggleDiv('IsRcsApiEnabled', 'isRcsApiEnabledDiv');
+    });
+
+
+    //Get the data and bind it into input
+    $(document).ready(function () {
+        var url = '@Url.Action("GetUserRecordList", "SmsConfiguration", new { area = "Admin" })';
+        var UserName = document.getElementById('Username').value;
+        var data = {
+            userName: UserName
+        }
+        $.post(url, data, function (response) {
+            var checkboxIds = {
+                "IsOnlySmppUser": response.smsUsersettings.isOnlySmppUser,
+                "SpamValidation": response.smsUsersettings.spamValidation,
+                "ResellerEnabledForCutting": response.smsUsersettings.resellerEnabledForCutting,
+                "IPValidation": response.usersettings.ipValidateForLogin,
+                "EmailNotification": response.smsUsersettings.emailLowCreditNotification,
+                "webPushDelivery": response.smsUsersettings.webPushDeliveryEnabled,
+                "OpenSenderIdUser": response.smsUsersettings.openSenderIdUser,
+                "OpenTemplateUser": response.smsUsersettings.openTemplateUser,
+                "ActiveAPI": response.smsUsersettings.activeAPI,
+                "SecureReporting": response.smsUsersettings.secureReporting
+            };
+            for (var id in checkboxIds) {
+                if (checkboxIds.hasOwnProperty(id)) {
+                    $('#' + id).prop('checked', checkboxIds[id]);
+                }
+            }
+            if ($('#IPValidation').is(':checked')) {
+                $('#ipValidationDiv').show();
+                $('#IpAddress').val(response.usersettings.ipAddress);
+            }
+            else {
+                $('#ipValidationDiv').hide();
+            }
+            if ($('#EmailNotification').is(':checked')) {
+                $('#emailAddressDiv').show();
+                $('#EmailAddress').val(response.smsUsersettings.lowCreditEmailIds);
+            } else {
+                $('#emailAddressDiv').hide();
+            }
+            if ($('#webPushDelivery').is(':checked')) {
+                $('#webPushUrlDiv').show();
+                $('#WebPushUrl').val(response.smsUsersettings.webPushUrl);
+            } else {
+                $('#webPushUrlDiv').hide();
+            }
+            $('#SmsCuttingLimit').val(response.smsUsersettings.smsCuttingLimit);
+            $('#SmsCuttingPercentage').val(response.smsUsersettings.smsCuttingPercentage);
+        });
+    });
+
+    //Set the data
+    function UpdateSettings(elem) {
+        var UserName = document.getElementById('Username').value;
+        var url = '@Url.Action("UpdateUserSettings", "SmsConfiguration", new { area = "Admin" })';
+        var data = {
+            userName: UserName,
+            "AccountStatus": elem.checked,
+            "ActionTag": elem.id
+        }
+        $.post(url, data, function (response) {
+            //$('#divAccountSettingContent').html(response.content);
+            if (response.success) {
+                showNotification('success', response.message);
+            }
+            else {
+                showNotification('danger', response.message);
+            }
+        }).fail(function (error) {
+            alert('Error : ' + error.responseText)
+        }).done(function () {
+            //location.reload(true);
+        });
+    }
+
+    function SaveIpOrUrl(target) {
+        var UserName = document.getElementById('Username').value;
+        var targetName = target;
+        var inputValue;
+        switch (target) {
+            case "WebPushUrl":
+                inputValue = document.getElementById('WebPushUrl').value;
+                break;
+            case "IpAddress":
+                inputValue = document.getElementById('IpAddress').value;
+                break;
+            case "EmailAddress":
+                inputValue = document.getElementById('EmailAddress').value;
+                break;
+            case "SmsCuttingLimit":
+                inputValue = document.getElementById('SmsCuttingLimit').value;
+                break;
+            case "SmsCuttingPercentage":
+                inputValue = document.getElementById('SmsCuttingPercentage').value;
+                break;
+            default:
+                break;
+        }
+        var url = "@Url.Action("SaveIpOrUrl", "SmsConfiguration", new { area = "Admin" })";
+        let formData = {
+            userName: UserName,
+            inputValue: inputValue,
+            targetName: targetName
+        };
+        $.post(url, formData, function (response) {
+            if (response.success) {
+                showNotification('success', response.message);
+            }
+            else {
+                showNotification('danger', response.message);
+            }
+        }).fail(function (error) {
+            alert('Error : ' + error.responseText)
+        }).done(function () {
+            //location.reload(true);
+        });
+    }
+</script>

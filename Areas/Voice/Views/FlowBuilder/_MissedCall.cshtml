@@ -1,0 +1,519 @@
+﻿@model OmniApp.Domain.OutboundModel.BotModels.MissedCallNodeModel
+
+<form id="frmMissedCallBot">
+    @if (Model != null)
+    {
+        @Html.HiddenFor(a => a.SoundFileName)
+        @Html.HiddenFor(a => a.MissCallOptionsData)
+        @Html.HiddenFor(a => a.NodeId)
+        @Html.HiddenFor(a => a.FlowType)
+        @Html.HiddenFor(a => a.FlowChatBotId)
+        @Html.HiddenFor(a => a.FromNodeId)
+        @Html.HiddenFor(a => a.ToNodeId)
+        @Html.HiddenFor(a => a.FromOptionId)
+        @Html.HiddenFor(a => a.ToOptionId)
+    }
+
+    <!-- Node Info -->
+    <div class="alert alert-info d-flex" role="alert">
+        <i class="fa-solid fa-circle-info lead me-2 me-sm-3"></i>
+        <div class="text-break">
+            <p class="mb-2" style="text-align: justify;">Once the<span class="fw-semibold"> RingingWait</span> is over, the system will <span class="fw-semibold"> play</span> the specified file and then disconnect the call.</p>
+        </div>
+    </div>
+
+    <!-- Node Text Title -->
+    <div class="mb-3 mt-3">
+        <label>Node Text Title To Be Display :<code>*</code></label>
+        @Html.TextBoxFor(a => a.BotTitle, new { @class = "form-control" })
+        <div class="form-text">the header name of the node.</div>
+    </div>
+
+    <!-- WelCome SoundFile -->
+    <div class="mb-3 mt-3">
+        <label>Select AudioFile :<code>*</code></label>
+        <select id="ddlSoundFiles" name="ddlSoundFiles" data-bind="
+                                                           options: soundFilesOptions,
+                                                           optionsText: 'text',
+                                                           optionsValue: 'value',
+                                                           value: selectedSoundId,
+                                                           optionsCaption: 'Select SoundFiles'" class="form-control form-select"></select>
+        <div class="form-text">The name of the file to play.</div>
+        <!-- Audio Control -->
+        <audio controls data-bind="
+            visible: selectedSoundFileUrl,
+            attr: { src: selectedSoundFileUrl }"
+               style="margin-top: 20px;width: -webkit-fill-available;">
+        </audio>
+    </div>
+    <hr />
+    <div class="mb-3 mt-3" style="text-align: center;">
+        OR
+    </div>
+    <!-- Upload SoundFile -->
+    <div class="col-sm-12">
+        <button class="btn btn-outline-primary w-100 mb-3" type="button" data-bs-toggle="modal" data-bs-target="#mdlUploadFile" id="addFile">Upload File</button>
+    </div>
+    <hr />
+    <!-- Ringing Wait -->
+    <div class="mb-3 mt-3">
+        <label>
+            Select Ringing Wait  :
+        </label>
+        <select id="ddlRingingWait" class="form-control" data-bind="value: selectedRingingWait">
+            <option value="0">Select RingingWait</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+        </select>
+        <div class="form-text">the maximum number of ringing.</div>
+    </div>
+    <!-- Settings and Notifications -->
+    <section class="border-0 mb-4" id="accordion-default">
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="preview1" role="tabpanel" style="max-width: 44rem;">
+                <div class="accordion" id="accordionDefault">
+                    <!-- Activity Settings -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">Activity Settings</button>
+                        </h3>
+                        <div class="accordion-collapse collapse show" id="collapseOne" aria-labelledby="headingOne" data-bs-parent="#accordionDefault">
+                            <div class="accordion-body fs-sm" style="margin-top:15px">
+                                <div class="row">
+                                    <div class="mb-3 mt-3">
+                                        <label>Set a limit on the maximum number of missed calls from a unique caller throughout the entire duration of this activity:</label>
+                                        <input type="number" class="form-control" data-bind="value: MissedCallVerifyTillEndDate" />
+                                    </div>
+                                    <div class="mb-3 mt-3">
+                                        <label>Set a limit on the maximum number of missed calls from a unique caller in a single day:</label>
+                                        <input type="number" class="form-control" data-bind="value: MissCallLimitPerDayActivity" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Voice Notification -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="headingTwo">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">Voice Notification</button>
+                        </h3>
+                        <div class="accordion-collapse collapse" id="collapseTwo" aria-labelledby="headingTwo" data-bs-parent="#accordionDefault">
+                            <div class="accordion-body fs-sm" style="margin-top:15px">
+                                <div class="row">
+                                    <div class="d-flex">
+                                        <label>IsVoiceAutoReplyEnabled:</label> &nbsp;
+                                        <div class="form-check form-switch mt-1">
+                                            <input type="checkbox" class="form-check-input" data-bind="checked: EnableObdAutoReply" />
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 mt-3">
+                                        <label>Select OBD Flow:</label>
+                                        <select id="ddlObdFlow" name="ddlObdFlow" data-bind="
+                                                        options: voiceCampaignOptions,
+                                                        optionsText: 'text',
+                                                        optionsValue: 'value',
+                                                        value: ObdFlowId,
+                                                        optionsCaption: 'Select Obd Flow'" class="form-control"></select>
+                                        <div class="form-text">Please choose the OBD flow that has been created.</div>
+                                    </div>
+                                    <hr />
+                                    <div class="" style="text-align: center;">OR</div>
+                                    <div class="mb-3 mt-3">
+                                        <label>OBD AutoReply ThirdPartyApi:</label>
+                                        <textarea class="form-control" data-bind="value: ObdThirdPartyApi"></textarea>
+                                        <div class="form-text">please enter third api.</div>
+                                    </div>
+                                    <hr />
+                                    <div class="d-flex">
+                                        <label>Apply Voice Spam Setting:</label> &nbsp;
+                                        <div class="form-check form-switch mt-1">
+                                            <input type="checkbox" class="form-check-input" data-bind="checked: EnableObdAutoReplyLimit" />
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 mt-3">
+                                        <label>Apply OBD Reply Limit Per Day:</label>
+                                        <input type="number" class="form-control" data-bind="value: ObdAutoReplyLimitPerDay" />
+                                        <div class="form-text">maximum limit for the number of OBD replies allowed to a unique caller in a single day.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Notification -->
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="headingThree">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="true" aria-controls="collapseThree">Email Notification</button>
+                        </h3>
+                        <div class="accordion-collapse collapse" id="collapseThree" aria-labelledby="headingThree" data-bs-parent="#accordionDefault">
+                            <div class="accordion-body fs-sm" style="margin-top:15px">
+                                <div class="row">
+                                    <div class="d-flex">
+                                        <label>Email Forwarding:</label> &nbsp;
+                                        <div class="form-check form-switch mt-1">
+                                            <input type="checkbox" class="form-check-input" data-bind="checked: EnableEmailAutoReply" />
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 mt-3">
+                                        <label>EmailID:</label>
+                                        <input type="text" class="form-control" data-bind="value: EmailId" />
+                                        <div class="form-text">please provide the email address where missed call notifications should be sent..</div>
+                                    </div>
+                                    <hr />
+                                    <div class="d-flex">
+                                        <label>Email Spam Setting:</label> &nbsp;
+                                        <div class="form-check form-switch mt-1">
+                                            <input type="checkbox" class="form-check-input" data-bind="checked: EnableMissCallLimit" />
+                                        </div>
+                                    </div>
+                                    <div class="mb-3 mt-3">
+                                        <label>Email Forwarding Limit Per Day:</label>
+                                        <input type="number" class="form-control" data-bind="value: MissCallLimitPerDay" />
+                                        <div class="form-text">maximum limit for the number of email replies allowed to a unique caller in a single day.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="clearfix"></div>
+    <footer class="stickyFooter border-top">
+        <button class="btn btn-primary" data-bind='click: saveMissCallNode.bind($data)'>Save</button>
+    </footer>
+</form>
+
+<!-- UploadFile Model -->
+<div class="modal fade" id="mdlUploadFile" data-bs-backdrop="false" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Upload File</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" id="frmUploadFile" enctype="multipart/form-data">
+                <div class="modal-body">
+                    <br />
+                    <div class="mb-3">
+                        <label class="mt-2">Upload File :</label>
+                        <input class="form-control" type="file" id="file" name="file">
+                    </div>
+                    <div class="alert alert-info d-flex" role="alert">
+                        <i class="fa-solid fa-circle-info lead me-2 me-sm-3"></i>
+                        <div class="text-break">
+                            <p class="mb-2"><span class="fw-semibold">File Instructions</span></p>
+                            <ul>
+                                <li>File will be uploaded in only <span class="fw-semibold">WAV</span> format.</li>
+                                <li>For WAV file <span class="fw-semibold"><a href="https://audio.online-convert.com/convert-to-wav" target="_blank"> link. </a></span></li>
+                                <li>Bitrate= <span class="fw-semibold">128 kbps</span>,Sampling Rate=<span class="fw-semibold">8000 htz</span>  and Audio Channels=<span class="fw-semibold">Mono</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" id="uploadFileButton">Upload</i></button> &nbsp;
+                    <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    // Region: FontFaceSetLoadEvent
+    var dvBoxId = $('#NodeId').val();
+    var initialSelectedSoundFile = $("#SoundFileName").val();
+    var MissCallOptionsData = $("#MissCallOptionsData").val();
+
+    $('#uploadFileButton').click(function () {
+        var fileInput = $('#file')[0];
+        var file = fileInput.files[0];
+
+        function ValidateFile(file) {
+            var validTypes = ['audio/mpeg', 'audio/wav', 'audio/ogg'];
+            var maxSize = 10 * 1024 * 1024; // 10 MB
+
+            if (!file) {
+                Swal.fire({ title: 'Data Missing', html: 'No file selected.' });
+                return false;
+            }
+
+            if ($.inArray(file.type, validTypes) === -1) {
+                Swal.fire({ title: 'Invalid Data', html: 'Invalid file type. Please upload an audio file.' });
+                return false;
+            }
+
+            if (file.size > maxSize) {
+                Swal.fire({ title: 'Invalid Data', html: 'File size exceeds 10 MB.' });
+                return false;
+            }
+
+            return true;
+        }
+
+        if (ValidateFile(file)) {
+            var formData = new FormData();
+            formData.append('file', file);
+
+            $.ajax({
+                url: '/Voice/VoiceFlowBuilder/UploadFile',
+                type: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+                    $('#mdlUploadFile').modal('hide');
+                    viewModel.LoadSoundFiles();
+                    alert(response);
+                },
+                error: function (error) {
+                    Swal.fire({ title: 'Invalid Data', html: 'Error uploading file.' });
+                }
+            });
+        }
+    });
+    // End Region: XMLHttpRequestUploadFile
+
+    // Region: clearForm
+    $('#addFile').click(function () {
+        clearForm($("#frmFixDtmfBot"));
+        LoadSoundFiles();
+        $('#mdlUploadFile').modal('show');
+    });
+
+    function clearForm($form) {
+        $form.find(':input').val('');
+        ddlSoundFiles.empty().append('<option selected="selected" value="0">Select a Sound File</option>');
+    }
+    // End Region: clearForm
+
+    // Region: saveMissedCall
+    function SaveMissedCallViewModel() {
+        var self = this;
+
+        self.Id = ko.observable(''); // Assuming Id() returns a unique identifier
+
+        // Observable array to store the dropdown options
+        self.voiceCampaignOptions = ko.observableArray([]);
+
+        // Observable for the selected value
+        self.ObdFlowId = ko.observable();
+
+        // Observable array to store the dropdown options
+        self.soundFilesOptions = ko.observableArray([]);
+
+        // Observable to track the selected sound file's ID
+        self.selectedSoundId = ko.observable();
+
+        // Activity Settings
+        self.MissedCallVerifyTillEndDate = ko.observable('10');
+        self.MissCallLimitPerDayActivity = ko.observable('10');
+        self.selectedRingingWait = ko.observable('1');
+
+        // Voice Notification Settings
+        self.EnableObdAutoReply = ko.observable(false);
+        self.ObdThirdPartyApi = ko.observable('');
+        self.EnableObdAutoReplyLimit = ko.observable(false);
+        self.ObdAutoReplyLimitPerDay = ko.observable('');
+
+        // Email Notification Settings
+        self.EnableEmailAutoReply = ko.observable(false);
+        self.EmailId = ko.observable('');
+        self.EnableMissCallLimit = ko.observable(false);
+        self.MissCallLimitPerDay = ko.observable('');
+
+        // Computed observable to get the URL of the selected sound file based on the ID
+        self.selectedSoundFileUrl = ko.computed(function () {
+            var selected = ko.utils.arrayFirst(self.soundFilesOptions(), function (file) {
+                return file.value === self.selectedSoundId();
+            });
+            return selected ? selected.url : null;
+        });
+
+        // Load Voice CampaignFlows using AJAX and update the observable array
+        self.LoadVoiceCampaignFlows = function () {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetObdFlowListOnly", "FlowBuilder")',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    // Update the observable array with the response data
+                    self.voiceCampaignOptions(response);
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        };
+
+        // Load SoundFiles using AJAX and update the observable array
+        self.LoadSoundFiles = function () {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetSoundFileResourceList", "FlowBuilder")',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    // Update the observable array with the response data
+                    self.soundFilesOptions(response);
+
+                    // Set initial selected value if provided
+                    if (initialSelectedSoundFile) {
+                        self.selectedSoundId(initialSelectedSoundFile);
+                    }
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        };
+
+        // Function to load data if available
+        self.loadData = function (data) {
+            debugger;
+            if (data && data.trim()) {
+                try {
+                    // Parse the incoming data
+                    var dataList = JSON.parse(data);
+
+                    self.MissedCallVerifyTillEndDate(dataList.MissedCallVerifyTillEndDate);
+                    self.MissCallLimitPerDayActivity(dataList.MissCallLimitPerDayActivity);
+                    self.selectedRingingWait(dataList.selectedRingingWait);
+
+                    self.EnableObdAutoReply(dataList.EnableObdAutoReply);
+                    self.ObdFlowId(dataList.ObdFlowId);
+                    //$('#ddlObdFlow').val(dataList.ObdFlowId).trigger('change');
+                    self.ObdThirdPartyApi(dataList.ObdThirdPartyApi);
+                    self.EnableObdAutoReplyLimit(dataList.EnableObdAutoReplyLimit);
+                    self.ObdAutoReplyLimitPerDay(dataList.ObdAutoReplyLimitPerDay);
+
+                    self.EnableEmailAutoReply(dataList.EnableEmailAutoReply);
+                    self.EmailId(dataList.EmailId);
+                    self.EnableMissCallLimit(dataList.EnableMissCallLimit);
+                    self.MissCallLimitPerDay(dataList.MissCallLimitPerDay);
+                } catch (e) {
+                    console.error('Error parsing data:', e);
+                }
+            }
+        };
+
+        self.saveMissCallNode = function () {
+            // field with validation
+            var BotTitle = $('#BotTitle').val();
+            if (BotTitle == null || BotTitle == "") {
+                Swal.fire({ title: 'Data Missing', html: 'Enter Bot Title Name.' });
+                return;
+            }
+
+            // Collect form data into modelToPass
+            var modelToPass = {
+                FlowChatBotId: getUrlVars()["id"].replace('#', ''),
+                NodeId: dvBoxId,
+                ParentNodeId: $('#parentId_' + dvBoxId).val(),
+                BotTitle: BotTitle,
+                FlowType: $('#FlowType').val(),
+                FromNodeId: $('#FromOptionId').val(),
+                ToNodeId: $('#ToNodeId').val(),
+                FromOptionId: $('#FromOptionId').val(),
+                ToOptionId: $('#ToOptionId').val(),
+                SoundFileName: $('#ddlSoundFiles').val(),
+                MissCallOptionsData: ko.toJSON(self)
+            };
+
+            // Method to handle form submission
+            $.ajax({
+                url: '@Url.Action("SaveMissedCallNodeData", "FlowBuilder")',
+                type: "POST",
+                data: JSON.stringify(modelToPass),
+                contentType: "application/json",
+                success: function (data) {
+                    var _dvBoxItems = document.getElementById('dvMissedCallBoxItems_' + dvBoxId);
+                    _dvBoxItems.innerHTML = "";
+
+                    // Step 1: Create the parent <div> element
+                    const parentDiv = document.createElement('div');
+                    parentDiv.classList.add('pt-2', 'mt-1');
+
+                    // Step 1a: Add inline styles to the parent <div>
+                    parentDiv.style.textAlign = 'center';
+
+                    // Step 2: Create the <h3> element
+                    const heading = document.createElement('h3');
+                    heading.classList.add('h5', 'mb-1');
+                    heading.textContent = BotTitle;
+
+                    // Step 3: Create the <p> element
+                    const paragraph = document.createElement('p');
+                    paragraph.classList.add('fs-sm', 'text-body-secondary', 'mb-0');
+                    paragraph.textContent = 'When the Caller reaches this promt,they will hear and Call is disconnect after ringing wait.';
+
+                    // Step 4: Append the <h3> and <p> elements to the parent <div>
+                    parentDiv.appendChild(heading);
+                    parentDiv.appendChild(paragraph);
+
+                    // Step 5: Append the parent <div> to the DOM
+                    _dvBoxItems.appendChild(parentDiv);
+
+                    editor.drawflow.drawflow.Home.data[dvBoxId].html = '<div id="dvMissedCallBox_' + dvBoxId + '">' + document.getElementById('dvMissedCallBox_' + dvBoxId).innerHTML + '</div>';
+                    flowChat.UpdateFlowData();
+                    Swal.fire({ title: 'MissedCall', html: data.message });
+                },
+                failure: function (response) {
+                    Swal.fire({ title: 'File Upload Failure', html: response.responseText });
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    Swal.fire({ title: 'File Upload Error', html: xhr.status });
+                }
+            });
+        };
+
+        self.updateConnectionNodeLine = function () {
+            try {
+                editor.updateConnectionNodes('node-' + dvBoxId);
+            } catch (e) {
+                console.error('Error updating connection node line:', e);
+            }
+        };
+
+        self.getUniqueIdForDtmfOptions = function () {
+            return '_' + Math.random().toString(36).substr(2, 15);
+        };
+    }
+    // End Region: saveMissedCall
+
+    // Region: Apply Binding
+    var viewModel = new SaveMissedCallViewModel();
+    // Load Voice CampaignFlows when the page is ready
+    viewModel.LoadVoiceCampaignFlows();
+
+    // Load SoundFiles when the page is ready
+    viewModel.LoadSoundFiles();
+
+    // Method to initialize values (if editing existing data)
+    if (MissCallOptionsData != undefined && MissCallOptionsData != null && MissCallOptionsData != '') {
+        // Load data into the ViewModel
+        viewModel.loadData(MissCallOptionsData);
+    }
+
+    var domElement = document.getElementById('frmMissedCallBot');
+    ko.cleanNode(domElement);
+    ko.applyBindings(viewModel, domElement);
+    var dvBoxItemsElement = document.getElementById('dvMissedCallBoxItems_' + dvBoxId);
+    if (dvBoxItemsElement != null) {
+        ko.applyBindings(viewModel, dvBoxItemsElement);
+    }
+    viewModel.updateConnectionNodeLine();
+    // End Region: Apply Binding
+</script>

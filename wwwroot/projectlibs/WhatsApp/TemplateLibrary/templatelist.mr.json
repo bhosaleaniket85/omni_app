@@ -1,0 +1,772 @@
+{
+    "data": [
+        {
+            "name": "खाता_सृजन_पुष्टी_3",
+            "language": "mr",
+            "category": "Utility",
+            "subtype": "खाता सृजन पुष्टी",
+            "subtypekey": "1",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "TEXT",
+                    "text": "खाता सेट-अप पूर्ण करा"
+                },
+                {
+                    "type": "BODY",
+                    "text": "प्रिय {{1}}, तुमचा खाता {{2}} झाला आहे आणि त्यात {{3}} युनिट्स आहेत.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "अनिश",
+                                "क्रेडिट केले",
+                                "3"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "खाता सत्यापित करा",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "डिलीव्हरी_अपयशी_सूचना_1",
+            "language": "mr",
+            "category": "Utility",
+            "subtype": "डिलीव्हरी अपयशी",
+            "subtypekey": "2",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "TEXT",
+                    "text": "तुमचा ऑर्डर डिलीव्हर करू शकले नाही"
+                },
+                {
+                    "type": "BODY",
+                    "text": "हाय {{1}},\n\nआम्ही तुमचा ऑर्डर {{2}} रोजी डिलीव्हर करण्याचा प्रयत्न केला, परंतु तो यशस्वी होऊ शकला नाही.\n\nकृपया आम्हाला {{3}} वर संपर्क करा जेणेकरून पुन्हा डिलीव्हरीचे व्यवस्थापन करता येईल.\n\nधन्यवाद.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "जॉन",
+                                "29 जुलै 2025",
+                                "+1-555-123-4567"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "डिलीव्हरी व्यवस्थापित करा",
+                            "url": "https://www.example.com"
+                        },
+                        {
+                            "type": "PHONE_NUMBER",
+                            "text": "आमच्याशी कॉल करा",
+                            "phone_number": "911231231231"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "अपॉइंटमेंट_स्मरण",
+            "language": "mr",
+            "category": "Utility",
+            "subtype": "अपॉइंटमेंट स्मरण",
+            "subtypekey": "3",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "स्मरण: आमचा तंत्रज्ञ {{1}} रोजी {{2}} वाजता तुमच्या ठिकाणी ब्रॉडबँड इन्स्टॉलेशनसाठी येईल. कृपया उपलब्ध राहा.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "2025-12-31",
+                                "10:00 AM"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "नवीकरण_स्मरण",
+            "language": "mr",
+            "category": "Utility",
+            "subtype": "नवीकरण स्मरण",
+            "subtypekey": "4",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "सेवा नवीकरण स्मरण"
+                },
+                {
+                    "type": "BODY",
+                    "text": "तुमचा {{1}} योजना {{2}} रोजी नवीकरण होणार आहे. कृपया सेवा सक्रिय ठेवण्यासाठी पुरेसा बॅलन्स राखा.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "FibreMax 100",
+                                "2025-12-31"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "रिचार्ज_स्मरण",
+            "language": "mr",
+            "category": "Utility",
+            "subtype": "रिचार्ज स्मरण",
+            "subtypekey": "5",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "पॅक समाप्ती स्मरण"
+                },
+                {
+                    "type": "BODY",
+                    "text": "हाय {{1}}, तुमचा {{2}} आज रात्री संपत आहे. निर्बाध वापर चालू ठेवण्यासाठी कृपया रिचार्ज करा.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "जॉन",
+                                "स्काय पॅक"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "रिचार्ज करा",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "रद्द_करण्याची_पुष्टी",
+            "language": "mr",
+            "category": "Utility",
+            "subtype": "रद्द करण्याची पुष्टी",
+            "subtypekey": "6",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "हाय {{1}}, आम्ही तुमच्या {{2}} साठी रद्द करण्याची विनंती प्राप्त केली आहे. नवीन एजंट नियुक्त करण्यासाठी होय उत्तर द्या किंवा रद्द करण्यासाठी नाही उत्तर द्या.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "जॉन",
+                                "xyz"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "होय"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "नाही"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "पासवर्ड_पुनर्प्राप्ति_पुष्टी",
+            "language": "mr",
+            "category": "AUTHENTICATION",
+            "library_template_name": "verify_password_recovery",
+            "subtype": "तोंडी पुष्टी",
+            "subtypekey": "7",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* हा तुमचा पासवर्ड पुनर्प्राप्ति कोड आहे.\n\nजर तुमच्याकडे काही शंका किंवा प्रश्न असतील, तर कृपया आम्हाला {{2}} वर संपर्क करा.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456",
+                                "1800-555-1234"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "कोड कॉपी करा"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "नेटवर्क_समस्या_निवारण",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "network_troubleshooting",
+            "subtype": "नेटवर्क समस्या निवारण",
+            "subtypekey": "8",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "नेटवर्क समस्या निवारण पावले"
+                },
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* हा तुमचा पासवर्ड पुनर्प्राप्ति कोड आहे.\n\nजर तुम्हाला काही शंका किंवा प्रश्न असतील, तर कृपया आमच्याशी {{2}} वर संपर्क करा.\n\nनमस्कार, आम्हाला समजते की तुमच्याकडे {{3}} येथे नेटवर्क समस्या येत असू शकते. तुम्ही हे सोपे पावले प्रयत्न करू शकता:\nपावला 1: {{4}},\nपावला 2: {{5}},\nपावला 3: {{6}}.\nअधिक मदतीसाठी, संपर्क करा: {{7}} किंवा तपशील पहा.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456",
+                                "1800-555-1234",
+                                "मुंबई",
+                                "फोन रीस्टार्ट करा",
+                                "2G/3G/LTE/4G ला स्विच करा (5G नाही)",
+                                "नेटवर्क मॅन्युअली निवडा",
+                                "+911234567890"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "तपशील पहा",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "नवीनीकरण_यशस्वी",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "renewal_successful",
+            "subtype": "नवीनीकरण पुष्टी",
+            "subtypekey": "9",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "नमस्कार {{1}},\n\nतुमच्या {{2}} योजनेचे यशस्वीरित्या नूतनीकरण केले गेले आहे.\nतुमच्या नवीन योजनेची माहिती:\n\nयोजना नाव: {{3}}\nडेटा मर्यादा: {{4}}\nवैधता: {{5}}\n\nआम्हाला निवडल्याबद्दल धन्यवाद!",
+                    "example": {
+                        "body_text": [
+                            [
+                                "अलेक्स",
+                                "प्रीमियम",
+                                "SuperSaver 499",
+                                "100 GB",
+                                "30 दिवस"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "रोमिंग_अनुस्मारक",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "roaming_cost_advisory",
+            "subtype": "रोमिंग अनुस्मारक",
+            "subtypekey": "10",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "नमस्कार {{1}}, तुमचा नंबर सध्या {{2}} बाहेरील नेटवर्कवर आहे. उच्च पे-एझ-यू-गो शुल्क टाळण्यासाठी, तुम्ही एक आंतरराष्ट्रीय रोमिंग पॅक सक्रिय करू शकता.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "अलेक्स",
+                                "भारत"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "सक्रिय करा",
+                            "url": "https://www.example.com"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "सेवा_विघटन",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "service_disruption",
+            "subtype": "सेवा विघटन",
+            "subtypekey": "11",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "प्रिय ग्राहक, आम्ही {{1}} रोजी {{2}} ते {{3}} यामध्ये नेटवर्क अपडेट निर्धारित केले आहेत. तुम्हाला तात्पुरते सेवा विघटन होऊ शकते. तुमच्या सहकार्याबद्दल धन्यवाद.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "2025-08-01",
+                                "02:00 AM",
+                                "05:00 AM"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "अपग्रेड_पुष्टी",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "upgrade_confirmation",
+            "subtype": "अपग्रेड पुष्टी",
+            "subtypekey": "12",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "स्पीड-अपग्रेड नोटीस"
+                },
+                {
+                    "type": "BODY",
+                    "text": "आम्हाला आपल्याला सूचित करण्यात आनंद होतो की आपल्या इंटरनेट स्पीडला {{1}} Mbps वर अपग्रेड केले गेले आहे. आमच्या सेवांचा वापर करण्यासाठी धन्यवाद.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "200"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "प्रतिक्रिया_संकलन",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "feedback_collection",
+            "subtype": "प्रतिक्रिया विनंती",
+            "subtypekey": "13",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "नमस्कार {{1}}, आमच्या {{2}} सेवा विनंतीची प्रक्रिया पूर्ण झाली आहे आणि ती आता बंद केली आहे. कृपया 1-5 च्या रेटिंगसह आपला अनुभव सांगा आणि आमच्या सेवा सुधारण्यासाठी आपली प्रतिक्रिया द्या.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "Alex",
+                                "2025-07-26"
+                            ]
+                        ]
+                    }
+                }
+            ]
+        },
+        {
+            "name": "प्रतिक्रिया_सर्वेक्षण_1",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_1",
+            "subtype": "प्रतिक्रिया सर्वेक्षण",
+            "subtypekey": "14",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "नमस्कार {{1}},\n\nआमच्याशी नुकत्याच केलेल्या {{2}} बद्दल धन्यवाद.\n\nआम्हाला आपली प्रतिक्रिया महत्वाची आहे आणि कृपया खालील लिंकवर आपला अनुभव अधिक माहिती दिल्यास आम्हाला आनंद होईल.\n\nयासाठी 5 मिनिटांपेक्षा कमी वेळ लागेल. आम्ही आपला वेळ आपल्यासाठी महत्वाचा मानतो.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "Alex",
+                                "चर्चा"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "प्रतिक्रिया द्या",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "प्रतिक्रिया_सर्वेक्षण_2",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_2",
+            "subtype": "प्रतिक्रिया सर्वेक्षण",
+            "subtypekey": "15",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "आपले काम कसे झाले?"
+                },
+                {
+                    "type": "BODY",
+                    "text": "आमच्याकडे {{1}} येथे {{2}} रोजी भेट दिल्याबद्दल धन्यवाद.\n\nआम्हाला आपली प्रतिक्रिया महत्वाची आहे.\n\nकृपया छोटासा सर्वेक्षण भरा आणि आम्हाला कळवा की आम्ही कसे सुधारू शकतो.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123 मुख्य स्ट्रीट, स्प्रिंगफिल्ड",
+                                "2025-07-27"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "सर्वेक्षण भरा",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "प्रतिक्रिया_सर्वेक्षण_3",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "feedback_survey_3",
+            "subtype": "प्रतिक्रिया सर्वेक्षण",
+            "subtypekey": "16",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "आपले काम कसे झाले?"
+                },
+                {
+                    "type": "BODY",
+                    "text": "आपले काम कसे झाले?\n\n{{1}} येथे, आम्हाला ग्राहकांची प्रतिक्रिया महत्वाची आहे आणि आम्ही ती सतत सुधारण्यासाठी वापरतो.\n\nकृपया छोटासा {{3}} भरा, खाली दिलेल्या लिंकवर, आणि आपला अनुभव आमच्यासोबत {{4}} कसा होता ते कळवा.\n\nआधीच धन्यवाद.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "Tech Solutions",
+                                "सेवांचा",
+                                "सर्वेक्षण",
+                                "इंटरअॅक्शन"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "प्रतिक्रिया द्या",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "मिस्ड_कॉल_फॉलोअप",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "followup_missed_calls",
+            "subtype": "मिस्ड कॉल फॉलोअप",
+            "subtypekey": "17",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "मिस्ड कॉल"
+                },
+                {
+                    "type": "BODY",
+                    "text": "नमस्कार {{1}}, आम्ही तुमचा कॉल मिस केला आहे. कृपया आपल्याला पुनः शेड्यूल करण्यासाठी उपलब्ध असल्यास कळवा.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "Alex"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "कॉल पुनः शेड्यूल करा"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "तांत्रिक_भेट_शेड्यूल",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "followup_missed_calls",
+            "subtype": "तांत्रिक भेट शेड्यूल",
+            "subtypekey": "18",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "तांत्रिक भेट"
+                },
+                {
+                    "type": "BODY",
+                    "text": "नमस्कार {{1}}, आम्ही तुमच्यासाठी तुमच्या {{2}} वर तांत्रिक भेट शेड्यूल करत आहोत. ती भेट {{3}} रोजी {{4}} ते {{5}} दरम्यान असणार आहे. कृपया यासाठी आपली उपलब्धता कळवा.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "Alex",
+                                "इंटरनेट कनेक्शन",
+                                "2025-07-28",
+                                "10:00 AM",
+                                "12:00 PM"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "पुनः शेड्यूल करा"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "पुष्टी करा"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "पत्ता_असलेल्या_तांत्रिक_भेट_शेड्यूल",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "appointment_scheduling_address",
+            "subtype": "पत्ता असलेल्या तांत्रिक भेट शेड्यूल",
+            "subtypekey": "19",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "तांत्रिक भेट"
+                },
+                {
+                    "type": "BODY",
+                    "text": "नमस्कार {{1}}, आम्ही तुमच्यासाठी {{2}} वर तांत्रिक भेट शेड्यूल करत आहोत. ती भेट {{3}} रोजी {{4}} ते {{5}} दरम्यान असणार आहे. कृपया यासाठी आपली उपलब्धता कळवा.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "Alex",
+                                "123 पार्क एव्हेन्यू, स्प्रिंगफिल्ड",
+                                "2025-07-29",
+                                "2:00 PM",
+                                "4:00 PM"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "पुनः शेड्यूल करा"
+                        },
+                        {
+                            "type": "QUICK_REPLY",
+                            "text": "पुष्टी करा"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "स्टेटमेंट_उपलब्ध_१",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "statement_available_1",
+            "subtype": "स्टेटमेंट उपलब्ध",
+            "subtypekey": "20",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "स्टेटमेंट उपलब्ध"
+                },
+                {
+                    "type": "BODY",
+                    "text": "नमस्कार {{1}},\n\nआपला {{2}} स्टेटमेंट, जे {{3}} कडून समाप्त होत आहे, आता उपलब्ध आहे.\n\nआपला स्टेटमेंट पाहण्यासाठी खालील लिंकवर क्लिक करा.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "Alex",
+                                "मासिक",
+                                "7890"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "स्टेटमेंट पहा",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "स्टेटमेंट_उपलब्ध_२",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "statement_available_2",
+            "subtype": "स्टेटमेंट उपलब्ध",
+            "subtypekey": "21",
+            "components": [
+                {
+                    "type": "HEADER",
+                    "format": "text",
+                    "text": "स्टेटमेंट उपलब्ध"
+                },
+                {
+                    "type": "BODY",
+                    "text": "हे आपल्याला सूचित करण्यासाठी आहे की आपले {{1}} खाते साठी नवीन स्टेटमेंट आता उपलब्ध आहे.\n\nकृपया आपला स्टेटमेंट पाहण्यासाठी आपल्या खात्यात लॉगिन करा.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "संचय"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "स्टेटमेंट पहा",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "फ्रॉड_अलर्ट_१",
+            "language": "mr",
+            "category": "Utility",
+            "library_template_name": "fraud_alert_1",
+            "subtype": "फ्रॉड अलर्ट",
+            "subtypekey": "22",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "नमस्कार {{1}},\n\nआम्ही आपल्या {{3}} वरून {{4}} कडून {{5}} साठी {{2}} ट्रांजॅक्शन पाहिली आहे.\n\nजर आपण ही ट्रांजॅक्शन केली नसेल तर कृपया आमच्याशी {{6}} वर कॉल करा {{7}}.\n\nआपण खाली दिलेल्या लिंकवर क्लिक करून आपल्या {{8}} ला फ्रिज देखील करू शकता.\n\nधन्यवाद!",
+                    "example": {
+                        "body_text": [
+                            [
+                                "Alex",
+                                "संदिग्ध",
+                                "क्रेडिट कार्ड",
+                                "XYZ स्टोअर",
+                                "$249.99",
+                                "ताबडतोब",
+                                "1800-555-1234",
+                                "क्रेडिट कार्ड"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "कार्ड फ्रीझ करा",
+                            "url": "https://example.com/feedback"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "कोड_प्रमाणपत्र_१",
+            "language": "mr",
+            "category": "AUTHENTICATION",
+            "library_template_name": "verify_code_1",
+            "subtype": "प्रमाणित करा वापरकर्ता",
+            "subtypekey": "23",
+            "components": [
+                {
+                    "type": "BODY",
+                    "text": "*{{1}}* हा आपला प्रमाणपत्र कोड आहे.",
+                    "example": {
+                        "body_text": [
+                            [
+                                "123456"
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "type": "BUTTONS",
+                    "buttons": [
+                        {
+                            "type": "URL",
+                            "text": "कोड कॉपी करा"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

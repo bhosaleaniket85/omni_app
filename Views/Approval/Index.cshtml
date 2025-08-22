@@ -1,0 +1,285 @@
+﻿@using NonFactors.Mvc.Grid
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject IWorkContext workContext
+
+<script src="~/js/site.js"></script>
+@{
+    var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+    var allowedProducts = await workContext.GetAllowedProductIdsAsync();
+}
+<style>
+
+    /* From Uiverse.io by shah1345 */ 
+.button2 {
+  display: inline-block;
+  transition: all 0.2s ease-in !important;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  color: #090909;
+  padding: 0.7em 1.7em;
+  cursor: pointer !important;
+  font-size: 18px;
+  border-radius: 13px !important;
+  background: #e8e8e8;
+  border: 1px solid #e8e8e8;
+  box-shadow: 1px 4px 14px #c5c5c5, 3px 2px 4px #ffffff !important;
+}
+
+.button2:active {
+  color: #666;
+  box-shadow: inset 4px 4px 12px #c5c5c5, inset -4px -4px 12px #ffffff;
+}
+
+.button2:before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) scaleY(1) scaleX(1.25);
+  top: 100%;
+  width: 140%;
+  height: 180%;
+  background-color: rgba(0, 0, 0, 0.05);
+  border-radius: 50%;
+  display: block;
+  transition: all 0.5s 0.1s cubic-bezier(0.55, 0, 0.1, 1);
+  z-index: -1;
+}
+
+.button2:after {
+  content: "";
+  position: absolute;
+  left: 55%;
+  transform: translateX(-50%) scaleY(1) scaleX(1.45);
+  top: 180%;
+  width: 160%;
+  height: 190%;
+  background-color: rgb(120, 238, 230);
+  border-radius: 50%;
+  display: block;
+  transition: all 0.5s 0.1s cubic-bezier(0.55, 0, 0.1, 1);
+  z-index: -1;
+}
+
+.button2:hover {
+  color: #ffffff;
+  border: 1px solid #009087;
+}
+
+.button2:hover:before {
+  top: -35%;
+  background-color: #009087;
+  transform: translateX(-50%) scaleY(1.3) scaleX(0.8);
+}
+
+.button2:hover:after {
+  top: -45%;
+  background-color: #009087;
+  transform: translateX(-50%) scaleY(1.3) scaleX(0.8);
+}
+.nav-link.active {
+   
+    border-bottom: none !important;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+
+.offcanvas.offcanvas-end {
+        max-width: 400px;
+    }
+  .voice-reports-container .nav-tabs {
+        border-bottom: none;
+        display: flex;
+        width: 100%;
+            gap: 2px;
+    }
+
+        .voice-reports-container .nav-tabs .nav-item {
+            flex: 1;
+            margin-right: 0 !important;
+        }
+
+        .voice-reports-container .nav-tabs .nav-link {
+            width: 100%;
+            background-color: #e0e0e0;
+            color: #333;
+       
+            transition: background-color 1s ease, color 1s ease;
+            justify-content: center;
+        }
+
+            .voice-reports-container .nav-tabs .nav-link.active {
+                background-color: #37715d !important;
+                color: #fff !important;
+                border-radius: 5px;
+            }
+            .nav-tabs .nav-link {
+  border-radius: 5px;
+  
+}
+</style>
+<div class="voice-reports-container">
+
+
+<ul class="nav nav-tabs pt-3" id="productTabs" role="tablist">
+    @if (allowedProducts.Contains((int)EnumProducts.SMS))
+    {
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-tab="senderid" onclick="activateTab(this, 'senderid')" type="button" role="tab"><i class="fa-solid fa-address-book"></i>&nbsp; SenderId Request</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-tab="sms" onclick="activateTab(this, 'sms')" type="button" role="tab"><i class="fa-solid fa-address-card"></i> &nbsp;SMS Template Request</button>
+        </li>
+    }
+    @if (allowedProducts.Contains((int)EnumProducts.RCSMessage))
+    {
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-tab="rcs-agents" onclick="activateTab(this, 'rcs-agents')" type="button" role="tab"><i class="fa-solid fa-id-card-clip"></i> &nbsp; RCS Agents Request</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-tab="rcs-template" onclick="activateTab(this, 'rcs-template')" type="button" role="tab"><i class="fa-solid fa-id-badge"></i> &nbsp; RCS Template Request</button>
+        </li>
+    }
+    @if (allowedProducts.Contains((int)EnumProducts.Voice))
+    {
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-tab="file-approval" onclick="activateTab(this, 'file-approval')" type="button" role="tab"><i class="fa-solid fa-phone-volume"></i> &nbsp;Voice File Request</button>
+        </li>
+    }
+    @if (allowedProducts.Contains((int)EnumProducts.TextToSpeech))
+    {
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" data-tab="tts-template" onclick="activateTab(this, 'tts-template')" type="button" role="tab"><i class="fa-solid fa-square-poll-horizontal"></i> &nbsp;TTS Template Request</button>
+        </li>
+    }
+</ul>
+    <!-- Reject Modal -->
+    <div class="modal fade" id="rejectModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Reject Template</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <label for="rejectRemarks" class="form-label">Remarks</label>
+                    <textarea id="rejectRemarks" class="form-control" rows="3" placeholder="Enter remarks..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="submitReject" class="btn btn-danger">Reject</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+<div id="tab-content-holder" class="mt-3"></div>
+</div>
+@* before grid load loader set *@
+<div id="grid-loader" class="text-center my-5" style="display: none;">
+    <div class="spinner-border text-info" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="~/projectlibs/commonjs/commonaddeditgridresolvejs.js"></script>
+<script>
+    $(document).ready(function () {
+        // Used for add edit grid reload problem
+        bindFormSubmissionGridResolve('#AddOrEditForm', '#mdlAddEditRCSAgent');
+    });
+</script>
+<script>
+    const loadedScripts = new Set();
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const firstTab = document.querySelector('#productTabs .nav-link');
+        if (firstTab) {
+            firstTab.classList.add("active");
+            const tabId = firstTab.dataset.tab;
+            loadTabPartial(tabId);
+        } else {
+            document.getElementById("tab-content-holder").innerHTML = "<div class='alert alert-warning'>No product access available.</div>";
+        }
+    });
+
+    function activateTab(button, tabId) {
+        document.querySelectorAll('#productTabs .nav-link').forEach(el => el.classList.remove('active'));
+        button.classList.add('active');
+        loadTabPartial(tabId);
+    }
+
+    function getScriptPath(tabId) {
+        const scriptMap = {
+            "senderid": "senderidrequest",
+            "sms": "templaterequest",
+            "rcs-agents": "rcsagentsapprovaljs",
+            "rcs-template": "rcstemplateapprovaljs",
+            "file-approval": "soundfileapprovaljs",
+            "tts-template": "ttstemplateapprovaljs"
+        };
+
+        const approvalTabs = ["rcs-agents", "rcs-template", "file-approval", "tts-template"];
+        const folder = approvalTabs.includes(tabId) ? "approval" : "admin";
+        const fileName = scriptMap[tabId] || `${tabId}request`;
+
+        return `/projectlibs/${folder}/${fileName}.js`;
+    }
+
+    function loadTabPartial(tabId) {
+        const url = `/Approval/LoadTabPartial?tab=${tabId}`;
+        const scriptPath = getScriptPath(tabId);
+
+        const container = document.getElementById("tab-content-holder");
+        @* container.innerHTML = `
+            <div class="d-flex justify-content-center align-items-center p-5">
+                <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>`; *@
+
+        fetch(url)
+            .then(res => {
+                if (!res.ok) throw new Error();
+                return res.text();
+            })
+            .then(html => {
+                container.innerHTML = html;
+                container.querySelectorAll(".mvc-grid").forEach(gridElement => new MvcGrid(gridElement));
+
+                if (!loadedScripts.has(scriptPath)) {
+                    const scriptTag = document.createElement("script");
+                    scriptTag.src = scriptPath;
+                    scriptTag.onload = () => loadedScripts.add(scriptPath);
+                    scriptTag.onerror = () => console.error(`Failed to load script: ${scriptPath}`);
+                    document.body.appendChild(scriptTag);
+                }
+            })
+            .catch(() => {
+                container.innerHTML = "<div class='text-danger'>Error loading tab content.</div>";
+            });
+    }
+</script>
+@section Scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.addEventListener('reloadstart', function () {
+            document.getElementById('grid-loader').style.display = 'block';
+        });
+
+        document.addEventListener('reloadend', function () {
+            document.getElementById('grid-loader').style.display = 'none';
+        });
+
+        // Optional: hide loader if something fails
+        document.addEventListener('reloadfail', function () {
+            document.getElementById('grid-loader').style.display = 'none';
+        });
+    });
+</script>
+}

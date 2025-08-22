@@ -1,0 +1,136 @@
+﻿@model OmniApp.UI.Areas.Client.Models.UserProfileViewModel;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<script src="~/js/site.js"></script>
+
+<div class="tab-content">
+    <div id="tabLowCredit" class="tab-pane active">
+        <form id="lowCreditForm" asp-area="Admin" asp-controller="SmsConfiguration" asp-action="AddLowCredit" method="post" enctype="multipart/form-data" class="container needs-validation" novalidate>
+            @Html.HiddenFor(model => model.Users.UserId)
+            @Html.HiddenFor(model => model.SmsUsersettings.SmsUserSettingId)
+            @Html.HiddenFor(model => model.SmsUsersettings.UserId)
+            <div class="m-2">
+                <div class="col-10 form-check">
+                    @Html.CheckBoxFor(model => model.SmsUsersettings.LowCreditNotification, new { @class = "form-check-input", id = "LowCreditNotification" })
+                    <label class="form-label" for="LowCreditNotification">Low Credit Notifications </label>
+                </div>
+                <div class="input-container" id="lowUnitDiv" style="display:none;">
+                    <input asp-for="SmsUsersettings.LowCreditUnit" placeholder=" " class="mobileNumber form-control " />
+                    @* <label class="input-label">Low Credit Unit </label> *@
+                </div>
+            </div>
+            <div class="m-2">
+                <div class="col-10 form-check">
+                    @Html.CheckBoxFor(model => model.SmsUsersettings.EmailLowCreditNotification, new { @class = "form-check-input", id = "EmailLowCreditNotification" })
+                    <label class="form-label" for="EmailLowCreditNotification">Email Notification</label>
+                </div>
+                <div class="input-container" id="emailIdDiv" style="display:none;">
+                    <input type="email" asp-for="SmsUsersettings.LowCreditEmailIds" placeholder="User1@domainname.com,User2@domainname.com" class="form-control  " />
+                    @* <label class="input-label">Email Id </label> *@
+                </div>
+            </div>
+            
+            <div class="m-2">
+                <div class="col-10 form-check">
+                    @Html.CheckBoxFor(model => model.SmsUsersettings.SmsLowCreditNotification, new { @class = "form-check-input", id = "SmsLowCreditNotification" })
+                    <label class="form-label" for="SmsLowCreditNotification">SMS Notification </label>
+                </div>
+                <div class="input-container" id="smsDiv" style="display:none;">
+                    <input type="tel" asp-for="SmsUsersettings.LowCreditSmsNumbers" placeholder="912345789685,912345789686,912345789687" class="form-control " />
+                    @* <label class="input-label">Low Credit SMS </label> *@
+                    <div class="text-end text-info small"> Note : SMS credit deduct from your account.&nbsp;Only 3 contacts are allowed</div>
+                </div>
+            </div>
+            <div class="m-2">
+                <button type="submit" class="btn btn-outline-primary">
+                    <i class="fa fa-save me-2"></i>Save
+                </button>
+            </div>
+        </form>
+    </div>
+    <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        var userName = $('#Username').val();
+        var url = '@Url.Action("GetDataForLowCredit", "SmsConfiguration", new { area = "Admin" })';
+        $.post(url, { userName: userName }, function (response) {
+            $('#SmsUsersettings_SmsUserSettingId').val(response.smsUsersettings.smsUserSettingId);
+            $('#SmsUsersettings_UserId').val(response.smsUsersettings.userId);
+            $('#Users_UserId').val(response.users.userId);
+            // Bind data to HTML elements
+            if (response.smsUsersettings.lowCreditNotification) {
+                $('#LowCreditNotification').prop('checked', response.smsUsersettings.lowCreditNotification);
+                $("#lowUnitDiv").show();
+                $('#SmsUsersettings_LowCreditUnit').val(response.smsUsersettings.lowCreditUnit);
+            }
+            if (response.smsUsersettings.emailLowCreditNotification) {
+                $('#EmailLowCreditNotification').prop('checked', response.smsUsersettings.emailLowCreditNotification);
+                $("#emailIdDiv").show();
+                $('#SmsUsersettings_LowCreditEmailIds').val(response.smsUsersettings.lowCreditEmailIds);
+            }
+            if (response.smsUsersettings.smsLowCreditNotification) {
+                $('#SmsLowCreditNotification').prop('checked', response.smsUsersettings.smsLowCreditNotification);
+                $("#smsDiv").show();
+                $('#SmsUsersettings_LowCreditSmsNumbers').val(response.smsUsersettings.lowCreditSmsNumbers);
+            }
+        });
+        //
+        $('#LowCreditNotification').change(function () {
+            var lowCreditVal = $('#LowCreditNotification').is(':checked') ? $("#lowUnitDiv").show() : $("#lowUnitDiv").hide();
+        });
+        $('#EmailLowCreditNotification').change(function () {
+            var EmailId = $('#EmailLowCreditNotification').is(':checked') ? $("#emailIdDiv").show() : $("#emailIdDiv").hide();
+        });
+        $('#SmsLowCreditNotification').change(function () {
+            var MobileNumber = $('#SmsLowCreditNotification').is(':checked') ? $("#smsDiv").show() : $("#smsDiv").hide();
+        });
+        //Call function
+        DisplayOption();
+    });
+
+    function DisplayOption() {
+        if ($('#LowCreditNotification').is(':checked')) {
+            $('#LowCreditNotification').prop('checked', true);
+            $("#lowUnitDiv").show();
+        }
+        else {
+            $("#lowUnitDiv").hide();
+        }
+        if ($('#EmailLowCreditNotification').is(':checked')) {
+            $('#EmailLowCreditNotification').prop('checked', true);
+            $("#emailIdDiv").show();
+        }
+        else {
+            $("#emailIdDiv").hide();
+        }
+        if ($('#SmsLowCreditNotification').is(':checked')) {
+            $('#SmsLowCreditNotification').prop('checked', true);
+            $("#smsDiv").show();
+        }
+        else {
+            $("#smsDiv").hide();
+        }
+    }
+
+    $(document).ready(function () {
+        $('#lowCreditForm').on('submit', function (event) {
+            event.preventDefault();
+            var form = $(this);
+            var url = form.attr('action');
+            var formData = form.serialize();
+            $.post(url, formData, function (response) {
+                if (response.success) {
+                    $('#divLowCreditContent').html(response.content);
+                    showNotification('success', response.message);
+                }
+                else {
+                    showNotification('danger', response.message);
+                }
+            }).fail(function (error) {
+                showNotification('danger', response.message);
+            });
+        });
+    });
+
+</script>

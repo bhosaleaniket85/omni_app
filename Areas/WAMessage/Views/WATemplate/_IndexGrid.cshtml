@@ -1,0 +1,125 @@
+﻿@model IEnumerable<OmniApp.Data.DBModels.WATemplates>
+@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.WhatsAppModels
+@using OmniApp.Domain.Commons
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(m => m.WATemplateName).Titled("Template Name").Sortable(true);
+        columns.Add(m => m.WATemplateText).Titled("Text").Encoded(false).Sortable(true).RenderedAs(model =>
+        {
+            var plainText = System.Net.WebUtility.HtmlEncode(model.WATemplateText ?? "");
+            return $@"
+            <div class='custom-tooltip-container'>
+                <div class='text-truncate-custom'>{plainText}</div>
+                <span class='custom-tooltip'>{plainText}</span>
+            </div>";
+        });
+        columns.Add(m => m.WABANumber).Titled("WA Number").Sortable(true);
+        columns.Add().Titled("Language").Sortable(true).Encoded(false).RenderedAs(model =>
+    {
+        var langMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+     {
+        { "en", "English" },
+        { "en_GB", "English (UK)" },
+        { "en_US", "English (US)" },
+        { "hi", "Hindi" },
+        { "es", "Spanish" },
+        { "es_MX", "Spanish (MEX)" },
+        { "fr", "French" },
+        { "de", "German" },
+        { "it", "Italian" },
+        { "pt", "Portuguese" },
+        { "ru", "Russian" },
+        { "ar", "Arabic" }
+     };
+
+        var langCode = model.LanguageCode?.Trim() ?? "";
+        var displayName = langMap.TryGetValue(langCode, out var name) ? name : langCode;
+
+        return $@"<span class='badge bg-light-success text-dark fw-semibold px-2 py-1'>
+                <i class='fa fa-circle text-success me-1'></i> {displayName}
+              </span>";
+    });
+
+
+        columns.Add()
+        .Titled("Category & Status")
+        .Encoded(false)
+        .Sortable(false)
+        .RenderedAs(model =>
+        {
+            // Category logic
+            var categoryIcon = model.Category switch
+            {
+                (int)EnumChannelType.Utility => ("🛠", "text-warning", "Utility"),
+                (int)EnumChannelType.Service => ("🔧", "text-secondary", "Service"),
+                (int)EnumChannelType.Authentication => ("🔐", "text-info", "Authentication"),
+                (int)EnumChannelType.Marketing => ("📢", "text-success", "Marketing"),
+                _ => ("❓", "text-muted", "Unknown")
+            };
+
+            var categoryHtml = $"<div class='{categoryIcon.Item2}'>{categoryIcon.Item1} {categoryIcon.Item3}</div>";
+            var normalizedStatus = model.TemplateStatus?.Trim().Replace(" ", "_").ToUpper();
+            var statusHtml = "";
+            if (Enum.TryParse<EnumWATemplateStatus>(normalizedStatus, out var status))
+            {
+                statusHtml = status switch
+                {
+                    EnumWATemplateStatus.APPROVED => "<div class='text-success'><i class='fa fa-circle-check'></i> Approved</div>",
+                    EnumWATemplateStatus.PENDING => "<div class='text-warning'><i class='fa fa-hourglass-half'></i> Pending</div>",
+                    EnumWATemplateStatus.REJECTED => "<div class='text-danger'><i class='fa fa-circle-xmark'></i> Rejected</div>",
+                    EnumWATemplateStatus.NOT_APPROVED => "<div class='text-danger'><i class='fa fa-circle-xmark'></i> Not Approved</div>",
+                    _ => ""
+                };
+            }
+            return $"{categoryHtml}{statusHtml}";
+        });
+
+        columns.Add().Titled("Created / Modified").Sortable(false).RenderedAs(model =>
+        {
+            var created = model.CreatedDate.ToString("dd MMM yyyy hh:mm tt");
+            var modified = model.ModifiedDate?.ToString("dd MMM yyyy hh:mm tt") ?? "NA";
+            return $"<div><strong>Created:</strong> {created}<br/><strong>Modified:</strong> {modified}</div>";
+        })
+    .Encoded(false);
+
+        columns.Add()
+                        .Titled("Actions")
+                        .Encoded(false)
+                        .RenderedAs(model => $@"
+                    <div class='d-flex'>
+                        <button type='button' class='btn btn-outline-success btn-icon btn-sm me-1' aria-label='View' onclick='OnViewActionClicked({model.WATemplateId})' title='View Details'>
+                            <lord-icon src='https://cdn.lordicon.com/ccrgnftl.json' trigger='hover' colors='primary:#3a3347,secondary:#109121,tertiary:#f9c9c0,quaternary:#f24c00,quinary:#ebe6ef' style='width:40px;height:40px'></lord-icon>
+                        </button>
+                     <button type='button' class='btn btn-outline-info btn-icon btn-sm edit-btn' title='Sync Template' onclick='OnSyncTemplateClicked({model.WATemplateId})'>
+                            <i class='fa fa-refresh text-dark'></i>
+                        </button>
+                        <button type='button' class='btn btn-outline-info btn-icon btn-sm edit-btn' title='Edit' onclick='OnEditActionClicked({model.WATemplateId})'>
+                            <i class='fa fa-pencil'></i>
+                        </button>
+						<button type='button' class='btn btn-outline-info btn-icon btn-sm' title='Delete' onclick='OnDeleteTemplateClicked({model.WATemplateId})'>
+                           <i class='fa-solid fa-trash text-danger'></i>
+                        </button>
+                    </div>");
+    })
+    .Using(GridProcessingMode.Manual)
+    .Empty("No WhatsApp templates found.")
+    .Pageable(pager =>
+    {
+        pager.TotalRows = ViewBag.TotalRows ?? 0;
+        pager.ShowPageSizes = true;
+        pager.RowsPerPage = 10;
+        pager.PageSizes = new Dictionary<int, string>
+        {
+            { 10, "10" },
+            { 20, "20" },
+            { 50, "50" },
+            { 100, "100" }
+        };
+        pager.PagesToDisplay = 5;
+    })
+    .Sortable()
+)

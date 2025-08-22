@@ -1,0 +1,116 @@
+﻿@model IEnumerable<OmniApp.Domain.SmsModels.DeliveryStatusModel>
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@functions {
+    private string FormatCount(int count)
+    {
+        if (count >= 1000)
+        {
+            return (count / 1000.0).ToString("0.0") + "k";
+        }
+        return count.ToString();
+    }
+
+    private string FormatPercentage(double percentage)
+    {
+        return percentage.ToString("0.00") + "%";
+    }
+}
+
+@{
+    string username = workContext.CurrentUser.UserName;
+    var totalStatusCount = Model?.Sum(x => x.StatusCount) ?? 0;
+    var deliveryStatuses = Model?.OrderByDescending(m => m.StatusCount).ToList() ?? new List<OmniApp.Domain.SmsModels.DeliveryStatusModel>();
+
+    var colors = new Dictionary<string, string>
+    {
+        { "delivered", "#0ea5e9" },
+        { "pending", "#fbbf24" },
+        { "failed", "#525252" },
+        { "sent", "#10b981" },
+        { "rejected", "#f43f5e" },
+        { "blacklist", "#a3a3a3" },
+        { "expired", "#a855f7" },
+        { "undelivered", "#a3e635" },
+        { "Spam", "#4c0519" },
+        { "DLT", "#fca5a5" }
+    };
+
+    // Calculate and aggregate small percentages
+    var otherStatuses = deliveryStatuses.Where(status => (double)status.StatusCount / totalStatusCount * 100 < 1).ToList();
+    var otherCount = otherStatuses.Sum(status => status.StatusCount);
+    var otherPercentage = (double)otherCount / totalStatusCount * 100;
+    var remainingStatuses = deliveryStatuses.Where(status => (double)status.StatusCount / totalStatusCount * 100 >= 1).ToList();
+
+    // Add "Others" entry if there are statuses to aggregate
+    if (otherCount > 0)
+    {
+        remainingStatuses.Add(new OmniApp.Domain.SmsModels.DeliveryStatusModel
+                {
+                    DeliveryStatus = "Others",
+                    StatusCount = otherCount
+                });
+    }
+}
+
+@if (Model != null && Model.Any())
+{
+    <div class="w-100 position-relative px-4">
+        <div class="d-flex flex-start mb-2" style="width: 100%;margin-top:auto;">
+            @foreach (var status in remainingStatuses)
+            {
+                var percentage = (double)status.StatusCount / totalStatusCount * 100;
+                <span style="flex: 0 0 @percentage%; text-align:center;font-size:small;">@FormatCount(status.StatusCount)</span>
+            }
+        </div>
+        <div class="progress mb-3 rounded-3" style="height: 10px;">
+            @foreach (var status in remainingStatuses)
+            {
+                var percentage = (double)status.StatusCount / totalStatusCount * 100;
+                var colorClass = status.DeliveryStatus == "Others" ? "#334155" : (colors.ContainsKey(status.DeliveryStatus) ? colors[status.DeliveryStatus] : "#FFD700"); // Use grey for "Others"
+                <div class="progress-bar" role="progressbar" style="width: @percentage%; background-color: @colorClass;border-right: 3px solid;" aria-valuenow="@percentage" aria-valuemin="0" aria-valuemax="100" data-toggle="tooltip" data-placement="top" title="@status.DeliveryStatus: @percentage.ToString("0.00")%"></div>
+            }
+        </div>
+    </div>
+
+    <table class="table table-bordered table-sm text-center">
+        <thead>
+            <tr>
+                <th class="bg-secondary text-center text-dark" style="width:400px;">Delivery Status</th>
+                <th class="bg-secondary text-center text-dark" style="width:400px;">Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in remainingStatuses)
+            {
+                var percentage = (double)item.StatusCount / totalStatusCount * 100;
+                var statusColor = colors.ContainsKey(item.DeliveryStatus) ? colors[item.DeliveryStatus] : "#FFD700"; // Default to gold if not found
+                <tr>
+                    <td>
+                        <i class="fa-solid fa-square" style="font-size: 0.525rem; color: @statusColor;"></i>&nbsp;
+                        @char.ToUpper(item.DeliveryStatus[0])@item.DeliveryStatus.Substring(1)
+                    </td>
+                    <td>
+                        @FormatCount(item.StatusCount)
+                        <span class="badge border bg-info bg-opacity-10 text-info" style="font-size: 0.75rem; padding: 0.25rem 0.5rem; line-height: 1.2; border-radius: 0.2rem;">
+                            <i class="fa-solid fa-arrow-down-long fa-rotate-by" style="color: #74C0FC; --fa-rotate-angle: 230deg;"></i> @FormatPercentage(percentage)
+                        </span>
+                    </td>
+
+                </tr>
+            }
+            <tr>
+                <td class="bg-info text-center bg-opacity-10 text-danger"><b>Total</b></td>
+                <td class="bg-info text-center bg-opacity-10 text-danger fw-bold">@FormatCount(totalStatusCount)</td>
+            </tr>
+        </tbody>
+    </table>
+}
+
+
+
+
+
+
+
+

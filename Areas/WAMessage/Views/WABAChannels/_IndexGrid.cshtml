@@ -1,0 +1,51 @@
+﻿@model IEnumerable<OmniApp.Data.DBModels.WABAChannels>
+@using NonFactors.Mvc.Grid
+
+@(
+	Html.Grid(Model)
+		.Build(columns =>
+		{
+			columns.Add(m => m.WABANumber).Titled("WABA Number").Sortable(true);
+			columns.Add(m => m.PhoneNumberId).Titled("PhoneNumber Id").Sortable(true);
+			columns.Add(m => m.WABABusinessId).Titled("WABA BusinessId").Sortable(true);
+			columns.Add()
+	.Titled("Quality Rating")
+	.Encoded(false)
+	.RenderedAs(row => $@"
+    <div id='lbl{row.WABANumber}' style='display: flex; align-items: center; gap: 5px;'>
+        <div class='spinner-border spinner-border-sm text-primary' role='status'>
+            <span class='visually-hidden'>Loading...</span>
+        </div>
+        <span>Checking...</span>
+    </div>");
+
+			columns.Add(m => m.Remarks).Titled("Display Name").Sortable(true);
+			columns.Add(m => m.CreatedDate).Titled("ConfigureDate").Formatted("{0:dd MMM yyyy hh:mm:ss tt}").Sortable(true);
+			columns.Add().Titled("Webhook Url").Encoded(false).Sortable(true).RenderedAs(row =>
+{
+	var url = string.IsNullOrWhiteSpace(row.WebhookUrl) ? "NA" : row.WebhookUrl;
+	var displayText = string.IsNullOrWhiteSpace(row.WebhookUrl) ? "NA" : "<i class='fa fa-link'></i> Webhook";
+
+	return $@"
+        <a href='#' onclick='openWebhookModal({row.WABAChannelId}, `{url}`)' class='text-decoration-underline'>
+						{displayText}
+        </a>";
+});
+
+		})
+	.UsingUrl(Url.Action("WABAChannelsList", "WABAChannels", new { area = "WAMessage" }))
+	.Empty("No data found")
+	.Using(GridProcessingMode.Manual)
+		.Pageable(pager =>
+	{
+		pager.PageSizes = new Dictionary<Int32, String> { { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+		pager.TotalRows = ViewBag.TotalRows;
+		pager.ShowPageSizes = true;
+		pager.PagesToDisplay = 5;
+		pager.RowsPerPage = 2;
+	})
+	//.Filterable()
+	.Sortable()
+	.Css("css-classes")
+	.AppendCss("table-hover")
+)

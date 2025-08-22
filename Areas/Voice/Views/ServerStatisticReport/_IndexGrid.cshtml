@@ -1,0 +1,20 @@
+﻿@inject IAsteriskServerService asteriskServerService
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Services.RepoInterfaces
+@model OmniApp.Domain.OutboundModel.StatisticsModels.ServerStatisticModel
+
+@(
+    Html
+        .Grid(Model.deliveryCounts)
+        .Build(columns =>
+        {
+            columns.Add(model => asteriskServerService.GetAsteriskServerName(model.AsteriskServerId).Result).Titled("Server Name").Sortable(true);
+            columns.Add(model => model.ServerCount).Titled("Status Count").Sortable(true);
+        })
+        .Empty("No data found")
+        .Using(GridProcessingMode.Manual)
+        .Sortable()
+        .Css("css-classes")
+        .AppendCss("table-hover")
+)

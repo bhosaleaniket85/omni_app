@@ -1,0 +1,68 @@
+﻿@model OmniApp.Domain.WalletModel.WalletData;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    var Inbound = Convert.ToInt64(Math.Round(Convert.ToDouble(Model?.InboundCredit)));
+    var Outbound = Convert.ToInt64(Math.Round(Convert.ToDouble(Model?.OutboundCredit)));
+    var MissCall = Convert.ToInt64(Math.Round(Convert.ToDouble(Model?.MisscallCredit)));
+    var ClickToCall = Convert.ToInt64(Math.Round(Convert.ToDouble(Model?.ClickToCallCredit)));
+}
+@if (Model != null)
+{
+    @* <div class="row">
+        <div class="col-md-12">
+            <label asp-for="InboundCredit" class="form-label">Inbound : @Inbound</label>
+        </div>
+        <div class="col-md-12">
+            <label asp-for="InboundCredit" class="form-label">Outbound : @Outbound</label>
+        </div>
+        <div class="col-md-12">
+            <label asp-for="InboundCredit" class="form-label">MissCall : @MissCall</label>
+        </div>
+        <div class="col-md-12">
+        <label asp-for="InboundCredit" class="form-label">ClickToCall : @ClickToCall</label>
+        </div>
+   </div> *@
+
+
+    <div class="">
+        <div class="">
+            <ol class="list-group list-group-numbered ">
+                <li class="list-group-item d-flex justify-content-between align-items-start text-primary">
+                    <div class="ms-1 w-100">
+                        <div class="w-100 d-flex justify-content-between align-items-center">
+                            <div class="fw-bold">Inbound</div>
+                            <span class="badge text-primary rounded-pill" asp-for="InboundCredit">@Inbound</span>
+                        </div>
+                    </div>
+
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-start text-info">
+                    <div class="ms-1 w-100">
+                        <div class="w-100 d-flex justify-content-between align-items-center">
+                            <div class="fw-bold">MissCall</div>
+                            <span class="badge text-info rounded-pill" asp-for="InboundCredit">@MissCall</span>
+                        </div>
+                    </div>
+
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-start text-success">
+                    <div class="ms-1 w-100">
+                        <div class="w-100 d-flex justify-content-between align-items-center">
+                            <div class="fw-bold">Outbound</div>
+                            <span class="badge text-success rounded-pill " asp-for="InboundCredit">@Outbound</span>
+                        </div>
+                    </div>
+
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-start text-dark">
+                    <div class="ms-1 w-100">
+                        <div class="w-100 d-flex justify-content-between align-items-center">
+                            <div class="fw-bold">ClickToCall</div>
+                            <span class="badge text-dark rounded-pill " asp-for="InboundCredit">@ClickToCall</span>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </div>
+}

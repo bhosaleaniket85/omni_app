@@ -1,0 +1,69 @@
+﻿@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<ViewUserSenderIds>
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.UserModels
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        @*         columns.Add(model => Html.CheckBox("Check_" + model.UserId)).Titled(Html.CheckBox("CheckAll"));*@
+        columns.Add(model => model.UserName).Titled("UserName").Sortable(true);
+        columns.Add(model => model.SenderId).Titled("SenderId").Sortable(true);
+        columns.Add(model => model.Purpose).Titled("Purpose").Sortable(true);
+        columns.Add(model => Enum.GetName(typeof(SmsSenderIdType), model.SenderIdType)).Titled("Type").Sortable(true);
+        columns.Add(model => model.Status)
+            .Titled("Status")
+            .RenderedAs(model =>
+            {
+                if (model.Status == 1)
+                {
+                    return new HtmlString("<h4><span class='fw-bold text-primary fs-sm\'><i class='fa-solid fa-circle-check'></i> Approved</span></h4>");
+                }
+                else if (model.Status == 2)
+                {
+                    return new HtmlString("<h4><span class='fw-bold text-danger fs-sm\'><i class='fa-solid fa-circle-xmark'></i> Rejected</span></h4>");
+                }
+                else
+                {
+                    return new HtmlString("<h4><span class='fw-bold text-info fs-sm\'><i class='fa-solid fa-clock'></i> Pending</span></h4>");
+                }
+            });
+
+        if (workContext.CurrentUser.RoleId == (int)(EnumUserRoles.Admin))
+        {
+            columns.Add()
+      .Titled("Approval")
+      .RenderedAs(model =>
+      {
+          var approveBtn = $"<button type='button' class='btn btn-outline-primary btn-icon' onclick='OnSenderIdChangeStatus({model.SenderUserId}, 1);' title='Approve'><i class='fa-solid fa-check'></i></button>";
+          var rejectBtn = $"<button type='button' class='btn btn-outline-danger btn-icon' onclick='OnSenderIdChangeStatus({model.SenderUserId}, 2);' title='Reject'><i class='fa fa-xmark'></i></button>";
+
+          return model.Status switch
+          {
+              1 => new HtmlString(rejectBtn),
+              2 => new HtmlString(approveBtn),
+              _ => new HtmlString($"{approveBtn}&nbsp;&nbsp;{rejectBtn}")
+          };
+      });
+
+            columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-info btn-icon\" aria-label=\"Bookmark\" onclick=\"OnSenderIdEditActionClicked({model.SenderUserId})\" title=\"Edit\"> <i class=\"fa fa-pencil\"></i> </button> &nbsp;<button type=\"button\" class=\"btn btn-outline-danger btn-icon \" aria-label=\"Bookmark\" onclick='OnSenderIdDeleteActionClicked({model.SenderUserId});'\" title=\"Delete\"><i class=\"fa fa-trash-can\"></i></button>").Encoded(false).Titled("Action");
+        }
+    })
+     .UsingUrl(Url.Action("AllSenderList", "UserSenderIdRequest"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+)

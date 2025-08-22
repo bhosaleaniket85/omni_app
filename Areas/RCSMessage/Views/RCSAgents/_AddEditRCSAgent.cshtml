@@ -1,0 +1,562 @@
+﻿@using OmniApp.Domain.Commons
+@using OmniApp.Domain.RcsModels
+@model OmniApp.Domain.RCSModels.RCSAgentModel
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    int role = workContext.CurrentUser.RoleId;
+    var userName = workContext.CurrentUser.UserName;
+    int userId = workContext.CurrentUser.UserId;
+}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css" rel="stylesheet">
+<style>
+    .crop-modal .modal-dialog {
+        max-width: 600px;
+    }
+
+    .crop-container {
+        max-height: 400px;
+        overflow: hidden;
+    }
+
+        .crop-container img {
+            max-width: 100%;
+            height: auto;
+        }
+
+    .crop-buttons {
+        margin-top: 15px;
+    }
+
+    .info-content {
+        font-size: 0.875rem;
+        color: #6c757d;
+        margin-top: 5px;
+    }
+</style>
+<style>
+    .info-content {
+        font-size: 10px;
+        color: #5e5959;
+        margin-bottom: 0px;
+    }
+</style>
+<form asp-area="RCSMessage" asp-controller="RCSAgents" asp-action="AddOrEditRCSAgent" method="post" id="AddOrEditForm">
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12 mt-2">
+                <input type="hidden" class="form-control" asp-for="RCSAgentId">
+                <input type="hidden" class="form-control" asp-for="UserId">
+            </div>
+            <div class="row mt-2">
+                <div class="col-md-6">
+                    <label asp-for="AgentName" class="form-label">
+                        Agent Name
+                        <p class="info-content">User will see this as the sender (Maximum Limit of 40 Characters)</p>
+                    </label>
+                    <input class="form-control" placeholder="Enter Agent Name" type="text" asp-for="AgentName" data-errormessage="Agent Name can not be blank" required />
+                    <span id="agentNameError" class="text-danger"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="AgentDisplayName" class="form-label">
+                        Agent Display Name
+                        <p class="info-content">For information purpose only. </p>
+                    </label>
+                    <input class="form-control" placeholder="Enter Agent Name" type="text" asp-for="AgentDisplayName" data-errormessage="Agent Name can not be blank" required />
+                </div>
+            </div>
+            <div class="col-md-12 mt-2">
+                <label asp-for="AgentDescription" class="form-label">
+                    Agent Description
+                    <p class="info-content">Brand tag Line (Maximum limit of 100 characters)</p>
+                </label>
+                <textarea class="form-control" placeholder="Enter Agent Description" type="text" asp-for="AgentDescription" data-errormessage="Agent Description can not be blank" required></textarea>
+            </div>
+            @if (role == (int)RCSEnumUserRoles.Admin)
+            {
+                <div class="row mt-2">
+                    <div class="col-md-6">
+                        <label asp-for="AgentKey" class="form-label">AgentKey</label>
+                        <input class="form-control" placeholder="Enter AgentKey" type="text" asp-for="AgentKey" data-errormessage="AgentKey can not be blank" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="AgentID" class="form-label">AgentID</label>
+                        <input class="form-control" placeholder="Enter AgentID" type="text" asp-for="AgentID" id="AgentIdInput" data-errormessage="AgentID can not be blank" required />
+                        <span id="agentIdError" class="text-danger"></span>
+                    </div>
+                </div>
+            }
+            <div class="row mt-2">
+                <div class="col-md-6">
+                    <label class="form-label">Agent Banner Image</label>
+                    <input class="form-control" type="file" id="AgentImage" accept=".jpg, .jpeg, .png" />
+                    <p class="info-content">
+                        Ensure that it is in the dimensions of <strong>1440x448 pixels</strong> with a <strong>45:14</strong> aspect ratio and maximum file size of <strong>360 kB (PNG/JPEG)</strong>. Please avoid sharing the image with transparent background
+                    </p>
+                    <input type="hidden" id="AgentImageName" name="AgentImage" value="@Model?.AgentImage" />
+                    <div id="AgentImagePreview" class="mt-1">
+                        @if (!string.IsNullOrWhiteSpace(Model?.AgentImage))
+                        {
+                            <span class="text-muted small">Current: @Model.AgentImage</span>
+                            <br />
+                            <img src="@($"/RCSMediaLib/AgentImage/{Model.AgentImage}")" alt="Agent Image" class="img-thumbnail mt-1" style="max-height: 100px;" />
+                        }
+                    </div>
+                </div>
+                <!-- Crop Modal -->
+                <div class="modal fade crop-modal" id="cropModal" tabindex="-1" aria-labelledby="cropModalLabel" aria-hidden="true">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="cropModalLabel">Crop Image (1440x448 pixels)</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="crop-container">
+                                    <img id="cropImage" style="max-width: 100%;">
+                                </div>
+                                <div class="crop-buttons text-end">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="button" class="btn btn-primary" id="cropAndUpload">Crop & Upload</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Agent Logo </label>
+                    <input class="form-control" type="file" id="AgentLogo" accept=".jpg, .jpeg, .png" />
+                    <p class="info-content">Ensure that it is in dimension of <strong>224x224 pixels</strong>  with a maximum file size of <strong>90kB (png/jpeg)</strong>  Please avoid  sharing the image with transparent background.</p>
+                    <input type="hidden" id="AgentLogoName" name="AgentLogo" value="@Model?.AgentLogo" />
+                    <div id="AgentLogoPreview" class="mt-1">
+                        @if (!string.IsNullOrWhiteSpace(Model?.AgentLogo))
+                        {
+                            <span class="text-muted small">Current: @Model.AgentLogo</span>
+                            <br />
+                            <img src="@($"/RCSMediaLib/AgentLogo/{Model.AgentLogo}")" alt="Agent Image" class="img-thumbnail mt-1" style="max-height: 100px;" />
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-md-6">
+                    <label asp-for="BrandColor" class="form-label">Brand Color</label>
+                    <input class="form-control" type="color" asp-for="BrandColor" data-errormessage="Brand Color cannot be blank" required />
+                </div>
+
+                <div class="col-md-6">
+                    <label asp-for="AggregatorName" class="form-label">Legal Name</label>
+                    <input class="form-control" placeholder="Enter Legal Name" type="text" asp-for="AggregatorName" data-errormessage="Legal Name can not be blank" required />
+                </div>
+            </div>
+
+            <div class="row mt-2">
+                <div class="col-md-6">
+                    <label asp-for="AgentUseCase" class="form-label">Agent Use Case</label>
+                    <select class="form-control form-select" asp-for="AgentUseCase" data-errormessage="Please Select Agent Use Case" required>
+                        <option value="">Select Use Case</option>
+                        <option value="1">Promotional</option>
+                        <option value="2">Transactional</option>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="BillingCategory" class="form-label">Billing Category</label>
+                    <select class="form-control form-select" asp-for="BillingCategory" data-errormessage="Please Select Billing Category" required>
+                        <option value="">Select Billing Category</option>
+                        <option value="1">Basic</option>
+                        <option value="2">Single</option>
+                        <option value="3">Conversational</option>
+                    </select>
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-md-6">
+                    <label asp-for="PhoneNumber" class="form-label mb-0">Phone Number</label>
+                    <p class="info-content">This will be visible with label to all the end users.</p>
+                    <input class="form-control" placeholder="Enter Phone Number" type="number" asp-for="PhoneNumber" data-errormessage="Phone Number can not be blank" required />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Website" class="form-label mb-0">Website</label>
+                    <p class="info-content">This will be visible with label to all the end users.</p>
+                    <input class="form-control" placeholder="Enter Website" type="text" asp-for="Website" data-errormessage="Website can not be blank" required />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <label asp-for="EmailAddress" class="form-label mb-0">Email</label>
+                    <p class="info-content">This will be visible with label to all the end users.</p>
+                    <input class="form-control" placeholder="Enter Email Address" type="text" asp-for="EmailAddress" data-errormessage="Email Address can not be blank" required />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Message" class="form-label mb-0">Sample Message</label>
+                    <p class="info-content">Content you are going to be send.</p>
+                    <input class="form-control" placeholder="Enter Message" type="text" asp-for="Message" data-errormessage="Message can not be blank" required />
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-md-4">
+                    <label asp-for="PrivacyPolicyURL" class="form-label">Privacy Policy URL</label>
+                    <input class="form-control" placeholder="Enter Privacy Policy URL" type="text" asp-for="PrivacyPolicyURL" data-errormessage="Privacy Policy URL can not be blank" required />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="TCURL" class="form-label">T&C URL</label>
+                    <input class="form-control" placeholder="Enter T&C URL" type="text" asp-for="TCURL" data-errormessage="T&C URL can not be blank" required />
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="ObtinURL" class="form-label">Obtin URL</label>
+                    <input class="form-control" placeholder="Enter Obtin URL" type="text" asp-for="ObtinURL" data-errormessage="Obtin URL can not be blank" required />
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-md-6">
+                    <label a class="form-label mb-0">POC Name</label>
+                    <p class="info-content">Point of Contact Person Name.</p>
+                    <input class="form-control" placeholder="Enter POC Name" type="text" asp-for="POCName" />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label mb-0">POC Mail-Id</label>
+                    <p class="info-content">Point of Contact Mail-Id (Mail-id should be like name@domain.com).</p>
+                    <input class="form-control" placeholder="Enter POC Mail Id" type="text" asp-for="POCMailId" />
+                </div>
+            </div>
+            @if (role == (int)RCSEnumUserRoles.Admin)
+            {
+                <div class="row mt-2">
+
+                    <div class="col-md-6">
+                        <label asp-for="RCSProviderId" class="form-label">RCS Provider</label>
+                        <select class="form-control form-select" asp-for="RCSProviderId" data-errormessage="Please Select RCS Provider">
+                            <option value="">Select RCS Provider</option>
+                            <option value="1">JioJBM</option>
+                            <option value="2">JioCX</option>
+                            <option value="3">Voda</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label asp-for="Status" class="form-label">Status</label>
+                            <select class="form-control form-select" asp-for="Status" data-errormessage="Please Select Status" required>
+                                <option value="">Select Status</option>
+                                <option value="1" selected>Pending</option>
+                                <option value="2">Approved</option>
+                                <option value="3">Deleted</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-4">
+                        <label asp-for="RcsCuttingLimit" class="form-label">Rcs Cutting Limit</label>
+                        <input class="form-control" placeholder="Rcs Cutting Limit" type="number" asp-for="RcsCuttingLimit">
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="RcsCuttingPercentage" class="form-label">Rcs Cutting Percentage</label>
+                        <input class="form-control" placeholder="Rcs Cutting Percentage" type="number" asp-for="RcsCuttingPercentage">
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="RcsCuttingOnAPI" class="form-label">Rcs Cutting On API</label>
+                        <input class="form-control" placeholder="Rcs Cutting On API" type="number" asp-for="RcsCuttingOnAPI">
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-6">
+                        <label asp-for="UserWebhookType" class="form-label">Agent Webhook</label>
+                        <select class="form-control form-select" asp-for="UserWebhookType" data-errormessage="Please Select Agent Use Case">
+                            <option value="">Select User Webhook Type</option>
+                            <option value="1">Default</option>
+                            <option value="2">Moengage</option>
+                            <option value="3">ClaverTap</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="RCSWebhookURL" class="form-label">RCS Webhook URL</label>
+                        <input class="form-control" placeholder="RCSWebhookURL" type="text" asp-for="RCSWebhookURL">
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Save</button> &nbsp;
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+<script>
+    var currentUserId = @userId;
+</script>
+
+@* <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script> *@
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
+
+
+<script>
+    document.getElementById("AgentName").addEventListener("blur", function () {
+         const agentName = this.value.trim();
+         const errorSpan = document.getElementById("agentNameError");
+         errorSpan.textContent = ""; // Clear previous error
+
+         if (agentName !== "") {
+             // Only send 'name' and 'userId' for this check
+             const url = `/RCSMessage/RCSAgents/CheckAgentNameExists?name=${encodeURIComponent(agentName)}&userId=${currentUserId}`;
+
+             fetch(url)
+                 .then(res => {
+                     if (!res.ok) {
+                         throw new Error(`HTTP error! status: ${res.status}`);
+                     }
+                     return res.json();
+                 })
+                 .then(data => {
+                     if (data.exists) {
+                         errorSpan.textContent = "Agent Name already exists. Please choose a different name.";
+                     } else {
+                         errorSpan.textContent = ""; // Clear error if no conflict
+                     }
+                 })
+                 .catch(error => {
+                     console.error("Fetch error for Agent Name:", error);
+                     errorSpan.textContent = "Could not verify Agent Name. Please try again.";
+                 });
+         } else {
+             errorSpan.textContent = ""; // Clear error if field is empty (optional, based on your required field handling)
+         }
+     });
+
+     // --- Agent ID Validation ---
+     document.getElementById("AgentIdInput").addEventListener("blur", function () {
+         const agentId = this.value.trim();
+         const errorSpan = document.getElementById("agentIdError"); // Target the specific error span for Agent ID
+         errorSpan.textContent = ""; // Clear previous error
+
+         if (agentId !== "") {
+             const url = `/RCSMessage/RCSAgents/CheckAgentNameExists?agentId=${encodeURIComponent(agentId)}&userId=${currentUserId}`;
+
+             fetch(url)
+                 .then(res => {
+                     if (!res.ok) {
+                         throw new Error(`HTTP error! status: ${res.status}`);
+                     }
+                     return res.json();
+                 })
+                 .then(data => {
+                     if (data.exists) {
+                         errorSpan.textContent = "Agent ID already exists. Please choose a different ID.";
+                     } else {
+                         errorSpan.textContent = ""; // Clear error if no conflict
+                     }
+                 })
+                 .catch(error => {
+                     console.error("Fetch error for Agent ID:", error);
+                     errorSpan.textContent = "Could not verify Agent ID. Please try again.";
+                 });
+         } else {
+             errorSpan.textContent = ""; // Clear error if field is empty
+         }
+     });
+</script>
+
+@* crop logo and image *@
+<script>
+        var cropper = null;
+        var currentFile = null;
+        var currentInputName = '';
+
+        var imageConfigs = {
+          'AgentImage': {
+              width: 1440,
+              height: 448,
+              aspectRatio: 45 / 14,
+              maxSizeKB: 360,
+              title: 'Agent Image (1440x448 pixels, Max 360 kB)'
+          },
+          'AgentLogo': {
+              width: 224,
+              height: 224,
+              aspectRatio: 1,
+              maxSizeKB: 50,
+              title: 'Agent Logo (224x224 pixels, Max 50 kB)'
+          }
+      };
+
+      function getImageConfig(inputName) {
+          return imageConfigs[inputName] || imageConfigs['AgentImage'];
+      }
+
+      function cleanupCropper() {
+          if (cropper) {
+              cropper.destroy();
+              cropper = null;
+          }
+          const cropImage = document.getElementById('cropImage');
+          if (cropImage) {
+              cropImage.src = '';
+              cropImage.removeAttribute('src');
+          }
+          currentFile = null;
+          currentInputName = '';
+      }
+
+      function initCropModal(file, inputName) {
+          cleanupCropper();
+          currentFile = file;
+          currentInputName = inputName;
+
+          const config = getImageConfig(inputName);
+          document.getElementById('cropModalLabel').textContent = config.title;
+
+          const reader = new FileReader();
+          reader.onload = function (e) {
+              const cropImage = document.getElementById('cropImage');
+              cropImage.src = e.target.result;
+
+              const modal = new bootstrap.Modal(document.getElementById('cropModal'));
+              modal.show();
+
+              $('#cropModal').off('shown.bs.modal').on('shown.bs.modal', function () {
+                  if (cropper) cropper.destroy();
+                  cropper = new Cropper(cropImage, {
+                      aspectRatio: config.aspectRatio,
+                      viewMode: 1,
+                      autoCropArea: 1,
+                      responsive: true,
+                      cropBoxResizable: true,
+                      cropBoxMovable: true,
+                      toggleDragModeOnDblclick: false
+                  });
+              });
+          };
+          reader.readAsDataURL(file);
+      }
+
+      function uploadCroppedImage() {
+          if (!cropper) return;
+          const config = getImageConfig(currentInputName);
+
+          const canvas = cropper.getCroppedCanvas({
+              width: config.width,
+              height: config.height,
+              fillColor: '#fff',
+              imageSmoothingEnabled: true,
+              imageSmoothingQuality: 'high'
+          });
+
+          canvas.toBlob(function (blob) {
+              const blobSizeKB = blob.size / 1024;
+              const maxSizeKB = config.maxSizeKB || 360;
+
+              if (blobSizeKB > maxSizeKB) {
+                  showNotification('danger', `Cropped image too large: ${Math.round(blobSizeKB)} KB. Max allowed: ${maxSizeKB} KB.`);
+                  return;
+              }
+
+              const formData = new FormData();
+              formData.append("file", blob, currentFile.name);
+              formData.append("inputName", currentInputName);
+
+              fetch('/RCSMessage/RCSAgents/UploadImage', {
+                  method: 'POST',
+                  body: formData
+              })
+              .then(response => response.json())
+              .then(result => {
+                  if (result.success) {
+                      document.getElementById(currentInputName + "Name").value = result.fileName;
+
+                      const previewHtml = `
+                          <span class="text-muted small">Current: ${result.fileName}</span><br />
+                          <img src="${result.filePath}" alt="${currentInputName}" class="img-thumbnail mt-1" style="max-height: 100px;" />
+                      `;
+                      document.getElementById(currentInputName + "Preview").innerHTML = previewHtml;
+
+                      bootstrap.Modal.getInstance(document.getElementById('cropModal')).hide();
+                      showNotification('success', `Image uploaded successfully!`);
+                  } else {
+                      showNotification('danger', "Upload failed: " + result.message);
+                  }
+              })
+              .catch(err => {
+                  console.error("Upload error:", err);
+                  showNotification('danger', "Error uploading image.");
+              });
+          }, 'image/jpeg', 0.9); // adjust quality if needed
+      }
+
+      function handleFileInputChange(inputElement, inputName) {
+          const file = inputElement.files[0];
+          if (!file) return;
+          initCropModal(file, inputName);
+      }
+
+      function initializeFileInputs() {
+          Object.keys(imageConfigs).forEach(inputName => {
+              const fileInput = document.getElementById(inputName);
+              if (fileInput) {
+                  fileInput.addEventListener("change", function () {
+                      handleFileInputChange(this, inputName);
+                  });
+              }
+          });
+      }
+
+      document.getElementById('cropAndUpload').addEventListener('click', function () {
+          uploadCroppedImage();
+      });
+
+      $('#cropModal').on('hidden.bs.modal', function () {
+          cleanupCropper();
+          if (currentInputName) {
+              const fileInput = document.getElementById(currentInputName);
+              if (fileInput) {
+                  fileInput.value = '';
+                  fileInput.files = null;
+                  $(fileInput).trigger('change');
+              }
+          }
+      });
+
+      $(document).on('click', '[data-bs-dismiss="modal"]', function () {
+          if ($(this).closest('#cropModal').length > 0) {
+              if (currentInputName) {
+                  const fileInput = document.getElementById(currentInputName);
+                  if (fileInput) {
+                      fileInput.value = '';
+                      fileInput.files = null;
+                  }
+              }
+          }
+      });
+
+      $(window).on('beforeunload', function () {
+          cleanupCropper();
+      });
+
+      $(document).ready(function () {
+          initializeFileInputs();
+      });
+
+    //   $('#AddOrEditForm').on('submit', function (event) {
+    //       event.preventDefault();
+    //       var form = $(this);
+    //       var url = form.attr('action');
+    //       var formData = form.serialize();
+    //       $.post(url, formData, function (response) {
+    //           if (response.success) {
+    //               $('#mdlAddEditRCSAgent').modal('hide');
+    //               form.trigger('reset');
+    //               showNotification('success', response.message);
+    //               cleanupCropper();
+    //               const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+    //               grid.reload();
+    //           } else {
+
+    //               showNotification('danger', response.message);
+    //           }
+    //       }).fail(function (error) {
+    //           alert('Error: ' + error.responseText);
+    //       });
+    //   });
+    // });
+</script>

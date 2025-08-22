@@ -1,0 +1,129 @@
+﻿@model OmniApp.Domain.Authentication.SignUpModel
+
+@{
+    ViewData["Title"] = "SignUp";
+    Layout = "~/Views/Shared/themes/default/_LayoutAnonymous.cshtml";
+}
+
+<style>
+    h1:hover {
+        filter: drop-shadow(3px 3px 1px gray);
+        transition: .8s;
+    }
+</style>
+
+<!-- Sign up form -->
+<div class="">
+    <div class="w-100 mt-auto" style="max-width: 526px;">
+        @await Html.PartialAsync("_DisplayAddressPartial")
+        <h1 class="mt-2" style="font-family: initial;">Sign up</h1>
+        <p class="pb-3 mb-3 mb-lg-4">Already have an account?&nbsp;&nbsp;<a href="signin">Login here!</a></p>
+
+        <form id="AddForm" asp-action="SignUp" method="post">
+            <!-- Username -->
+            <div class="pb-3 mb-3">
+                <div class="position-relative">
+                    <i class="ai-user fs-lg position-absolute top-50 start-0 translate-middle-y ms-3"></i>
+                    <input asp-for="UserName" class="form-control form-control-lg ps-5" min="6" type="text" placeholder="Username" autocomplete="off" data-errormessage="User name is not null accepted." required />
+                </div>
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-4">
+                <div class="position-relative">
+                    <i class="ai-lock-closed fs-lg position-absolute top-50 start-0 translate-middle-y ms-3"></i>
+                    <div class="password-toggle">
+                        <input asp-for="Password" class="form-control form-control-lg ps-5" type="password" id="signupPassword" autocomplete="off" data-errormessage="Password is not null accepted." placeholder="Password" required />
+                        <label class="password-toggle-btn" aria-label="Show/hide password">
+                            <input class="password-toggle-check" type="checkbox"><span class="password-toggle-indicator"></span>
+                        </label>
+                    </div>
+                </div>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-4">
+                <div class="position-relative">
+                    <i class="ai-lock-closed fs-lg position-absolute top-50 start-0 translate-middle-y ms-3"></i>
+                    <div class="password-toggle">
+                        <input asp-for="ConfirmPassword" class="form-control form-control-lg ps-5" type="password" id="signUpCnfPassword" data-errormessage="Confirm Password is not null accepted." placeholder="Confirm Password" required />
+                        <label class="password-toggle-btn" aria-label="Show/hide password">
+                            <input class="password-toggle-check" type="checkbox"><span class="password-toggle-indicator"></span>
+                        </label>
+                    </div>
+                </div>
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+
+            <!-- Mobile Number -->
+            <div class="mb-4">
+                <div class="position-relative">
+                    <i class="ai-phone fs-lg position-absolute top-50 start-0 translate-middle-y ms-3"></i>
+                    <input asp-for="MobileNumber" class="form-control form-control-lg ps-5" type="number" minlength="10" pattern="^[0-9]{10,12}$" data-errormessage="Mobile number is not null accepted." maxlength="12" placeholder="Mobile Number" required />
+                </div>
+                <span asp-validation-for="MobileNumber" class="text-danger"></span>
+            </div>
+
+            <!-- Email ID -->
+            <div class="mb-4">
+                <div class="position-relative">
+                    <i class="ai-mail fs-lg position-absolute top-50 start-0 translate-middle-y ms-3"></i>
+                    <input asp-for="EmailId" class="form-control form-control-lg ps-5" type="email" placeholder="Email ID" data-errormessage="Email is not null accepted or Invalid Email." required />
+                </div>
+                <span asp-validation-for="EmailId" class="text-danger"></span>
+            </div>
+
+            <!-- Privacy Policy -->
+            <div class="form-check mb-3">
+                <input asp-for="PrivacyPolicy" class="form-check-input" type="checkbox" id="privacy-policy" data-errormessage="Please accept this field is not null accepted." required />
+                <label class="form-check-label" for="privacy-policy">
+                    I agree to the Privacy & Policy
+                </label>
+                <span asp-validation-for="PrivacyPolicy" class="text-danger"></span>
+            </div>
+
+            <!-- Submit Button -->
+            <button class="btn btn-lg btn-primary w-100 mb-2" type="submit">Sign up</button>
+
+            <!-- Caps Lock Status -->
+            <div id="capsLockStatus" class="text-danger fw-bold text-center"
+                 style="display: none; font-weight: 700; filter: drop-shadow(2px 2px 2px gray);">
+                CapsLock is ON
+            </div>
+        </form>
+    </div>
+
+    <p class="nav w-100 fs-sm pt-5 mt-auto mb-5" style="max-width: 526px;"></p>
+</div>
+
+<script>
+    const signupPassword = document.getElementById("signupPassword");
+    const signupCnfPassword = document.getElementById("signUpCnfPassword");
+
+    const signupPasswordRegex = new RegExp("^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@@#$%^&*()_+\\-=\\[\\]{};:<>|./?,-]).{8,15}$");
+
+    function validateSignUpPassword() {
+        if (signupPassword.value && !signupPasswordRegex.test(signupPassword.value)) {
+            showError(signupPassword, "Password must be 8–15 characters, include uppercase, lowercase, number, and special character.");
+        } else {
+            clearError(signupPassword);
+        }
+
+        // Confirm password match check
+        if (signupCnfPassword.value && signupPassword.value !== signupCnfPassword.value) {
+            showError(signupCnfPassword, "Confirm password does not match the password.");
+        } else {
+            clearError(signupCnfPassword);
+        }
+    }
+
+    // Bind validation on both password fields
+    signupPassword.addEventListener("blur", validateSignUpPassword);
+    signupPassword.addEventListener("input", validateSignUpPassword);
+
+    signupCnfPassword.addEventListener("blur", validateSignUpPassword);
+    signupCnfPassword.addEventListener("input", validateSignUpPassword);
+</script>
+<script src="~/projectlibs/admin/addnewuserjs.js"></script>

@@ -1,0 +1,53 @@
+﻿@model IEnumerable<OmniApp.Data.DBModels.AgentAttributes>
+@using NonFactors.Mvc.Grid
+
+@(Html.Grid(Model)
+		.Build(columns =>
+		{
+			columns.Add(m => m.AttributeName)
+			.Titled("Attributes")
+			.Sortable(true);
+
+			columns.Add(m => m.CreatedOn)
+			.Titled("Created Date")
+			.Formatted("{0:dd MMM yyyy hh:mm:ss tt}")
+			.Sortable(true);
+
+			columns.Add(m => m.Status)
+			.Titled("Status")
+			.Sortable(true)
+			.Encoded(false)
+			.RenderedAs(model => $@"<div class='form-check form-switch'>
+				<input class='form-check-input toggle-status' type='checkbox' {(model.Status ? "checked" : "")} data-id='{model.AgentAttributeId}' /></div>");
+
+			columns.Add(model => "")
+			.Titled("Action")
+			.Encoded(false)
+			.RenderedAs(model =>
+			{
+				string html = $@"
+					<button type='button' class='btn btn-outline-danger btn-icon mb-1 mb-xl-0' onclick='handleDeleteAttributeAction({model.AgentAttributeId});'>
+						<i class='fa fa-trash-can'></i>
+					</button>";
+				return html;
+			});
+		})
+		.Using(GridProcessingMode.Manual)
+		.Named("agentAttributeGrid")
+		.Empty("No data found.")
+		.Pageable(pager =>
+		{
+			pager.TotalRows = ViewBag.TotalRows ?? 0;
+			pager.ShowPageSizes = true;
+			pager.RowsPerPage = 10;
+			pager.PageSizes = new Dictionary<int, string>
+			{
+				{ 10, "10" },
+				{ 20, "20" },
+				{ 50, "50" },
+				{ 100, "100" }
+			};
+			pager.PagesToDisplay = 5;
+		})
+		.Sortable()
+)

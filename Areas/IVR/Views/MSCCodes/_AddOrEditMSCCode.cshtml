@@ -1,0 +1,45 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model MSCCodes
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-controller="MSCCodes" asp-action="AddUpdateMSCCodesData" class="needs-validation" method="post" id="AddOrEditForm">
+    <div class="modal-body pb-2">
+        <div class="col-md-12">
+            <input type="hidden" class="form-control" asp-for="MSCCodesId">
+        </div>
+        <div class="">
+            <label asp-for="Series" class="pt-2 pb-1">Series </label>
+            <input type="text" name="Series" asp-for="Series" class="form-control" required maxlength="6"
+                   onkeydown="return numericOnly(event);" />
+        </div>
+        <div class="">
+            <label asp-for="OperatorCode" class="pt-2 pb-1">OperatorCode </label>
+            <input type="text" name="OperatorCode" asp-for="OperatorCode" class="form-control" required maxlength="30"
+                   onkeydown="return alphaOnly(event);" />
+        </div>
+        <div class="">
+            <label asp-for="CircleCode" class="pt-2 pb-1">CircleCode </label>
+            <input type="text" name="CircleCode" asp-for="CircleCode" class="form-control" required maxlength="30"
+                   onkeydown="return alphaOnly(event);" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="NumberType" class="pt-2 pb-1">NumberType </label>
+            <input type="text" name="NumberType" asp-for="NumberType" class="form-control" placeholder="GSM" maxlength="6"
+                   onkeydown="return alphaOnly(event);" />
+        </div>
+
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Save</button> &nbsp;
+            <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button>
+        </div>
+    </div>
+</form>
+
+<script src="~/projectlibs/commonjs/commonaddeditgridresolvejs.js"></script>
+<script>
+      $(document).ready(function () {
+          // Used for add edit grid reload problem
+      bindFormSubmissionGridResolve('#AddOrEditForm', '#mdlAddEditMSCCode');
+      });
+</script>

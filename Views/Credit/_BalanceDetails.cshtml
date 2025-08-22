@@ -1,0 +1,20 @@
+﻿@model OmniApp.Domain.Domain.BalanceViewModel
+@using OmniApp.Domain.UserModels
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@{
+	int role = workContext.CurrentUser.RoleId;
+}
+
+<style>
+	.dropdown-item {
+		padding-right: 20px !important;
+	}
+</style>
+
+<li><span class="dropdown-item text-info"><i class="fa-solid fa-money-check-dollar"></i> Wallet Balance: @Model.WalletBalance</span></li>
+
+@if (role == (int)EnumUserRoles.Reseller)
+{
+	<li><span class="dropdown-item text-info"><i class="fa fa-wallet"></i> Virtual Balance: @Model.VirtualBalance</span></li>
+}

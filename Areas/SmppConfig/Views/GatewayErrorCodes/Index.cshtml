@@ -1,0 +1,84 @@
+﻿@* @model OmniApp.Data.DBModels.SmppErrorCodes; *@
+@using NonFactors.Mvc.Grid
+@{
+    ViewData["Title"] = "Error Codes Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">Gateway Error Code</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Gateway Error Code</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+    </div>
+</div>
+<hr>
+
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-outline-info btn-sm mb-2" data-bs-toggle="modal" id="addErrorCode" data-bs-target="#mdlAddEditErrorCode">
+    <i class="fa-solid fa-plus me-2"></i>  Add Error Code
+</button>
+
+<!--Data Fillter-->
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse hide" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row g-3">
+                    <div class="col-md-4">
+                        <label for="validationDefaultErrorCode" class="form-label">Error Code</label>
+                        <input type="text" class="form-control" id="FilterErrorCode" placeholder="Enter Error-Code">
+                    </div>
+                    <div class="col-md-4">
+                        <label for="validationDefaultCodeStatus" class="form-label">Code Status</label>
+                        <input type="text" class="form-control" id="FilterCodeStatus" placeholder="Enter Code Status">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label"> &nbsp;</label>
+                        <div>
+
+                            <button class="btn btn-outline-primary" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                            <button class="btn btn-outline-info" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+
+@Html.AjaxGrid(Url.Action("ErrorCodeList", "GatewayErrorCodes", new { area = "Smppconfig" }))
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditErrorCode" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog ">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modal-title"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditErrorCode">
+                @await Html.PartialAsync("_AddEditErrorCode")
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include JavaScript files  -->
+<script src="~/projectlibs/smppconfig/gatewayerrorcode.js"></script>

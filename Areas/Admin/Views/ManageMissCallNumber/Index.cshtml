@@ -1,0 +1,129 @@
+﻿@model OmniApp.Data.DBModels.NumberBasket
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+
+<div class="col-lg-12">
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Manage MissCall Number</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Admin</a></li>
+                    <li class="breadcrumb-item"><a href="#">Manage MissCallNumber</a></li>
+                </ol>
+            </nav>
+        </div>
+
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-md-6">
+            <!-- Button trigger modal -->
+            <button type="button" class="btn btn-outline-info" data-bs-toggle="modal" id="addeditNumber" data-bs-target="#mdlAddEditNumber">
+                <i class="fa fa-plus pe-lg-2"></i> Add New
+            </button>
+        </div>
+    </div>
+
+    @Html.AjaxGrid(Url.Action("NumberList", "ManageMissCallNumber", new { area = "Admin" }))
+
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditNumber" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditNumber">
+                @await Html.PartialAsync("_AddEditNumber")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    $('#addeditNumber').click(function () {
+        $('#mdlAddEditNumber .modal-title').text('Add Channel');
+        resetForm();
+
+        $('#mdlAddEditNumber').modal('show');
+    });
+
+
+    function resetForm() {
+        $('#addeditNumber input[type="text"]').val('');
+        $('#addeditNumber input[type="date"]').val('');
+        $('#Status').prop('checked', false);
+        $('#IsAvailable').prop('checked', false);
+        $('#ResellerUserId').prop('selectedIndex', 0);
+        $('#dvAddEditNumber').find('.is-invalid').removeClass('is-invalid');
+        $('#dvAddEditNumber').find('.invalid-feedback').remove();
+    }
+
+
+    function OnEditActionClicked(id) {
+        var PlaceHolderElement = $('#dvAddEditNumber');
+        var url = "@Url.Action("GetNumber", "ManageMissCallNumber", new { area = "Admin" })";
+        PlaceHolderElement.empty();
+        let formData = {
+            NumberBasketId: id
+        };
+
+        $.get(url, formData, function (data) {
+            if (data.success === false) {
+                alert(data.message);
+                return;
+            }
+            PlaceHolderElement.html(data);
+            $('#mdlAddEditNumber .modal-title').text('Edit Channel');
+            $('#mdlAddEditNumber').modal('show');
+        }).fail(function (error) {
+            alert('Error: ' + error.responseText);
+        });
+    }
+
+     function OnDeleteActionClicked(numberBasketId) {
+        var url = "@Url.Action("DeleteNumberBasket", "ManageMissCallNumber", new { area = "Admin" })";
+
+        Swal.fire({
+            title: 'Are you sure?',
+            text: 'Do you really want to delete this item?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: url,
+                    type: 'POST',
+                    data: { id: numberBasketId },
+                    success: function (response) {
+                        showNotification('success', response.message);
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                    },
+                    error: function () {
+                        showNotification('danger', 'Error deleting item.');
+                    }
+                });
+            }
+        });
+    }
+
+</script>
+

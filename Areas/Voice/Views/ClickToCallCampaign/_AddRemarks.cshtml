@@ -1,0 +1,50 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model RemarksInfo
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-controller="ClickToCallCDR" asp-action="AddRemark" class="needs-validation" id="AddOrEditForm">
+    <div class="modal-body">
+        <div class="">
+            <input type="hidden" class="form-control" asp-for="RemarksInfoId">
+            <input type="hidden" class="form-control" asp-for="CDRId">
+            <input type="hidden" class="form-control" asp-for="CampaignId">
+            <input type="hidden" class="form-control" asp-for="UniqueId">
+            <input type="hidden" class="form-control" asp-for="AgentNumber">
+            <input type="hidden" class="form-control" asp-for="CallerNumber">
+            <input type="hidden" class="form-control" asp-for="ChannelNumber">
+        </div>
+        <div class="">
+            <label asp-for="RemarksStatus" class="form-label">Remarks Status :</label>
+            <select name="RemarksStatus" asp-for="RemarksStatus" class="form-control" required="true">
+                <option value="">Select Remarks Status</option>
+                @foreach (var status in ViewBag.remarks)
+                {
+                    <option value="@status.Text">@status.Text</option>
+                }
+            </select>
+        </div>
+        <div class="">
+            <label asp-for="Remarks" class="col-form-label">Remark :</label>
+            <input type="text" asp-for="Remarks" class="form-control" minlength="4" maxlength="50" required data-errormessage="Remarks length should be between 4 to 50" />
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label asp-for="RemarksReminder" class="col-form-label">Reminder Date :</label>
+                <input type="date" id="txtReminderDate" asp-for="RemarksReminder" class="form-control" />
+            </div>
+            <div class="col-md-6">
+                <label asp-for="RemarksReminder" class="col-form-label">Reminder Time :</label>
+                <input type="time" id="txtReminderTime" asp-for="RemarksReminder" class="form-control" />
+            </div>
+        </div>
+
+        <div id="remarksTableContainer" class="mt-2">
+            <!-- Remarks table will be populated dynamically here -->
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary" id="submit">Save</button> &nbsp;
+        <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>

@@ -1,0 +1,36 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+
+@model IQueryable<Viewwhitelistedcontents>
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        //  columns.Add(model => Html.CheckBox("Check_" + model.SmppServerId)).Titled(Html.CheckBox("CheckAll"));
+   @*      columns.Add().RenderedAs((model, row) => row + 1).Titled("#").Css("text-center");
+        columns.Add(model => model.WhiteListedContentId).Titled("WhiteListedContentId").Sortable(true); *@
+        columns.Add(model => model.UserName).Titled("Username").Sortable(true);
+        columns.Add(model => model.Text).Titled("Text").Sortable(true);
+        columns.Add(model => model.Status).Titled("Status");
+        columns.Add(model => model.ModifyDate).Titled("ModifyDate");
+        columns.Add(model => model.ApprovedOn).Titled("ApprovedOn");
+        columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-info btn-icon rounded-pill\" aria-label=\"Bookmark\" onclick=\"OnEditActoinClicked({model.WhiteListedContentId})\"> <i class=\"fa fa-edit\"></i></button> &nbsp; <button type=\"button\" class=\"btn btn-outline-danger btn-icon rounded-pill\" aria-label=\"Bookmark\" onclick=\"if (confirm('Are you sure you want to delete this?')) OnDeleteActionClicked({model.WhiteListedContentId}); \"> <i class=\"fa fa-trash-can\"></i></button>").Encoded(false).Titled("Action");
+
+    })
+     .UsingUrl(Url.Action("ContentList", "ContentWhiteList", new { area = "Admin" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

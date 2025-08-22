@@ -1,0 +1,50 @@
+﻿
+<!-- Input Field & Button -->
+<div class="row">
+    <div class="col-md-12">
+        <div class="box box-primary">
+            <div class="box-header">
+                <div class="form-group">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label>Choose date</label>
+                            <input id="FromDate" name="FromDate" type="date"  value="@DateTime.Today.ToString("yyyy-MM-dd")"  class="form-control" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                        </div>
+                        <div class="col-md-2">
+                            <br />
+                            <button type="button" class="btn btn-outline-primary" id="btnShowTraffic">
+                                Show Traffic &nbsp;<i class="fa-solid fa-chart-pie"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<br />
+
+
+
+<!-- Header before grid -->
+<div id="table_Container">
+    <br />
+    <div style="text-align: center;">
+        <hr />
+        <p style="translate: 0 -28px;">
+            <span class="badge text-info"
+                  style="padding: 4px 10px; border-radius: 16px; box-shadow: 2px 3px 2px 1px #b5b1b1; background: aliceblue;"
+                  id="selectedDate">
+                System Traffic Analysis
+            </span>
+        </p>
+    </div>
+    <!-- Spinner -->
+<div id="spinner-container" class="d-flex justify-content-center align-items-center">
+    <div id="spinner" role="status" style="display: none;" >
+        <span class="visually-hidden">Loading...</span>
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
+    </div>
+</div>
+</div>

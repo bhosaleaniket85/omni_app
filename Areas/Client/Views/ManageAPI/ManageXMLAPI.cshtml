@@ -1,0 +1,89 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "XML API";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<div class="card">
+    <div class="col-lg-12">
+        <div class="card-body">
+            <div class="card-header">
+                <h4 class="c-grey-900 mB-20">Web API Documents</h4>
+            </div>
+            <div class="card-body">
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="preview1" role="tabpanel">
+                        <ul class="nav nav-tabs" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" href="#single_sms" data-bs-toggle="tab" role="tab">
+                                    <i class="ai-mail-filled me-2"></i>
+                                    Single SMS
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#multiple_sms" data-bs-toggle="tab" role="tab">
+                                    <i class="ai-messages me-2"></i>
+                                    Multiple SMS
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#schedule_sms" data-bs-toggle="tab" role="tab">
+                                    <i class="ai-mail-filled me-2"></i>
+                                    Schedule SMS
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#group_sms" data-bs-toggle="tab" role="tab">
+                                    <i class="ai-mail-filled me-2"></i>
+                                    Group SMS
+                                </a>
+                            </li>
+                        </ul>
+                        <div class="tab-content">
+                            <div class="tab-pane fade show active" id="single_sms" role="tabpanel">
+                                <p>http://@ViewBag.DomainName/api/mt/SendSMS?</p> <br />
+                                <b> Data : </b>
+                                <p> @Html.Raw(ViewData["Single_SmsData"]).ToString()</p>
+                                <b>Response : </b>
+                                <p> @Html.Raw(ViewData["Single_SmsResponse"]).ToString()</p>
+                            </div>
+
+                            <div class="tab-pane fade" id="multiple_sms" role="tabpanel">
+                                <p>http://@ViewBag.DomainName/api/mt/SendSMS?</p>
+                                <b> Data : </b>
+                                <p> @Html.Raw(ViewData["Multiple_SmsData"]).ToString()</p>                              
+                                <b>Response : </b>
+                                <p> @Html.Raw(ViewData["Single_SmsResponse"]).ToString()</p>
+                            </div>
+
+                            <div class="tab-pane fade" id="schedule_sms" role="tabpanel">
+                                <p>http://@ViewBag.DomainName/api/mt/SendSMS?</p>
+                                <b> Data : </b>
+                                <p> @Html.Raw(ViewData["Schedule_SmsData"]).ToString()</p>                               
+                                <b>Response : </b>
+                                <p> @Html.Raw(ViewData["Schedule_SmsResponse"]).ToString()</p>
+                            </div>
+
+                            <div class="tab-pane fade" id="group_sms" role="tabpanel">
+                                <p>http://@ViewBag.DomainName/api/mt/SendSMS?</p>
+                                <b> Data : </b>
+                                <p> @Html.Raw(ViewData["Group_SmsData"]).ToString()</p>                              
+                                <b>Response : </b>
+                                <p> @Html.Raw(ViewData["Group_SmsResponse"]).ToString()</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="card-header">
+                    <h5 class="c-grey-900 mB-20">Parameter Information</h5>
+                </div>
+                @{
+                    Html.RenderPartial("_ParametersInfo");
+                }
+            </div>
+        </div>
+    </div>
+</div>

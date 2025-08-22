@@ -1,0 +1,312 @@
+﻿@using NonFactors.Mvc.Grid
+
+@{
+	var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+	Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<div class="d-flex justify-content-between">
+	<div>
+		<h5>WABA Channels</h5>
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="#">WhatsApp</a></li>
+				<li class="breadcrumb-item"><a href="#">Configuration</a></li>
+				<li class="breadcrumb-item active" aria-current="page">WABA Channels</li>
+			</ol>
+		</nav>
+	</div>
+</div>
+<hr />
+<div class="mb-3">
+	<button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#mdlEmbededSignupFB">
+		<i class="fa-brands fa-whatsapp"></i> Register New WhatsApp
+	</button>
+</div>
+<input type="hidden" id="hdnaccessTokenData" name="hdnaccessTokenData" />
+
+<input type="hidden" id="hdnFacebookData" name="hdnFacebookData" />
+<input type="hidden" id="hdnAccessToken" name="hdnAccessToken" />
+
+<div class="modal fade" id="mdlEmbededSignupFB" tabindex="-1" aria-labelledby="mdlEmbededSignupFBLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+
+			<div class="modal-header">
+				<h5 class="modal-title" id="mdlEmbededSignupFBLabel">Get started with WhatsApp’s Business API</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+
+			<div class="modal-body">
+				<p>WhatsApp is one of the most popular communication applications in the world. WhatsApp is a Facebook company and requires a Facebook account and Facebook Business Manager to set up.</p>
+
+				<h6>What you will need</h6>
+				<ul>
+					<li>Access to Facebook Business Manager</li>
+					<li>A viable Phone Number for WhatsApp</li>
+					<li>Your business’s legal address and details</li>
+					<li>Verify your Facebook Business</li>
+					<li>Full access to the WhatsApp Business account</li>
+					<li>The ID should belong to the business you manage</li>
+					<li>FB user ID must manage templates, phone numbers, QR codes</li>
+				</ul>
+
+				<div class="mb-3 row">
+					<label for="txtCompanyWebsite" class="col-sm-3 col-form-label">Company Website:</label>
+					<div class="col-sm-9">
+						<input type="text" id="txtCompanyWebsite" class="form-control" placeholder="Company Website" />
+					</div>
+				</div>
+
+				<div class="mb-3 row">
+					<label for="txtCompanyName" class="col-sm-3 col-form-label">Company Name:</label>
+					<div class="col-sm-9">
+						<input type="text" id="txtCompanyName" class="form-control" placeholder="Company Name" />
+					</div>
+				</div>
+
+				<h6>To continue you need access to your Facebook business account, including:</h6>
+				<ul>
+					<li>Your company’s <b>legal name and address</b></li>
+					<li>A display name and short description</li>
+					<li>A valid email address</li>
+					<li>A valid mobile number</li>
+					<li>A business-owned phone number</li>
+				</ul>
+			</div>
+
+			<div class="modal-footer">
+				<!-- Replace data-bs-toggle so modal opens manually AFTER FB.login -->
+				<button class="btn btn-info" onclick="launchWhatsAppSignup(); return false;">
+					<i class="fa-brands fa-facebook"></i> Continue with Facebook
+				</button>
+
+				<button class="btn btn-danger" data-bs-dismiss="modal">Cancel</button>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+<div id="gridContainer" class="mt-3">
+	@Html.AjaxGrid(Url.Action("WABAChannelsList", "WABAChannels", new { area = "WAMessage" }))
+</div>
+
+<div class="modal fade" id="webhookModal" tabindex="-1" aria-labelledby="webhookModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="webhookModalLabel">Update Webhook URL</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<input type="hidden" id="modalwABAChannelId" />
+				<div class="mb-3">
+					<label for="webhookUrlInput" class="form-label">Webhook URL</label>
+					<input type="text" class="form-control" id="webhookUrlInput" />
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-primary" onclick="saveWebhookUrl()">Save</button>
+			</div>
+		</div>
+	</div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+@section Scripts {
+	<script>
+		function openWebhookModal(wABAChannelId, currentUrl) {
+			$('#modalwABAChannelId').val(wABAChannelId);
+			$('#webhookUrlInput').val(currentUrl === "NA" ? "" : currentUrl);
+			var modal = new bootstrap.Modal(document.getElementById('webhookModal'));
+			modal.show();
+		}
+
+		function saveWebhookUrl() {
+			const wABAChannelId = $('#modalwABAChannelId').val();
+			const newUrl = $('#webhookUrlInput').val();
+
+			$.ajax({
+				url: '/WAMessage/WABAChannels/UpdateWebhookUrl',
+				method: 'POST',
+				data: {
+					wABAChannelId: wABAChannelId,
+					webhookUrl: newUrl
+				},
+				success: function () {
+					showNotification('success', "Webhook Updated Successfully.");
+					const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+					grid.reload();
+				},
+				error: function () {
+					showNotification('danger', "Failed to save Webhook URL");
+				}
+			});
+		}
+
+		$(document).ready(function () {
+			$.ajax({
+				type: "POST",
+				url: '@Url.Action("IsPhoneConnectedOnMeta", "WABAChannels", new { area = "WAMessage" })',
+				data: {},
+				success: function (response) {
+					if (response && response.length > 0) {
+						response.forEach(function (item) {
+							let parts = item.split(":");
+							if (parts.length > 1) {
+								let number = parts[0].trim();
+								let statusText = parts.slice(1).join(":").trim();
+
+								let label = $("#lbl" + number);
+								if (label.length > 0) {
+									let html = '';
+									let quality = '';
+									let extraStatus = '';
+
+									if (statusText.includes("|")) {
+										let splitStatus = statusText.split("|");
+										quality = splitStatus[0].trim().toUpperCase();
+										extraStatus = splitStatus[1].trim().toUpperCase();
+									} else {
+										quality = statusText.trim().toUpperCase();
+									}
+
+									let iconClass = "fa fa-check-circle";
+									let qualityClass = "";
+									let extraClass = "";
+
+									switch (quality) {
+										case "GREEN":
+											quality = "HIGH";
+											qualityClass = "text-success";
+											break;
+										case "YELLOW":
+											quality = "MEDIUM";
+											qualityClass = "text-warning";
+											break;
+										case "RED":
+											quality = "LOW";
+											qualityClass = "text-danger";
+											break;
+										case "NA":
+											qualityClass = "text-muted";
+											iconClass = "fa fa-info-circle";
+											break;
+									}
+
+									if (extraStatus === "EXPIRED") {
+										extraClass = "text-danger";
+									} else {
+										extraClass = "text-muted";
+									}
+
+									html = `<i class="${iconClass} ${qualityClass}"></i> <span class="${qualityClass}">${quality}</span>`;
+									if (extraStatus) {
+										html += ` | <span class="${extraClass}">${extraStatus}</span>`;
+									}
+
+									label.html(html);
+								} else {
+									console.warn("Label not found for number:", number);
+								}
+							}
+						});
+					}
+				},
+				error: function (xhr, status, error) {
+					console.error("Error fetching status:", error);
+				}
+			});
+		});
+	</script>
+
+	<script>
+		window.fbAsyncInit = function () {
+			FB.init({
+				appId: '1084263486102904',
+				autoLogAppEvents: true,
+				cookie: true,
+				xfbml: true,
+				version: 'v20.0'
+			});
+		};
+
+		// Load SDK
+		(function (d, s, id) {
+			var js, fjs = d.getElementsByTagName(s)[0];
+			if (d.getElementById(id)) return;
+			js = d.createElement(s); js.id = id;
+			js.src = "https://connect.facebook.net/en_US/sdk.js";
+			fjs.parentNode.insertBefore(js, fjs);
+		}(document, 'script', 'facebook-jssdk'));
+
+		// Facebook Login
+		function launchWhatsAppSignup() {
+			FB.login(onFacebookLoginResponse, {
+				config_id: '1570861903665363',
+				response_type: 'code',
+				override_default_response_type: true,
+				scope: "business_management, whatsapp_business_management, whatsapp_business_messaging",
+				extras: {
+					feature: "whatsapp_embedded_signup",
+					version: 2,
+					setup: {
+						solutionID: "1285318319095595"
+					}
+				}
+			});
+		}
+
+		function onFacebookLoginResponse(response) {
+			if (response.authResponse) {
+				const accessToken = response.authResponse.code;
+				fetchUserData(accessToken);
+			} else {
+				alert("User cancelled login or did not fully authorize.");
+			}
+		}
+
+		function fetchUserData(accessToken) {
+			FB.api('/me', { fields: 'id,name,email', access_token: accessToken }, function (response) {
+				console.log("FB API /me:", response);
+				document.getElementById('hdnAccessToken').value = accessToken;
+				document.getElementById('hdnFacebookData').value = JSON.stringify(response);
+				debugger;
+				submitFacebookData();
+			});
+		}
+
+		function submitFacebookData() {
+			fetch('/WAMessage/WABAChannels/SubmitFacebookData', {
+				method: 'POST',
+				body: JSON.stringify({
+					accessToken: document.getElementById('hdnAccessToken').value,
+					facebookData: document.getElementById('hdnFacebookData').value
+				})
+			})
+				.then(response => response.json())
+				.then(data => {
+					if (data.success) {
+						var fbModal = bootstrap.Modal.getInstance(document.getElementById('mdlEmbededSignupFB'));
+						if (fbModal) {
+							fbModal.hide();
+						}
+						showNotification('success', data.message);
+					} else {
+						var fbModal = bootstrap.Modal.getInstance(document.getElementById('mdlEmbededSignupFB'));
+						if (fbModal) {
+							fbModal.hide();
+						}
+						showNotification('danger', data.message);
+					}
+				})
+				.catch(error => {
+					showNotification('danger', error);
+				});
+		}
+
+
+	</script>
+}

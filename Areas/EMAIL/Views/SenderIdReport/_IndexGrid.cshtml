@@ -1,0 +1,46 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<SenderIdWiseReportModel>
+@using OmniApp.Domain.SmsModels
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.SenderId).Titled("SenderId").Sortable(true);
+        columns.Add(model => model.SentDate.ToString("yyyy-MM-dd")).Titled("SentDate").Sortable(true);
+        columns.Add(model => model.Delivered).Titled("Delivered").Sortable(true);
+        columns.Add(model => model.Undelivered).Titled("Undelivered").Sortable(true);
+        columns.Add(model => model.Expired).Titled("Expired").Sortable(true);
+        columns.Add(model => model.Sent).Titled("Sent").Sortable(true);
+        columns.Add(model => model.Rejected).Titled("Rejected").Sortable(true);
+        columns.Add(model => model.Other).Titled("Other").Sortable(true);
+        columns.Add(model => model.Total).Titled("Total").Sortable(true);
+    })
+     .UsingUrl(Url.Action("SenderIdList", "SenderIdReport", new { }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+)
+
+@* <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var checkAll = document.getElementById("CheckAll");
+
+        if (checkAll) {
+            checkAll.addEventListener("change", function () {
+                document.querySelectorAll("[id^='Check_'").forEach(checkbox => checkbox.checked = this.checked);
+            });
+        }
+    });
+
+</script> *@

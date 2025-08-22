@@ -1,0 +1,146 @@
+﻿@using NonFactors.Mvc.Grid;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<script src="~/js/site.js"></script>
+
+<div class="tab-content">
+    <div id="tabAgent" class="tab-pane active">
+        <div class="row margin-bottom">
+            <!-- Button trigger modal -->
+            <div class="mb-sm-6" style="display:flex;justify-content:space-between">
+                <button type="button" class="btn btn-outline-info btn-sm mb-2" data-bs-toggle="modal" id="addServer" data-bs-target="#mdlAddOrEditRCSAgent">
+                    <i class="fa fa-plus pe-lg-2"></i> Add Agent
+                </button>
+            </div>
+        </div>
+        <div class="" id="divagentContent">
+            @Html.AjaxGrid(Url.Action("RCSAgentList", "RCSConfiguration", new { area = "Admin" }), new { id = "agent-grid" })
+        </div>
+
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddOrEditRCSAgent" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">RCS Agent</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditRCSAgent">
+                @await Html.PartialAsync("_AddEditRCSAgent")
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/projectlibs/commonjs/commonaddeditgridresolvejs.js"></script>
+<script>
+    $(document).ready(function () {
+        // Used for add edit grid reload problem
+        bindFormSubmissionGridResolve('#AddEditForm', '#mdlAddOrEditRCSAgent');
+    });
+</script>
+
+<script>
+    // $(document).ready(function () {
+    //     $('#divagentContent').load('@Url.Action("RCSAgentList", "RCSConfiguration", new { area = "Admin" })');
+    // });
+
+     function clearForm($form) {
+        // Clear form inputs
+        $form.find(':input').val('');
+        $form.find(':checkbox, :radio').prop('checked', false);
+
+        // Clear image preview sections
+        $('#AgentImagePreview').empty();
+        $('#AgentLogoPreview').empty();
+
+        // Clear hidden fields for image names if present
+        $('#AgentImageName').val('');
+        $('#AgentLogoName').val('');
+    }
+
+    $('#addServer').click(function () {
+        clearForm($("#AddEditForm"));
+        $('#mdlAddOrEditRCSAgent').modal('show');
+    });
+
+    //For edit smpp client
+
+    function OnEditActoinClicked(id) {
+        $('#staticBackdropLabel').text('Edit Agent'); // Set modal title
+
+        $.ajax({
+            url: '/Admin/RCSConfiguration/GetRCsAgent',
+            type: 'GET',
+            data: { RCSAgentId: id }, // pass the ID to backend
+            success: function (data) {
+                // Inject the returned partial into the container
+                $('#dvAddEditRCSAgent').html(data);
+
+                // Show the modal (it must exist inside the partial)
+                $('#mdlAddOrEditRCSAgent').modal('show');
+            },
+            error: function () {
+                alert('Failed to load agent data.');
+            }
+        });
+    }
+
+    function OnAgentDeleteActionClicked(id) {
+         Swal.fire({
+             title: 'Are you sure, You want to delete this record?',
+             text: "You won't be able to revert this!",
+             icon: 'warning',
+             showCancelButton: true,
+             confirmButtonColor: 'var(--ar-primary)',
+             cancelButtonColor: 'var(--ar-danger)',
+             confirmButtonText: 'Yes, delete it!'
+         }).then((result) => {
+             if (result.isConfirmed) {
+                 var url = "@Url.Action("DeleteAgent", "RCSAgents", new { area = "RCSMessage" })";
+
+                 $.ajax({
+                     url: url,
+                     type: "POST",
+                     data: { agentId: id },
+                     success: function (response) {
+                         if (response && response.startsWith("Success#")) {
+                             showNotification('success', response.split("#")[1]);
+                             const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                             grid.reload();
+                         } else {
+                             showNotification('danger', response.split("#")[1] || "An error occurred.");
+                         }
+                     },
+                     error: function (xhr) {
+                         showNotification('danger', "Error: " + xhr.responseText);
+                     }
+                 });
+             }
+         });
+     }
+
+
+</script>
+<script>
+    function onAutoConvertToggleChanged(rcsAgentId, currentStatus) {
+        const newStatus = !currentStatus; // Toggle status
+
+        $.post('/Admin/RCSConfiguration/UpdateAutoConvertStatus', {
+            rcsAgentId: rcsAgentId,
+            autoConvertstatus: newStatus ? 1 : 0
+        }, function (response) {
+            if (response.success) {
+                showNotification('success', response.message);
+                const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                grid.reload();
+            } else {
+               showNotification('success', 'Update failed.');
+            }
+        });
+    }
+</script>

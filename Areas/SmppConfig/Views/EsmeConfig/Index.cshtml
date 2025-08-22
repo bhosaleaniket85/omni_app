@@ -1,0 +1,343 @@
+﻿@model OmniApp.Data.DBModels.Gateways
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@{
+    @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+        var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+}
+
+
+<div class="">
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">SMPP Gateways</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Esme Config</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Smpp Gateways</li>
+                </ol>
+            </nav>
+        </div>
+
+    </div>
+    <hr>
+
+    <button type="button" class="btn btn-outline-info btn-sm mb-2" data-bs-toggle="modal" id="addGateway" data-bs-target="#mdlAddEditGateway">
+        <i class="fa fa-plus pe-lg-2"></i> Add Gateways
+    </button>
+
+</div>
+@Html.AjaxGrid(Url.Action("GatewayList", "EsmeConfig", new { area = "SmppConfig" }))
+<!--TCP stats-->
+<div id="tcpStateDetails" style="padding: 15px; border: 1px solid #ddd; margin-top: 10px; display: none;">
+    <h5>TCP State Details</h5>
+    <table id="tcpStateTable" border="1" cellspacing="0" cellpadding="5" style="width: 100%; text-align: left;">
+        <thead>
+            <tr style="background-color: #f2f2f2;">
+                <th>Local IP Address</th>
+                <th>Remote IP Address</th>
+                <th>Local Port</th>
+                <th>Remote Port</th>
+                <th>STATE</th>
+            </tr>
+        </thead>
+        <tbody id="tcpStateTableBody">
+        </tbody>
+    </table>
+</div>
+<!--TCP stats-->
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditGateway" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl" ">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Smpp Gateway</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditGateway">
+    @await Html.PartialAsync("_AddEditGateway")
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal -->
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+
+
+<script>
+
+    function OnTCPStateClicked(ipAddress, txPort, rxPort) {
+        var tcpStateDiv = document.getElementById("tcpStateDetails");
+        var tcpStateTableBody = document.getElementById("tcpStateTableBody");
+
+        tcpStateTableBody.innerHTML = "";
+
+        var loadingRow = document.createElement("tr");
+        var loadingCell = document.createElement("td");
+        loadingCell.textContent = "Loading TCP state details...";
+        loadingCell.colSpan = 5;
+        loadingCell.style.textAlign = "center";
+        loadingRow.appendChild(loadingCell);
+        tcpStateTableBody.appendChild(loadingRow);
+        tcpStateDiv.style.display = "block";
+        var url = "/SmppConfig/EsmeConfig/FetchTcpState";
+
+        let formData = {
+            ipAddress: ipAddress,
+            txPort: txPort,
+            rxPort: rxPort
+        };
+
+        $.get(url, formData, function (data) {
+            tcpStateTableBody.innerHTML = "";
+
+            if (data.success && data.tcpStates.length > 0) {
+                data.tcpStates.forEach(function (tcpState) {
+                    var newRow = document.createElement("tr");
+                    newRow.innerHTML = `
+                                <td>${tcpState.localIPAddress}</td>
+                                <td>${tcpState.remoteIPAddress}</td>
+                                <td>${tcpState.localPort}</td>
+                                <td>${tcpState.remotePort}</td>
+                                <td style="color: ${getStatusColor(tcpState.state)}">${tcpState.state}</td>
+                            `;
+
+                    tcpStateTableBody.appendChild(newRow);
+                });
+            } else {
+                var noDataRow = document.createElement("tr");
+                noDataRow.innerHTML = `<td colspan="5" style="text-align: center;">No TCP state details available.</td>`;
+                tcpStateTableBody.appendChild(noDataRow);
+            }
+        }).fail(function (error) {
+            tcpStateTableBody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: red;">Error fetching data: ${error.responseText}</td></tr>`;
+        });
+    }
+
+    function getStatusColor(state) {
+        switch (state) {
+            case "ESTABLISHED": return "green";
+            case "TIME_WAIT": return "orange";
+            case "LISTENING": return "blue";
+            case "CLOSED": return "red";
+            default: return "black";
+        }
+    }
+
+
+    function clearForm($form) {
+        $form.find(':input').val('');
+        $form.find(':checkbox, :radio').prop('checked', false);
+    }
+    $('#addGateway').click(function () {
+        var PlaceHolderElement = $('#dvAddEditGateway');
+        var url = "@Url.Action("GetGateway", "EsmeConfig", new { area = "SmppConfig" })";
+        PlaceHolderElement.empty();
+
+        let formData = {
+            GatewayId: 0
+        };
+
+        $.get(url, formData, function (data) {
+            if (data.success === false) {
+                alert(data.message);
+                return;
+            }
+            PlaceHolderElement.html(data);
+            $('#mdlAddEditGateway').modal('show');
+        }).fail(function (error) {
+            alert('Error: ' + error.responseText);
+        });
+    });
+
+       // Common helper functions
+    function setFieldsRequired(fieldNames, isRequired) {
+        fieldNames.forEach(name => {
+            const field = document.querySelector(`input[name="${name}"]`);
+            if (field) {
+                if (isRequired) {
+                    field.setAttribute('required', 'required');
+                } else {
+                    field.removeAttribute('required');
+                }
+            }
+        });
+    }
+
+    function clearFields(fieldNames) {
+        fieldNames.forEach(name => {
+            const field = document.querySelector(`input[name="${name}"]`);
+            if (field) {
+                field.value = '';
+            }
+        });
+    }
+
+    function toggleSections(showSection, hideSection) {
+        document.getElementById(showSection).style.display = 'flex';
+        document.getElementById(hideSection).style.display = 'none';
+    }
+
+    // checkbox handlers
+    function ShowHideUser(checkbox) {
+        const transmitterReceiverCheckbox = document.getElementById('TransmitterReceiver');
+
+        if (checkbox.checked) {
+            // Show Sessions, hide Ports
+            toggleSections('dvTX', 'dvTransRecevier');
+            transmitterReceiverCheckbox.checked = false;
+
+            setFieldsRequired(['TxSessions', 'RxSessions'], true);
+            setFieldsRequired(['TxPort', 'RxPort'], false);
+
+            clearFields(['TxPort', 'RxPort']);
+        } else {
+            // Hide Sessions section
+            document.getElementById('dvTX').style.display = 'none';
+            setFieldsRequired(['TxSessions', 'RxSessions'], false);
+            clearFields(['TxSessions', 'RxSessions']);
+        }
+    }
+
+    function ShowHideTransmitterReceiver(checkbox) {
+        const transceiverCheckbox = document.getElementById('Transceiver');
+
+        if (checkbox.checked) {
+            // Show Ports, hide Sessions
+            toggleSections('dvTransRecevier', 'dvTX');
+            transceiverCheckbox.checked = false;
+
+            setFieldsRequired(['TxPort', 'RxPort'], true);
+            setFieldsRequired(['TxSessions', 'RxSessions'], false);
+
+            clearFields(['TxSessions', 'RxSessions']);
+        } else {
+            // Hide Ports section
+            document.getElementById('dvTransRecevier').style.display = 'none';
+            setFieldsRequired(['TxPort', 'RxPort'], false);
+            clearFields(['TxPort', 'RxPort']);
+        }
+    }
+
+    $('#addServer').click(function () {
+
+
+            $('#mdlAddEditGateway').modal('show');
+    });
+    const btnFilter = document.getElementById('btnFilter');
+    const btnClear = document.getElementById('btnClear');
+    const FilterServerIP = document.getElementById('FilterServerIP');
+    const FilterSmppServerPort = document.getElementById('FilterSmppServerPort');
+    btnFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("ServerIP", FilterServerIP.value);
+        grid.url.searchParams.set("SmppServerPort", FilterSmppServerPort.value);
+        grid.reload();
+    })
+    btnClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        FilterServerIP.value = "";
+        FilterSmppServerPort.value = "";
+        grid.url.searchParams.set("ServerIP", FilterServerIP.value);
+        grid.url.searchParams.set("SmppServerPort", FilterSmppServerPort.value);
+        grid.reload();
+    });
+
+    function OnEditActoinClicked(id) {
+        var PlaceHolderElement = $('#dvAddEditGateway');
+        var url = "@Url.Action("GetGateway", "EsmeConfig", new { area = "SmppConfig" })";
+        PlaceHolderElement.empty();
+        let formData = {
+            GatewayId: id
+        };
+
+        $.get(url, formData, function (data) {
+            if (data.success === false) {
+                alert(data.message);
+                return;
+            }
+            PlaceHolderElement.html(data);
+            // After form is loaded, check values to decide visibility and checkboxes
+            const txSessions = Number($('input[name="TxSessions"]').val()) || 0;
+            const rxSessions = Number($('input[name="RxSessions"]').val()) || 0;
+            const txPort = Number($('input[name="TxPort"]').val()) || 0;
+            const rxPort = Number($('input[name="RxPort"]').val()) || 0;
+
+            // if txport or rxport has value then displaying them
+            if (txPort > 0 || rxPort > 0) {
+                $('#dvTransRecevier').show();
+                $('#TransmitterReceiver').prop('checked', true);
+
+                //hide transciever
+                $('#dvTX').hide();
+                $('#Transceiver').prop('checked', false);
+
+                setFieldsRequired(['TxPort', 'RxPort'], true);
+                setFieldsRequired(['TxSessions', 'RxSessions'], false);
+
+            } else if (txSessions > 0 || rxSessions > 0) {
+                // Show Sessions section
+                $('#dvTX').show();
+                $('#Transceiver').prop('checked', true);
+
+                // Hide Ports section
+                $('#dvTransRecevier').hide();
+                $('#TransmitterReceiver').prop('checked', false);
+
+                setFieldsRequired(['TxSessions', 'RxSessions'], true);
+                setFieldsRequired(['TxPort', 'RxPort'], false);
+
+            } else {
+                // None have values > 0, hide both
+                $('#dvTX').hide();
+                $('#dvTransRecevier').hide();
+
+                $('#Transceiver').prop('checked', false);
+                $('#TransmitterReceiver').prop('checked', false);
+
+                setFieldsRequired(['TxSessions', 'RxSessions', 'TxPort', 'RxPort'], false);
+            }
+            $('#mdlAddEditGateway').modal('show');
+        }).fail(function (error) {
+            alert('Error: ' + error.responseText);
+        });
+    }
+
+
+      function OnDeleteActionClicked(id) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: 'This will permanently delete the gateway.',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var url = "@Url.Action("DeleteGateway", "EsmeConfig", new { area = "SmppConfig" })";
+                let formData = { GatewayId: id };
+
+                $.get(url, formData, function (data) {
+                    if (data.success) {
+                        showNotification('success', data.message);
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                    } else {
+                        showNotification('danger', data.message || "Delete failed.");
+                    }
+                }).fail(function (xhr) {
+                    const message = xhr.responseJSON?.message || xhr.responseText || "An error occurred.";
+                    showNotification('danger', message);
+                });
+            }
+        });
+    }
+
+</script>

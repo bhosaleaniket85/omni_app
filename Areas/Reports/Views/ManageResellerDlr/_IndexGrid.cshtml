@@ -1,0 +1,74 @@
+﻿@using OmniApp.UI.Areas.Reports.Models
+@model List<HierarchicalSmsDeliveryViewModel>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th></th>
+            <th>DLR</th>
+            <th>Count</th>
+            <th>Error Code</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var parent in Model)
+        {
+            <tr class="bg-primary text-white">
+                <th colspan="4">@parent.ParentName</th>
+            </tr>
+
+            @foreach (var user in parent.Users)
+            {
+                <tr class="bg-secondary text-white">
+                    <th colspan="4">@user.UserName</th>
+                </tr>
+
+                <!-- LIVE DATA -->
+                <tr class="bg-success text-white" style="background-color:green;">
+                    <th colspan="4">Live Data</th>
+                </tr>
+                @if (user.LiveDLRs.Any())
+                {
+                    foreach (var dlr in user.LiveDLRs)
+                    {
+                        <tr>
+                            <td></td> <!-- Empty for alignment -->
+                            <td>@dlr.DeliveryStatus</td>
+                            <td>@dlr.DeliverCount</td>
+                            <td>@dlr.ErrorCode</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">No live data found</td>
+                    </tr>
+                }
+
+                <!-- ARCHIVE DATA -->
+                <tr class="bg-warning text-dark">
+                    <th colspan="4">Archive Data</th>
+                </tr>
+                @if (user.ArchiveDLRs.Any())
+                {
+                    foreach (var dlr in user.ArchiveDLRs)
+                    {
+                        <tr>
+                            <td></td> <!-- Empty for alignment -->
+                            <td>@dlr.DeliveryStatus</td>
+                            <td>@dlr.DeliverCount</td>
+                            <td>@dlr.ErrorCode</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">No archive data found</td>
+                    </tr>
+                }
+            }
+        }
+    </tbody>
+</table>

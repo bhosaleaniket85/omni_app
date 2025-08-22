@@ -1,0 +1,65 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model IGrid<Keywords>
+@using OmniApp.Services.RepoInterfaces
+@inject IKeywordService keywordService;
+
+<div class="mvc-grid">
+    <div class="mvc-grid-table">
+        <table>
+            <thead>
+                <tr class="mvc-grid-headers">
+                    @foreach (IGridColumn column in Model.Columns)
+                    {
+                        <th @(column.AsAttributes()) >
+                            <span class="mvc-grid-title" >@column.Title</span>
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Rows.Any())
+                {
+                    foreach (IGridRow<Keywords> row in Model.Rows)
+                    {
+                        <tr class="@row.Attributes">
+                            @foreach (IGridColumn column in Model.Columns)
+                            {
+                                <td class="@column.CssClasses">@column.ValueFor(row)</td>
+                            }
+                        </tr>
+
+                        var childKeywords = await keywordService.GetChildKeywordsByKeywordId(row.Model.KeywordId);
+                        if (childKeywords.Any())
+                        {
+                            <tr>
+                                <td colspan="@Model.Columns.Count()" >
+                                    @(Html.Grid<Keywords>(childKeywords)
+                                        .Build(columns =>
+                                        {
+                                            columns.Add(model => model.Keyword).Titled("Sub Keyword").Encoded(false);
+                                            columns.Add(model => keywordService.GetChannelName(model.ChannelId).Result).Titled("Channel").Encoded(false);
+                                            columns.Add(model => model.StartDate).Titled("Start Date").Encoded(false);
+                                            columns.Add(model => model.EndDate).Titled("End Date").Encoded(false);
+                                        })
+                                        .Empty("No child keywords found.")
+                                        .Using(GridProcessingMode.Manual)
+                                     )
+                                </td>
+                            </tr>
+                        }
+                    }
+                }
+                else
+                {
+                    <tr class="mvc-grid-empty-row">
+                        <td colspan="@Model.Columns.Count()">
+                            @Model.EmptyText
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

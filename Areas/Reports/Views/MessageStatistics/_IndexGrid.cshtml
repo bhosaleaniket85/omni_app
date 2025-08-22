@@ -1,0 +1,95 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.SmsModels
+
+@model IQueryable<SmsSentBoxMISViewModel>
+@{
+    var deliveryStatus = ViewBag.DeliveryStatus;
+    var UserId = ViewBag.UserId;
+    var FromDate = ViewBag.FromDate;
+    var ToDate = ViewBag.ToDate;
+}
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.UserName).Titled("User Name").Sortable(false);
+        columns.Add(model => model.TotalMessage).Titled("Total Message").Sortable(false);
+        columns.Add(model => model.SenderId).Titled("SenderId").Sortable(false);
+        columns.Add(model => model.DeliveryStatus).Titled("Delivery Status").Sortable(false);
+        columns.Add(model => model.Message).Titled("Message").Sortable(false);
+    })
+    .UsingUrl(Url.Action("GetUserMessageList", "MessageStatistics", new { area = "Reports", userId = UserId, deliveryStatus = deliveryStatus, fromDate = FromDate, toDate = ToDate }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+    .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)
+
+<script>
+        $(document).ready(function () {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+
+        function updateGridParams() {
+            let userId = $("#UserId").val() || sessionStorage.getItem("userId") || grid.url.searchParams.get("userId") || 0;
+            let deliveryStatus = $("#DeliveryStatus").val() || sessionStorage.getItem("deliveryStatus") || grid.url.searchParams.get("deliveryStatus") || "";
+            let fromDate = $("#FromDate").val() || sessionStorage.getItem("fromDate") || grid.url.searchParams.get("fromDate") || "";
+            let toDate = $("#ToDate").val() || sessionStorage.getItem("toDate") || grid.url.searchParams.get("toDate") || "";
+
+            sessionStorage.setItem("userId", userId);
+            sessionStorage.setItem("deliveryStatus", deliveryStatus);
+            sessionStorage.setItem("fromDate", fromDate);
+            sessionStorage.setItem("toDate", toDate);
+
+            grid.url.searchParams.set("userId", userId);
+            grid.url.searchParams.set("deliveryStatus", deliveryStatus);
+            grid.url.searchParams.set("fromDate", fromDate);
+            grid.url.searchParams.set("toDate", toDate);
+        }
+
+        $(document).on("click", ".mvc-grid-pager a", function (e) {
+            e.preventDefault();
+            const page = $(this).attr("data-page");
+            if (page) {
+                updateGridParams();
+                grid.url.searchParams.set("page", page);
+                grid.reload();
+            }
+        });
+
+        $(document).on("change", ".mvc-grid-pager select", function () {
+            updateGridParams();
+            grid.url.searchParams.set("rows", $(this).val());
+            grid.reload();
+        });
+
+        $(document).on("click", "#btnFilter", function () {
+            updateGridParams();
+            grid.reload();
+        });
+
+        $(document).on("click", "#btnClear", function () {
+            $("#DeliveryStatus, #FromDate, #ToDate").val("");
+            sessionStorage.removeItem("deliveryStatus");
+            sessionStorage.removeItem("fromDate");
+            sessionStorage.removeItem("toDate");
+
+            updateGridParams();
+            grid.reload();
+        });
+
+        $(document).on("mvcgridreload", function () {
+            updateGridParams();
+        });
+
+        updateGridParams();
+    });
+
+</script>

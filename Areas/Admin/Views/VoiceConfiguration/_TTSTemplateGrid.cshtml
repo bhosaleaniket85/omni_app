@@ -1,0 +1,118 @@
+﻿@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<TTSTemplates>
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.UserModels
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@{
+    int role = workContext.CurrentUser.RoleId;
+}
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.TemplateName).Titled("Template Name").Sortable(true);
+        columns.Add(model => model.TemplateText).Titled("Template Text").Sortable(true);
+        columns.Add(model => model.CreatedDateTime).Titled("Created DateTime").Sortable(true);
+        columns.Add(model => model.Status)
+       .Titled("Status")
+       .RenderedAs(model =>
+       {
+           switch ((EnumTemplateStatus)model.Status)
+           {
+               case EnumTemplateStatus.Approve:
+                   return "<span class=\"badge text-success \"><i class='fa-solid fa-circle-check'></i> Approved </span>";
+
+               case EnumTemplateStatus.Pending:
+                   return "<span class=\"badge text-info \"><i class='fa-solid fa-clock'></i> Pending </span>";
+
+               case EnumTemplateStatus.Reject:
+                   return "<span class=\"badge text-danger \"><i class='fa-solid fa-circle-xmark'></i> Rejected </span>";
+           }
+
+           return string.Empty;
+       })
+       .Encoded(false);
+        columns.Add(model => model.DtmfRetryCount).Titled("DtmfRetryCount").Sortable(true);
+        columns.Add(model => model.Language).Titled("Language").RenderedAs(model =>
+{
+    return model.Language == "1"
+        ? "<span class='badge bg-primary'>English</span>"
+        : model.Language == "2"
+            ? "<span class='badge bg-warning text-dark'>Hindi</span>"
+            : "<span class='badge bg-secondary'>Unknown</span>";
+}).Encoded(false);
+        if (role == (int)(EnumUserRoles.Admin))
+        {
+            columns.Add()
+.Titled("Approval")
+.RenderedAs(model =>
+{
+    string buttons = "<div class='d-flex justify-content-center gap-2'>";
+
+    if (model.Status == (int)EnumTemplateStatus.Pending)
+    {
+        buttons += $"<button type='button' class='btn btn-outline-success btn-icon' title='Approve' onclick='OnChangeStatus({model.TtsTemplateId}, 1)'><i class='fa-solid fa-check'></i></button>";
+        buttons += $"<button type='button' class='btn btn-outline-danger btn-icon' title='Reject' onclick='OnChangeStatus({model.TtsTemplateId}, 2)'><i class='fa-solid fa-xmark'></i></button>";
+    }
+    else if (model.Status == (int)EnumTemplateStatus.Approve)
+    {
+        buttons += $"<button type='button' class='btn btn-outline-danger btn-icon' title='Reject' onclick='OnChangeStatus({model.TtsTemplateId}, 2)'><i class='fa-solid fa-xmark'></i></button>";
+    }
+    else if (model.Status == (int)EnumTemplateStatus.Reject)
+    {
+        buttons += $"<button type='button' class='btn btn-outline-primary btn-icon' title='Approve' onclick='OnChangeStatus({model.TtsTemplateId}, 1)'><i class='fa-solid fa-check'></i></button>";
+    }
+
+    buttons += "</div>";
+    return new HtmlString(buttons);
+});
+
+            @* columns.Add()
+         .Titled("Approval")
+         .RenderedAs(model =>
+         {
+             if (model.Status == 1)
+             {
+                 return new HtmlString("<button type=\"button\" class=\"btn btn-outline-danger btn-icon \" onclick='OnChangeStatus(" + model.TtsTemplateId + ", 2);' title=\"Reject\"><i class=\"fa fa-xmark\"></i></button>");
+             }
+             else if (model.Status == 2)
+             {
+                 return new HtmlString("<button type=\"button\" class=\"btn btn-outline-primary btn-icon\" onclick='OnChangeStatus(" + model.TtsTemplateId + ", 1);' title=\"Approve\">" +
+                                       "<i class=\"fa-solid fa-check\"></i></button>");
+             }
+             else
+             {
+                 return new HtmlString("<button type=\"button\" class=\"btn btn-outline-primary btn-icon\" onclick='OnChangeStatus(" + model.TtsTemplateId + ", 1);' title=\"Approve\"><i class=\"fa-solid fa-check\"></i> </button>&nbsp;&nbsp;<button type=\"button\" class=\"btn btn-outline-danger btn-icon \" onclick='OnChangeStatus(" + model.TtsTemplateId   + ", 2);' title=\"Reject\"><i class=\"fa fa-xmark\"></i></button>");
+             }
+
+         }); *@
+        }
+
+
+        @*   columns.Add(model => $@"
+        <button type='button' class='btn btn-outline-info btn-icon ' aria-label='Bookmark' onclick='OnEditActoinClicked({model.TtsTemplateId})'> <i class='fa fa-pencil'></i></button>
+        <button type='button' class='btn btn-outline-danger btn-icon ' aria-label='Bookmark' onclick='OnDeleteActionClicked({model.TtsTemplateId})'> <i class='fa fa-trash-can''></i></button>")
+        .Encoded(false).Titled("Action"); *@
+
+    })
+     .UsingUrl(Url.Action("TemplateList", "VoiceConfiguration"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+
+
+
+)

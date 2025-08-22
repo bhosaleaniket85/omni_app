@@ -1,0 +1,157 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@model OmniApp.Domain.VoiceModels.VoiceReportSearchViewModel
+@{
+    string encryptedCampaignId = string.IsNullOrWhiteSpace(Model.CommonVoiceCampaignId.ToString())
+        ? ""
+        : Convert.ToBase64String(System.Text.Encoding.UTF8.GetBytes(Model.CommonVoiceCampaignId.ToString()));
+
+    int interfaceApi = (int)EnumInterfaceType.Http;
+    var currentGridContainerId = Model.TabId switch
+    {
+        "GUI" => "campaignGUIGridContainer",
+        "Search" => "campaignSearchGridContainer",
+        "API" => "campaignAPIGridContainer",
+        _ => ""
+    };
+}
+
+<input type="hidden" id="currentGridContainerId" value="@currentGridContainerId" />
+
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i> Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row">
+                    @if (Model.TabId != "Search")
+                    {
+                        <div class="col-md-4 col-lg-3 mt-2">
+                            <label for="FilterNumber" class="form-label">Number :</label>
+                            <input type="text" class="form-control" id="FilterNumber">
+                        </div>
+                    }
+                    <div class="col-md-4 col-lg-3 mt-2">
+                        <label for="FilterCallerId" class="form-label">CallerId :</label>
+                        <input type="text" class="form-control" id="FilterCallerId">
+                    </div>
+                    <div class="col-md-4 col-lg-3 mt-2">
+                        <label for="FilterCallStatus" class="form-label">CallStatus :</label>
+                        <input type="text" class="form-control" id="FilterCallStatus">
+                    </div>
+                    <div class="col-md-4 col-lg-3 mt-4">
+                        <button class="btn btn-primary" id="btnFilter" type="button">Filter</button>
+                        <button class="btn btn-info" id="btnClear" type="button">Clear Filter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (Model.TabId == "GUI")
+{
+    <div id="campaignGUIGridContainer">
+
+        @Html.AjaxGrid(Url.Action("ViewCampaignReport", "CampaignReport", new { area = "Voice", voiceCampaignId = encryptedCampaignId }), new { id = "gui-grid" })
+
+    </div>
+}
+else if (Model.TabId == "Search")
+{
+    <div id="campaignSearchGridContainer">
+
+        @Html.AjaxGrid(Url.Action("ViewCampaignReport", "CampaignReport", new { area = "Voice", Number = Model.Number, CallInitFromDate = Model.FromDate, CallInitToDate = Model.ToDate }), new { id = "search-grid" })
+        <input type="hidden" id="OriginalSearchNumber" value="@Model.Number" />
+        <input type="hidden" id="OriginalSearchFromDate" value="@Model.FromDate" />
+        <input type="hidden" id="OriginalSearchToDate" value="@Model.ToDate" />
+    </div>
+}
+else
+{
+    <div id="campaignAPIGridContainer">
+
+        @Html.AjaxGrid(Url.Action("ViewCampaignReport", "CampaignReport", new { area = "Voice", voiceCampaignId = encryptedCampaignId, Interface = interfaceApi }), new { id = "api-grid" })
+
+    </div>
+}
+
+
+
+<script>
+       function getGridElement() {
+        const containerId = $("#currentGridContainerId").val();
+        if (!containerId) return null;
+        return document.querySelector(`#${containerId} .mvc-grid`);
+    }
+
+    $("#btnFilter").on("click", function () {
+        const gridElement = getGridElement();
+
+        const filterNumber = $("#FilterNumber").val();
+        const filterCallerId = $("#FilterCallerId").val();
+        const filterCallStatus = $("#FilterCallStatus").val();
+
+        sessionStorage.setItem("filterNumber", filterNumber);
+        sessionStorage.setItem("filterCallerId", filterCallerId);
+        sessionStorage.setItem("filterCallStatus", filterCallStatus);
+
+        const grid = new MvcGrid(gridElement);
+        grid.url.searchParams.set("Number", filterNumber);
+        grid.url.searchParams.set("CallerId", filterCallerId);
+        grid.url.searchParams.set("CallStatus", filterCallStatus);
+        grid.reload();
+    });
+
+
+    document.getElementById('btnClear').addEventListener('click', function () {
+        debugger;
+        const containerId = $("#currentGridContainerId").val();
+        const tabId = containerId?.replace("campaign", "").replace("GridContainer", "") ?? "";
+
+        const gridElement = getGridElement();
+        if (!gridElement) return;
+
+        const grid = new MvcGrid(gridElement);
+
+        if (tabId === "Search") {
+            const originalNumberInput = document.getElementById("OriginalSearchNumber");
+             const originalFromDateInput = document.getElementById("OriginalSearchFromDate");
+             const originalToDateInput = document.getElementById("OriginalSearchToDate");
+
+            if (originalNumberInput) {
+                const originalNumber = originalNumberInput.value;
+                grid.url.searchParams.set("Number", originalNumber);
+                sessionStorage.setItem('filterNumber', originalNumber);
+            }
+
+            if (originalFromDateInput) grid.url.searchParams.set("CallInitFromDate", originalFromDateInput.value);
+            if (originalToDateInput) grid.url.searchParams.set("CallInitToDate", originalToDateInput.value);
+        } else {
+            sessionStorage.removeItem('filterNumber');
+            const filterNumberInput = document.getElementById("FilterNumber");
+            if (filterNumberInput) filterNumberInput.value = "";
+            grid.url.searchParams.delete("Number");
+        }
+
+        sessionStorage.removeItem('filterCallerId');
+        sessionStorage.removeItem('filterCallStatus');
+
+        const callerIdInput = document.getElementById("FilterCallerId");
+        if (callerIdInput) callerIdInput.value = "";
+
+        const callStatusInput = document.getElementById("FilterCallStatus");
+        if (callStatusInput) callStatusInput.value = "";
+
+        grid.url.searchParams.delete("CallerId");
+        grid.url.searchParams.delete("CallStatus");
+
+        grid.reload();
+    });
+
+</script>
+

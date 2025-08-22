@@ -1,0 +1,131 @@
+﻿@using OmniApp.Data.DBModels
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-area="Admin" asp-controller="MissCallConfiguration" asp-action="AddKeyword">
+    <div class="modal-body">
+        <input type="hidden" class="form-control" />
+        <div class="mb-3">
+            <label class="from-label">Campaign Name  </label>
+            <input id="CampaignName" type="text" placeholder="Enter Campaign Name" class=" form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="from-label">Miss Call Number </label>
+            <select id="MissCallNumber" placeholder="" class="form-control form-select ">
+                <option>Select Number</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="from-label">Expiry Date </label>
+            <input id="ExpiryDate" type="date" placeholder="" class=" form-control" />
+        </div>
+        <div class="form-check">
+            <label class="form-label">Status </label>
+            <input type="checkbox" class="form-check-input" />
+        </div>  
+
+        <div class="nav-tabs-vertical" data-plugin="tabs">
+            <ul class="nav nav-tabs mr-25" role="tablist" id="notifyTab">
+                <li class="nav-item"><a href="#tab_1" class="nav-link active" data-toggle="tab" role="tab" aria-selected="true">Auto Reply</a></li>
+                <li class="nav-item"><a href="#tab_2" class="nav-link" data-toggle="tab" role="tab" aria-selected="false">Email Notify</a></li>
+                <li class="nav-item"><a href="#tab_3" class="nav-link" data-toggle="tab" role="tab" aria-selected="false">Mobile Notify</a></li>
+                <li class="nav-item"><a href="#tab_4" class="nav-link" data-toggle="tab" role="tab" aria-selected="false">URL Notify</a></li>
+            </ul>
+            <hr />
+            <div class="tab-content ">
+                <div class="tab-pane fade show active" id="tab_1" role="tabpanel">
+                    <br />
+                    <div class="form-check ">
+                        <label class="form-label"> Send Auto Reply  </label>
+                        <input type="checkbox" class="form-check-input" id="AutoReply" />
+                    </div>
+                    <div id="divAutoReply" style="display:none;">
+                        <div>
+                            <label class="from-label">Auto Reply Channel</label>
+                            <select id="AutoReplyChannel" placeholder="" class="form-control form-select ">
+                                <option>Select Channel</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="from-label">Auto Reply SenderId</label>
+                            <select id="KeywordSenderidList" placeholder="Enter Auto Reply SenderId" class="form-control form-select ">
+                                <option>Select SenderId</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="from-label">Auto Reply Text</label>
+                            <textarea maxlength="1120" lengthcut="true" placeholder="Enter Auto Reply Text" class="form-control " style="height:80px"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tab_2" role="tabpanel">
+                    <br />
+                    <div class="form-check">
+                        <label class="form-label"> Send Email  </label>
+                        <input type="checkbox" class="form-check-input" id="AutoEmail" />
+                    </div>
+                    <div id="divAutoEmail" style="display:none;">
+                        <label class="form-label ">Email Id</label>
+                        <input class="form-control " placeholder="Enter Email Address" />
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tab_3" role="tabpanel">
+                    <br />
+                    <div class="form-check">
+                        <label class="form-label"> Send Mobile  </label>
+                        <input type="checkbox" class="form-check-input" id="AutoMobile" />
+                    </div>
+                    <div id="divAutoMobile" style="display:none;">
+                        <label class="form-label ">Mobile Number</label>
+                        <input class="form-control " placeholder="Enter Mobile Number" />
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tab_4" role="tabpanel">
+                    <br />
+                    <div class="form-check">
+                        <label class="form-label"> Send URL  </label>
+                        <input type="checkbox" class="form-check-input" id="AutoURL" />
+                    </div>
+                    <div id="divAutoURL" style="display:none;">
+                        <div>
+                            <label class="from-label">URl Post</label>
+                            <textarea maxlength="1120" lengthcut="true" placeholder="Enter URL Post"
+                                      class="form-control " style="height:80px"></textarea>
+                        </div>
+                        <div class="form-check">
+                            <label class="form-label"> Send Dynamic Response  </label>
+                            <input type="checkbox" class="form-check-input" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary w-100 w-sm-auto mb-3 mb-sm-0" data-bs-dismiss="modal">Close</button>
+                    <input type="submit" class="btn btn-primary w-100 w-sm-auto ms-sm-3" value="Save" />
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    $(document).ready(function () {
+        $('#notifyTab a').on('click', function (e) {
+            e.preventDefault();
+            $(this).tab('show');
+        })
+        $('#notifyTab li:first-child a').tab('show'); // Select first tab
+    });
+
+    $("input[type=checkbox]").change(function () {
+        var checkboxValue = $(this).prop("checked");
+        $(this).val(checkboxValue);
+        DisplayOption($(this).attr("id"), checkboxValue);
+    });
+    function DisplayOption(checkboxId, isChecked) {
+        var correspondingDivId = "#div" + checkboxId;
+        if (isChecked) {
+            $(correspondingDivId).show();
+        } else {
+            $(correspondingDivId).hide();
+        }
+    }
+</script>

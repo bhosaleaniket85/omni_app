@@ -1,0 +1,57 @@
+﻿@using OmniApp.Data.DBModels
+@model NumberBasket
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    var senderIdList = ViewBag.SenderIdList ?? new List<SelectListItem>();
+}
+
+<form asp-controller="ManageMissCallNumber" asp-action="AddEditNumber" method="post" id="addeditNumber">
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <input type="hidden" class="form-control" asp-for="NumberBasketId">
+                <!-- Expiry Date Input -->
+                <div class="mb-3">
+                    <label asp-for="ExpiryDateTime" class="form-label">Validity End Date:</label>
+                    <input class="form-control" placeholder="" type="date" asp-for="ExpiryDateTime" />
+                </div>
+                <!-- Channel Id Input -->
+                <div class="mb-3">
+                    <label asp-for="ChannelId" class="form-label">Number:</label>
+                    <input class="form-control" placeholder="" type="text" asp-for="ChannelId" />
+                </div>
+                <!-- Status Checkbox -->
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" asp-for="Status" value="true" />
+                    <label class="form-check-label" for="Status">Status</label>
+                </div>
+                <!-- Availability Checkbox -->
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" asp-for="IsAvailable" value="true" />
+                    <label class="form-check-label" for="IsAvailable">Availability</label>
+                </div>
+                <div class="col-md-8">
+                    <label for="ResellerUserId" class="form-label">Allocate To Reseller</label>
+                    <select class="form-control" id="ResellerUserId" name="ResellerUserId" asp-for="ResellerUserId" asp-items="ViewBag.SenderIdList">
+                        <option value="">Select Reseller</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+        <input type="submit" class="btn btn-primary w-100 w-sm-auto ms-sm-3" value="Submit" />
+        <button type="button" class="btn btn-secondary w-100 w-sm-auto mb-3 mb-sm-0" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+
+
+<script src="~/projectlibs/commonjs/commonaddeditgridresolvejs.js"></script>
+<script>
+    $(document).ready(function () {
+        // Used for add edit grid reload problem
+        bindFormSubmissionGridResolve('#addeditNumber', '#mdlAddEditNumber');
+    });
+</script>

@@ -1,0 +1,76 @@
+﻿@model IEnumerable<OmniApp.Data.DBModels.WAAgents>
+@using NonFactors.Mvc.Grid
+
+@(Html.Grid(Model).Named("AgentGrid")
+		.Build(columns =>
+		{
+			columns.Add(m => m.AgentName)
+							.Titled("Name")
+							.Sortable(true);
+
+			columns.Add(m => m.MobileNumber)
+							.Titled("Number")
+							.Sortable(true);
+
+			columns.Add(m => m.EmailId)
+							.Titled("Email")
+							.Sortable(true);
+
+			@* columns.Add(m => m.RegistrationDate)
+							.Titled("RegistrationDate")
+							.Formatted("{0:dd MMM yyyy hh:mm:ss tt}")
+							.Sortable(true); *@
+
+			columns.Add(m => m.AccountExpiryDate)
+							.Titled("Account Expiry Date")
+							.Formatted("{0:dd MMM yyyy hh:mm:ss tt}")
+							.Sortable(true);
+
+			columns.Add(m => m.AccountStatus)
+							.Titled("Status")
+							.Sortable(true)
+							.RenderedAs(status => status.AccountStatus
+							? "<span style='color: green;'>Active</span>"
+							: "<span style='color: red;'>Inactive</span>"
+							)
+							.Encoded(false);
+
+			columns.Add(model => "")
+							.Titled("Action")
+							.Encoded(false)
+							.RenderedAs(model =>
+							{
+								string html = $@"
+										<button type='button' class='btn btn-outline-warning btn-icon mb-1 mb-xl-0' onclick='OnEditActionClicked({model.WAAgentId});'>
+											<i class='fa fa-edit'></i>
+										</button>
+										<button type='button' class='btn btn-outline-danger btn-icon mb-1 mb-xl-0' onclick='OnDeleteActionClicked({model.WAAgentId});'>
+											<i class='fa fa-trash-can'></i>
+										</button>
+										<button type='button' class='btn btn-outline-info btn-icon mb-1 mb-xl-0' onclick='AgentConfigActionClicked({model.WAAgentId})'>
+											<i class='fa fa-cogs'></i>
+										</button> 
+										<button type='button' class='btn btn-outline-secondary btn-icon mb-1 mb-xl-0' onclick='LoginAsAgentClicked({model.WAAgentId});'>
+											<i class='fa fa-sign-in'></i>
+										</button>";
+								return html;
+							});
+		})
+		.Using(GridProcessingMode.Manual)
+		.Empty("No data found.")
+		.Pageable(pager =>
+		{
+			pager.TotalRows = ViewBag.TotalRows ?? 0;
+			pager.ShowPageSizes = true;
+			pager.RowsPerPage = 10;
+			pager.PageSizes = new Dictionary<int, string>
+			{
+				{ 10, "10" },
+				{ 20, "20" },
+				{ 50, "50" },
+				{ 100, "100" }
+			};
+			pager.PagesToDisplay = 5;
+		})
+		.Sortable()
+)

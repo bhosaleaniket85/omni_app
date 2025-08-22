@@ -1,0 +1,16 @@
+﻿@model OmniApp.Domain.DashboardModels.NavbarDashboardModel
+@{
+	var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+	Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+
+}
+<partial name="~/Views/Navbar/_ProductSectionNavbar.cshtml" model="Model" />
+
+<a  class="position-fixed bottom-5 bg-white  fw-medium border rounded-pill shadow text-decoration-none" asp-controller="ProductsHome" asp-action="Index" style="right: 1.5rem; margin-top: 1rem; padding: 5px;  font-size: calc(var(--ar-body-font-size) * .8125); z-index: 1030;">
+		<lord-icon src="https://cdn.lordicon.com/dznelzdk.json"
+				   trigger="loop"
+				   delay="2000"
+				   style="width:35px;height:30px">
+		</lord-icon>
+
+	</a>

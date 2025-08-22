@@ -1,0 +1,362 @@
+﻿@using NonFactors.Mvc.Grid
+@model OmniApp.Data.DBModels.UserTemplates;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    Layout = "~/Views/Shared/_PartialViewLayout.cshtml";
+    var userName = ViewBag.UserName;
+}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<div class="p-4">
+    <div class="col-lg-12">
+        <div class="">
+            <div class="row">
+                <div class="col-6">
+                    <h4>Manage User Template</h4>
+                </div>
+                <div class="col-6 d-flex justify-content-end">
+                    <button type="button" class="btn btn-outline-primary btn-sm"  data-bs-toggle="modal" id="addTemplate" data-bs-target="#mdlAddEditTemplate">
+                        <i class="fa fa-plus me-2"></i>Add New
+                    </button>&nbsp;
+                    <input type="submit" id="changeSelectedGateway" class="btn btn-outline-primary btn-sm" Text="Change Multiple Gateways" style="display:none;" onclick="ChangeGateways();" value="Change Multiple Gateways" /> &nbsp;
+                    @* <input type="submit" id="deleteSelectedTemplate" class="btn btn-primary" Text="Delete Selected Template" style="display:none;" onclick="DeleteSelectedTemplate();" value="Delete Selected Template" /> *@
+                    <button type="submit" class="btn btn-danger" id="deleteSelectedTemplate" title="Delete Selected Template" style="display:none;" onclick="DeleteSelectedTemplate();">
+                        <i class="fa fa-trash-alt me-2"></i> Delete Selected Template &nbsp; <span id="selectedCountBadge" class="badge bg-secondary"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!--Filter Data-->
+            <div class="accordion mt-2" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row">
+                                <div class="col-md-4">
+                                    <label class="form-label">Sender Id</label>
+                                    <input type="text" class="form-control" id="FilterSenderId" value="" placeholder="Enter Sender Id">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">DLTTemplate Id</label>
+                                    <input type="text" class="form-control" id="FilterDLTTemplateId" value="" placeholder="Enter DLTTemplate Id">
+                                </div>
+                                <div class="col-md-4 ">
+                                    <br>
+                            <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"> Filter</button>
+                            <button class="btn btn-outline-info mb-1" id="btnClear" type="button"> Clear Filter</button>
+                      
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                @Html.AjaxGrid(Url.Action("TemplateList", "SmsConfiguration", new { area = "Admin", UserName = userName }))
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditManageUser" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modal-title"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditTemplate">
+                @await Html.PartialAsync("_AddOrEditTemplate")
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Change Gateway Modal -->
+<div class="modal fade" id="changeGatewayModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form asp-area="Admin" asp-controller="SmsConfiguration" asp-action="ChangeGateway" method="post" id="EditForm">
+                <div class="modal-body">
+                    <input type="hidden" name="userTemplateIds" value="" />
+                    <div class="mb-3 mb-sm-4">
+                        <label class="form-label">Gateway  </label>
+                        <select asp-for="DefaultGatewayId" asp-items="ViewBag.GatewayList" placeholder="" class=" form-control form-select">
+                            <option value="">Select Gateway</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary w-100 w-sm-auto mb-3 mb-sm-0" data-bs-dismiss="modal">Close</button>
+                    <input type="submit" class="btn btn-primary w-100 w-sm-auto ms-sm-3" value="Save" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const btnFilter = document.getElementById('btnFilter');
+    const btnClear = document.getElementById('btnClear');
+    const FilterSenderId = document.getElementById('FilterSenderId');
+    const FilterDLTTemplateId = document.getElementById('FilterDLTTemplateId');
+
+    btnFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        grid.url.searchParams.set("DLTTemplateId", FilterDLTTemplateId.value);
+        grid.reload();
+    })
+
+    btnClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        FilterSenderId.value = "";
+        FilterDLTTemplateId.value = "";
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        grid.url.searchParams.set("DLTTemplateId", FilterDLTTemplateId.value);
+        grid.reload();
+    });
+
+    //On click show modal
+    $('#addTemplate').click(function () {
+        $('#mdlAddEditManageUser').modal('show');
+        $('#modal-title').text('Create Template');
+        ClearData($("#AddOrEditForm"));
+    });
+
+    // Author: Aamin after edit and add post hide the modal and reload grid
+
+          $(document).on("submit", "#AddOrEditForm", function (e) {
+        e.preventDefault();
+
+        var form = $(this);
+        var formData = form.serialize();
+
+        $.ajax({
+            url: form.attr("action"),
+            type: "POST",
+            data: formData,
+            success: function (response, textStatus, xhr) {
+                var contentType = xhr.getResponseHeader('Content-Type');
+
+                if (contentType && contentType.indexOf('application/json') !== -1) {
+                    if (response.success) {
+                        $("#mdlAddEditManageUser").modal("hide");
+
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                               Swal.fire(response.message);
+                    } else {
+                        Swal.fire("Error: " + (response.message || "Unknown error occurred"));
+                    }
+                } else {
+                    $("#dvAddEditTemplate").html(response);
+                }
+            },
+            error: function (xhr, status, error) {
+                console.error("Error submitting form:", error);
+                alert("Failed to submit form: " + error);
+            }
+        });
+    });
+
+    //For clear form input field
+    function ClearData($form) {
+        $form.find(':input:not(:submit)').val('');
+        //$form.find(':input').val('');
+        $form.find(':checkbox, :radio').prop('checked', false);
+        $form.find('select').val(null).trigger('change');
+    }
+    // // // It's working code... don't delete
+    // function EditTemplate(UserTemplateId) {
+    //     $('#mdlAddEditManageUser').modal('show');
+    //     $('#modal-title').text('Edit Template');
+    //     var PlaceHolderElement = $('#dvAddEditTemplate');
+    //     var url = "@Url.Action("GetTemplate", "SmsConfiguration", new { area = "Admin" })";
+    //     let formData = {
+    //         userTemplateId: UserTemplateId
+    //     };
+    //     $.get(url, formData, function (data) {
+    //         PlaceHolderElement.html(data);
+    //     });
+    // }
+
+    //For edit template
+    function EditTemplate(UserTemplateId) {
+        $('#mdlAddEditManageUser').modal('show');
+        $('#modal-title').text('Edit Template');
+        var PlaceHolderElement = $('#dvAddEditTemplate');
+        var url = "@Url.Action("SetTemplate", "SmsConfiguration", new { area = "Admin" })";
+        $.post(url, { userTemplateId: UserTemplateId }, function (response) {
+            // Set SenderId values
+            var splitValues = response.senderId.split(',');
+            $('#SenderId').val(splitValues).trigger('change');
+            $("#TemplateName").val(response.templateName);
+            $("#TemplateText").val(response.templateText);
+            $("#UserTemplateId").val(response.userTemplateId);
+            $("#TelemarketerId").val(response.telemarketerId);
+            $("#DLTTemplateId").val(response.dltTemplateId);
+            $("#DefaultGatewayId").val(response.defaultGatewayId);
+            $("#TemplateType").val(response.templateType);
+            $("#TemplateMode").val(response.templateMode);
+            // const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            // grid.reload();
+        })
+    }
+    //For delete template
+    function DeleteTemplate(UserTemplateId) {
+        Swal.fire({
+            title: 'Are you sure you want to delete this record ?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor:"red",
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                var Url = '@Url.Action("DeleteTemplate", "SmsConfiguration", new { area = "Admin" })';
+                $.post(Url, { userTemplateId: UserTemplateId }, function (data) {
+                    const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                    grid.reload();
+                });
+            }
+        });
+    }
+    //For insert variable
+    function InsertAtCursor(myField, myValue) {
+        myField = document.getElementById(myField);
+        //IE support
+        if (document.selection) {
+            myField.focus();
+            sel = document.selection.createRange();
+            sel.text = myValue;
+        }
+        // Microsoft Edge
+        else if (window.navigator.userAgent.indexOf("Edge") > -1) {
+            var startPos = myField.selectionStart;
+            var endPos = myField.selectionEnd;
+
+            myField.value = myField.value.substring(0, startPos) + myValue
+                + myField.value.substring(endPos, myField.value.length);
+
+            var pos = startPos + myValue.length;
+            myField.focus();
+            myField.setSelectionRange(pos, pos);
+        }
+        //MOZILLA and others
+        else if (myField.selectionStart || myField.selectionStart == '0') {
+            var startPos = myField.selectionStart;
+            var endPos = myField.selectionEnd;
+            myField.value = myField.value.substring(0, startPos)
+                + myValue
+                + myField.value.substring(endPos, myField.value.length);
+        } else {
+            myField.value += myValue;
+        }
+        myField.focus();
+    }
+    //Get checked ids and show/hide btns
+    $(document).ready(function () {
+        $(document).on('change', '.check-item', function () {
+            var currentCheckbox = $(this);
+            var itschecked = currentCheckbox.is(":checked");
+            if (itschecked) {
+                $('#deleteSelectedTemplate').show();
+                $('#changeSelectedGateway').show();
+            } else {
+                if ($('.check-item:checked').length === 0) {
+                    $('#deleteSelectedTemplate').hide();
+                    $('#changeSelectedGateway').hide();
+                }
+            }
+            //For show/hide grid delete btn
+            var count = $('.check-item:checked').length;
+            $('#deleteSelectedTemplate').find('span#selectedCountBadge').text(count);
+            if (count > 1) {
+                $('#deleteSelectedTemplate').show();
+                $('.DeleteBtnOnGrid').prop('disabled', true);
+            } else {
+                $('#deleteSelectedTemplate').hide();
+                $('.DeleteBtnOnGrid').prop('disabled', false);
+            }
+        });
+    });
+    //For change the gateways
+    function ChangeGateways() {
+        var checkedIds = $('.check-item:checked').map(function () {
+            return this.id;
+        }).get();
+        //console.log("templates with IDs: ", checkedIds);
+        if (checkedIds.length > 0) {
+            $('#changeGatewayModal').modal('show');
+            $('.modal-title').text('Change Gateways');
+            //$('input[name="userTemplateIds"]').val(checkedIds.join(','));
+            for (var i = 0; i < checkedIds.length; i++) {
+                $('#EditForm').append('<input type="hidden" name="userTemplateIds" value="' + checkedIds[i] + '" />');
+            }
+        }
+        else {
+            alert("please select gateways.");
+        }
+    }
+    //For Delete selected templates
+    function DeleteSelectedTemplate() {
+        var checkedIds = $('.check-item:checked').map(function () {
+            return this.id;
+        }).get();
+        // console.log("templates with IDs: ", checkedIds);
+        if (checkedIds.length === 0) {
+            alert("Please select UserTemplates.")
+            return;
+        }
+        else {
+            Swal.fire({
+                title: 'Are you sure you want to delete this record ?',
+                text: "You won't be able to revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: 'var(--ar-primary)',
+                cancelButtonColor: 'var(--ar-danger)',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    var Url = '@Url.Action("DeleteSelectedTemplates", "SmsConfiguration", new { area = "Admin" })';
+                    $.post(Url, { userTemplateIds: checkedIds }, function (data) {
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                    })
+                }
+            });
+        }
+    }
+    //For Approve template
+    function ApproveTemplate(UserTemplateId) {
+        var Url = '@Url.Action("ApproveTemplate", "SmsConfiguration", new { area = "Admin" })';
+        $.post(Url, { userTemplateId: UserTemplateId }, function (data) {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.reload();
+        }).fail(function (error) {
+            alert("Error: " + error);
+        });
+    }
+    //For Reject template
+    function RejectTemplate(UserTemplateId) {
+        var Url = '@Url.Action("RejectTemplate", "SmsConfiguration", new { area = "Admin" })';
+        $.post(Url, { userTemplateId: UserTemplateId }, function (data) {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.reload();
+        }).fail(function (error) {
+            alert("Error: " + error);
+        });
+    }
+</script>

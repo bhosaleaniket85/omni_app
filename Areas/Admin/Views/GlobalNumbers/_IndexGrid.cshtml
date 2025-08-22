@@ -1,0 +1,37 @@
+﻿@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+
+@model IQueryable<GlobalNumbers>
+
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => Html.CheckBox("Check_" + model.Number, false, new { @class = "row-checkbox form-check-input", @value = model.Number }))
+        .Titled(Html.CheckBox("CheckAll", false, new { @class = "check-all form-check-input" }));
+        columns.Add(model => model.Number).Titled("Number").Sortable(true);
+        columns.Add(column => column.TypeOfNumber).Titled("Type Of Number").RenderedAs(model =>
+         {
+             string typeOfNumberHtml = model.TypeOfNumber == 1
+                 ? "<span style='color: green;'>White Listed</span>"
+                 : "<span style='color: red;'>Black Listed</span>";
+
+             return new HtmlString(typeOfNumberHtml);
+         });
+        columns.Add(column => column.DateTimeAdded.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("Date Added");
+        columns.Add(column => column.Remarks).Titled("Remarks");      
+    })
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)

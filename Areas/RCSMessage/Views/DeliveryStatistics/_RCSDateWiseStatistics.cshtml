@@ -1,0 +1,16 @@
+﻿<style>
+    table {
+        text-align: center;
+    }
+</style>
+
+<div class="col-lg-12">
+    <h5>RCS Date Wise Statistics</h5>
+    <hr />
+</div>
+
+@Html.Partial("~/Areas/Admin/Views/DateWiseStatistics/_CommonSearchingPartial.cshtml", "/RCSMessage/DeliveryStatistics")
+
+<div id="dvDateRange">
+    @await Html.PartialAsync("~/Areas/RCSMessage/Views/DeliveryStatistics/_DateRangeReport.cshtml", false)
+</div>

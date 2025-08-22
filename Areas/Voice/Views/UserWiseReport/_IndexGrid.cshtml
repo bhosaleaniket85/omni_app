@@ -1,0 +1,72 @@
+﻿@using Microsoft.AspNetCore.Html
+@using OmniApp.Common.Infrastructure
+@using OmniApp.Data.DBModels
+@using NonFactors.Mvc.Grid
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@using OmniApp.Domain.Commons
+@model IEnumerable<ViewVoiceCdr>
+@using OmniApp.Domain.UserModels
+
+@{
+      int role = workContext.CurrentUser.RoleId;
+}
+
+@(
+Html
+        .Grid(Model)
+        .Build(columns =>
+        {
+            columns.Add(model => model.CampaignName).Titled("CampaignName").Sortable(true);
+            columns.Add(model => model.CallerId).Titled("Caller Number").Sortable(true);
+            columns.Add(model => model.Number).Titled("Calling Number").Sortable(true);
+            columns.Add(model => model.CallInitDate).Titled("CallInit Date").Sortable(true);
+            columns.Add(model => model.CallAnsDate).Titled("CallAns Date").Sortable(true);
+            columns.Add(model => model.CallEndDate).Titled("CallEndDate").Sortable(true);
+            columns.Add(model => model.CallType)
+           .Titled("CallType")
+           .RenderedAs(model =>
+           {
+               var statusText = "";
+               switch ((EnumCallType)model.CallType)
+               {
+                   case EnumCallType.Promotional:
+                       statusText = "Promotional";
+                       break;
+                   case EnumCallType.Transactional:
+                       statusText = "Transactional";
+                       break;
+                   default:
+                       statusText = "NA";
+                       break;
+               }
+
+               return new HtmlString($"<h4><span class='fw-bold text-primary fs-sm'>{statusText}</span></h4>");
+           });
+
+            columns.Add(model => model.CallStatus).Titled("CallStatus").Sortable(true);
+            columns.Add(model => model.CallDuration).Titled("CallDuration").Sortable(true);
+        
+            columns.Add(model => model.Cost).Titled("Cost").Sortable(true)
+    .RenderedAs(model => "<span class=\' badge text-info bg-opacity-10 fs-xs \'>" + ((int)model.Cost).ToString() +
+    "</span>")
+    .Encoded(false);
+            if(role == (int)EnumUserRoles.Admin || role == (int)EnumUserRoles.Reseller)
+            {
+                columns.Add(model => model.InputValue).Titled("Extention Key").Sortable(true);
+             } 
+        })
+         .UsingUrl(Url.Action("UserWiseReportList", "UserWiseReport", new { area = "Voice" }))
+        .Empty("No data found")
+        .Using(GridProcessingMode.Manual)
+        .Pageable(pager =>
+        {
+            pager.PageSizes = new Dictionary<int, string> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+            pager.TotalRows = ViewData.ContainsKey("TotalRows") ? (int)ViewData["TotalRows"] : 0;
+            pager.ShowPageSizes = true;
+            pager.PagesToDisplay = 5;
+            pager.RowsPerPage = 2;
+        })
+        .Sortable()
+        .Css("css-classes")
+        .AppendCss("table-hover")
+)

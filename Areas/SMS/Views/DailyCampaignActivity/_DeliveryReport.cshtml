@@ -1,0 +1,69 @@
+﻿@model OmniApp.Data.DBModels.SmsSentBox
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+
+@{
+    var SmsCampaignId = (int?)Context.Session.GetInt32("SmsCampaignId");
+    var senderIdStyles = new Dictionary<string, string>();
+}
+
+<div class="tab-content">
+    <div id="tabDeliveryReport" class="tab-pane active">
+            <div class="text-right mt-1">
+                <button id="btnDownload" class="btn btn-outline-success" onclick="OnDeliveryDownloadClicked()"><i class="fa fa-download"></i>&nbsp; Download Report</button>
+            </div>
+        <div id="deliveryReportGrid">
+            <div class="accordion" id="DataFilter" style="margin-top:7px;">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row mt-2">
+                                <div class="col-md-2">
+                                    <label for="validationDefault01" class="form-label">Number </label>
+                                    <input type="text" class="form-control" id="FilterNumber" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="validationDefault01" class="form-label">SenderId </label>
+                                    <input type="text" class="form-control" id="FilterDeliverySenderId" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="validationDefault01" class="form-label">DeliveryStatus </label>
+                                    <input type="text" class="form-control" id="FilterDeliveryStatus" required>
+                                </div>
+                                <div class="col-md-2">
+                                    <label for="validationDefault01" class="form-label">Message </label>
+                                    <input type="text" class="form-control" id="FilterMessage" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <br>
+                                    <button class="btn btn-outline-primary" id="btnFilterDelivery" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                                    <button class="btn btn-outline-info" id="btnClearDelivery" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+           
+            </div>
+            <!-- Download Button -->
+        
+            @Html.AjaxGrid(Url.Action("DeliveryList", "DailyCampaignActivity", new { area = "SMS" }))
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script>
+        function switchToTab(tabId) {
+            $('#InnerSMSTab a[href="#' + tabId + '"]').tab('show');
+        }
+    </script>
+}

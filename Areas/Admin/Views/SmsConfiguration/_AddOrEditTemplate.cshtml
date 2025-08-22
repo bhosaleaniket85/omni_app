@@ -1,0 +1,102 @@
+﻿@using OmniApp.Domain.Commons
+@model OmniApp.Data.DBModels.UserTemplates;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<style>
+    .select2-container {
+        z-index: 99999;
+        width: 100% !important;
+    }
+
+    .select2-container--default .select2-selection--multiple {
+        background-color: white;
+        border-radius: 15px;
+        height: 45px;
+        cursor: text;
+    }
+
+    .TemplateText-div input[type="textarea"],
+    .TemplateText-div label {
+        font-size: 10px;
+    }
+</style>
+
+<form asp-area="Admin" asp-controller="SmsConfiguration" asp-action="AddOrEditTemplates" method="post" id="AddOrEditForm">
+    <div class="modal-body">
+        <input type="hidden" asp-for="UserTemplateId" />
+        <input type="hidden" asp-for="Status" />
+        <input type="hidden" asp-for="SenderIdList"/>
+        <div class="mb-3 ">
+            <label class="form-label">Template Name  </label>
+            <input asp-for="TemplateName" class="form-control" type="text" placeholder="Enter Template Name" data-errormessage="Template Name can not be null accepted." required />
+        </div>
+        <div class="mb-3">
+            <a href="#" class="float-end" onclick="InsertAtCursor('TemplateText','{#var#}')">Add Variable</a>
+            <div class="">
+                <label class="form-label">Template Text  </label>
+                <textarea asp-for="TemplateText" class="form-control" placeholder="Enter Template Text" rows="3" cols="50" data-errormessage="Template Text can not be null accepted." required></textarea>
+            </div>
+        </div>
+        <div class="mb-3 ">
+            <label class="form-label">SenderId </label>
+            <select asp-for="SenderId" asp-items="ViewBag.SenderIdList" placeholder="" multiple="multiple" class="form-control form-select select2" required>
+                <option value="">Select SenderId</option>
+            </select>
+        </div>
+        <div class="mb-3 ">
+            <label class="form-label">DLT TemplateId  </label>
+            <input asp-for="DLTTemplateId" type="number" placeholder="Enter DLT TemplateId" class="form-control" required/>
+        </div>
+        <div class="mb-3 ">
+            <label class="form-label">TelemarketerId  </label>
+            <input asp-for="TelemarketerId" type="text" placeholder="Enter TelemarketerId" class="form-control"  />
+        </div>
+        <div class="mb-3 ">
+            <label class="form-label">Gateway  </label>
+            <select asp-for="DefaultGatewayId" asp-items="ViewBag.GatewayList" placeholder="" class="form-control form-select" >
+                <option value="">Select Gateway</option>
+            </select>
+            @*
+            @{
+            foreach (var gatewayList in ViewBag?.GatewayList)
+            {
+            <option value="@gatewayList.Value" selected>@gatewayList.Text</option>
+            }}*@
+        </div>
+        <div class="mb-3 ">
+            <label class="form-label">Template Type </label>
+            <select asp-for="TemplateType" placeholder="" class="form-control form-select" required>
+                <option value="">Select Template Type</option>
+                @foreach (var TemplateType in Enum.GetValues(typeof(EnumTemplateType)))
+                {
+                    <option value="@((int)TemplateType)">@TemplateType</option>
+                }
+            </select>
+        </div>
+        <div class="mb-3 ">
+            <label class="form-label">Template Mode </label>
+            <select asp-for="TemplateMode" placeholder="" class="form-control form-select" required>
+                <option value="">Select Template Mode</option>
+                @foreach (var TemplateMode in Enum.GetValues(typeof(EnumTemplateMode)))
+                {
+                    <option value="@((int)TemplateMode)">@TemplateMode</option>
+                }
+            </select>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <input type="submit" class="btn btn-primary" value="Save" />
+    </div>
+</form>
+<script>
+    $(document).ready(function () {
+        $(".select2").select2({
+            // placeholder: "Select SenderId",
+            allowClear: true,
+            //dropdownCssClass: "form-select"
+        });
+        $('#SenderId').addClass("form-select");
+        //$dropdown.addClass("form-select");
+    });
+</script>

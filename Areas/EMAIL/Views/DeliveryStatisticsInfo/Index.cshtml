@@ -1,0 +1,220 @@
+﻿@using Newtonsoft.Json
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">   User Delivery Statistics</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">SMS</a></li>
+                <li class="breadcrumb-item"><a href="#">   User Delivery Statisticss</a></li>
+            </ol>
+        </nav>
+    </div>
+
+</div>
+<div class="">
+    <hr>
+    <form class="row row-cols-sm-auto g-3 align-items-center" method="post" asp-area="SMS" asp-controller="DeliveryStatisticsInfo" asp-action="Index">
+        <div class="col-lg-4">
+            <div class="mb-1">
+                <label class="col-form-label">From Date:</label>
+                <input id="FromDate" name="FromDate" type="date" class="form-control" data-errormessage="Select From-Date" required />
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="mb-1">
+                <label class="col-form-label">To Date:</label>
+                <input id="ToDate" name="ToDate" type="date" class="form-control" data-errormessage="Select To-Date" required />
+            </div>
+        </div>
+        <div class="col-lg-4" style="margin-top:61px;">
+            <button type="button" class="btn btn-outline-primary" onclick="StatisticsData();">
+                <i class='ai-bar-chart-2'></i>
+                &nbsp;&nbsp;Statistics
+            </button>&nbsp;
+            <input type="reset" class="btn btn-outline-info" value="Reset" onclick="Reset()" />
+        </div>
+    </form>
+    <div class="col-lg-12">
+        <div class="">
+        </div>
+    </div>
+    <div id="dvDateRanage" style="display:none;">
+        @await Html.PartialAsync("_DateRangeReport")
+    </div>
+
+    <div id="AlertContainer"></div>
+</div>
+
+<br />
+
+@section Scripts
+{
+    <script>
+        // Function to clear dates and hide the table
+        function Reset()
+        {
+             document.getElementById('FromDate').value = '';
+             document.getElementById('ToDate').value = '';
+                   $('#ToDate').removeAttr('min');
+        $('#ToDate').removeAttr('max');
+
+            $('#dvDateRanage').hide();
+            //$('#mdldeliveryinfo').modal('hide');
+        }
+
+        // Function to view delivery status details in new window
+        function ViewDelstatus(deliveryStatus, sentDate)
+        {
+            sessionStorage.setItem('fromdate', sentDate);
+            sessionStorage.setItem('todate', sentDate);
+            sessionStorage.setItem('deliverystatus', deliveryStatus);
+            var url = '/SMS/DeliveryStatisticsInfo/DeliveryInfoList?' + $.param({
+                fromdate: sentDate,
+                todate: sentDate,
+                deliverystatus: deliveryStatus
+            });
+            window.open(url, '', 'width=1200,height=700,scrollbars=yes');
+        }
+        var PlaceHolderElement;
+        // Function to fetch and display statistics data
+        function StatisticsData()
+        {
+            debugger;
+            PlaceHolderElement = $('#dvDateRanage');
+            var tabNew = $('#messagesTableCount');
+            var url = '@Url.Action("StatisticsReport", "DeliveryStatisticsInfo", new { area = "SMS" })';
+            var FromDateStr = document.getElementById('FromDate').value;
+            var ToDateStr = document.getElementById('ToDate').value;
+            if (!FromDateStr || !ToDateStr) {
+                showNotification('danger', 'Please select both From and To dates.');
+                return;
+            }
+
+            var fromDate = new Date(FromDateStr);
+            var toDate = new Date(ToDateStr);
+
+            // Check if dates are in the same month and year
+            if (fromDate.getMonth() !== toDate.getMonth() || fromDate.getFullYear() !== toDate.getFullYear()) {
+                 showNotification('danger', 'Please select dates within the same month.');
+                 return;
+            }
+
+            // Check if date range is more than 31 days (shouldn't happen if same month, but safe check)
+            var timeDiff = toDate - fromDate;
+            var dayDiff = timeDiff / (1000 * 60 * 60 * 24);
+
+            if (dayDiff > 30 || dayDiff < 0) {
+                 showNotification('danger', 'Date range must not exceed 31 days and must be valid.');
+                return;
+            }
+            let formData = {
+                  FromDate: fromDate.toISOString().split('T')[0],
+                  ToDate: toDate.toISOString().split('T')[0]
+            };
+            $.post(url, formData, function (data) {
+                PlaceHolderElement.html(data).show();
+                // if (data != null) {
+                //     if (data.startsWith('Error#')) {
+                //         $('#toastData').text(data.substring(6));
+                //         $('.toast').toast('show');
+                //         $('#dvTable').hide();
+                //     } else {
+                //         //debugger;
+                //         var a2 = JSON.parse(data);
+                //         console.log(a2);
+                //         if (a2.length > 0) {
+                //             // Data is available, show the table
+                //             var tabnew = $('#messagesTableCount');
+                //             tabnew.empty();
+                //             $.each(a2, function (key, value) {
+
+                //                 // Convert SentDate to a Date object
+                //                 const sentDate = new Date(value.SentDate);
+                //                 // Format the date as 'DD-MM-YYYY'
+                //                 const day = sentDate.getDate().toString().padStart(2, '0');
+                //                 const month = (sentDate.getMonth() + 1).toString().padStart(2, '0');
+                //                 const year = sentDate.getFullYear();
+                //                 const formattedDate = `${day}-${month}-${year}`;
+
+                //                 tabNew.append('<tr>' +
+                //                     '<td>' + formattedDate/* value.SentDate */ + '</td>' +
+                //                     '<td>' + value.Delivered + '<a href="#" onclick="ViewDelstatus(\'delivered\',\'' + value.SentDate + '\')"><i class="ai-bar-chart-2 text-success"></i></a></td>' +
+                //                     '<td>' + value.Undelivered + '<a href="#" onclick="ViewDelstatus(\'undelivered\',\'' + value.SentDate + '\')"><i class="ai-bar-chart-2 text-info"></i></a></td>' +
+                //                     '<td>' + value.Expired + '<a href="#" onclick="ViewDelstatus(\'expired\',\'' + value.SentDate + '\')"><i class="ai-bar-chart-2 text-info"></i></a></td>' +
+                //                     '<td>' + value.Sent + '<a href="#"  onclick="ViewDelstatus(\'sent\',\'' + value.SentDate + '\')"><i class="ai-bar-chart-2 text-success"></i></a></td>' +
+                //                     '<td>' + value.Rejected + '<a href="#" onclick="ViewDelstatus(\'rejected\',\'' + value.SentDate + '\')"><i class="ai-bar-chart-2 text-danger"></i></a></td>' +
+                //                     '<td>' + value.Other + '<a href="#"  onclick="ViewDelstatus(\'blacklist\',\'' + value.SentDate + '\')"><i class="ai-bar-chart-2 text-dark"></i></a></td>' +
+                //                     '<td>' + value.TotalSubmit + '</a></td>' +
+                //                     '</tr>');
+                //             });
+                //         }
+                //     }
+                //     $('#dvTable').show();
+                //     $('#AlertContainer').hide();
+                // } else {
+                //     // No data available, show alert
+                //     $('#dvTable').hide(); // Hide the table
+                //     var alertHtml = '<div class="alert d-flex alert-danger" role="alert" style="margin-right: 50px;margin-left: 50px;margin-top: 16px;">' +
+                //         '<i class="ai-octagon-alert fs-xl pe-1 me-2"></i>' +
+                //         '<div><b>No data available for the selected criteria.</b></div>' +
+                //         '</div>';
+                //     $('#AlertContainer').html(alertHtml);
+                //     $('#AlertContainer').show();
+                // }
+            });
+        }
+
+
+        $(document).ready(function () {
+
+            $('#FromDate').change(function () {
+                var fromDate = parseDate($('#FromDate').val());
+                var formattedFromDate = formatDate(fromDate);
+                // Set the min attribute of the ToDate field to the selected FromDate
+                $('#ToDate').attr('min', formattedFromDate);
+                // Get the last day of the month of the selected FromDate
+                var lastDayOfMonth = new Date(fromDate.getFullYear(), fromDate.getMonth() + 1, 0);
+                var formattedLastDayOfMonth = formatDate(lastDayOfMonth);
+                // Set the max attribute of the ToDate field to the last day of the month
+                $('#ToDate').attr('max', formattedLastDayOfMonth);
+            });
+
+            // Parse a date from a string in 'YYYY-MM-DD' format
+            function parseDate(input) {
+                var parts = input.split('-');
+                if (parts.length !== 3) {
+                    return null;
+                }
+                var month = parseInt(parts[1], 10) - 1; // Adjust month (January is 0)
+                var day = parseInt(parts[2], 10);
+                var year = parseInt(parts[0], 10);
+                return new Date(year, month, day);
+            }
+
+            // Format a date to 'YYYY-MM-DD' string
+            function formatDate(date) {
+                var dd = String(date.getDate()).padStart(2, '0');
+                var mm = String(date.getMonth() + 1).padStart(2, '0'); // January is 0!
+                var yyyy = date.getFullYear();
+                return yyyy + '-' + mm + '-' + dd;
+            }
+
+        });
+    </script>
+}
+
+
+
+

@@ -1,0 +1,132 @@
+﻿@using OmniApp.Domain.SmsModels
+@model FileUploadModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Upload Files";
+}
+
+<div class="container">
+    <h2 class="mt-4">Bulk SMS From Files</h2><br />
+    <form asp-controller="ComposeSMS" asp-action="UploadFiles" method="post" enctype="multipart/form-data" id="fileUploadForm">
+        <div class="form-group">
+            <label>File Type:</label><br />
+            <label>
+                One To Many File
+                <input type="radio" asp-for="IsOneToManyFile" value="OneToManyFile" checked />
+            </label>
+            <p>I will customize the message text from the file columns, and all my selections are the same in all files.</p>
+            <label>
+                Many To Many File
+                <input type="radio" asp-for="IsOneToManyFile" value="ManyToManyFile" />
+            </label>
+            <p>I have both number and message in my file.</p>
+        </div>
+
+        <div class="form-group">
+            <label>
+                My file has the DLT TEMPLATE ID column
+                <input type="checkbox" asp-for="IsFileContainsDLTTemplate" />
+            </label>
+        </div>
+
+        <div class="form-group">
+            <label for="Files">Upload Files:</label>
+            <input type="file" asp-for="Files" multiple id="fileUpload" class="form-control-file" />
+        </div>
+
+        <div class="form-group" id="filePreview">
+            <label>File Previews:</label>
+            <div id="previewContainer" class="border p-3"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Upload</button>
+    </form>
+
+    <div id="fileSizeExceeded" class="alert alert-danger mt-3 d-none">File size exceeded. Maximum allowed size is 5 MB.</div>
+    <div id="fileTypeInvalid" class="alert alert-danger mt-3 d-none">Invalid file type. Only .xls, .xlsx, and .csv are allowed.</div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            var filesArray = [];
+
+            $('#fileUpload').on('change', function () {
+                var files = this.files;
+                var previewContainer = $('#previewContainer');
+                previewContainer.empty();
+                var maxSize = 5 * 1024 * 1024;
+                var allowedTypes = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/csv'];
+                var fileSizeExceeded = false;
+                var fileTypeInvalid = false;
+
+                for (var i = 0; i < files.length; i++) {
+                    var file = files[i];
+                    if (file.size > maxSize) fileSizeExceeded = true;
+                    if (!allowedTypes.includes(file.type)) fileTypeInvalid = true;
+                    if (filesArray.some(f => f.name === file.name)) continue;
+
+                    var fileReader = new FileReader();
+                    fileReader.onload = (function (file) {
+                        return function (e) {
+                            var preview = '<div class="p-2 bg-light border">' + file.name + '</div>';
+                            if (file.type === 'text/csv') {
+                                var csvContent = e.target.result.split('\n').slice(0, 5).join('\n');
+                                preview += '<pre>' + csvContent + '</pre>';
+                            } else if (allowedTypes.includes(file.type)) {
+                                var data = e.target.result;
+                                var workbook = XLSX.read(data, { type: 'binary' });
+                                var firstSheet = workbook.SheetNames[0];
+                                var excelRows = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheet], { header: 1, raw: false });
+                                preview += '<table class="table table-sm table-bordered"><tbody>';
+                                for (var j = 0; j < Math.min(excelRows.length, 5); j++) {
+                                    preview += '<tr>' + excelRows[j].map(cell => '<td>' + cell + '</td>').join('') + '</tr>';
+                                }
+                                preview += '</tbody></table>';
+                            }
+                            previewContainer.append('<div class="preview-item mb-2" data-filename="' + file.name + '">' + preview + '<button type="button" class="btn btn-danger btn-sm remove-file" data-filename="' + file.name + '">Remove</button></div>');
+                        };
+                    })(file);
+                    filesArray.push(file);
+                    fileReader.readAsBinaryString(file);
+                }
+                $('#fileSizeExceeded').toggleClass('d-none', !fileSizeExceeded);
+                $('#fileTypeInvalid').toggleClass('d-none', !fileTypeInvalid);
+            });
+
+            $(document).on('click', '.remove-file', function () {
+                var fileName = $(this).data('filename');
+                filesArray = filesArray.filter(f => f.name !== fileName);
+                $(this).closest('.preview-item').remove();
+                updateFileInput(filesArray);
+            });
+
+            function updateFileInput(files) {
+                var dataTransfer = new DataTransfer();
+                files.forEach(file => dataTransfer.items.add(file));
+                $('#fileUpload')[0].files = dataTransfer.files;
+            }
+
+            $('#fileUploadForm').on('submit', function (e) {
+                var files = $('#fileUpload')[0].files;
+                var maxSize = 5 * 1024 * 1024;
+                var allowedTypes = ['application/vnd.ms-excel', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'text/csv'];
+                for (var file of files) {
+                    if (!allowedTypes.includes(file.type)) {
+                        alert('Invalid file type. Only .xls, .xlsx, and .csv are allowed.');
+                        e.preventDefault();
+                        return;
+                    }
+                    if (file.size > maxSize) {
+                        alert('File size exceeded. Maximum allowed size is 5 MB.');
+                        e.preventDefault();
+                        return;
+                    }
+                }
+            });
+        });
+
+        $('#mdlAddEditSenderId').html(FileUploadModel).show
+    </script>
+}

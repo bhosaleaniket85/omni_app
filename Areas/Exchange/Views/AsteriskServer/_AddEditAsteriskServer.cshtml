@@ -1,0 +1,86 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.UI.Models
+@using OmniApp.Domain.Commons
+@model AsteriskServers
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+}
+<form asp-area="Exchange" asp-controller="AsteriskServer" asp-action="AddOrEditAsteriskServer" method="post" id="AddOrEditServer">
+    <div class="modal-body pb-3">
+        <div class="row">
+            <div class="row mt-2">
+                <input type="hidden" class="form-control" asp-for="AsteriskServerId">
+                <div class="col-md-6 mb-1">
+                    <label asp-for="ServerName" class="form-label">ServerName:</label>
+                    <input class="form-control" placeholder="Enter ServerName" type="text" asp-for="ServerName" data-errormessage="ServerName can not be blank" required />
+                </div>
+                <div class="col-md-6 mb-1">
+                    <label asp-for="ServerUserName" class="form-label">ServerUserName:</label>
+                    <input class="form-control" placeholder="Enter ServerUserName " type="text" asp-for="ServerUserName" data-errormessage="ServerUserName can not be blank" required />
+                </div>
+                <div class="col-md-6 mb-1">
+                    <label asp-for="ServerIpAddress" class="form-label">ServerIpAddress:</label>
+                    <input class="form-control" placeholder="Enter ServerIpAddress" type="text" asp-for="ServerIpAddress" data-errormessage="ServerIpAddress can not be blank" required />
+                </div>
+
+                <div class="col-md-6">
+                    <div class="password-toggle">
+                        <label class="form-label">ServerPassword: </label>
+                        <input id="Password" type="password" placeholder="Enter ServerPassword" class="form-control" asp-for="ServerPassword" data-errormessage="ServerPassword can not be blank" required />
+                        <input id="HiddenPassword" type="hidden" asp-for="ServerPassword" />
+
+                        <label class="password-toggle-btn" aria-label="Show/hide password" style="    float: right;translate: 3px 12px;">
+                            <input class="password-toggle-check d-none" type="checkbox" />
+                            <span> <i class="fas fa-eye"></i></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-1">
+                    <label asp-for="ServerPort" class="form-label">ServerPort:</label>
+                    <input class="form-control" placeholder="Enter ServerPort" type="text" asp-for="ServerPort" data-errormessage="ServerPort can not be blank" required />
+                </div>
+                <div class="col-md-6 mb-1">
+                    <label asp-for="SSHKey" class="form-label">SSHKey:</label>
+                    <input class="input-field form-control" placeholder="Enter SSHKey" type="text" asp-for="SSHKey" data-errormessage="SSHKey can not be blank" required />
+                </div>
+                <div class="col-md-6 mb-1">
+                    <label asp-for="TotalDID" class="form-label">TotalDID:</label>
+                    <input class="form-control" placeholder="Enter TotalDID" type="text" asp-for="TotalDID" data-errormessage="TotalDID can not be blank" required />
+                </div>
+                <div class="col-md-6 mb-1">
+                    <label asp-for="CallerIdPrefix" class="form-label">CallerIdPrefix:</label>
+                    <input class="form-control" placeholder="Enter CallerIdPrefix" type="text" asp-for="CallerIdPrefix" data-errormessage="CallerIdPrefix can not be blank" required />
+                </div>
+                <div class="col-md-6 mb-1">
+                    <label asp-for="CallingChannel" class="form-label">CallingChannel:</label>
+                    <input type="text" asp-for="CallingChannel" class="form-control" pattern="SIP\/[a-zA-Z0-9]+\/" required data-errormessage="Please enter a valid calling channel in the format SIP/tatasip/" placeholder="Enter callingchannel (e.g., SIP/tatasip/ )" />
+                </div>
+                <div class="col-md-6 mb-1">
+                    <label asp-for="ServerApiUrl" class="form-label">ServerApiUrl:</label>
+                    <input class="input-field form-control" placeholder="Enter ServerApiUrl" type="text" asp-for="ServerApiUrl" data-errormessage="ServerApiUrl can not be blank" required />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Remarks" class="form-label">Remarks:</label>
+                    <input class="form-control" placeholder="" type="text" asp-for="Remarks" data-errormessage="Remarks can not be blank" />
+                </div>
+                <div class="col-md-6 mt-4">
+                    <label asp-for="Status" class="form-label">Status:</label>
+                    <input type="checkbox" asp-for="Status" class="form-check-input" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Save</button> &nbsp;
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+
+<script src="~/projectlibs/commonjs/commonaddeditgridresolvejs.js"></script>
+<script>
+    $(document).ready(function () {
+        // Used for add edit grid reload problem
+        bindFormSubmissionGridResolve('#AddOrEditServer', '#mdlAddEditServer');
+    });
+</script>

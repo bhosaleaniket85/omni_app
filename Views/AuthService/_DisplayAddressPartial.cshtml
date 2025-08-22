@@ -1,0 +1,39 @@
+﻿@using OmniApp.Services.RepoInterfaces
+@inject IResellerService resellerService
+
+@{
+    string ipAddress = Context.Connection?.RemoteIpAddress?.ToString();
+    var request = Context.Request;
+    string host = request.Host.ToString();
+    string domainName = $"{request.Scheme}://{host}";
+    string? logoName = null;
+    string displayAddress = "";
+
+    var resellerInfo = await resellerService.GetResellerUserInfoByDomainName(host);
+
+    if (resellerInfo != null && !string.IsNullOrWhiteSpace(resellerInfo.LogoName))
+    {
+        logoName = resellerInfo.LogoName;
+        displayAddress = logoName;
+    }
+    else if (!string.IsNullOrWhiteSpace(domainName))
+    {
+        displayAddress = domainName;
+    }
+    else if (!string.IsNullOrWhiteSpace(ipAddress))
+    {
+        displayAddress = ipAddress;
+    }
+}
+<marquee behavior="alternate" style="text-shadow: 1px 1px #9571ee;">
+    @if (!string.IsNullOrWhiteSpace(logoName))
+    {
+        <span class="text-primary flex-shrink-0 me-2">
+            <img id="logoImage" style="height:35px;width:auto;" src="/Logo/@logoName" alt="Logo" />
+        </span>
+    }
+    else if (!string.IsNullOrWhiteSpace(displayAddress))
+    {
+        <h5>@displayAddress</h5>
+    }
+</marquee>

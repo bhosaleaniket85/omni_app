@@ -1,0 +1,1163 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <!-- Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, viewport-fit=cover">
+
+    <!-- SEO meta tags -->
+    <title>Omni App</title>
+    <meta name="description" content="Around - Multipurpose Bootstrap HTML Template">
+    <meta name="keywords" content="bootstrap, business, corporate, coworking space, services, creative agency, dashboard, e-commerce, mobile app showcase, saas, multipurpose, product landing, shop, software, ui kit, web studio, landing, light and dark mode, html5, css3, javascript, gallery, slider, touch, creative">
+    <meta name="author" content="Createx Studio">
+
+    <!-- Webmanifest + Favicon / App icons -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="a~/themes/default/ssets/app-icons/icon-32x32.png" sizes="32x32">
+    <link rel="apple-touch-icon" href="~/themes/default/assets/app-icons/icon-180x180.png">
+
+    <!-- Theme switcher (color modes) -->
+    <script src="~/themes/default/assets/js/theme-switcher.js"></script>
+    <!-- Import Google font (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" id="google-font">
+    <link href="~/css/site.css" rel="stylesheet" />
+    <!-- Font icons -->
+    <link rel="stylesheet" href="~/themes/default/assets/icons/around-icons.min.css">
+
+    <!-- Theme styles + Bootstrap -->
+    <link rel="stylesheet" media="screen" href="~/themes/default/assets/css/theme.min.css">
+    <!--select2 css-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css">
+    <!-- select2 css-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Customizer generated styles -->
+    <style id="customizer-styles"></style>
+    <!-- Page loading styles -->
+    <style>
+        .daterangepicker select.monthselect, .daterangepicker select.yearselect {
+            font-size: 12px;
+            padding: 1px;
+            height: auto;
+            margin: 0;
+            cursor: default;
+        }
+
+        .daterangepicker select.monthselect {
+            margin-right: 2%;
+            width: 40%;
+        }
+
+        .daterangepicker .ranges li.active {
+            background-color: #448c74 !important;
+            color: #fff;
+        }
+
+        .daterangepicker td.active, .daterangepicker td.active:hover {
+            background-color: #448c74 !important;
+            border-radius: 15px;
+            border-color: transparent;
+            color: #fff;
+        }
+
+
+
+        .daterangepicker .drp-selected {
+            display: inline;
+            font-size: 15px;
+            border: 1px solid;
+            color: #448c74;
+            padding-right: 300px;
+        }
+
+        .close:hover {
+            background-color: #37715d;
+            color: white;
+        }
+
+            .close:hover::after {
+                translate: 0;
+            }
+
+        .close {
+            border-radius: 0.9rem;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .btnn {
+            color: white;
+            padding: 10px 26px;
+            background-color: #37715d;
+            border: 1px solid #111827;
+            border-radius: inherit.9rem;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+            .btnn::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background-color: #111827;
+                border-radius: inherit;
+                transition: all.25s;
+                z-index: -1;
+                translate: 6px 6px;
+            }
+
+            .btnn:hover {
+                background-color: #111827;
+                color: white;
+            }
+
+                .btnn:hover::after {
+                    translate: 0;
+                }
+
+        .page-loading {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            -webkit-transition: all .4s .2s ease-in-out;
+            transition: all .4s .2s ease-in-out;
+            background-color: #fff;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 9999;
+        }
+
+        [data-bs-theme="dark"] .page-loading {
+            background-color: #121519;
+        }
+
+        .page-loading.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .page-loading-inner {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            -webkit-transform: translateY(-50%);
+            transform: translateY(-50%);
+            -webkit-transition: opacity .2s ease-in-out;
+            transition: opacity .2s ease-in-out;
+            opacity: 0;
+        }
+
+        .page-loading.active > .page-loading-inner {
+            opacity: 1;
+        }
+
+        .page-loading-inner > span {
+            display: block;
+            font-family: "Inter", sans-serif;
+            font-size: 1rem;
+            font-weight: normal;
+            color: #6f788b;
+        }
+
+        [data-bs-theme="dark"] .page-loading-inner > span {
+            color: #fff;
+            opacity: .6;
+        }
+
+        .page-spinner {
+            display: inline-block;
+            width: 2.75rem;
+            height: 2.75rem;
+            margin-bottom: .75rem;
+            vertical-align: text-bottom;
+            background-color: #d7dde2;
+            border-radius: 50%;
+            opacity: 0;
+            -webkit-animation: spinner .75s linear infinite;
+            animation: spinner .75s linear infinite;
+        }
+
+        [data-bs-theme="dark"] .page-spinner {
+            background-color: rgba(255,255,255,.25);
+        }
+
+        @@-webkit-keyframes spinner {
+            0% {
+                -webkit-transform: scale(0);
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                -webkit-transform: none;
+                transform: none;
+            }
+        }
+
+        @@keyframes spinner {
+            0% {
+                -webkit-transform: scale(0);
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                -webkit-transform: none;
+                transform: none;
+            }
+        }
+
+        .ribbon {
+            padding-left: 60%;
+            width: auto;
+        }
+    </style>
+    <!-- Page loading scripts -->
+    <script>
+        (function () {
+            window.onload = function () {
+                const preloader = document.querySelector('.page-loading')
+                preloader.classList.remove('active')
+                setTimeout(function () {
+                    preloader.remove()
+                }, 1500)
+            }
+        })()
+    </script>
+    <link href="~/css/mvc-grid/mvc-grid.css" rel="stylesheet">
+    <!-- Page loading scripts -->
+    <!-- Google Tag Manager -->
+    <script>
+        (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({
+                'gtm.start': new Date().getTime(),
+                event: 'gtm.js'
+            });
+            var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+            f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', 'GTM-WKV3GT5');
+    </script>
+</head>
+
+
+<body>
+    @*
+    <header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+    <div class="container-fluid">
+    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">OmniChannelApp</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+    aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+    <ul class="navbar-nav flex-grow-1">
+    <li class="nav-item">
+    <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+    </li>
+    <li class="nav-item">
+    <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    </li>
+    </ul>
+    </div>
+    </div>
+    </nav>
+    </header> *@
+    <!-- Google Tag Manager (noscript) -->
+    <noscript>
+        <iframe src="http://www.googletagmanager.com/ns.html?id=GTM-WKV3GT5" height="0" width="0" style="display: none; visibility: hidden;" title="Google Tag Manager"></iframe>
+    </noscript>
+
+    <!-- Global UI Blocker Overlay -->
+    <div id="globalUiBlocker" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(255,255,255,0.6); z-index:9999;">
+        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); text-align:center;">
+            <div class="spinner-border text-primary" role="status"></div>
+            <div class="mt-2 text-dark">Processing... Please wait</div>
+        </div>
+    </div>
+
+
+    <!-- Page loading spinner -->
+    <div class="page-loading active">
+        <div class="page-loading-inner">
+            <div class="page-spinner"></div>
+            <span>Loading...</span>
+        </div>
+    </div>
+    <div class="offcanvas offcanvas-end" id="customizer" data-bs-scroll="true" data-bs-backdrop="false" tabindex="-1">
+        <div class="offcanvas-header border-bottom">
+            <h4 class="offcanvas-title">Customize theme</h4>
+            <button class="btn-close" type="button" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="d-flex align-items-center mb-3">
+                <i class="ai-paint-roll text-body-secondary fs-4 me-2"></i>
+                <h5 class="mb-0">Colors</h5>
+            </div>
+            <div class="row row-cols-3 g-3 mb-5" id="theme-colors">
+                <div class="col">
+                    <div class="text-dark fs-sm fw-medium mb-2">Primary</div>
+                    <div class="color-swatch" id="theme-primary" data-color-labels="[&quot;theme-primary&quot;, &quot;primary&quot;, &quot;primary-rgb&quot;]">
+                        <label class="ratio ratio-4x3 border rounded-1 cursor-pointer mb-1" for="primary" style="background-color: #448c74;" role="button"></label>
+                        <input class="form-control form-control-sm" type="text" value="#448c74">
+                        <input class="visually-hidden" type="color" id="primary" value="#448c74">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="text-dark fs-sm fw-medium mb-2">Warning</div>
+                    <div class="color-swatch" id="theme-warning" data-color-labels="[&quot;theme-warning&quot;, &quot;warning&quot;, &quot;warning-rgb&quot;]">
+                        <label class="ratio ratio-4x3 border rounded-1 cursor-pointer mb-1" for="warning" style="background-color: #edcb50;" role="button"></label>
+                        <input class="form-control form-control-sm" type="text" value="#edcb50">
+                        <input class="visually-hidden" type="color" id="warning" value="#edcb50">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="text-dark fs-sm fw-medium mb-2">Info</div>
+                    <div class="color-swatch" id="theme-info" data-color-labels="[&quot;theme-info&quot;, &quot;info&quot;, &quot;info-rgb&quot;]">
+                        <label class="ratio ratio-4x3 border rounded-1 cursor-pointer mb-1" for="info" style="background-color: #3f7fca;" role="button"></label>
+                        <input class="form-control form-control-sm" type="text" value="#3f7fca">
+                        <input class="visually-hidden" type="color" id="info" value="#3f7fca">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="text-dark fs-sm fw-medium pt-1 mb-2">Success</div>
+                    <div class="color-swatch" id="theme-success" data-color-labels="[&quot;theme-success&quot;, &quot;success&quot;, &quot;success-rgb&quot;]">
+                        <label class="ratio ratio-4x3 border rounded-1 cursor-pointer mb-1" for="success" style="background-color: #3fca90;" role="button"></label>
+                        <input class="form-control form-control-sm" type="text" value="#3fca90">
+                        <input class="visually-hidden" type="color" id="success" value="#3fca90">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="text-dark fs-sm fw-medium pt-1 mb-2">Danger</div>
+                    <div class="color-swatch" id="theme-danger" data-color-labels="[&quot;theme-danger&quot;, &quot;danger&quot;, &quot;danger-rgb&quot;]">
+                        <label class="ratio ratio-4x3 border rounded-1 cursor-pointer mb-1" for="danger" style="background-color: #ed5050;" role="button"></label>
+                        <input class="form-control form-control-sm" type="text" value="#ed5050">
+                        <input class="visually-hidden" type="color" id="danger" value="#ed5050">
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex align-items-center mb-3">
+                <i class="ai-align-left text-body-secondary fs-4 me-2"></i>
+                <h5 class="mb-0">Typography <span class="text-body-secondary fs-sm fw-normal">(1rem = 16px)</span></h5>
+            </div>
+            <div class="mb-5">
+                <div class="mb-3">
+                    <label class="text-dark fs-sm fw-medium pt-1 mb-2" for="font-url">Google font URL</label>
+                    <input class="form-control" type="url" value="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" id="font-url">
+                </div>
+                <div class="mb-3">
+                    <label class="text-dark fs-sm fw-medium pt-1 mb-2" for="body-font-family">Font family</label>
+                    <input class="form-control" type="text" value="'Inter', sans-serif" id="body-font-family">
+                </div>
+                <div class="row row-cols-2">
+                    <div class="col mb-3">
+                        <label class="d-flex w-100 text-dark fs-sm fw-medium pt-1 mb-2" for="root-font-size">Root font size, rem</label>
+                        <select class="form-select" id="root-font-size">
+                            <option value=".75rem">.75</option>
+                            <option value=".875rem">.875</option>
+                            <option value="1rem" selected>1</option>
+                            <option value="1.05rem">1.05</option>
+                            <option value="1.1rem">1.1</option>
+                            <option value="1.15rem">1.15</option>
+                            <option value="1.25rem">1.25</option>
+                            <option value="1.375rem">1.375</option>
+                        </select>
+                    </div>
+                    <div class="col mb-3">
+                        <label class="d-flex w-100 text-dark fs-sm fw-medium pt-1 mb-2" for="body-font-size">Body font size, rem</label>
+                        <select class="form-select" id="body-font-size">
+                            <option value=".75rem">.75</option>
+                            <option value=".875rem">.875</option>
+                            <option value="1rem" selected>1</option>
+                            <option value="1.15rem">1.15</option>
+                            <option value="1.25rem">1.25</option>
+                            <option value="1.375rem">1.375</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="d-flex align-items-center mt-n2 mb-3">
+                <i class="ai-maximize text-body-secondary fs-5 me-2"></i>
+                <h5 class="mb-0">Borders / Rounding</h5>
+            </div>
+            <div class="mb-3">
+                <label class="d-flex w-100 text-dark fs-sm fw-medium pt-1 mb-2" for="border-width">Border width, px</label>
+                <input class="form-control" type="number" min="0" step="1" value="1" id="border-width">
+            </div>
+            <div class="mb-3">
+                <label class="d-flex w-100 text-dark fs-sm fw-medium pt-1 mb-2" for="border-radius">Rounded base, rem</label>
+                <input class="form-control" type="number" min="0" step=".05" value="1" id="border-radius">
+            </div>
+            <div id="theme-border-radiuses">
+                <div class="mb-3">
+                    <label class="d-flex w-100 text-dark fs-sm fw-medium pt-1 mb-2" for="border-radius-sm">
+                        Rounded SM<span class="text-body-secondary fw-normal ms-1"> = Rounded base multiplied by</span>
+                    </label>
+                    <input class="form-control" type="number" min="0" step=".05" value=".75" id="border-radius-sm">
+                </div>
+                <div class="mb-3">
+                    <label class="d-flex w-100 text-dark fs-sm fw-medium pt-1 mb-2" for="border-radius-lg">
+                        Rounded LG<span class="text-body-secondary fw-normal ms-1"> = Rounded base multiplied by</span>
+                    </label>
+                    <input class="form-control" type="number" min="0" step=".05" value="1.125" id="border-radius-lg">
+                </div>
+                <div class="mb-3">
+                    <label class="d-flex w-100 text-dark fs-sm fw-medium pt-1 mb-2" for="border-radius-xl">
+                        Rounded XL<span class="text-body-secondary fw-normal ms-1"> = Rounded base multiplied by</span>
+                    </label>
+                    <input class="form-control" type="number" min="0" step=".05" value="1.5" id="border-radius-xl">
+                </div>
+                <div class="mb-3">
+                    <label class="d-flex w-100 text-dark fs-sm fw-medium pt-1 mb-2" for="border-radius-xxl">
+                        Rounded 2XL<span class="text-body-secondary fw-normal ms-1"> = Rounded base multiplied by</span>
+                    </label>
+                    <input class="form-control" type="number" min="0" step=".05" value="2.25" id="border-radius-xxl">
+                </div>
+            </div>
+        </div>
+        <div class="offcanvas-header border-top d-none" id="customizer-btns">
+            <button class="btn btn-secondary w-100 me-3" type="button" id="customizer-reset-btn">
+                <i class="ai-undo fs-lg me-2 ms-n1"></i>
+                Reset
+            </button>
+            <button class="btn btn-primary w-100" type="button" data-bs-toggle="modal" data-bs-target="#customizer-modal">
+                <i class="ai-code-curly fs-lg me-2 ms-n1"></i>
+                Show styles
+            </button>
+        </div>
+    </div>
+    @*
+    @if (!string.IsNullOrEmpty(Html.ValidationMessage("CustomError").ToString()))
+    {
+    <div class="alert alert-danger d-flex mb-4">
+    <i class="ai-octagon-alert fs-xl me-2"></i>
+    <p class="mb-0"> @Html.ValidationMessage("CustomError")</p>
+    </div>
+    }
+    *@
+    <!-- Page wrapper -->
+    <main class="page-wrapper">
+
+
+        <header class="navbar navbar-expand-lg fixed-top">
+            <div class="container">
+                <!-- Navbar brand (Logo) -->
+                <a class="navbar-brand pe-sm-3" href="index.html">
+                    <span class="text-primary flex-shrink-0 me-2">
+                        <svg width="35" height="32" viewBox="0 0 36 33" xmlns="http://www.w3.org/2000/svg">
+                            <path fill="currentColor" d="M35.6,29c-1.1,3.4-5.4,4.4-7.9,1.9c-2.3-2.2-6.1-3.7-9.4-3.7c-3.1,0-7.5,1.8-10,4.1c-2.2,2-5.8,1.5-7.3-1.1c-1-1.8-1.2-4.1,0-6.2l0.6-1.1l0,0c0.6-0.7,4.4-5.2,12.5-5.7c0.5,1.8,2,3.1,3.9,3.1c2.2,0,4.1-1.9,4.1-4.2s-1.8-4.2-4.1-4.2c-2,0-3.6,1.4-4,3.3H7.7c-0.8,0-1.3-0.9-0.9-1.6l5.6-9.8c2.5-4.5,8.8-4.5,11.3,0L35.1,24C36,25.7,36.1,27.5,35.6,29z"></path>
+                        </svg>
+                    </span>
+                    Around
+                </a>
+                <!-- Theme switcher -->
+                <div class="form-check form-switch mode-switch order-lg-2 me-3 me-lg-4 ms-auto" data-bs-toggle="mode">
+                    <input class="form-check-input" type="checkbox" id="theme-mode">
+                    <label class="form-check-label" for="theme-mode">
+                        <i class="ai-sun fs-lg"></i>
+                    </label>
+                    <label class="form-check-label" for="theme-mode">
+                        <i class="ai-moon fs-lg"></i>
+                    </label>
+                </div>
+                <!-- User signed in state. Account dropdown on screens > 576px -->
+                <div class="dropdown nav d-none d-sm-block order-lg-3">
+                    <a class="nav-link d-flex align-items-center p-0" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img class="border rounded-circle" src="assets/img/avatar/01.jpg" width="48" alt="Isabella Bocouse" />
+                        <div class="ps-2">
+                            <div class="fs-xs lh-1 opacity-60">Hello,</div>
+                            <div class="fs-sm dropdown-toggle">Isabella</div>
+                        </div>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end my-1">
+                        <h6 class="dropdown-header fs-xs fw-medium text-body-secondary text-uppercase pb-1">Account</h6>
+                        <a class="dropdown-item" href="account-overview.html">
+                            <i class="ai-user-check fs-lg opacity-70 me-2"></i>
+                            Overview
+                        </a>
+                        <a class="dropdown-item" href="account-settings.html">
+                            <i class="ai-settings fs-lg opacity-70 me-2"></i>
+                            Settings
+                        </a>
+                        <a class="dropdown-item" href="account-billing.html">
+                            <i class="ai-wallet fs-base opacity-70 me-2 mt-n1"></i>
+                            Billing
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <h6 class="dropdown-header fs-xs fw-medium text-body-secondary text-uppercase pb-1">Dashboard</h6>
+                        <a class="dropdown-item" href="account-orders.html">
+                            <i class="ai-cart fs-lg opacity-70 me-2"></i>
+                            Orders
+                        </a>
+                        <a class="dropdown-item" href="account-earnings.html">
+                            <i class="ai-activity fs-lg opacity-70 me-2"></i>
+                            Earnings
+                        </a>
+                        <a class="dropdown-item d-flex align-items-center" href="account-chat.html">
+                            <i class="ai-messages fs-lg opacity-70 me-2"></i>
+                            Chat
+                            <span class="badge bg-danger ms-auto">4</span>
+                        </a>
+                        <a class="dropdown-item" href="account-favorites.html">
+                            <i class="ai-heart fs-lg opacity-70 me-2"></i>
+                            Favorites
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item" href="account-signin.html">
+                            <i class="ai-logout fs-lg opacity-70 me-2"></i>
+                            Sign out
+                        </a>
+                    </div>
+                </div>
+                <!-- Mobile menu toggler (Hamburger) -->
+                <button class="navbar-toggler ms-sm-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <!-- Navbar collapse (Main navigation) -->
+                <nav class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav navbar-nav-scroll me-auto" style="--ar-scroll-height: 520px;">
+                        @*   <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Landings</a>
+                        <div class="dropdown-menu overflow-hidden p-0">
+                        <div class="d-lg-flex">
+                        <div class="mega-dropdown-column pt-1 pt-lg-3 pb-lg-4">
+                        <ul class="list-unstyled mb-0">
+                        <li>
+                        <a class="dropdown-item" href="index.html">Template Intro Page</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 rounded-3 rounded-start-0" style="background-image: url(assets/img/megamenu/landings.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-mobile-app-showcase.html">Mobile App Showcase</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/mobile-app.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-product.html">Product Landing</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/product-landing.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-saas-v1.html">SaaS v.1</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/saas-1.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-saas-v2.html">SaaS v.2</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/saas-2.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-saas-v3.html">SaaS v.3</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/saas-3.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-saas-v4.html">
+                        SaaS v.4
+                        <span class="text-danger fs-xs ms-2">New</span>
+                        </a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/saas-4.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-shop-v1.html">Shop Homepage v.1</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/shop-homepage-1.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-shop-v2.html">
+                        Shop Homepage v.2
+                        <span class="text-danger fs-xs ms-2">New</span>
+                        </a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/shop-homepage-2.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-marketing-agency.html">Marketing Agency</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/marketing-agency.jpg);"></span>
+                        </li>
+                        </ul>
+                        </div>
+                        <div class="mega-dropdown-column pb-2 pt-lg-3 pb-lg-4">
+                        <ul class="list-unstyled mb-0">
+                        <li>
+                        <a class="dropdown-item" href="landing-creative-agency.html">Creative Agency</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/creative-agency.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-conference.html">Conference (Event)</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/conference.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-web-studio.html">Web Studio</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/web-studio.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-corporate.html">Corporate</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/corporate.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-insurance.html">
+                        Insurance Company
+                        <span class="text-danger fs-xs ms-2">New</span>
+                        </a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/insurance.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-business-consulting.html">Business Consulting</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/business-consulting.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-coworking-space.html">Coworking Space</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/coworking.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-yoga-studio.html">Yoga Studio</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/yoga-studio.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-influencer.html">Influencer</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/influencer.jpg);"></span>
+                        </li>
+                        <li>
+                        <a class="dropdown-item" href="landing-blog.html">Blog Homepage</a>
+                        <span class="mega-dropdown-column position-absolute top-0 end-0 h-100 bg-size-cover bg-repeat-0 z-2 opacity-0" style="background-image: url(assets/img/megamenu/blog-homepage.jpg);"></span>
+                        </li>
+                        </ul>
+                        </div>
+                        <div class="mega-dropdown-column position-relative border-start z-3"></div>
+                        </div>
+                        </div>
+                        </li> *@
+                        @*  <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">Pages</a>
+                        <ul class="dropdown-menu">
+                        <li class="dropdown">
+                        <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Portfolio</a>
+                        <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="portfolio-list-v1.html">List View v.1</a></li>
+                        <li><a class="dropdown-item" href="portfolio-list-v2.html">List View v.2</a></li>
+                        <li><a class="dropdown-item" href="portfolio-grid-v1.html">Grid View v.1</a></li>
+                        <li><a class="dropdown-item" href="portfolio-grid-v2.html">Grid View v.2</a></li>
+                        <li><a class="dropdown-item" href="portfolio-slider.html">Slider View</a></li>
+                        <li><a class="dropdown-item" href="portfolio-single-v1.html">Single Project v.1</a></li>
+                        <li><a class="dropdown-item" href="portfolio-single-v2.html">Single Project v.2</a></li>
+                        </ul>
+                        </li>
+                        <li class="dropdown">
+                        <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Shop</a>
+                        <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="shop-catalog.html">Catalog (Listing)</a></li>
+                        <li><a class="dropdown-item" href="shop-single.html">Product Page</a></li>
+                        <li><a class="dropdown-item" href="shop-checkout.html">Checkout</a></li>
+                        </ul>
+                        </li>
+                        <li class="dropdown">
+                        <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Blog</a>
+                        <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="blog-grid-sidebar.html">Grid View with Sidebar</a></li>
+                        <li><a class="dropdown-item" href="blog-grid.html">Grid View no Sidebar</a></li>
+                        <li><a class="dropdown-item" href="blog-list-sidebar.html">List View with Sidebar</a></li>
+                        <li><a class="dropdown-item" href="blog-list.html">List View no Sidebar</a></li>
+                        <li><a class="dropdown-item" href="blog-single-v1.html">Single post v.1</a></li>
+                        <li><a class="dropdown-item" href="blog-single-v2.html">Single post v.2</a></li>
+                        <li><a class="dropdown-item" href="blog-single-v3.html">Single post v.3</a></li>
+                        </ul>
+                        </li>
+                        <li class="dropdown">
+                        <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">About</a>
+                        <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="about-agency.html">About - Agency</a></li>
+                        <li><a class="dropdown-item" href="about-product.html">About - Product</a></li>
+                        </ul>
+                        </li>
+                        <li class="dropdown">
+                        <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+                        <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="services-v1.html">Services v.1</a></li>
+                        <li><a class="dropdown-item" href="services-v2.html">Services v.2</a></li>
+                        <li><a class="dropdown-item" href="services-v3.html">Services v.3</a></li>
+                        </ul>
+                        </li>
+                        <li><a class="dropdown-item" href="pricing.html">Pricing</a></li>
+                        <li class="dropdown">
+                        <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Contacts</a>
+                        <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="contacts-v1.html">Contacts v.1</a></li>
+                        <li><a class="dropdown-item" href="contacts-v2.html">Contacts v.2</a></li>
+                        <li><a class="dropdown-item" href="contacts-v3.html">Contacts v.3</a></li>
+                        </ul>
+                        </li>
+                        <li class="dropdown">
+                        <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Specialty Pages</a>
+                        <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="coming-soon-v1.html">Coming Soon v.1</a></li>
+                        <li><a class="dropdown-item" href="coming-soon-v2.html">Coming Soon v.2</a></li>
+                        <li><a class="dropdown-item" href="404-v1.html">404 Error v.1</a></li>
+                        <li><a class="dropdown-item" href="404-v2.html">404 Error v.2</a></li>
+                        <li><a class="dropdown-item" href="404-v3.html">404 Error v.3</a></li>
+                        </ul>
+                        </li>
+                        </ul>
+                        </li> *@
+                        @*   <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">Account</a>
+                        <ul class="dropdown-menu">
+                        <li class="dropdown">
+                        <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Auth pages</a>
+                        <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="account-signin.html">Sign In</a></li>
+                        <li><a class="dropdown-item" href="account-signup.html">Sign Up</a></li>
+                        <li><a class="dropdown-item" href="account-signinup.html">Sign In / Up</a></li>
+                        <li><a class="dropdown-item" href="account-password-recovery.html">Password Recovery</a></li>
+                        </ul>
+                        </li>
+                        <li><a class="dropdown-item" href="account-overview.html">Overview</a></li>
+                        <li><a class="dropdown-item" href="account-settings.html">Settings</a></li>
+                        <li><a class="dropdown-item" href="account-billing.html">Billing</a></li>
+                        <li><a class="dropdown-item" href="account-orders.html">Orders</a></li>
+                        <li><a class="dropdown-item" href="account-earnings.html">Earnings</a></li>
+                        <li><a class="dropdown-item" href="account-chat.html">Chat (Messages)</a></li>
+                        <li><a class="dropdown-item" href="account-favorites.html">Favorites (Wishlist)</a></li>
+                        </ul>
+                        </li> *@
+                        @*  <li class="nav-item">
+                        <a class="nav-link" href="components/typography.html">UI Kit</a>
+                        </li> *@
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">SMPP</a>
+                            <ul class="dropdown-menu">
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="SmppConfig" asp-controller="SmscConfigs" asp-action="Index">SMPP Server</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="SmppConfig" asp-controller="EsmeConfig" asp-action="Index">SMPP Gateway</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="SmppConfig" asp-controller="TrafficRouting" asp-action="Index">Traffic Routing</a>
+                                </li>
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">SMPP</a>
+                                    <ul class="dropdown-menu">
+                                        <li class="nav-item">
+                                            <a class="dropdown-item" asp-area="SmppConfig" asp-controller="GatewayErrorCodes" asp-action="Index">Gateway Error Codes</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" asp-area="SmppConfig" asp-controller="SmscConfigs" asp-action="Index">SMPP Server</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" asp-area="SmppConfig" asp-controller="EsmeConfig" asp-action="Index">SMPP Gateway</a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" asp-area="Client" asp-controller="ManageAPI" asp-action="Index">Trafic Routing</a>
+                                        </li>
+
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="ManageGlobalNumbers" asp-action="Index">Manage Global Number</a>
+                        </li>
+
+                        @* ----- IVR ------ *@
+                        <li class="nav-item dropdown">
+                            <ul class="dropdown-menu">
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="SmppConfig" asp-controller="SmscConfigs" asp-action="Index">SMPP Server</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="SmppConfig" asp-controller="EsmeConfig" asp-action="Index">SMPP Gateway</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="Client" asp-controller="ManageAPI" asp-action="Index">Trafic Routing</a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">API</a>
+                            <ul class="dropdown-menu">
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="SmppConfig" asp-controller="SmscConfigs" asp-action="Index">SMPP Server</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="SmppConfig" asp-controller="EsmeConfig" asp-action="Index">SMPP Gateway</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="Client" asp-controller="ManageAPI" asp-action="Index">Trafic Routing</a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <ul class="dropdown-menu">
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="SmppConfig" asp-controller="SmscConfigs" asp-action="Index">SMPP Server</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="SmppConfig" asp-controller="EsmeConfig" asp-action="Index">SMPP Gateway</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="Client" asp-controller="ManageAPI" asp-action="Index">Trafic Routing</a>
+                                </li>
+
+                            </ul>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">API</a>
+                            <ul class="dropdown-menu">
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="IVR" asp-controller="UserDataIntegration" asp-action="Index">UserDataIntegration</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="IVR" asp-controller="Remarks" asp-action="Index">Remarks</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        @* ----- Voice ------ *@
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">OutBound</a>
+                            <ul class="dropdown-menu">
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="OutBound" asp-controller="FileGallery" asp-action="Index">FileGallery</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="OutBound" asp-controller="ManageSoundResources" asp-action="Index">Manage Files </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="OutBound" asp-controller="ManageVoicePlan" asp-action="Index">Manage VoicePlans</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="OutBound" asp-controller="VoiceStatistics" asp-action="Index">Voice Statistics</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        @* //----- SmartExchange ------ *@
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">SmartExchange</a>
+                            <ul class="dropdown-menu">
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="Exchange" asp-controller="AsteriskServer" asp-action="Index">AsteriskServer</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="Exchange" asp-controller="CallingChannels" asp-action="Index">CallingChannels</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" asp-area="Exchange" asp-controller="PRINumbers" asp-action="Index">PRI Numbers</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="SpamKeywords" asp-action="Index">Spam Keywords</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Admin" asp-controller="ManageAlerts" asp-action="Index">Manage Alerts</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Client" asp-controller="BlackListNumbers" asp-action="Index">BlackList Number</a>
+                        </li>
+
+                        </li>
+
+
+                        </li>
+
+                        </li>
+                        </li>
+
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Client" asp-controller="ManageTemplate" asp-action="Index">ManageTemplate </a>
+                        </li>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="Client" asp-controller="ManageTemplate" asp-action="Index">ManageTemplate </a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">Admin</a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown">
+                                    <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Approvals</a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-area="Admin" asp-controller="ContetnWhiteList" asp-action="Index">WhiteList Content</a></li>
+                                        <li><a class="dropdown-item" asp-area="Admin" asp-controller="WhiteListSenderId" asp-action="Index">WhiteList SenderId</a></li>
+                                        <li><a class="dropdown-item" asp-area="Admin" asp-controller="SystemCreditHistory" asp-action="Index">SystemCredit History</a></li>
+                                        <li><a class="dropdown-item" asp-area="Admin" asp-controller="ManageAllUserSenderId" asp-action="Index">SenderId Request</a></li>
+                                        <li><a class="dropdown-item" asp-area="Admin" asp-controller=" ManageAllUserTemplate" asp-action="Index">Template Request</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">SMS</a>
+                            <ul class="dropdown-menu">
+                                <li class="dropdown">
+                                    <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Phone-Book</a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-area="Client" asp-controller="Groups" asp-action="Index">Manage Groups</a></li>
+                                        <li><a class="dropdown-item" asp-area="Client" asp-controller="ImportGroup" asp-action="Index">Import Contacts</a></li>
+                                        <li><a class="dropdown-item" asp-area="Client" asp-controller="ExportContacts" asp-action="Index">Export Contacts</a></li>
+                                        <li><a class="dropdown-item" asp-area="Admin" asp-controller=" DLTBulkUploader" asp-action="Index">DLT BulkUpload</a></li>
+
+                                    </ul>
+                                </li>
+                                <li class="dropdown">
+                                    <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Transactional</a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-area="SMS" asp-controller="ManageSenderId" asp-action="Index">My SenderId</a></li>
+                                        <li><a class="dropdown-item" asp-area="SMS" asp-controller="ManageTemplate" asp-action="Index">MY Template</a></li>
+                                        <li><a class="dropdown-item" asp-area="SMS" asp-controller="MyRoute" asp-action="Index">MyRoute </a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown">
+                                    <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Reports</a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-area="SMS" asp-controller="DeliveryReport" asp-action="Index">Delivery Report</a></li>
+
+                                        <li><a class="dropdown-item" asp-area="Admin" asp-controller="DeliveryStatisticsInfo" asp-action="Index">Delivery Statistics</a></li>
+                                        <li><a class="dropdown-item" asp-area="Admin" asp-controller="CreditHistory" asp-action="Index">Credit History</a>                                        </li>
+                                        <li><a class="dropdown-item" asp-area="SMS" asp-controller="CampaignReport" asp-action="Index">Campaign Report</a></li>
+                                        <li><a class="dropdown-item" asp-area="SMS" asp-controller="DeliveryReport" asp-action="Index">Delivery Report</a></li>
+
+                                        <li><a class="dropdown-item" asp-area="SMS" asp-controller="CreditHistory" asp-action="Index">Credit History</a>                                        </li>
+                                        <li><a class="dropdown-item" asp-area="SMS" asp-controller="ScheduleCampaign" asp-action="Index">Schedule Report</a>                                        </li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown">
+                                    <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Common Tabs</a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" asp-area="Client" asp-controller="MyProfile" asp-action="Index">My Profile</a></li>
+                                        <li><a class="dropdown-item" asp-area="Client" asp-controller="ChangePassword" asp-action="Index">Change Password</a></li>
+                                    </ul>
+                                </li>
+                        </li>
+                        <li class="dropdown">
+                            <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">API Document</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="ManageAPI" asp-action="ManageHTTPAPI">HTTP API</a></li>
+                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="ManageAPI" asp-action="ManageXMLAPI">XML API</a></li>
+                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="ManageAPI" asp-action="ManageAPICodes">API Codes</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Code Sample</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="ManageAPI" asp-action="ASPNETScript">ASP NET Script</a></li>
+                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="ManageAPI" asp-action="PHPScript">PHP Script</a></li>
+                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="ManageAPI" asp-action="CSHARPScript">C# Script</a></li>
+                                <li><a class="dropdown-item" asp-area="SMS" asp-controller="ManageAPI" asp-action="JavaScript">JAVA Script</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">SMPP</a>
+                        <ul class="dropdown-menu">
+                            <li class="dropdown">
+                                <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Setting</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-area="SmppConfig" asp-controller="GatewayErrorCodes" asp-action="Index">Gateway Error Codes</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">Admin</a>
+                        <ul class="dropdown-menu">
+                            <li class="dropdown">
+                                <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Client List</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="ClientLists" asp-action="Index">Client List</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="ClientTreeView" asp-action="Index">Client Tree View</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown">
+                                <a class="dropdown-item dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Administrator</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="UserManagement" asp-action="Index">Manage User</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="SystemTraffic" asp-action="Index">System Traffic</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="CreditHistory" asp-action="Index">Credit History</a></li>
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="ArchiveReport" asp-action="Index">Archive Report</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <!-- User signed in state. Account dropdown on screens > 576px -->
+                    <li class="nav-item dropdown d-sm-none border-top mt-2 pt-2">
+                        <a class="nav-link" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                            <img class="border rounded-circle" src="assets/img/avatar/01.jpg" width="48" alt="Isabella Bocouse" />
+                            <div class="ps-2">
+                                <div class="fs-xs lh-1 opacity-60">Hello,</div>
+                                <div class="fs-sm dropdown-toggle">Isabella</div>
+                            </div>
+                        </a>
+                        <div class="dropdown-menu">
+                            <h6 class="dropdown-header fs-xs fw-medium text-body-secondary text-uppercase pb-1">Account</h6>
+                            <a class="dropdown-item" href="account-overview.html">
+                                <i class="ai-user-check fs-lg opacity-70 me-2"></i>
+                                Overview
+                            </a>
+                            <a class="dropdown-item" href="account-settings.html">
+                                <i class="ai-settings fs-lg opacity-70 me-2"></i>
+                                Settings
+                            </a>
+                            <a class="dropdown-item" href="account-billing.html">
+                                <i class="ai-wallet fs-base opacity-70 me-2 mt-n1"></i>
+                                Billing
+                            </a>
+                            <h6 class="dropdown-header fs-xs fw-medium text-body-secondary text-uppercase pt-3 pb-1">Dashboard</h6>
+                            <a class="dropdown-item" href="account-orders.html">
+                                <i class="ai-cart fs-lg opacity-70 me-2"></i>
+                                Orders
+                            </a>
+                            <a class="dropdown-item" href="account-earnings.html">
+                                <i class="ai-activity fs-lg opacity-70 me-2"></i>
+                                Earnings
+                            </a>
+                            <a class="dropdown-item d-flex align-items-center" href="account-chat.html">
+                                <i class="ai-messages fs-lg opacity-70 me-2"></i>
+                                Chat
+                                <span class="badge bg-danger ms-3">4</span>
+                            </a>
+                            <a class="dropdown-item" href="account-favorites.html"><i class="ai-heart fs-lg opacity-70 me-2"></i>Favorites</a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="account-signin.html">
+                                <i class="ai-logout fs-lg opacity-70 me-2"></i>
+                                Sign out
+                            </a>
+                        </div>
+                    </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <!-- Page container -->
+        <div class="container py-5 mt-4 mt-lg-5 mb-lg-4 my-xl-5">
+
+            <div class="row pt-sm-2 pt-lg-0">
+
+                <!-- Sidebar (offcanvas on sreens < 992px) -->
+                <!-- Page content -->
+                <div class="col-lg-12 pt-4 pb-2 pb-sm-4">
+                    <partial name="_Notifications" />
+
+
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Back to top button -->
+    <a class="btn-scroll-top" href="#top" data-scroll aria-label="Scroll back to top">
+        <svg viewBox="0 0 40 40" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"></circle>
+        </svg>
+        <i class="ai-arrow-up"></i>
+    </a>
+    <!-- Bootstrap + Theme scripts -->
+
+    <div class="container">
+        <main role="main" class="pb-3">
+        </main>
+    </div>
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2024 - OmniChannelApp - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+    <script src="~/js/mvc-grid/mvc-grid.js"></script>
+    <script>
+        document.querySelectorAll(".mvc-grid").forEach(element => new MvcGrid(element));
+    </script>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/themes/default/assets/vendor/chart.js/dist/chart.umd.js"></script>
+    <script src="~/themes/default/assets/js/theme.min.js"></script>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/jquery/latest/jquery.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/momentjs/latest/moment.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.blockUI/2.70/jquery.blockUI.min.js"></script>
+
+    <!--Select2 js-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <!--Select2 js-->
+    <!-- Customizer -->
+
+    <script src="~/themes/default/assets/js/customizer.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        // $("input[required], select[required]").attr("oninvalid", "this.setCustomValidity($(this).data('errormessage') == undefined ? 'Please fill out this field, This field is required and cannot be empty.' : $(this).data('errormessage'))");
+        // $("textarea[required], select[required]").attr("oninvalid", "this.setCustomValidity($(this).data('errormessage') == undefined ? 'Please fill out this field, This field is required and cannot be empty.' : $(this).data('errormessage'))");
+        // $("input[required], select[required]").attr("oninput", "setCustomValidity('')");
+    </script>
+    <script>
+        $("input[required], select[required]").each(function () {
+            var errorMessage = $(this).data('errormessage') || 'Please fill out this field. This field is required and cannot be empty.';
+
+            // Set custom validity message for oninvalid
+            $(this).attr("oninvalid", "this.setCustomValidity('" + errorMessage + "')");
+
+            // Clear custom validity message for oninput
+            $(this).attr("oninput", "setCustomValidity('')");
+        });
+
+            window.UiBlocker = {
+            block: function (message) {
+                  debugger;
+                $.blockUI({
+                    message: '<div style="padding: 20px; font-size:16px; font-weight:bold;">'
+                             + (message || '⏳ Processing your request... Please wait.')
+                             + '</div>',
+                    css: {
+                        border: 'none',
+                        padding: '15px',
+                        backgroundColor: '#fff',
+                        '-webkit-border-radius': '10px',
+                        '-moz-border-radius': '10px',
+                        opacity: 0.9,
+                        color: '#000',
+                        zIndex: 9999
+                    },
+                    overlayCSS: {
+                        backgroundColor: '#000',
+                        opacity: 0.4,
+                        zIndex: 9998
+                    }
+                });
+            },
+
+            unblock: function () {
+                $.unblockUI();
+            }
+        };
+    </script>
+</body>
+</html>

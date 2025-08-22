@@ -1,0 +1,97 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<SmsCampaigns>
+@using OmniApp.Domain.Commons
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+       columns.Add(column => "").Titled("Campaign Info").Encoded(false).RenderedAs(model =>
+       {
+               var campaignDate = model.CampaignDate.ToString("dd-MMM-yy hh:mm tt");
+               var dateOnly = model.CampaignDate.ToString("ddd, MMM dd, yyyy");
+               var timeOnly = model.CampaignDate.ToString("hh:mm tt");
+
+        return $@"
+                <div style='width: 250px;' class='float-start'>
+                    Campaign Name: {model.CampaignName}<br>
+                    <div class='align-middle text-end time text-center'>
+                        <div class=''>
+                            <i class='fa-regular fa-calendar'></i>&nbsp;<span class='text-body fw-semibold'>{dateOnly}</span>
+                            <i class='fa-regular fa-clock'></i>&nbsp;<span class='text-body fw-semibold'>{timeOnly}</span>
+                        </div>
+                    </div>
+                </div>";
+       }).Sortable(true).Css("text-left");
+
+        columns.Add(column => column.SenderId)
+      .Titled("SenderID")
+      .Encoded(false)
+      .RenderedAs(model =>
+      {
+          // Predefined badge styles
+               var badgeStyles = new[]
+               {
+            "badge bg-success bg-opacity-10 text-success fs-sm rounded-1",
+            "badge bg-info bg-opacity-10 text-info fs-sm rounded-1",
+            "badge bg-danger bg-opacity-10 text-danger fs-sm rounded-1"
+               };
+          // Randomly select a style
+               var random = new Random();
+               var selectedBadgeStyle = badgeStyles[random.Next(badgeStyles.Length)];
+               return $"<span class='{selectedBadgeStyle}'>{model.SenderId}</span>";
+           })
+      .Sortable(true);
+        columns.Add(model => model.CreditUsed).Titled("Spent").Sortable(true)
+                  .RenderedAs(model => "<span class='badge text-danger bg-opacity-10 fs-xs'>" + model.CreditUsed.ToString("0.000") + "</span>")
+                  .Encoded(false);
+
+        columns.Add(model => model.Message).Titled("Message").Sortable(true).Css("text-left");
+        columns.Add(model => Enum.GetName(typeof(EnumInterfaceType), model.Interface)).Titled("Interface").Sortable(true);
+        columns.Add(model =>
+        $"<div style='width: 110px;'><button type='button' class='btn btn-outline-info btn-icon' aria-label='Bookmark' onclick='OnDeliveryReportClicked({model.SmsCampaignId});' title='DeliveryReport'>" +
+        $"<lord-icon src='https://cdn.lordicon.com/yqiuuheo.json' trigger='hover' style='width:50px;height:50px'></lord-icon></button> &nbsp; " +
+        $"<button type='button' class='btn btn-outline-success btn-icon' aria-label='Bookmark'onclick='OnViewClicked({model.SmsCampaignId});' title='ViewDetails'>" +
+        $"<lord-icon src='https://cdn.lordicon.com/ccrgnftl.json' trigger='hover' colors='primary:#3a3347,secondary:#109121,tertiary:#f9c9c0,quaternary:#f24c00,quinary:#ebe6ef' style='width:50px;height:50px'></lord-icon></button> &nbsp; " +
+        $"<button type='button' class='btn btn-outline-dark btn-icon' aria-label='Bookmark'onclick=\" OnDownloadClicked({model.SmsCampaignId});\" title='Download'> <i class='fa fa-cloud-download'></i></button></div>")
+       .Encoded(false).Titled("View").Css("actionbtn");
+        @*columns.Add(model => Html.CheckBox("Check_" + model.UserId)).Titled(Html.CheckBox("CheckAll"));*@
+        //columns.Add(model => model.CampaignDate).Titled("Campaign Date").Sortable(true).Formatted("{0:dd MMM yyyy hh:mm:ss tt}");
+       // columns.Add(model => model.CampaignName).Titled("Campaign Name").Sortable(true);
+
+        //columns.Add(model => model.SmsChannel).Titled("Channel").Sortable(true);
+        
+       @*  columns.Add(column => "").Titled("Others").Encoded(false).RenderedAs(model => $@"
+             <div style='width: 100px;'>
+                 <label style='font-weight:100 !important;'> Channel : {model.SmsChannel} </label></br>
+                 <label style='font-weight:100 !important;'> Interface : {model.Interface}</ label >
+             </div>"
+       ).Sortable(true); 
+       columns.Add(model => 
+        $"<button type='button' class='btn btn-outline-info btn-icon' aria-label='Bookmark' onclick='OnDeliveryReportClicked({model.SmsCampaignId});' title='DeliveryReport'><lord-icon src='https://cdn.lordicon.com/yqiuuheo.json' trigger='hover'  style='width:50px;height:50px'></lord-icon></button> &nbsp; <button type=\"button\" class=\"btn btn-outline-success btn-icon \" aria-label=\"Bookmark\" onclick=\" OnViewClicked({model.SmsCampaignId}); \" title=\"ViewDetails\"><lord-icon src=\"https://cdn.lordicon.com/ccrgnftl.json\" trigger=\"hover\" colors=\"primary:#3a3347,secondary:#109121,tertiary:#f9c9c0,quaternary:#f24c00,quinary:#ebe6ef\" style=\"width:50px;height:50px\"></lord-icon></button> &nbsp; <button type=\"button\" class=\"btn btn-outline-dark btn-icon \" aria-label=\"Bookmark\" onclick=\" OnDownloadClicked({model.SmsCampaignId}); \" title=\"Download\"> <i class=\"fa fa-cloud-download\"></i></button>")
+     .Encoded(false).Titled("View").Css("actionbtn").Width(150);*@
+    })
+     .UsingUrl(Url.Action("CampaignList", "DailyCampaignActivity"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)
+
+
+
+<script>
+    $(document).on('click', '.grid-row-class', function () {
+        var smsCampaignId = $(this).data('sms-campaign-id');
+        OnDeliveryReportClicked(smsCampaignId);
+    });
+</script>
+

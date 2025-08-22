@@ -1,0 +1,303 @@
+﻿@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@model OmniApp.Data.DBModels.ViewFileCampaign
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5>FileCampaign Report</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">SMS</a></li>
+                <li class="breadcrumb-item"><a href="#">Reports</a></li>
+                <li class="breadcrumb-item active" aria-current="page">FileCampaign Report</li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+    </div>
+</div>
+<hr>
+<div class="">
+
+    <div class="mb-2">
+        <button type="button" class="btn btn-outline-info btn-sm" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date Range </button>
+    </div>
+    <div class="accordion" id="DataFilter">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                <div class="accordion-body">
+                    <form id="frmFilter" class="row mt-2">
+                        <div class="col-md-3">
+                            <label for="validationDefault01" class="form-label">Campaign name:</label>
+                            <input type="text" class="form-control" id="FilterCampaignName" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="validationDefault01" class="form-label">SenderId </label>
+                            <input type="text" class="form-control" id="FilterSenderId" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="validationDefault01" class="form-label">Credit used </label>
+                            <input type="text" class="form-control" id="FilterCreditUsed" required>
+                        </div>
+                        <div class="col-md-3 mt-1">
+                            <br>
+                            <button class="btn btn-outline-primary" id="btnFilter" type="button"> <i class="fa fa-filter"></i> &nbsp; Filter</button>
+                            <button class="btn btn-outline-info" id="btnClear" type="button"><i class="fa-solid fa-rotate-left"></i> &nbsp; Clear Filter</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="campaignGridContainer">
+        @Html.AjaxGrid(Url.Action("FileCampaignList", "FileCampaignReport", new { area = "SMS" }))
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditCampaign" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">File Campaign Info <i class="fa-solid fa-circle-info" style="color:#448c74;"></i></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row mt-2" id="dvTable">
+
+                    <div class="col-md-6 ">
+                        <br>
+                        <table class=" table table-sm" id="tblOptionList" style="font-size: small;">
+                            <tr>
+                                <th class="bg-secondary">Delivery Status </th>
+                                <th class="bg-secondary">StatusCount</th>
+                            </tr>
+                            <tbody id="messagesTableCount" class="table" style="width:100%"></tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6 ">
+                        <br>
+                        <div class="border rounded-3">
+                            <div class="" style="padding-left: 14px;">
+                                <canvas id="yourCanvasID"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- this div display the alert -->
+                <div id="noDataAlert" class="alert alert-danger" style="display: none;">
+                    <strong> For This Id  stats are not available!</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<script>
+    btnFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("CampaignName", FilterCampaignName.value);
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        grid.url.searchParams.set("CreditUsed", FilterCreditUsed.value);
+        grid.reload();
+    })
+    //filter button
+
+    //clear button
+    btnClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        FilterCampaignName.value = "";
+        FilterSenderId.value = "";
+        FilterCreditUsed.value = "";
+
+        grid.url.searchParams.set("CampaignName", FilterCampaignName.value);
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        grid.url.searchParams.set("CreditUsed", FilterCreditUsed.value);
+        grid.reload();
+    });
+    //clear button
+       $(function () {
+        var start = moment().subtract(2, 'days');
+        var end = moment();
+
+        function cb(start, end) {
+            $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY'));
+            updateGridData(start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'));
+        }
+
+        $('#reportrange').daterangepicker({
+            "showDropdowns": true,
+            "linkedCalendars": false,
+            startDate: start,
+            endDate: end,
+            ranges: {
+                'Today': [moment(), moment()],
+                'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                'This Month': [moment().startOf('month'), moment().endOf('month')],
+                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+            },
+            "cancelClass": "btn-warning",
+        }, cb);
+
+        cb(start, end);
+    });
+
+    function updateGridData(startDate, endDate) {
+        startDate = encodeURIComponent(startDate);
+        endDate = encodeURIComponent(endDate);
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("startDate", startDate);
+        grid.url.searchParams.set("endDate", endDate);
+        grid.reload();
+    }
+
+
+    function OnDeliveryReportClicked(smsCampaignId) {
+        var url = getDeliveryReportUrl(smsCampaignId);
+        window.location.href = url;
+    }
+
+    function getDeliveryReportUrl(smsCampaignId) {
+      
+        return "/SMS/CampaignReport/OnClickDeliveryReport?area=SMS&smsCampaignId=" + smsCampaignId;
+    }
+
+
+    // TO View the data ,to Know about Status
+    function OnViewClicked(id) {
+        var tabNew = $('#messagesTableCount');
+        var canvas = document.getElementById('yourCanvasID');
+          var url = "@Url.Action("CampaignStatCountByCampaignId", "FileCampaignReport", new { area = "SMS" })";
+
+        $.get(url, { SmsCampaignId: id })
+            .done(function (data) {
+                var a2 = JSON.parse(data);
+                tabNew.empty();
+                var ctx = canvas.getContext('2d');
+                // Show or hide the alert div based on the presence of data
+                if (a2.length === 0) {
+                    $('#noDataAlert').show();
+                    $('#dvTable').hide(); // Hide the dvTable
+                    $('#mdlAddEditCampaign').modal('hide'); // Hide the modal
+                    // Clear canvas content
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                } else {
+                    $('#noDataAlert').hide();
+                    $('#dvTable').show(); // Show the dvTable
+                    $.each(a2, function (key, value) {
+                        tabNew.append('<tr><td>' + value.DeliveryStatus + '</td><td>' + value.StatusCount + '</td></tr>');
+                    });
+                    var chartData = a2;
+                    var labels = [];
+                    var values = [];
+                    var backgroundColors = [];
+                    $.each(chartData, function (index, item) {
+                        labels.push(item.DeliveryStatus);
+                        values.push(item.StatusCount);
+                        if (item.DeliveryStatus === 'Delivered') {
+                            backgroundColors.push('#0842a0');
+                        } else {
+                            backgroundColors.push(getRandomColor());
+                        }
+                    });
+                    if (window.myPieChart) {
+                        window.myPieChart.destroy();
+                    }
+                    // Draw the pie chart only if there is data
+                    window.myPieChart = new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: labels,
+                            datasets: [{
+                                data: values,
+                                backgroundColor: backgroundColors
+                            }]
+                        },
+                        options: {
+                            responsive: false,
+                            plugins: {
+                                legend: {
+                                    position: 'right',
+                                    labels: {
+
+                                        usePointStyle: true,
+                                        boxWidth: 10,
+                                        boxHeight: 10,
+                                        useBorderRadius: true,
+                                        borderRadius: 8,
+                                        padding: 20,
+                                        font: {
+                                            size: 12
+                                        }
+                                    },
+                                    chartArea: {
+                                        height: "50%",
+                                        width: "50%"
+                                    }
+                                },
+                                title: {
+                                    display: true,
+                                    text: 'Campaign Report'
+                                }
+                            }
+                        }
+                    });
+                }
+                $('#mdlAddEditCampaign').modal('show');
+            })
+            .fail(function (xhr, status, error) {
+                console.error(xhr.responseText);
+            });
+    }
+    var usedColors = [];
+    function getRandomColor() {
+        var letters = '0123456789ABCDEF';
+        var color = '#';
+        var newColor;
+        do {
+            for (var i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            newColor = color;
+        } while (usedColors.includes(newColor));
+        usedColors.push(newColor);
+        return newColor;
+    }
+
+    //Download the data
+    function exportData(SmsCampaignId, fileType) {
+
+        var url = `/SMS/FileCampaignReport/Export${fileType}?SmsCampaignId=${SmsCampaignId}`;
+        window.location.href = url;
+
+        setTimeout(function () {
+            document.getElementById('download').style.display = 'none';
+        }, 300);
+    }
+    function OnDownloadClicked(SmsCampaignId) {
+        exportData(SmsCampaignId, 'Csv');
+        document.getElementById('download').style.display = 'block';
+     //   exportData(SmsCampaignId, 'Csv');
+
+    }
+    //Download the data
+</script>

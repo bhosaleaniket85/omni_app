@@ -1,0 +1,79 @@
+﻿@using OmniApp.Domain.Commons
+@model OmniApp.Data.DBModels.SenderIds;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<div class="modal-body">
+    <div class="nav-tabs-vertical" data-plugin="tabs">
+        <ul class="nav nav-tabs" role="tablist" id="notifyTab">
+            <li class="nav-item"><a href="#" data-bs-target="#tab_1" class="nav-link active" data-bs-toggle="tab" role="tab" aria-selected="true" style="font-size:small;">Add SenderId</a></li>
+            <li class="nav-item"><a href="#" data-bs-target="#tab_2" class="nav-link" data-bs-toggle="tab" role="tab" aria-selected="false" style="font-size:small;">Upload SenderId</a></li>
+        </ul>
+        <hr />
+        <div class="tab-content ">
+            <div class="tab-pane fade show active" id="tab_1" role="tabpanel">
+                <form method="post" asp-area="Admin" asp-controller="SmsConfiguration" asp-action="AddOrEditSenderId" id="AddOrEditForm" enctype="multipart/form-data">
+                    <input type="hidden" class="form-control" asp-for="SenderUserId" />
+                    <input type="hidden" class="form-control" asp-for="UserId" />
+                    <div class="mb-3">
+                        <label class=" form-label">Sender Id </label>
+                        @* <label class="float-end text-danger-emphasis" style="font-size: small;">SenderId Must be 4 to 6 characters long</label> *@
+                        <input asp-for="SenderId" value="@Model?.SenderId" type="text" class=" form-control" maxlength="6" rows="3" cols="50" placeholder="Enter SenderId" data-errormessage="Sender Id is not null accepted." required />
+                        <div id="SenderIdError" class="text-danger"></div>
+                        @Html.ValidationMessageFor(model => model.SenderId, "", new { @class = "text-danger" })
+                        @* <span class="small">Enter SenderId with comma seprated with EntityId dash seprated.<br /> Eg : WEBSMS-1233873683743,ALERTS-9837498683</span> *@
+                        <p class="text-info" style="font-size: 13px;"><b>Note:</b> Enter SenderId with comma seprated with EntityId dash seprated.<b>Eg:</b> WEBSMS-1233873683743,ALERTS-9837498683</p>
+                    </div>
+                    <div class="mb-3">
+                        <label class=" form-label">SenderId Type </label>
+                        <select asp-for="SenderIdType" class=" form-control form-select" placeholder="">
+                            <option value="">Select SenderId Type</option>
+                            @foreach (var SenderIdType in Enum.GetValues(typeof(SmsSenderIdType)))
+                            {
+                                <option value="@((int)SenderIdType)">@SenderIdType</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class=" form-label">Entity Id  </label>
+                        @* <label class="float-end text-danger-emphasis" style="font-size: small;">EntityId Must be upto 8 characters long</label> *@
+                        <input asp-for="EntityId" value="@Model?.EntityId" type="number" class="form-control" placeholder="Enter EntityId" min="0" minlength="8" maxlength="50" data-errormessage="EntityId is not null accepted." />
+                        <div id="EntityIdError" class="text-danger"></div>
+                        @Html.ValidationMessageFor(model => model.EntityId, "", new { @class = "text-danger" })
+                        @* <span class="text-danger field-validation-valid" data-valmsg-for="EntityId" data-valmsg-replace="true"></span> *@
+                    </div>
+                    <div class="mb-3">
+                        <label class=" form-label">Purpose </label>
+                        <input asp-for="Purpose" value="@Model?.Purpose" type="text" class="form-control" placeholder="Enter Purpose" data-errormessage="Purpose is not null accepted." required />
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <input type="submit" class="btn btn-primary" value="Save" id="saveBtn" />
+                    </div>
+                </form>
+            </div>
+            <div class="tab-pane fade" id="tab_2" role="tabpanel">
+                <div class="row">
+                    <div class="col-10">
+                        <input type="file" class="form-control" name="uploadfile" id="uploadfile" accept=".xlsx, .xls" />
+                    </div>
+                    <div class="col-2">
+                        <input type="submit" value="Load" class="btn btn-primary float-end" id="loadBulkSenderIdbtn" />
+                    </div>
+                </div>
+                <div class="d-flex">
+                    @* <p class="text-danger" style="font-size: 13px;"><b>(Note:</b> Support's only <b>Excel</b> File)</p> &nbsp;&nbsp; *@
+                    @* <a class="text-info small" href="~/doc/SenderId (1).xlsx"> <i class="fa fa-download"> <u> Sample File</u></i></a> *@
+                    <p class="text-danger"><b>(Note:</b> Support's only <b>Excel</b> File)</p> &nbsp;&nbsp;
+                    <a class="text-info nav-link" href="~/doc/SenderId (1).xlsx"> <i class="fa fa-download"> <u> </u></i>&nbsp; Sample File</a>
+                </div>
+
+                <div id="loadUploadedContent"></div>
+
+                <div class="modal-footer" id="uploadSenderIdFooterDiv" style="display:none;">
+                    <button type="reset" class="btn btn-secondary" onclick="ClearFileData()">Clear</button>&nbsp;
+                    <input type="submit" class="btn btn-primary" value="Upload" onclick="uploadBulkSenderIdBtn()" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

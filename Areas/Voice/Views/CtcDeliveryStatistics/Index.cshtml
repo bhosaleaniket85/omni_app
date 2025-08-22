@@ -1,0 +1,173 @@
+﻿@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using OmniApp.Common.Infrastructure
+@using OmniApp.Domain.UserModels
+@inject IWorkContext workContext
+@{
+    ViewData["Title"] = "Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<style>
+    #loader {
+        text-align: center;
+        padding: 20px;
+    }
+</style>
+
+
+<div class="">
+    <h5 class="mt-2">Delivery Statistics Info</h5>
+
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Home</a></li>
+            <li class="breadcrumb-item"><a href="#">CTC</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Delivery Statistics</li>
+        </ol>
+    </nav>
+    <hr />
+
+    <form id="statisticsForm1" class="row row-cols-sm-auto g-3 align-items-center" method="post" asp-area="Voice" asp-controller="DeliveryStatistics" asp-action="Index">
+        <div class="col-md-3">
+            <label>From Date:</label>
+            <input id="FromDate" name="FromDate" type="date" class="form-control" required />
+            <div id="fromDateError" class="text-danger"></div>
+        </div>
+        <div class="col-md-3">
+            <label>To Date:</label>
+            <input id="ToDate" name="ToDate" type="date" class="form-control" required />
+            <div id="toDateError" class="text-danger"></div>
+        </div>
+        @if (workContext.CurrentUser.RoleId == (int)EnumUserRoles.Admin || workContext.CurrentUser.RoleId == (int)EnumUserRoles.Reseller)
+        {
+            <div class="col-md-3">
+                <div class="">
+                    <label class="">
+                        Search Username<span class="text-info" data-bs-toggle="tooltip"
+                                             data-bs-placement="right" title="Fields are mandatory to fill">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                        </span>
+                    </label>
+                    <div mvc-lookup-for="Id" url="People" name="Person" add-handler="true"></div>
+                    <div class="widget-content me-3">
+                        <div data-url="People" data-multi="False" data-title="People" data-for="Autocomplete" class="mvc-lookup mvc-lookup-browseless">
+                            <div class="mvc-lookup-values" data-for="Autocomplete">
+                                <input autocomplete="off" class="mvc-lookup-value" id="Autocomplete" name="Autocomplete" type="hidden" value="" />
+                            </div>
+                            <div class=" mvc-lookup-control" style="border-radius: 8px !important" data-for="Autocomplete">
+                                <input placeholder="Enter UserName" required id="UserName" value="" autocomplete="off" class="form-control mvc-lookup-input" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="col-md-3">
+            <br>
+            <div class="d-flex justify-content-start gap-2">
+                <button type="button" id="btnStatistics" class="btn btn-outline-primary btn-sm">
+                    <i class="fa-solid fa-chart-simple"></i>&nbsp; Statistics
+                </button>
+                <button type="button" onclick="Export()" class="btn btn-outline-danger btn-sm">
+                    <i class="fa-solid fa-download"></i>&nbsp; Export
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <br />
+</div>
+
+<!-- Dynamic content area with inline loader -->
+<div id="dynamicContent" class="d-none">
+    @Html.AjaxGrid(Url.Action("CtcDeliveryStatisticsList", "CtcDeliveryStatistics", new { area = "Voice" }), new { id = "ctc-delivery" })
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Lordicon script -->
+<script src="https://cdn.lordicon.com/lordicon.js"></script>
+
+<script>
+      document.getElementById("btnStatistics").addEventListener("click", function () {
+        const fromDate = document.getElementById("FromDate").value;
+        const toDate = document.getElementById("ToDate").value;
+        const username = $(".mvc-lookup-input").val()?.trim() || "";
+
+        if (!fromDate || !toDate) {
+            showNotification('danger', 'Please select both dates.');
+            return;
+        }
+
+        const dynamicContent = document.getElementById("dynamicContent");
+        dynamicContent.classList.remove("d-none");
+
+        const gridElement = document.querySelector(".mvc-grid");
+        if (!gridElement) {
+            showNotification('danger', 'Grid not found.');
+            return;
+        }
+
+        const grid = new MvcGrid(gridElement);
+
+        ['fromdate', 'todate','username'].forEach(param => grid.url.searchParams.delete(param));
+        grid.url.searchParams.set("fromdate", fromDate);
+        grid.url.searchParams.set("todate", toDate);
+         grid.url.searchParams.set("username", username);
+        grid.reload();
+    });
+
+</script>
+
+<script>
+      function Export() {
+        const fromDate = document.getElementById("FromDate").value;
+        const toDate = document.getElementById("ToDate").value;
+       const username = $(".mvc-lookup-input").val()?.trim() || "";
+
+
+        if (!fromDate || !toDate) {
+            showNotification('danger','Please select both From Date and To Date.');
+            return;
+        }
+
+        const exportUrl = `/Voice/CtcDeliveryStatistics/ExportCSV`;
+
+        const formData = new URLSearchParams();
+        formData.append("fromdate", fromDate);
+        formData.append("todate", toDate);
+        formData.append("username",username);
+        fetch(exportUrl, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: formData
+        })
+        .then(response => response.json())
+        .then(res => {
+            if (res.success && res.fileContent && res.fileContent.trim() !== "") {
+                const byteArray = Uint8Array.from(atob(res.fileContent), c => c.charCodeAt(0));
+                const blob = new Blob([byteArray], { type: 'application/zip' });
+
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = res.fileName || "Report.zip";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+                showNotification('success', 'File downloaded successfully!');
+            } else {
+                showNotification('danger', 'No data found or an error occurred.');
+            }
+        })
+        .catch(error => {
+            showNotification('danger', 'No data found or an error occurred.');
+        });
+    }
+
+</script>

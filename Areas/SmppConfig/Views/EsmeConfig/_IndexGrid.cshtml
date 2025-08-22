@@ -1,0 +1,76 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+
+@model IQueryable<Gateways>
+
+@{
+    // Helper function to convert EnumConnectionMode to human-readable string
+    string GetConnectionModeString(EnumConnectionMode mode)
+    {
+        return mode switch
+        {
+            EnumConnectionMode.Transceiver => "Transceiver",
+            EnumConnectionMode.Transmitter => "Transmitter",
+            EnumConnectionMode.Receiver => "Receiver",
+            EnumConnectionMode.TransmitterWithReceiver => "Transmitter with Receiver",
+            _ => "Unknown"
+        };
+    }
+}
+
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(column => "").Titled("Gateway Name").Encoded(false).RenderedAs(model => $@"
+        <label class='form-label'>{model.GatewayName}</label>
+         <a class='' onclick='DeleteData({model.GatewayId});'><span class='badge bg-info bg-opacity-10 text-info fs-sm''>Session</span></a>"
+       );
+        columns.Add(column => "").Titled("Gateway Info").Encoded(false).RenderedAs(model => $@"
+        <label class='text-dark'>SystemId : {model.SystemId}</label></br>
+        <label class=text-dark'>Password : {model.Password}</label>"
+       );
+        columns.Add(column => "").Titled("Connection Mode").Encoded(false).RenderedAs(model => $@"
+        <label class='text-dark'>Connection Mode : {GetConnectionModeString((EnumConnectionMode)model.ConnectionMode)} </label></br>
+        <label class=text-dark'>Async Mode : {model.AsyncMode}</label></br>
+        <label class=text-dark'>Window Size : {model.WindowSize}</label>"
+        );
+        columns.Add(column => "").Titled("Sessions").Encoded(false).RenderedAs(model => $@"
+        <label class='text-dark'>Tx Port : {model.TxPort} </label></br>
+        <label class='text-dark'>Tx Sessions : {model.TxSessions}</label></br>
+        <label class=text-dark'>Rx Port : {model.RxPort}</label></br>
+        <label class=text-dark'>Rx Sessions : {model.RxSessions}</label>"
+       );
+        columns.Add(column => "").Titled("Gsm Encoding").Encoded(false).RenderedAs(model => $@"
+        <label class='text-dark'>Gsm Encoding : {model.GsmEncoding} </label></br>
+        <label class='text-dark'>TelemarketerId : {model.TelemarketerId}</label></br>
+        <label class=text-dark'>Validity Period? : {model.ValidityPeriod}</label></br>        "
+       );
+        columns.Add(model => model.IsActive).Titled("Status").RenderedAs(model => model.IsActive == true ? "<span class='text-primary fs-xl'><i class='fa-solid fa-circle-check'></i></span>" : "<span class=' text-danger fs-xl'><i class='fa-solid fa-circle-xmark'></i></span>").Sortable(false).Encoded(false);
+
+        columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-info btn-icon \" aria-label=\"Bookmark\" onclick=\"OnEditActoinClicked({model.GatewayId})\"> <i class=\"fa fa-pencil\"></i></button> &nbsp; <button type=\"button\" class=\"btn btn-outline-danger btn-icon \" aria-label=\"Bookmark\" onclick=\"OnDeleteActionClicked({model.GatewayId}); \"> <i class=\"fa fa-trash-can\"></i></button> &nbsp; <button type=\"button\" class=\"btn btn-outline-info btn-icon\" aria-label=\"TCP State\" onclick=\"OnTCPStateClicked('{model.IPAddress}', '{model.TxPort}', '{model.RxPort}')\"> <i class=\"fa-solid fa-signal\"></i></button>").Encoded(false).Titled("Action");
+
+    })
+     .UsingUrl(Url.Action("GatewayList", "EsmeConfig", new { area = "SmppConfig" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)
+
+<script>
+    document.getElementById("CheckAll").addEventListener("change", function () {
+        document.querySelectorAll("[id^='Check_'").forEach(checkbox => checkbox.checked = this.checked);
+    });
+</script>

@@ -1,0 +1,57 @@
+﻿@using OmniApp.Data.DBModels
+@model Viewwhitelistedsenderid
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+}
+<form asp-area="Admin" asp-controller="WhiteListSenderId" id="AddOrEditWhiteListSenderIdForm" asp-action="AddOrEditWhiteListSenderId" method="post">
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-12">
+                <input type="hidden" class="form-control" asp-for="WhiteListedSenderId">
+               <br>
+                <div class="mb-3 ">
+                    <label asp-for="SenderId" class=" form-label">Whitelisted SenderId</label>
+
+                    <textarea class="form-control" placeholder="WhiteListed SenderId" type="text" data-errormessage="SenderId Cannot be blank" asp-for="SenderId" required>
+                        </textarea>
+                </div>  
+
+               <label class=" form-label">UserName</label>
+
+             <div data-url="People" data-multi="False" data-title="People" data-for="Autocomplete" class="mvc-lookup mvc-lookup-browseless">
+                <div class="mvc-lookup-values" data-for="Autocomplete">
+                    <input autocomplete="off" class="mvc-lookup-value" id="Autocomplete" name="Autocomplete" type="hidden" value="" />
+                </div>
+                 <div class=" mvc-lookup-control" data-for="Autocomplete">
+                        <input placeholder="UserName" id="SearchUsername" name="UserName" value="@(Model != null ? Model.UserName ?? string.Empty : string.Empty)" required autocomplete="off" class=" mvc-lookup-input form-control" />
+                 </div>
+            </div>                  
+            </div>          
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary">Save</button> &nbsp;
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+
+<script src="~/projectlibs/commonjs/commonaddeditgridresolvejs.js"></script>
+<script>
+    $(document).ready(function () {
+        initializeAutocomplete();
+        function initializeAutocomplete() {
+            debugger;
+            var userName = $('#SearchUsername').val();
+            $.getJSON('@Url.Action("People", "WhiteListSenderId")', function (data) {
+                $('#SearchUsername').Autocomplete({
+                    data: data,
+                    autoSelectFirst: true
+                });
+                $('#SearchUsername').val(userName);
+            });
+        }
+          
+           // Used for add edit grid reload problem 
+          bindFormSubmissionGridResolve('#AddOrEditWhiteListSenderIdForm', '#mdlAddEditWhiteListSenderid');
+    });
+</script> 

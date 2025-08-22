@@ -1,0 +1,227 @@
+﻿.template-section {
+    /* background: #fff; */
+    padding: 8px 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.form-error {
+    font-size: 0.85rem;
+    color: #dc3545;
+    margin-top: 3px;
+}
+
+.character-count {
+    font-size: 0.75rem;
+    color: #6c757d;
+    text-align: right;
+}
+
+.name-language-row {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+    .name-language-row .form-group {
+        flex: 1;
+        min-width: 250px;
+    }
+
+.form-control.invalid {
+    border-color: #dc3545;
+}
+
+.warning-icon {
+    color: #dc3545;
+    margin-left: 5px;
+}
+
+.template-title {
+    font-size: 1rem;
+    font-weight: 600;
+    /* color: #333; */
+}
+
+.template-subtext {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.template-header {
+    display: flex;
+    align-items: center;
+    /* background-color: #ffffff; */
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.template-icon {
+    width: 40px;
+    height: 40px;
+    background-color: #1D9E91;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+    margin-right: 15px;
+}
+
+.template-header-radio-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.template-radio-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid transparent;
+}
+
+    .template-radio-item:hover {
+        background-color: #f0f8ff;
+        color: #000;
+
+    }
+
+    .template-radio-item.active {
+        /* background-color: #e0f2fe; */
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        border:2px solid #a7d9f7 ;
+        color: #0a5dc3;
+        font-weight: 600;
+    cursor: pointer;
+
+    }
+
+.template-radio-input {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    margin-right: 8px;
+    position: relative;
+    flex-shrink: 0;
+    cursor: pointer;
+    outline: none;
+}
+
+    .template-radio-input:checked {
+        border-color: #2196F3;
+        background-color: #90CAF9;
+    }
+
+        .template-radio-input:checked::before {
+            content: '';
+            display: block;
+            width: 8px;
+            height: 8px;
+            background-color: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+.disabled-label {
+    color: #a0a0a0;
+    cursor: not-allowed;
+}
+
+.template-preview-wrapper {
+    border: 1px solid #ddd;
+    /* background: #f9f9f9; */
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.template-preview p {
+    margin: 0.5rem 0;
+}
+
+.with-char-counter {
+    padding-right: 60px;
+}
+
+.char-counter {
+    translate: -6px 7px;
+    font-size: 12px;
+    color: #6c757d;
+    pointer-events: none;
+}
+
+textarea.with-char-counter {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.variable-button {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #007bff;
+    cursor: pointer;
+    display: inline-block;
+}
+
+    .variable-button:hover {
+        text-decoration: underline;
+    }
+
+textarea.form-control {
+    resize: vertical;
+}
+               #emoji-container {
+                position: relative;
+                display: inline-block;
+            }
+
+            #emoji-picker {
+                position: absolute;
+                   bottom: calc(9% + 26px);
+                   left: -51px;
+                display: none;
+                z-index: 1000;
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+                border-radius: 4px;
+            }
+
+            #emoji-button {
+                cursor: pointer;
+            }

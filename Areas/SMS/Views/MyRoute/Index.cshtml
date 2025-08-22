@@ -1,0 +1,35 @@
+﻿@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@model IEnumerable<OmniApp.UI.Areas.Client.Models.ViewUserRoutingModel>
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<div class="">
+    <div class="">
+        <div class="col-lg-12">
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h5 class="mb-0">My Route</h5>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#">Home</a></li>
+                            <li class="breadcrumb-item"><a href="#">SMS</a></li>
+                            <li class="breadcrumb-item"><a href="#">My Route</a></li>
+                        </ol>
+                    </nav>
+                </div>
+
+            </div>
+            <hr>
+            @if (Model != null && Model.Count() > 0)
+            {
+                @Html.Partial("_RouteList", Model)
+            }
+        </div>
+    </div>
+</div>
+
+<script src="~/projectlibs/SMS/MyRoute.js"></script>

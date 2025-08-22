@@ -1,0 +1,370 @@
+﻿@model OmniApp.Data.DBModels.VoiceUserSettings;
+@using NonFactors.Mvc.Grid
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<script src="~/js/site.js"></script>
+
+<style>
+    input[type="time"]::-webkit-calendar-picker-indicator {
+        display: inline-block;
+        background: url(https://mywildalberta.ca/images/GFX-MWA-Parks-Reservations.png) no-repeat;
+    }
+</style>
+
+<div class="tab-content">
+    <div id="tabOutGoing" class="tab-pane active">
+        <div class="row margin-bottom">
+            <!-- Button trigger modal -->
+            <div class="mb-sm-6" style="display:flex;justify-content:space-between">
+                <button type="button" class="btn btn-outline-info btn-sm" data-bs-toggle="modal" id="addOutgoing" data-bs-target="#mdlAddOutgoing">
+                    <i class="fa fa-plus me-2"></i>Add New
+                </button>
+            </div>
+
+        </div>
+        <div class="mt-3">
+            <div class="accordion" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="fa fa-collapse pe-lg-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row align-items-center">
+                                <div class="col-md-3">
+                                    <label for="validationDefault01" class="form-label">Number</label>
+                                    <input type="number" class="form-control" id="FilterOutgoingNumber" value="" required>
+                                </div>
+                                <div class="col-md-3 mt-1">
+                                    <br>
+                                    <button class="btn btn-outline-primary mb-1" id="btnOutgoingFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                                    <button class="btn btn-outline-info mb-1" id="btnOutgoingClearFilter" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        <div class="" id="divGridContent1">
+            @Html.AjaxGrid(Url.Action("OutgoingList", "VoiceConfiguration", new { area = "Admin" }))
+        </div>
+        </div>
+
+        <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+    </div>
+</div>
+<!-- Modal -->
+<div class="modal fade" id="mdlAddOutgoing" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modaltitle"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddOutgoing">
+                @await Html.PartialAsync("_AddOutgoing")
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr />
+<br />
+
+<form id="VoiceUserSettingForm" method="post" asp-action="AddVoiceSettings" asp-controller="VoiceConfiguration" asp-area="Admin">
+    <input type="hidden" asp-for="VoiceUserSettingId" />
+    <input type="hidden" asp-for="UserId" />
+    <br>
+    <div class="row px-5">
+        <div class="col-12 col-md-4 form-check form-switch mb-2">
+            <label class="">
+                Reseller Enabled For Cutting  <span class="info-icon">
+                    <i class="fa fa-circle-question text-info "></i>
+                    <span class="info-content">Your hover text content here</span>
+                </span>
+            </label>
+            <input asp-for="ResellerEnabledForCutting" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.ResellerEnabledForCutting" />
+        </div>
+        @*   <div class="col-12 col-md-4 form-check form-switch mb-2">
+        <label class="">Is DeliveryBase User</label>
+        <input asp-for="IsDeliveryBaseUser" class="form-check-input mt-1" type="checkbox" role="switch" />
+        </div> *@
+        <div class="col-12 col-md-4 form-check form-switch mb-2">
+            <label class="">
+                Secure Reporting Enabled  <span class="info-icon">
+                    <i class="fa fa-circle-question text-info "></i>
+                    <span class="info-content">Your hover text content here</span>
+                </span>
+            </label>
+            <input asp-for="SecureReportingEnabled" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.SecureReportingEnabled" />
+        </div>
+        <div class="col-12 col-md-4 form-check form-switch mb-2">
+            <label class="">
+                Is APIUser  <span class="info-icon">
+                    <i class="fa fa-circle-question text-info "></i>
+                    <span class="info-content">Your hover text content here</span>
+                </span>
+            </label>
+            <input asp-for="IsAPIUser" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.IsAPIUser" />
+        </div>
+        <div class="col-12 col-md-4 form-check form-switch mb-2">
+            <label class="">
+                Is Retry Mode Enabled  <span class="info-icon">
+                    <i class="fa fa-circle-question text-info "></i>
+                    <span class="info-content">Your hover text content here</span>
+                </span>
+            </label>
+            <input asp-for="IsRetryModeEnabled" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.IsRetryModeEnabled" />
+        </div>
+        <div class="col-12 col-md-4 form-check form-switch mb-2">
+            <label class="">
+                Is FileApproval Rights  <span class="info-icon">
+                    <i class="fa fa-circle-question text-info "></i>
+                    <span class="info-content">Your hover text content here</span>
+                </span>
+            </label>
+            <input asp-for="IsFileApprovalRights" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.IsFileApprovalRights" />
+        </div>
+        <div class="col-12 col-md-4 form-check form-switch mb-2">
+            <label class="">
+                Is CLI Mode  <span class="info-icon">
+                    <i class="fa fa-circle-question text-info "></i>
+                    <span class="info-content">Your hover text content here</span>
+                </span>
+            </label>
+            <input asp-for="IsCLIMode" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.IsCLIMode" />
+        </div>
+        <div class="col-12 col-md-4 form-check form-switch mb-2">
+            <label class="">
+                Is IVR Plan Enabled  <span class="info-icon">
+                    <i class="fa fa-circle-question text-info "></i>
+                    <span class="info-content">Your hover text content here</span>
+                </span>
+            </label>
+            <input asp-for="IsIVRPlanEnabled" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.IsIVRPlanEnabled" />
+        </div>
+
+        <div class="col-12 col-md-4 form-check form-switch mb-2">
+            <label class="">
+                Cutting Enabled  <span class="info-icon">
+                    <i class="fa fa-circle-question text-info "></i>
+                    <span class="info-content">Your hover text content here</span>
+                </span>
+            </label>
+            <input asp-for="CuttingEnabled" class="form-check-input mt-1" type="checkbox" role="switch" value="@Model?.CuttingEnabled" />
+        </div>
+        @* <div class="col-12 col-md-4 form-check form-switch mb-2">
+        <label class="">Is OverSellingUser</label>
+        <input asp-for="IsOverSellingUser" class="form-check-input mt-1" type="checkbox" role="switch" role="switch" />
+        </div> *@
+        <br> <br> <br>
+    </div>
+
+    <div class="row ">
+        <hr>
+        <div class="text-center">
+            <h6 class="badge r  fs-xs me-2 mb-2 text-info" style="translate: 0px -30px;filter: drop-shadow(2px 3px 2px gray);background-color: aliceblue !important;">
+                Set Cutting Limit
+            </h6>
+        </div>
+        @* <h6>Set Cutting & DeliveryBase AutoRefund</h6> *@
+        <div class="col-12 col-md-3 form-check form-switch">
+            <label class="">Transactional Cutting Limit</label>
+            <input asp-for="TransCuttingLimit" class="form-control" type="number" min="0" value="@Model?.TransCuttingLimit" />
+        </div>
+        <div class="col-12 col-md-3 form-check form-switch">
+            <label class="">Transactional Cutting Percentage </label>
+            <input asp-for="TransCuttingPercentage" class="form-control" type="number" min="0" value="@Model?.TransCuttingPercentage" />
+        </div>
+
+
+    </div>
+    <br>
+    @*  <div class="col-12 col-md-4 form-check form-switch mb-2">
+    <label class="">Credit Adjustment Days</label>
+    <input asp-for="CreditAdjustmentDays" class="form-control" type="number" />
+    </div>
+    <div class="col-12 col-md-4 form-check form-switch mb-2">
+    <label class="">Next Credit Adjust Date </label>
+    <input asp-for="NextCreditAdjustDate" class="form-control" type="date" />
+    </div>
+    <div class="col-12 col-md-4 form-check form-switch mb-2">
+    <label class="">AutoRefund DeliveryStatus</label>
+    <input asp-for="AutoRefundDeliveryStatus" class="form-control" type="text" />
+    </div>
+    <div class="col-12 col-md-4 form-check form-switch mb-2">
+    <label class="">Last DeliveryRefund Calculated</label>
+    <input asp-for="LastDeliveryRefundCalculated" class="form-control" type="date" />
+    </div>
+    <div class="col-12 col-md-4 form-check form-switch mb-2">
+    <label class="">Next Credit Notification Date</label>
+    <input asp-for="NextCreditNotificationDate" class="form-control" type="date" />
+    </div> *@
+    <br>
+    @*     <div class="row">
+    <hr>
+    <div class="text-center">
+    <h6 class="badge  fs-xs me-2 mb-2 text-info" style="translate: 0px -30px;filter: drop-shadow(2px 3px 2px gray);background-color: aliceblue !important;">
+    Set Low Credit Notification
+    </h6>
+    </div>
+    <div class="col-12 col-md-3 form-check form-switch mb-2">
+    <label class="">
+    &nbsp; Low Credit Notification  <span class="info-icon">
+    <i class="fa fa-circle-question text-info "></i>
+
+    <span class="info-content">Your hover text content here</span>
+    </span>
+    </label>
+    <input asp-for="LowCreditNotification" class="form-check-input mt-1 ml-0" checked type="checkbox" style="margin-left:0px;" role="switch" onchange="showDivBasedOnCheckbox(this,'lowCreditUnitDiv');" value="@Model?.LowCreditNotification" />
+    <div class="input-group mt-1" style="--ar-input-group-padding-y:none;display:none;" id="lowCreditUnitDiv">
+    <input asp-for="LowCreditUnit" class="form-control " type="number" min="0" placeholder="0" value="@Model?.LowCreditUnit" />
+    </div>
+    </div>
+    <div class="col-12 col-md-3 form-check form-switch mb-2">
+    <label class="">
+    &nbsp; LowCredit EmailId Notifiction  <span class="info-icon">
+    <i class="fa fa-circle-question text-info "></i>
+
+    <span class="info-content">Your hover text content here</span>
+    </span>
+    </label>
+    <input asp-for="EmailLowCreditNotification" class="form-check-input mt-1" type="checkbox" style="margin-left:0px;" role="switch" onchange="showDivBasedOnCheckbox(this,'lowCreditEmailIdDiv');" value="@Model?.EmailLowCreditNotification" />
+    <div class="input-group mt-1" style="--ar-input-group-padding-y:none;display:none;" id="lowCreditEmailIdDiv">
+    <input asp-for="LowCreditEmailId" class="form-control " type="email" placeholder="YourEmailAddress@DomainName.OrgName" value="@Model?.LowCreditEmailId" />
+    </div>
+    </div>
+    <div class="col-12 col-md-3 form-check form-switch">
+    <label class="">
+    &nbsp; LowCredit Voice Number   <span class="info-icon">
+    <i class="fa fa-circle-question text-info "></i>
+    <span class="info-content">Your hover text content here</span>
+    </span>
+    </label>
+    <input asp-for="VoiceLowCreditNotification" class="form-check-input mt-1" type="checkbox" style="margin-left:0px;" role="switch" onchange="showDivBasedOnCheckbox(this,'lowCreditVoiceNumberDiv');" value="@Model?.VoiceLowCreditNotification" />
+    <div class="input-group mt-1" style="--ar-input-group-padding-y:none;display:none;" id="lowCreditVoiceNumberDiv">
+    <input asp-for="LowCreditVoiceNumbers" class="form-control mobileNumber" type="tel" maxlength="10" placeholder="Enter Mobile Number" value="@Model?.LowCreditVoiceNumbers" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+    </div>
+    </div>
+    <div class="col-12 col-md-3 form-check form-switch">
+    <label class="">
+    Assigned Voice Plan <span class="info-icon">
+    <i class="fa fa-circle-question text-info "></i>
+    <span class="info-content">Your hover text content here</span>
+    </label>
+    <select asp-for="AssignedVoicePlan" class="form-select form-control  mt-1" asp-items="ViewBag.AssignedVoicePlan" placeholder="">
+    <option value="0">Select Voice Plan</option>
+    </select>
+    </div>
+    </div>
+    *@    <br>
+    <div class="row form-switch ">
+        <hr>
+        <div class="text-center">
+            <h6 class="badge r  fs-xs me-2 mb-2 text-info" style="translate: -28px -30px;filter: drop-shadow(2px 3px 2px gray);background-color: aliceblue !important;">
+                Campaign TimeSlot
+            </h6>
+        </div>
+        <label class="col-md-12">
+            Campaign TimeSlot <span class="info-icon">
+                <i class="fa fa-circle-question text-info "></i>
+                <span class="info-content">Your hover text content here</span>
+            </span>
+        </label>
+        <div class="row">
+            <div class="col-md-4">
+
+                <input asp-for="StartTime" class="form-control mt-1" type="time" value="@(Model?.StartTime.Value == TimeSpan.Zero ? "09:00" : Model?.StartTime?.ToString(@"hh\:mm") ?? "09:00")" />
+            </div>
+            <div class="col-md-1 mt-2">
+
+                <p>To</p>
+            </div>
+            <div class="col-md-4">
+
+                <input asp-for="EndTime" class="form-control mt-1" type="time" value="@(Model?.EndTime.Value == TimeSpan.Zero ? "21:00" : Model?.EndTime?.ToString(@"hh\:mm") ?? "21:00")" />
+            </div>
+        </div>
+    </div>
+    <div class="float-end">
+        <button class="btn btn-outline-primary" type="submit"> <i class="fa fa-save me-2"></i>Update Settings</button>
+    </div>
+</form>
+
+<script>
+      btnOutgoingFilter.addEventListener('click', e => {
+        const gridElement = document.querySelector("#divGridContent1 .mvc-grid");
+
+         const grid = new MvcGrid(gridElement);
+         grid.url.searchParams.set("Number", FilterOutgoingNumber.value);
+         grid.reload();
+      
+    });
+
+
+    btnOutgoingClearFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector("#divGridContent1 .mvc-grid"));
+        FilterOutgoingNumber.value = "";
+
+        grid.url.searchParams.set("Number", FilterOutgoingNumber.value);
+        grid.reload();
+    });
+
+    //Show/Hide input div according to checkbox
+    function showDivBasedOnCheckbox(checkbox, divId) {
+        if ($(checkbox).prop('checked')) {
+            $('#' + divId).show();
+        } else {
+            $('#' + divId).hide();
+        }
+    }
+    //On input check
+    $("input[type=checkbox]").change(function () {
+        if ($(this).prop("checked")) {
+            $(this).val(true);
+        } else {
+            $(this).val(false);
+        }
+    })
+    //on check box checked then show related div
+    $(document).ready(function () {
+        $("input[type=checkbox]").each(function () {
+            if ($(this).is(":checked")) {
+                $(this).next("div").show();
+            } else {
+                $(this).next("div").hide();
+            }
+        });
+    });
+    //On form submit //Show notification
+    $(document).ready(function () {
+        // function reloadOutgoingGrid() {
+        //     $('#divGridContent1').load('@Url.Action("OutgoingList", "VoiceConfiguration", new { area = "Admin" })');
+        // }
+        $('#divGridContent1').load('@Url.Action("OutgoingList", "VoiceConfiguration", new { area = "Admin" })');
+
+
+
+        $('#VoiceUserSettingForm').on('submit', function (event) {
+            event.preventDefault();
+            var form = $(this);
+            var url = form.attr('action');
+            var formData = form.serialize();
+            $.post(url, formData, function (response) {
+                if (response.success) {
+                    showNotification('success', response.message);
+                } else {
+                    showNotification('danger', response.message);
+                }
+            }).fail(function (error) {
+                alert('Error : ' + error.responseText);
+            });
+        });
+    });
+
+</script>

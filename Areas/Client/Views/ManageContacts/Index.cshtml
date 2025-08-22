@@ -1,0 +1,159 @@
+﻿@model List<OmniApp.Domain.GroupContactModels.ContactViewModel>;
+@using NonFactors.Mvc.Grid
+@{
+    ViewData["Title"] = "Group Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<style>
+    @@media(max-width:376px){
+    .headerBtn .btn{
+        padding: 7px 5px !important;
+       }
+    }
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<div class="d-flex justify-content-between p-sm-2 p-1">
+    <div>
+        <h5 class="mb-0">Manage Contacts</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Manage Contacts</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div class="headerBtn">
+        <a href="@Url.Action("Index", "Groups", new { area = "Client" })" class="btn btn-outline-info btn-sm">
+            <i class="fa fa-rotate-back me-2"></i> Back to Group
+        </a>
+    </div>
+</div>
+<hr>
+
+<div class="deleteButton text-end">
+<button type="button" class="btn btn-outline-danger btn-sm mb-2" id="deleteSelected">
+    <i class="fa fa-trash-can"></i>
+    &nbsp;
+    Delete Selected
+</button>
+</div>
+
+<!-- Button trigger modal -->
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse hide" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row">
+                    <div class="col-md-3 mt-2">
+                        <label for="validationCellNumber" class="form-label">Mobile Number</label>
+                        <input type="number" class="form-control" id="FilterCellNumber" placeholder="Enter Mobile Number" value="" min="0" required>
+                    </div>
+                    <div class="col-md-3 mt-2">
+                        <label for="validationDefaultEmailId" class="form-label">Email Id</label>
+                        <input type="email" class="form-control" id="FilterEmailId" placeholder="Enter Email Address">
+                    </div>
+                    <div class="col-md-3 mt-2">
+                        <label for="validationName" class="form-label">Name</label>
+                        <input type="text" class="form-control" id="FilterName" placeholder="Enter Name" value="" required>
+                    </div>
+                    <div class="col-md-3 mt-2">
+                        <br>
+                        <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                        <button class="btn btn-outline-info mb-1" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.AjaxGrid(Url.Action("ContactList", "ManageContacts", new { area = "Client" }))
+
+<!-- Modal -->
+<div class="modal fade" id="myModel" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modal-title"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvEditContact">
+                @await Html.PartialAsync("_EditContacts")
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include JavaScript files  -->
+<script src="~/projectlibs/Client/ManageContacts.js"></script>
+<script>
+
+      $(document).ready(function () {
+        const deleteButton = $('#deleteSelected');
+
+    //     function toggleDeleteButtonVisibility() {
+    //     const anyChecked = $('.row-checkbox:checked').length > 0;
+    //     deleteButton.toggle(anyChecked);
+    // }
+
+    // // Use event delegation for dynamically loaded content
+    // $(document).on('change', '.row-checkbox', toggleDeleteButtonVisibility);
+
+    $(document).on('change', '#CheckAll', function () {
+        $('.row-checkbox').prop('checked', this.checked);
+        // toggleDeleteButtonVisibility();
+    });
+
+           deleteButton.on('click', function () {
+            const selectedIds = $('.row-checkbox:checked').map(function () {
+                return $(this).val();
+            }).get();
+
+            if (selectedIds.length === 0) return Swal.fire("Warning","Please select checkbox to delete.","warning");
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "Do you want to delete Black Listed Numbers?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: 'var(--ar-primary)',
+                cancelButtonColor: 'var(--ar-danger)',
+                confirmButtonText: 'Yes, delete them!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    DeleteSelectedIds(selectedIds.join(','));
+                }
+            });
+        });
+
+        function DeleteSelectedIds(selectedIdsString) {
+            $.ajax({
+                url: '/Client/ManageContacts/DeleteSelected',
+                type: 'POST',
+                data: { numbers: selectedIdsString },
+                traditional: true,
+                success: function (data) {
+                    showNotification('success', data.message);
+                    const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                    grid.reload();
+                },
+                error: function (xhr) {
+                      showNotification('danger', xhr.responseText);
+
+                }
+            });
+        }
+    });
+  
+</script>

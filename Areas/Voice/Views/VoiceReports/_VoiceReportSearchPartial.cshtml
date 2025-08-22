@@ -1,0 +1,94 @@
+﻿@using OmniApp.Domain.Commons
+@model OmniApp.Domain.VoiceModels.VoiceReportSearchViewModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<div id="@Model.TabId-SearchRow">
+    <div class="row align-items-end g-2">
+
+        @* From/To Dates (Hidden in Summary if IsMonthwise) *@
+        <div class="col-md-2 date-fields @(Model.TabId == "Summary" && Model.IsMonthwise ? "d-none" : "")">
+            <label asp-for="FromDate" class="form-label">From Date:</label>
+            <input asp-for="FromDate" type="date" class="form-control FromDate" />
+        </div>
+
+        <div class="col-md-2 date-fields @(Model.TabId == "Summary" && Model.IsMonthwise ? "d-none" : "")">
+            <label asp-for="ToDate" class="form-label">To Date:</label>
+            <input asp-for="ToDate" type="date" class="form-control ToDate" />
+        </div>
+
+        @* Number Field for Search Tab *@
+        @if (Model.TabId == "Search")
+        {
+            <div class="col-md-2">
+                <label asp-for="Number" class="form-label">Number:</label>
+                <input asp-for="Number" type="number" class="form-control Number" />
+            </div>
+        }
+
+        @* Summary Tab: Month-wise checkbox + Month + Year *@
+        @if (Model.TabId == "Summary")
+        {
+            var selectedMonth = Model.Month ?? DateTime.Now.Month;
+            var selectedYear = Model.Year ?? DateTime.Now.Year;
+
+            <div class="col-md-2">
+                <label asp-for="IsMonthwise" class="form-label">Month-wise:</label><br />
+                <input asp-for="IsMonthwise" class="form-check-input is-monthwise" type="checkbox" selected="@(Model.IsMonthwise ? "checked" : "")" />
+            </div>
+
+            <div class="col-md-2 monthwise-fields @(Model.IsMonthwise ? "" : "d-none")">
+                <label asp-for="Month" class="form-label">Month:</label>
+                <select asp-for="Month" class="form-control Month">
+                    <option value="">Select</option>
+                    @foreach (var month in Enum.GetValues(typeof(EnumMonths)).Cast<EnumMonths>())
+                    {
+                        var value = (int)month;
+                        <option value="@value" selected="@(selectedMonth == value ? "selected" : "")">@month.ToString()</option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-md-2 monthwise-fields @(Model.IsMonthwise ? "" : "d-none")">
+                <label asp-for="Year" class="form-label">Year:</label>
+                <select asp-for="Year" class="form-control Year">
+                    <option value="">Select</option>
+                    @for (int y = 2000; y <= DateTime.Now.Year; y++)
+                    {
+                        <option value="@y" selected="@(selectedYear == y ? "selected" : "")">@y</option>
+                    }
+                </select>
+            </div>
+        }
+
+        @* Load Campaign Button for GUI/API/Schedule Tabs *@
+        @if (Model.TabId != "Summary" && Model.TabId != "Search")
+        {
+            <div class="col-md-2">
+                <label class="form-label d-block invisible">.</label>
+                <button class="btn btn-outline-info btnLoadCampaigns" data-tab="@Model.TabId" type="button">
+                    <i class="fa-solid fa-calendar-days"></i> &nbsp;Load Campaigns
+                </button>
+            </div>
+
+            @* Campaign Dropdown – positioned after load button *@
+            <div class="col-md-3 campaign-group d-none">
+                <label asp-for="CommonVoiceCampaignId" class="form-label">Select Campaign:</label>
+                <select asp-for="CommonVoiceCampaignId" class="form-control CommonVoiceCampaignId">
+                    <option value="">All</option>
+                </select>
+            </div>
+        }
+
+        @* Final Search Button for All Tabs *@
+        <div class="col-md-2">
+            <label class="form-label d-block invisible">.</label>
+            <button class="btn btn-outline-primary btnSearch @(Model.TabId == "GUI" || Model.TabId == "API" || Model.TabId == "Schedule" ? "d-none" : "")" data-tab="@Model.TabId" type="button">
+                <i class="fa-solid fa-magnifying-glass"></i> &nbsp;Search
+            </button>
+        </div>
+
+    </div> <!-- row -->
+</div>
+
+<br />
+<hr />

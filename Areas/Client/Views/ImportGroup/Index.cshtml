@@ -1,0 +1,237 @@
+﻿@model OmniApp.Domain.GroupContactModels.ContactViewModel;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Import Group Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<style>
+    @@media(max-width:795px) {
+        .chooseFile {
+            width: 55% !important;
+        }
+    }
+
+    @@media(max-width:560px) {
+        .chooseFile {
+            width: 80% !important;
+            margin-bottom: 5px;
+        }
+    }
+</style>
+
+<div class="d-flex justify-content-between p-2">
+    <div>
+        <h5 class="mb-0">Import Group</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Import Group</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+        <button type="button" class="btn btn-outline-info btn-sm"
+                onclick="location.href='@Url.Action("Index", "Groups", new { area = "Client" })'">
+            <i class="fa fa-rotate-back me-2"></i> Back to Group
+        </button>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<hr>
+<div class="col-md-4 form-control-sm" id="dropdownDiv">
+    <label class="form-label float-lg-start">Group Name </label>
+    <select form="myform" id="GroupId" name="GroupId" class="form-control form-select" placeholder="Select Group"
+            onchange="getGroupNameList(this.value);">
+        <option value="">Select Group</option>
+        @{
+            if (ViewBag.SelectedGroupName != null)
+            {
+                foreach (var group in ViewBag.SelectedGroupName)
+                {
+                    <option value="@group.GroupId" selected="@(group.GroupId == ViewBag.SelectedGroupId)">@group.GroupName</option>
+                }
+            }
+            if (ViewBag.DisplyaAllGroupName != null)
+            {
+                foreach (var group in ViewBag.DisplyaAllGroupName)
+                {
+                    <option value="@group.Value">@group.Text</option>
+                }
+            }
+        }
+    </select>
+</div>
+
+
+<div class="col-lg-12 card-body" id="cardbody">
+    <div class="">
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item">
+                <a class="nav-link active" id="addContact-tab" data-bs-toggle="tab" href="#addContact" role="tab"
+                   aria-controls="addContact" aria-selected="true">Add Contact</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="addImport-tab" data-bs-toggle="tab" href="#addImport" role="tab"
+                   aria-controls="addImport" aria-selected="false">Import Contact</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Add contact tab-->
+    <div class="tab-content" id="importGroupTabContent">
+        <hr>
+
+        <!-- Contact Tab Panel-->
+        <div class="tab-pane fade show active " id="addContact" role="tabpanel" aria-labelledby="addContact-tab">
+            <form method="post" asp-area="Client" asp-controller="ImportGroup" asp-action="AddContact">
+                @Html.HiddenFor(model => model.UserId)
+                <input type="hidden" id="hiddenGroupId" name="hiddenGroupId" />
+                <div class="row mb-3" id="divCellNumber" style="display:none;">
+                    <div class="col-3 col-md-2">
+                        <label class="form-label">Mobile Number</label>
+                    </div>
+                    <div class="col-8 col-md-7">
+                        <input type="text" asp-for="CellNumber" value="@Model?.CellNumber"
+                               placeholder="Enter Mobile Number" class="form-control mobileNumber"
+                               data-errormessage="Mobile number can not null accepted." required />
+                        @Html.ValidationMessageFor(model => model.CellNumber, "Please enter mobile number.", new
+                            {
+                                @class = "text-danger"
+                            })
+                    </div>
+                </div>
+                <div class="row mb-3" id="divName" style="display:none;">
+                    <div class="col-3 col-md-2">
+                        <label class="form-label">Name</label>
+                    </div>
+                    <div class="col-8 col-md-7">
+                        <input type="text" asp-for="Name" value="@Model?.Name" placeholder="Enter Name"
+                               class=" form-control" data-errormessage="Name can not null accepted." required />
+                        @Html.ValidationMessageFor(model => model.Name, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="row mb-3" id="divEmailId" style="display:none;">
+                    <div class="col-3 col-md-2">
+                        <label class="form-label">Email Id </label>
+                    </div>
+                    <div class="col-8 col-md-7">
+                        <input type="email" asp-for="EmailId" value="@Model?.EmailId"
+                               placeholder="EmailAddress@DomainName.OrgName" class=" form-control"
+                               data-errormessage="Email Address can not null accepted. Email Address should be in proper format."
+                               required />
+                        @Html.ValidationMessageFor(model => model.EmailId, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+                <div class="col-10 col-md-9 text-center text-md-end" id="btnSave" style="display:none;">
+                    <button type="submit" class="btn btn-outline-primary"><i class="fa fa-save me-2"></i>Save</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Contact Import Tab Panel-->
+        <div class="tab-pane fade" id="addImport" role="tabpanel" aria-labelledby="addImport-tab">
+            <form method="post" id="myform" asp-area="Client" asp-controller="ImportGroup" asp-action="ImportContact"
+                  enctype="multipart/form-data">
+                @Html.HiddenFor(model => model.UserId)
+                @Html.HiddenFor(model => model.GroupId)
+                <div class="row p-4">
+                    <div class="alert d-flex alert-info " role="alert" style="width:fit-content; padding:8px 10px;">
+                        <i class="fa-solid fa-circle-exclamation mt-1"></i> &nbsp;
+                        <div><b>Please, Select Only CSV, XLS,XLSX Files for Import.</b></div>
+                    </div>
+                    @* <label>Please, Select Only CSV Files for Import.</label> *@
+                    @*    <div class="row">
+                        <input type="file" id="file" name="file" class="form-control chooseFile" style="width:35%;"
+                            accept=".csv" />
+                        <p class="text-danger" style="font-size: 13px;"><b>(Note:</b> Support only <b>.csv</b> Files) <span> <a class="float-end text-danger" href="~/doc/importcontactbulksample.csv"> <b> Sample File</b></a></span> </p>
+
+                        &nbsp;&nbsp;
+                        <button class="btn btn-outline-primary" type="submit" onclick="SaveContacts();"
+                            style="width: fit-content;"><i class="fa fa-save me-2"></i>Save</button>
+                         <input type="submit" class="btn btn-primary" value="Save" onclick="SaveContacts();" /> 
+                    </div> *@
+                    <div class="row align-items-center mb-3">
+                        <div class="col-md-4">
+                            <label for="file" class="form-label">Upload File</label>
+                            <input type="file" id="file" name="file" class="form-control chooseFile" />
+
+                            <!-- Move the Note + Download link here -->
+                            <p class="text-danger mt-1" style="font-size: 13px;">
+                                <strong>Note:</strong> Supports only <strong>.csv, .xls, .xlsx </strong> files.
+                                <a class="text-danger float-end" href="~/doc/importcontactbulksample.csv">
+                                    <strong>Sample File</strong>
+                                </a>
+                            </p>
+                        </div>
+
+                        <div class="col-md-8 d-flex align-items-end">
+                            <button type="button" class="btn btn-outline-primary mt-2" id="startMappingBtn">
+                                <i class="fa fa-save me-2"></i>Save
+                            </button>
+
+
+                        </div>
+                    </div>
+
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+</div>
+<!-- Header Mapping Modal -->
+<div class="modal fade" id="headerMappingModal" tabindex="-1" aria-labelledby="headerMappingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Map Columns to Contact Fields</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info" role="alert">
+                    <i class="fa fa-info-circle me-2"></i>
+                    <strong>Required:</strong> Mobile Number Column must be selected. Name and Email columns are optional.
+                </div>
+                <form id="headerMappingForm">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label for="mobileColumn" class="form-label">
+                                Mobile Number Column <span class="text-danger">*</span>
+                            </label>
+                            <select id="mobileColumn" class="form-select" required>
+                                <option value="">-- Select Column --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="nameColumn" class="form-label">Name Column</label>
+                            <select id="nameColumn" class="form-select">
+                                <option value="">-- Select Column --</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="emailColumn" class="form-label">Email Column</label>
+                            <select id="emailColumn" class="form-select">
+                                <option value="">-- Select Column --</option>
+                            </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button id="confirmMapping" type="button" class="btn btn-primary">
+                    <i class="fa fa-check me-2"></i>Confirm & Import
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+@section Scripts{
+    <script src="~/projectlibs/client/importgroup.js"></script>
+}

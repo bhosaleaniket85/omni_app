@@ -1,0 +1,16 @@
+﻿@model OmniApp.Domain.OutboundModels.TtsModels.TtsTemplateModel
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+@await Html.PartialAsync("_TTSTemplateRequest")
+
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+<script src="~/projectlibs/approval/ttstemplateapprovaljs.js"></script>

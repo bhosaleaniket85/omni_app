@@ -1,0 +1,61 @@
+﻿@model OmniApp.Data.DBModels.ViewVoiceCuttingRefundHistory
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<div class="">
+    <h5>CuttingRefund Report</h5>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Voice</a></li>
+            <li class="breadcrumb-item"><a href="#"> ManageRefunds</a></li>
+            <li class="breadcrumb-item active" aria-current="page">CreditRefund Report</li>
+        </ol>
+    </nav>
+    <hr />
+
+    <div>
+        <button type="button" class="btn btn-outline-info" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date Range </button>
+    </div>
+    <div class="accordion mt-2" id="DataFilter">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                <div class="accordion-body">
+                    <form id="frmFilter" class="row mt-1">
+                        <div class="col-md-3">
+                            <label for="validationDefault01" class="form-label">FromUser </label>
+                            <input type="text" class="form-control" id="FilterFromUser" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="validationDefault01" class="form-label">ToUser </label>
+                            <input type="text" class="form-control" id="FilterToUser" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="validationDefault01" class="form-label">DateTime </label>
+                            <input type="text" class="form-control" id="FilterDateTime" required>
+                        </div>
+                        <div class="col-md-3">
+                            <br>
+                            <button class="btn btn-outline-primary" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                            <button class="btn btn-outline-info" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="campaignGridContainer">
+        @Html.AjaxGrid(Url.Action("CuttingRefundList", "CuttingRefundReports", new { area = "Voice" }))
+    </div>
+</div>
+
+<script src="~/projectlibs/Voice/CuttingRefundReports.js"></script>

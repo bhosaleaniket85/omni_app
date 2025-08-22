@@ -1,0 +1,29 @@
+﻿@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+
+@model IQueryable<TTSTemplateConfiguration>
+
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(column => column.AsteriskVariable).Titled("Asterisk Variable");
+        columns.Add(column => column.ParameterVariable).Titled("Parameter Variable");
+        columns.Add(column => column.ParameterData).Titled("ParameterData");
+        columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-info btn-icon \" aria-label=\"Bookmark\" onclick=\"OnEditActoinClicked({model.TemplateConfigId})\"> <i class=\"fa fa-pencil\"></i></button> &nbsp; <button type=\"button\" class=\"btn btn-outline-danger btn-icon \" aria-label=\"Bookmark\" onclick=\"if (confirm('Are you sure you want to delete this?')) OnDeleteActionClicked({model.TemplateConfigId}); \"> <i class=\"fa fa-trash-can\"></i></button>").Encoded(false).Titled("Action");
+        
+    })
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)

@@ -1,0 +1,158 @@
+﻿@model OmniApp.Domain.SmsModels.DLTBulkUploadModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Index";
+    @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+    var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+}
+
+<div>
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">DLT Bulk Upload</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">DLT Bulk Upload</a></li>
+                </ol>
+            </nav>
+        </div>
+
+    </div>
+    <hr>
+</div>
+<div class="">
+    <div class="col-lg-12">
+        <div class="">
+
+
+            <div class="container-fluid" id="divCard">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="card shadow-sm">
+                            <div class="card-body">
+                                <!-- File Upload Form -->
+                                <form class="row row-cols-sm-auto g-3 align-items-center" enctype="multipart/form-data" method="post" asp-area="Admin" asp-controller="DLTBulkUploader" asp-action="LoadExcelData">
+                                    <div class="col-12">
+                                        <input class="form-control" type="file" id="uploadfile" name="uploadfile">
+                                    </div>
+                                    <div class="col-12">
+                                        <input type="submit" value="Load" class="btn btn-outline-info" />
+                                    </div>
+                                </form>
+                                <!-- Upload Form -->
+                                <div style="display: @(ViewBag.DvUpload != null ? ViewBag.DvUpload : "none");">
+                                    <form class="row g-3" enctype="multipart/form-data" method="post" asp-area="Admin" asp-controller="DLTBulkUploader" asp-action="UploadExcelData">
+
+                                        <div class="col-md-6">
+                                            <label asp-for="SenderId" class="form-label">SenderId:</label>
+                                            <select class="form-control form-select" asp-for="SenderId">
+                                                @await Html.PartialAsync("_ColoumDropdown", "SenderId")
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label asp-for="SenderIdType" class="form-label">SenderIdType:</label>
+                                            <select class="form-control form-select" asp-for="SenderIdType" required>
+                                                <option value="">Select SenderIdType</option>
+                                                <option value="1">Promotional</option>
+                                                <option value="2">Transactional</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label asp-for="EntityId" class="form-label">EntityId:</label>
+                                            <select class="form-control form-select" asp-for="EntityId">
+                                                @await Html.PartialAsync("_ColoumDropdown", "EntityId")
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label asp-for="TemplateName" class="form-label">TemplateName:</label>
+                                            <select class="form-control form-select" asp-for="TemplateName">
+                                                @await Html.PartialAsync("_ColoumDropdown", "TemplateName")
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label asp-for="Template" class="form-label">Template:</label>
+                                            <select class="form-control form-select" asp-for="Template">
+                                                @await Html.PartialAsync("_ColoumDropdown", "Template")
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label asp-for="DLTTemplateId" class="form-label">DLTTemplateId:</label>
+                                            <select class="form-control form-select" asp-for="DLTTemplateId">
+                                                @await Html.PartialAsync("_ColoumDropdown", "DLTTemplateId")
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label asp-for="TelemarketerId" class="form-label">TelemarketerId:</label>
+                                            <select class="form-control form-select" asp-for="TelemarketerId">
+                                                @await Html.PartialAsync("_ColoumDropdown", "TelemarketerId")
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label asp-for="UserId" class="form-label">User:</label>
+                                            <select class="form-control form-select" asp-for="UserId" asp-items="ViewBag.UserList">
+                                                <option value="">Select Username</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-12 mt-4">
+                                            <input type="submit" value="Upload" class="btn btn-primary btn-lg" />
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    function UploadData() {
+        debugger;
+        const SenderId = document.getElementById('SenderId').value;
+        const EntityId = document.getElementById('EntityId').value;
+        const TemplateName = document.getElementById('TemplateName').value;
+        const Template = document.getElementById('Template').value;
+        const DLTTemplateId = document.getElementById('DLTTemplateId').value;
+        const TelemarketerId = document.getElementById('TelemarketerId').value;
+        var token = $('input[name="__RequestVerificationToken"]').val();
+
+        var data = JSON.stringify({
+            "SenderId": SenderId
+        });
+        var Url = '@Url.Action("UploadExcelData", "DLTBulkUploader", new { area = "Admin" })';
+        $.ajax({
+            type: "POST",
+            url: Url,
+            data: data,
+            contentType: "application/json; charset=utf-8",
+            headers: {
+                RequestVerificationToken: token
+            },
+            dataType: "json",
+            async: true,
+            success: function (msg) {
+                // Handle success response
+            },
+            error: function (xhr, textStatus, errorThrown) {
+                // Handle error response
+                debugger;
+                console.error(xhr.responseText);
+                alert('Error occurred while uploading data.');
+            }
+        });
+    }
+
+</script>

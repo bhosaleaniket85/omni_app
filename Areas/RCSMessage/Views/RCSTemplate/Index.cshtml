@@ -1,0 +1,246 @@
+﻿@model OmniApp.Domain.RCSModels.RCSTemplateModel
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+@{
+    ViewData["Title"] = "Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<style>
+    .offcanvas.offcanvas-end {
+        max-width: 400px;
+    }
+
+   
+</style>
+<div class="">
+    <div class="">
+
+        <div class="col-lg-12">
+
+            <div class="d-flex justify-content-between">
+                <div>
+                    <h5 class="mb-0">My Template</h5>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+                            <li class="breadcrumb-item"><a href="#">My Templates</a></li>
+                        </ol>
+                    </nav>
+                </div>
+
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-12 d-flex justify-content-between">
+                   
+                        <!-- Button trigger modal -->
+                        <button type="button" class="btn btn-outline-info btn-sm" id="addTemplate" onclick="redirectToTemplate()">
+                            <i class="fa fa-plus"></i> &nbsp; Add Template
+                        </button>
+
+                
+
+
+                        <button type="button" class="btn btn-outline-danger btn-sm mb-2 float-end" id="deleteSelected">
+                            <i class="fa fa-trash-can"></i>
+                            &nbsp;
+                            Delete Selected
+                        </button>
+                   
+                </div>
+            </div>
+            <div class="accordion" id="DataFilter" style="margin-top: 15px;">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse pe-lg-3"></i> Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body mt-2">
+                            <form id="frmFilter" class="row mt-2">
+                              
+                                <div class="col-md-3">
+                                    <label for="validationDefault01" class="form-label">Template Name </label>
+                                    <input type="text" class="form-control" id="FilterTemplateName" value="" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="TemplateStatus" class="form-label">Template Status</label>
+                                    <select class="form-control form-select" id="FilterTemplateStatus">
+                                        <option value="">Select Template Status</option>
+                                        <option value="1">Approve</option>
+                                        <option value="2">Pending</option>
+                                        <option value="3">Reject</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="TemplateType" class="form-label">Template Type</label>
+                                    <select class="form-control form-select" id="FilterTemplateType">
+                                        <option value="">Select Template Type</option>
+                                        <option value="1">RichCard</option>
+                                        <option value="2">Carousel</option>
+                                        <option value="3">TextMeassage</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <br>
+                                    <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                                    <button class="btn btn-outline-info mb-1" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                                </div>
+                                
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @Html.AjaxGrid(Url.Action("TemplateList", "RCSTemplate", new { area = "RCSMessage" }))
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Template Bulk Uploads start-->
+<div class="modal fade" id="mdlTemplateBulkUploads" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel1">Template Bulk Uploads</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="bulkUploadContent">
+                @* @await Html.PartialAsync("_TemplateBulkUploads") *@
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="true" data-bs-keyboard="true" tabindex="-1"
+     id="offCanEventAction" aria-labelledby="offcanvasScrollingLabel">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title" id="offcanvasLabel">Mobile Preview</h5>
+        <button class="btn-close text-reset" type="button" data-bs-dismiss="offcanvas" aria-label="Close" id="btnCloseOffCanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div id="dvControlFlow">
+        </div>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Modal for Template Bulk Uploads end-->
+<script src="~/projectlibs/RCS/RcsTemplate.js"></script>
+
+<script>
+          $(document).ready(function () {
+            const deleteButton = $('#deleteSelected');
+        $(document).on('change', '#CheckAll', function () {
+            $('.row-checkbox').prop('checked', this.checked);
+            // toggleDeleteButtonVisibility();
+        });
+
+               deleteButton.on('click', function () {
+                const selectedIds = $('.row-checkbox:checked').map(function () {
+                    return $(this).val();
+                }).get();
+
+                if (selectedIds.length === 0) return Swal.fire("Warning","Please select checkbox to delete.","warning");
+
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "Do you want to delete this Template ?",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: 'var(--ar-primary)',
+                    cancelButtonColor: 'var(--ar-danger)',
+                    confirmButtonText: 'Yes, delete them!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        DeleteSelectedIds(selectedIds.join(','));
+                    }
+                });
+            });
+
+            function DeleteSelectedIds(selectedIdsString) {
+                $.ajax({
+                    url: '/RCSMessage/RCSTemplate/DeleteSelected',
+                    type: 'POST',
+                    data: { rcsTemplateId: selectedIdsString },
+                    traditional: true,
+                    success: function (data) {
+                         showNotification('success', data.message);
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.reload();
+                    },
+                    error: function (xhr) {
+                        let message = "An unexpected error occurred.";
+                        try {
+                            const response = JSON.parse(xhr.responseText);
+                            message = response.message || message;
+                        } catch (e) {
+                            message = xhr.responseText || message;
+                        }
+
+                        showNotification('danger', message);
+                    }
+
+                });
+            }
+        });
+      function OnViewActionClicked(rcsTemplateId) {
+        // First, load the partial view into the div
+        fetch('/RCSMessage/RCSTemplate/MobilePreview?rcsTemplateId=' + rcsTemplateId)
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('dvControlFlow').innerHTML = html;
+
+                // Now, open the Bootstrap offcanvas
+                var offcanvasElement = document.getElementById('offCanEventAction');
+                var offcanvas = bootstrap.Offcanvas.getOrCreateInstance(offcanvasElement);
+                offcanvas.show();
+            })
+            .catch(error => {
+                console.error('Error loading preview:', error);
+            });
+    }
+    //filter
+    function ClearData() {
+        $('#FilterTemplateName').val('');
+        $('#FilterTemplateStatus').val('');
+        $('#FilterTemplateType').val('');
+    }
+
+    const btnFilter = document.getElementById('btnFilter');
+    const btnClear = document.getElementById('btnClear');
+    const FilterTemplateName = document.getElementById('FilterTemplateName');
+    const FilterTemplateStatus = document.getElementById('FilterTemplateStatus');
+    const FilterTemplateType = document.getElementById('FilterTemplateType');
+
+    //filter button
+    btnFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("TemplateName", FilterTemplateName.value);
+        grid.url.searchParams.set("TemplateStatus", FilterTemplateStatus.value);
+        grid.url.searchParams.set("TemplateType", FilterTemplateType.value);
+        grid.reload();
+    })
+
+    //clear filter button
+    btnClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        FilterTemplateName.value = "";
+        FilterTemplateStatus.value = "";
+        FilterTemplateType.value = "";
+
+        grid.url.searchParams.set("TemplateName", FilterTemplateName.value);
+        grid.url.searchParams.set("TemplateStatus", FilterTemplateStatus.value);
+        grid.url.searchParams.set("TemplateType", FilterTemplateType.value);
+        grid.reload();
+    });
+
+</script>

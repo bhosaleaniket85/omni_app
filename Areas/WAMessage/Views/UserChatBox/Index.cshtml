@@ -1,0 +1,626 @@
+﻿@{
+	var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+	Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<script src="https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js"></script>
+<style>
+	marquee {
+		display: none;
+	}
+
+	.chat-user-item:hover {
+		background-color: var(--ar-gray-200) !important;
+		transition: background-color .5s ease;
+		cursor: pointer !important;
+	}
+
+	.card {
+		box-shadow: none !important;
+		transition: none;
+	}
+
+	.form-control {
+		display: block;
+		width: 100%;
+		font-size: calc(var(--ar-body-font-size) * 0.875) !important;
+		font-weight: 400;
+		line-height: 1.4;
+		color: var(--ar-body-color) !important;
+		appearance: none;
+		background-color: rgba(0, 0, 0, 0) !important;
+		background-clip: padding-box !important;
+		padding: 0.825rem 1rem !important;
+		border-radius: var(--ar-border-radius) !important;
+		transition: border-color 0.15s ease-in-out !important;
+	}
+
+		.form-control:focus {
+			border-color: none !important;
+			box-shadow: none !important;
+			background-color: none !important;
+		}
+
+	.info-icon {
+		position: relative;
+		display: inline-block;
+		cursor: pointer; /* Add a cursor pointer for better UX */
+	}
+
+	.info-content {
+		display: none;
+		position: absolute;
+		background-color: var(--ar-card-bg);
+		border: 1px solid #ccc;
+		padding: 6px;
+		width: max-content;
+		left: 0px;
+		top: -33px;
+		z-index: 1;
+		border-radius: 6px;
+		box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+		height: fit-content;
+	}
+
+	.info-icon:hover .info-content {
+		display: block;
+	}
+
+	footer {
+		display: none;
+	}
+
+	::-webkit-scrollbar {
+		width: 3px; /* Adjust this to change the scrollbar width */
+	}
+
+	::-webkit-scrollbar-thumb {
+		background-color: #5c5c5c;
+		border-radius: 6px;
+	}
+
+	.message-box-end {
+		border-radius: 19px 19px 0px;
+	}
+
+	.message-box-start {
+		border-radius: 19px 19px 19px 0;
+	}
+
+	/* Parent container: Message box */
+	.message-box {
+		position: relative;
+	}
+
+	/* Initially hide the reply button */
+	.reply-button-left {
+		position: relative;
+		top: 50%;
+		right: 0px; /* Adjust this value as needed */
+		transform: translateY(-50%);
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity 0.3s ease, visibility 0.3s ease;
+	}
+
+	.reply-button-right {
+		position: relative;
+		top: 9px;
+    	height: 32px;
+		left: -10px; /* Adjust this value as needed */
+		transform: translateY(-50%);
+		opacity: 0;
+		visibility: hidden;
+		transition: opacity 0.3s ease, visibility 0.3s ease;
+	}
+
+	/* When hovering over a specific message box, show the reply button */
+	.message-box:hover .reply-button-left,
+	.message-box:hover .reply-button-right {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	.fa-reply:hover {
+		color: #007bff; /* Change this to your desired hover color */
+		cursor: pointer;
+	}
+
+	.fa-reply {
+		padding: 3px 0px;
+	}
+	/* From Uiverse.io by elijahgummer */
+	.truncate {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		max-width: 550px;
+	}
+
+	.emojiPickerContainer {
+		position: fixed;
+		bottom: calc(9% + 26px);
+		right: 0px;
+		display: none;
+		z-index: 1000;
+		box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+		border-radius: 4px;
+	}
+
+	.editor-btn {
+		cursor: pointer;
+	}
+	.timeStamp-right{
+		margin-right: 51px;
+	}
+	.timeStamp-left{
+		margin-left:55px ;
+	}
+	.chat-Content {
+  width: 50%;
+}
+
+/* Media query for small devices (max-width: 600px, typically phones) */
+@@media (max-width: 600px) {
+  .chat-Content {
+    width: 100%;
+  }
+}
+#chat-message-template .active{
+	background-color: var(--ar-gray-200) !important;
+	transition: background-color .25s ease;
+	cursor: pointer !important;
+	
+}
+</style>
+
+  <style>
+  .icon-container{
+	    translate: -61px 0px;
+  }
+    .icon {
+      transform: scale(0) translateY(0);
+      opacity: 0;
+    }
+
+    .icon.show {
+      animation: waveShow 0.4s forwards;
+    }
+
+    .icon.hide {
+      animation: waveHide 0.4s forwards;
+    }
+
+    @@keyframes waveShow {
+      from {
+        transform: scale(0) translateY(0);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1) translateY(-1px);
+        opacity: 1;
+      }
+    }
+
+    @@keyframes waveHide {
+      from {
+        transform: scale(1) translateY(-1px);
+        opacity: 1;
+      }
+      to {
+        transform: scale(0) translateY(0);
+        opacity: 0;
+      }
+    }
+
+    #toggleBtn {
+      cursor: pointer;
+    }
+  </style>
+<!-- Whatsapp convertaion part-->
+<div class="" style="translate: 0px -7px;">
+	<div class="row pt-sm-2 pt-lg-0">
+		<div class="col-lg-12 pt-0 px-0">
+			<div class="row position-relative overflow-hidden gx-2 z-1">
+				<!-- Contacts list -->
+				<div class="col-xl-3">
+					<div class="offcanvas-xl offcanvas-start position-absolute position-xl-relative h-100 bg-light rounded-5 border border-xl-0" id="contactsList" data-bs-scroll="true" data-bs-backdrop="false">
+						<div class="rounded-5 overflow-hidden">
+							<div class="card-header w-100 border-0 px-1 pt-2 pb-1">
+								<div class="d-flex d-xl-none justify-content-start mt-n2 mb-2">
+									<button class="btn btn-outline-secondary border-0 px-3 me-n2" type="button" data-bs-dismiss="offcanvas" data-bs-target=" #contactsList">
+										<i class="ai-cross me-2"></i>
+										Close
+									</button>
+								</div>
+							<div class="d-flex">
+										
+										<div class="w-100">
+
+									
+										<div id="btnChatTypeContainer" class="position-relative d-none">
+											<select class="form-select" aria-label="Chat Type Selector" id="chatTypeBtnDiv" onchange="chatBtnClick(this.value, this);">
+												<option selected value="All">All Chat(<span id="badge-all" class="badge bg-info ms-2">0</span>)</option>
+												<option value="UnRead">UnRead (<span id="badge-unread" class="badge bg-info ms-2">0</span>)</option>
+												<option value="Assigned">Assigned (<span id="badge-assigned" class="badge bg-info ms-2">0</span>)</option>
+												<option value="UnAssigned">	UnAssigned (<span id="badge-unassigned" class="badge bg-info ms-2">0</span>)</option>
+												<option value="Replied">Replied (<span id="badge-replied" class="badge bg-info ms-2">0</span>)</option>
+												<option value="Archive">Archive</option>
+											</select>
+									    </div>
+										<!-- Toggleable Inputs -->
+										<div id="selectContainer" class="position-relative d-none">
+											<select id="userChannelDropdown" class="form-select form-control">
+												<!-- Option will load dynamically-->
+											</select>
+										</div>
+										<div id="searchContainer" class="position-relative">
+											<input class="form-control" id="searchInput" type="text" placeholder="Search by name">
+										</div>
+									 </div>
+
+									<!-- Icons for toggle -->
+									<div class="btn-group">
+										<a class="btn btn-info btn-sm fs-sm" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover" title="Channel"  id="btnSelectToggle"><i class="fa-solid fa-sliders "></i></a>
+										<a class="btn btn-info btn-sm border fs-sm" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover" title="Search"  id="btnSearchToggle"><i class="fa-solid fa-magnifying-glass" ></i></a>
+										<a class="btn btn-info btn-sm border fs-sm" data-bs-container="body" data-bs-toggle="popover" data-bs-placement="top" data-bs-trigger="hover" title="Chat Type"  id="btnChatTypeToggle"><i class="fa-solid fa-chalkboard-user" ></i></a>
+									</div>
+								
+								</div>
+							</div>
+							<div class="card-body px-0 pb-4 pb-xl-0 pt-1 simplebar-scrollable-y" data-simplebar="init">
+								<div class="simplebar-wrapper" style="margin: -4px 0px 0px;">
+									<div class="simplebar-height-auto-observer-wrapper">
+										<div class="simplebar-height-auto-observer"></div>
+									</div>
+									<div class="simplebar-mask">
+										<div class="simplebar-offset" style="right: 0px; bottom: 0px;">
+											<div class="simplebar-content-wrapper" tabindex="0" role="region" aria-label="scrollable content">
+												<div class="simplebar-content" style="padding: 4px 0px 0px;">
+													<div class="" style="height: calc(100vh - 229px); overflow-y: scroll;" id="chat-message-template">
+														<!-- Contact -->
+														<div id="spinner-container" class="d-flex justify-content-center align-items-center ">
+															<div id="spinner" role="status" class="mt-5">
+																<span class="visually-hidden">Loading...</span>
+																<div class="spinner-border text-info" style="width: 2rem; height: 2rem;" role="status"></div>
+															</div>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- Chat window -->
+				<div class="col-xl-9">
+					<div class=" border-0" id="chat-messages">
+						<div id="spinner-container" class="d-flex justify-content-center align-items-center ">
+							<div id="spinner" role="status" class="" style="margin-top: 20%;">
+								<span class="visually-hidden">Loading...</span>
+								<div class="spinner-border text-info" style="width: 2rem; height: 2rem;" role="status"></div>
+							</div>
+						</div>
+					</div>
+					<!-- Footer (Textarea) -->
+					<div class="accordion" id="accordionDefault">
+						<!-- Item -->
+						<div class="accordion-item">
+							<div class="accordion-collapse collapse bg-secondary" style="position:absolute;bottom:calc(22vh - 60px);width:-webkit-fill-available;" id="SelectTemplate" aria-labelledby="headingOne" data-bs-parent="#accordionDefault">
+								<div class="accordion-body fs-sm">
+									<div class="d-flex border-bottom justify-content-between align-items-center py-2">
+										<div class="d-flex gap-2">
+											<button type="button" class="btn btn-info btn-sm"><i class="fa fa-building"></i><span class="d-none d-md-block">&nbsp;All Template</span></button>
+											<button type="button" class="btn btn-outline-info btn-sm"><i class="fa fa-thumbs-up"></i><span class="d-none d-md-block">&nbsp;Favorite</span></button>
+										</div>
+										<input type="text" class="form-control" id="searchTemplateInput" placeholder="Search Template" style="max-width: 218px;height: 38px;width: 190px;" />
+									</div>
+									<div class="templateListContainer" style="height:177px;overflow-y: scroll;"></div>
+
+								</div>
+							</div>
+							<div id="templatePreviewContainer" style="position: absolute;width: 70%;bottom: 4%;"></div>
+						</div>
+						
+						<div class="w-100 border-0 m-0 p-0 ">
+							<!-- Default accordion -->
+							<div class="border rounded-3 pb-2 pe-3 mx-sm-3">
+								<div class="row wp-webdeasy-comment-editor">
+									<div class="col-md-8 ">
+
+										<div class="emojiPickerContainer" id="emoji-picker" style="display: none;"></div>
+										<div class="content-area">
+
+											<div id="bodyEditor" class="form-control border-0 visuell-view" contenteditable="true" style="min-height: 100px; resize: none;"></div>
+										</div>
+									</div>
+<div class="col-md-4" style="display: flex;flex-direction: column;justify-content: end;align-items: end;">
+										  <!-- Icons Container -->
+											
+												<div id="mediaIcons">
+													<div class="icon-container">
+													<div class="icon badge bg-info bg-opacity-10 text-info fs-lg me-2 mb-2 p-2">
+														<i class="fa fa-images"></i>
+													</div>
+													<div class="icon badge bg-info bg-opacity-10 text-info fs-lg me-2 mb-2">
+														<i class="fa fa-file-lines"></i>
+													</div>
+													<div class="icon badge bg-info bg-opacity-10 text-info fs-lg me-2 mb-2 p-2">
+														<i class="fa fa-video"></i>
+													</div>
+													<div class="icon badge bg-info bg-opacity-10 text-info fs-lg me-2 mb-2">
+														<i class="fa fa-file-audio"></i>
+													</div>
+													<div class="icon badge bg-info bg-opacity-10 text-info fs-lg me-2 mb-2">
+														<i class="fa fa-location-dot"></i>
+													</div>
+													</div>
+												</div>
+												<div class="">
+												
+													<div class="toolbar gap-1">
+														<span class="editor-btn p-1" data-action="bold" data-tag-name="b" title="Bold">
+															<img style="width: 17px;" src="https://img.icons8.com/fluency-systems-filled/48/000000/bold.png" />
+														</span>
+														<span class="editor-btn p-1 " data-action="italic" data-tag-name="i" title="Italic">
+															<img style="width: 17px;" src="https://img.icons8.com/fluency-systems-filled/48/000000/italic.png" />
+														</span>
+														<span class="editor-btn p-1 " data-action="underline" data-tag-name="u" title="Underline">
+															<img style="width: 17px;" src="https://img.icons8.com/fluency-systems-filled/48/000000/underline.png" />
+														</span>
+														<span class="editor-btn p-1" data-action="strikeThrough" data-tag-name="strike" title="Strike through">
+															<img style="width: 17px;" src="https://img.icons8.com/fluency-systems-filled/30/000000/strikethrough.png" />
+														</span>
+
+														<a class=" text-body-secondary p-1 me-1 badge editor-btn" id="toggleBtn" ><i class="fa fa-paperclip "></i></a>
+														<a class=" text-body-secondary p-1 badge editor-btn" id="emoji-button">😀</a>
+														<a class=" text-body-secondary p-1 me-1 badge editor-btn" data-bs-toggle="modal" data-bs-target="#MediaLibrary"><i class="fa-solid fa-images  "></i></a>
+														<a class=" text-body-secondary p-1 me-1 badge editor-btn" data-bs-toggle="collapse" data-bs-target="#SelectTemplate" aria-expanded="true" aria-controls="SelectTemplate"><i class="fa-solid fa-file-image"></i></a>
+
+														<button class="btn btn-sm btn-secondary ms-3" type="button">Send&nbsp;<i class="fa fa-paper-plane"></i></button>
+													</div>
+												</div>
+									</div>
+								</div>
+
+
+
+
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="userInfoModal" aria-labelledby="offcanvasRightLabel" style="width: 400px;">
+	@await Html.PartialAsync("_UserInfo")
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="MediaLibrary" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h1 class="modal-title fs-5">Media Library</h1>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				...
+			</div>
+			<div class="modal-footer">
+
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Done</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	const btnSelectToggle = document.getElementById('btnSelectToggle');
+	const btnSearchToggle = document.getElementById('btnSearchToggle');
+	const btnChatTypeToggle = document.getElementById('btnChatTypeToggle');
+
+	const selectContainer = document.getElementById('selectContainer');
+	const searchContainer = document.getElementById('searchContainer');
+	const chatTypeContainer = document.getElementById('btnChatTypeContainer');
+
+	let currentVisible = null;
+
+	function showContainer(targetContainer) {
+		if (currentVisible === targetContainer) {
+			// Same container clicked again — do nothing
+			return;
+		}
+
+		// Hide all
+		selectContainer.classList.add('d-none');
+		searchContainer.classList.add('d-none');
+		chatTypeContainer.classList.add('d-none');
+
+		// Show selected
+		targetContainer.classList.remove('d-none');
+		currentVisible = targetContainer;
+	}
+
+	btnSelectToggle.addEventListener('click', () => {
+		showContainer(selectContainer);
+	});
+
+	btnSearchToggle.addEventListener('click', () => {
+		showContainer(searchContainer);
+	});
+
+	btnChatTypeToggle.addEventListener('click', () => {
+		showContainer(chatTypeContainer);
+	});
+
+
+
+
+</script>
+
+<script>
+	  document.addEventListener('DOMContentLoaded', () => {
+		const button = document.getElementById('emoji-button');
+		const picker = document.getElementById('emoji-picker');
+		const editor = document.getElementById('bodyEditor'); // use the correct ID
+
+		// Initialize the emoji picker
+		const pickerInstance = new EmojiMart.Picker({
+			onEmojiSelect: (emoji) => {
+				if (editor) {
+					editor.textContent += emoji.native;  // or use insert logic
+					picker.style.display = 'none';
+				}
+			}
+		});
+
+		picker.appendChild(pickerInstance);
+
+		button.addEventListener('click', () => {
+			picker.style.display = picker.style.display === 'none' ? 'block' : 'none';
+		});
+
+		document.addEventListener('click', (event) => {
+			if (!button.contains(event.target) && !picker.contains(event.target)) {
+				picker.style.display = 'none';
+			}
+		});
+	});
+
+	   // Define essential elements
+	const editor = document.getElementsByClassName('wp-webdeasy-comment-editor')[0];
+	const toolbar = editor.getElementsByClassName('toolbar')[0];
+	const buttons = toolbar.querySelectorAll('.editor-btn');
+	const contentArea = editor.getElementsByClassName('content-area')[0];
+	const visuellView = contentArea.getElementsByClassName('visuell-view')[0];
+
+	// Listen for selection change to toggle button state
+	document.addEventListener('selectionchange', selectionChange);
+
+	// Listen for paste event to strip HTML
+	visuellView.addEventListener('paste', pasteEvent);
+
+	// Auto-wrap text in <p> on Enter key
+	contentArea.addEventListener('keypress', addParagraphTag);
+
+	// Toolbar actions
+	for (let i = 0; i < buttons.length; i++) {
+	  let button = buttons[i];
+	  button.addEventListener('click', function () {
+		let action = this.dataset.action;
+		execDefaultAction(action);
+	  });
+	}
+
+	// Execute formatting command
+	function execDefaultAction(action) {
+	  document.execCommand(action, false);
+	}
+
+	// Toggle active formatting button based on selection
+	function selectionChange() {
+  buttons.forEach(btn => btn.classList.remove('active', 'badge', 'bg-secondary'));
+
+  const selection = window.getSelection();
+  const anchorNode = selection?.anchorNode;
+  const parent = anchorNode?.parentNode;
+
+  if (!parent || !editor.contains(parent)) return;
+
+  parentTagActive(parent);
+}
+
+
+	// Check if child is inside parent element
+	function childOf(child, parent) {
+	  return parent.contains(child);
+	}
+
+	// Activate buttons based on current tag or alignment
+	function parentTagActive(elem) {
+	  if (!elem || !elem.tagName || elem.classList.contains('visuell-view')) return;
+
+	  let tagName = elem.tagName.toLowerCase();
+	  let toolbarButton = document.querySelector(`.toolbar .editor-btn[data-tag-name="${tagName}"]`);
+	  if (toolbarButton) {
+		toolbarButton.classList.add('active','badge', 'bg-secondary');
+	  }
+
+	  return parentTagActive(elem.parentNode);
+	}
+
+	// Strip pasted content of HTML
+	function pasteEvent(e) {
+	  e.preventDefault();
+	  let text = (e.originalEvent || e).clipboardData.getData('text/plain');
+	  document.execCommand('insertHTML', false, text);
+	}
+
+	// Automatically insert paragraph tag on Enter
+	function addParagraphTag(evt) {
+	  if (evt.keyCode == 13) {
+		if (window.getSelection().anchorNode.parentNode.tagName === 'LI') return;
+		document.execCommand('formatBlock', false, 'p');
+	  }
+	}
+
+</script>
+
+  <!-- JavaScript -->
+  <script>
+    const toggleBtn = document.getElementById('toggleBtn');
+    const mediaIcons = document.getElementById('mediaIcons');
+    const icons = Array.from(mediaIcons.querySelectorAll('.icon'));
+    const container = mediaIcons.querySelector('.icon-container');
+    let showing = false;
+
+    function showIcons() {
+      container.style.pointerEvents = 'auto';
+      container.style.opacity = '1';
+      icons.forEach((icon, index) => {
+        setTimeout(() => {
+          icon.classList.remove('hide');
+          icon.classList.add('show');
+        }, index * 80);
+      });
+    }
+
+    function hideIcons() {
+      icons.slice().reverse().forEach((icon, index) => {
+        setTimeout(() => {
+          icon.classList.remove('show');
+          icon.classList.add('hide');
+        }, index * 80);
+      });
+
+      setTimeout(() => {
+        container.style.opacity = '0';
+        container.style.pointerEvents = 'none';
+      }, icons.length * 80 + 400);
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      if (showing) {
+        hideIcons();
+      } else {
+        showIcons();
+      }
+      showing = !showing;
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!mediaIcons.contains(e.target) && !toggleBtn.contains(e.target) && showing) {
+        hideIcons();
+        showing = false;
+      }
+    });
+  </script>
+
+<script src="~/projectlibs/WhatsApp/UserChatBox.js"></script>

@@ -1,0 +1,45 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@using OmniApp.Services.RepoInterfaces
+@using OmniApp.Domain.RCSModels
+@* @inject IUsersService usersService  *@
+
+@model IQueryable<ViewMarginRulesWithData>
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.LastModified.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("Modified Date");
+        columns.Add(model => model.UserName.ToString()).Titled("User Name");
+        //columns.Add(model => usersService.GetUserNameByUserId(model.UserId).Result).Titled("User").Sortable(false);
+        columns.Add(model => Enum.GetName(typeof(EnumChannel), model.Channel)).Titled("Channel");
+        columns.Add(model => Enum.GetName(typeof(EnumChannelType), model.ChannelType)).Titled("Channel Type");
+        columns.Add(model => "").Titled("Country Info").RenderedAs(model => $@"{(model.CountryCode)}  {model.CountryName}  [{model.CountryISO}]").Encoded(false);
+        columns.Add(model => ((decimal)model.MarginValue).ToString("0.######")).Titled("Margin").Sortable(false);
+        columns.Add(model => model.MarginType).Titled("Margin Type");
+        columns.Add(model => model.Currency).Titled("Currency").Sortable(false);
+        columns.Add(model => "").Titled("Rates").RenderedAs(model => $@"BasePrice: <b>{model.BasePrice}</b> <br> SellingPrice:<b>{model.SellingPrice}</b>").Encoded(false);
+        columns.Add(model => "").Titled("Actions").Encoded(false).RenderedAs(model => $@"
+            <button class='btn btn-outline-info btn-icon ' title='Edit Rate' onclick='EditData({@model.MarginRuleId})'><i class='fa fa-pencil'></i></button>
+            <button class='btn btn-outline-danger btn-icon ' title='Delete Rate' onclick='DeleteData({model.MarginRuleId});'><i class='fa fa-trash-can'></i></button>"
+         );
+    })
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+    .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String>
+        {
+            { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" }
+        };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Filterable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

@@ -1,0 +1,62 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.UserModels
+@model IQueryable<SmsSentBox>
+@using OmniApp.Services.RepoInterfaces
+@inject ISmppGatewayService smppGatewayService
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    var userRoleId = ViewBag.UserRoleId;
+}
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.ReceivedDate).Formatted("{0:dd-MMM-yyyy}").Titled("Received Date").Sortable(false);
+        columns.Add(model => model.SenderId).Titled("SenderId").Sortable(false);
+        columns.Add(model => model.Number).Titled("Number").Sortable(false);
+        columns.Add(model => model.Message).Titled("Message").Sortable(false);
+        columns.Add(model => Enum.GetName(typeof(EnumChannelType), model.SmsType)).Titled("SmsType").Sortable(false);
+        columns.Add(model => model.DeliveryStatus).Titled("Delivery Status").Sortable(false);
+        columns.Add(model => model.DeliveryDate).Formatted("{0:dd-MMM-yyyy}").Titled("Delivery Date").Sortable(false);
+        columns.Add(model => Enum.GetName(typeof(EnumInterfaceType), model.Interface)).Titled("Interface").Sortable(false);
+        //columns.Add(model => model.SmsCost).Titled("Sms Cost");
+        columns.Add(model => model.SmsCost).Titled("SmsCost").Sortable(false)
+        .RenderedAs(model => "<span class=\' badge text-info bg-opacity-10 fs-xs \'>" + ((int)model.SmsCost).ToString() +"</span>")
+        .Encoded(false);
+        columns.Add(model => model.ErrorCode).Titled("ErrorCode").Sortable(false);
+        columns.Add(model => smppGatewayService.GetGatewayNameById(model.GatewayId).Result).Titled("Gateway").Sortable(false);
+        columns.Add(model => model.Reason).Titled("Reason").Sortable(false);
+        columns.Add(model => $"{model.MaskId} / {model.MessageId}")
+                   .Titled("Identification")
+                   .RenderedAs(model =>
+                       $"<div><strong>MaskId:</strong> {model.MaskId ?? "N/A"}<br /><strong>MessageId:</strong> {model.MessageId ?? "N/A"}</div>")
+                   .Encoded(false)
+                   .Sortable(false); columns.Add(model => $"{model.DLTEntityID} / {model.DLTTemplateID}/{model.TelemarketerID} ")
+                  .Titled("DLT Param")
+                  .RenderedAs(model =>
+                      $"<div><strong>PEID:</strong> {model.DLTEntityID ?? "N/A"}<br /><strong>TMID:</strong> {model.DLTTemplateID ?? "N/A"}<br /><strong>TelemarketerID:</strong> {model.TelemarketerID ?? "N/A"}</div>")
+                  .Encoded(false)
+                  .Sortable(false);
+        if (userRoleId == (int)EnumUserRoles.Admin)
+        {
+            columns.Add(model => "").Titled("Actions").Encoded(false).RenderedAs(model => $@"
+            <button class='btn btn-outline-primary btn-icon btn-sm' title='Bind Route' onclick='BindRoute({@model.UserId},""{@model.UniqueId}"");'><i class='fa fa-list'></i></button>"
+            );
+        }
+    })
+    @* .UsingUrl(Url.Action("SentSMSList", "SmsConfiguration", new { area = "Admin" })) *@
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+    .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

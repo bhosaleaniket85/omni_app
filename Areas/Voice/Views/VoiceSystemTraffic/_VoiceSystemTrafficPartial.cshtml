@@ -1,0 +1,91 @@
+﻿@using NonFactors.Mvc.Grid
+@model OmniApp.Domain.OutboundModel.StatisticsModels.SystemTrafficModel
+
+<style>
+    table {
+        text-align: center;
+    }
+</style>
+
+<div class="col-lg-12">
+    <h5>Voice System Traffic Analysis</h5>
+    <hr />
+</div>
+
+<div class="">
+    <button type="button" class="btn btn-outline-info float-start" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date range </button></br>
+</div>
+
+<br>
+<div class="accordion mt-2" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row mt-2">
+                    <div class="col-md-4">
+                        <label for="validationDefault01" class="form-label">Parent Username:</label>
+                        <select class="form-control form-select" id="FilterParentUsername" style="border-radius:5px;">
+                            <option value="" selected>Please Select</option>
+                            @if (ViewBag.ParentUserNames != null)
+                            {
+                                foreach (var ParentuserNames in ViewBag.ParentUserNames)
+                                {
+                                    <option value="@ParentuserNames">@ParentuserNames</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="validationDefault02" class="form-label">User Name:</label>
+                        <select class="form-control form-select" id="FilterUsername" style="border-radius:5px;">
+                            <option value="" selected>Please Select</option>
+                            @if (ViewBag.UserNames != null)
+                            {
+                                foreach (var userName in ViewBag.UserNames)
+                                {
+                                    <option value="@userName.Value">@userName.Text</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <br>
+                        <button class="btn btn-outline-primary mb-md-1" id="btnVoiceFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                        <button class="btn btn-outline-info mb-md-1" id="btnVoiceClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="voiceTraffic">
+    @Html.AjaxGrid(Url.Action("GetSystemTrafficList", "VoiceSystemTraffic", new { area = "Voice" }), new { id = "voice-grid" })
+
+</div>
+<!-- Modal -->
+<div class="modal fade" id="DataModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Voice Statistics Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="dvVoiceData">
+                    @await Html.PartialAsync("~/Areas/Voice/Views/VoiceSystemTraffic/_VoiceStatisticsData.cshtml")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<input type="hidden" id="hiddenSDate" value="" />
+<input type="hidden" id="hiddenEDate" value="" />
+

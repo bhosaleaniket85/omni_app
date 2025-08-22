@@ -1,0 +1,2401 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = OmniApp.UI
+build_property.RootNamespace = OmniApp.UI
+build_property.ProjectDir = C:\Users\Shreya\Desktop\qupy\Omni\OmniApp.UI\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\Shreya\Desktop\qupy\Omni\OmniApp.UI
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ArchiveReportCommon/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQXJjaGl2ZVJlcG9ydENvbW1vblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ArchiveReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQXJjaGl2ZVJlcG9ydFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/AutoComplete/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQXV0b0NvbXBsZXRlXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ClientLists/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2xpZW50TGlzdHNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ClientLists/_ClientWalletsInfo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2xpZW50TGlzdHNcX0NsaWVudFdhbGxldHNJbmZvLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ClientLists/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2xpZW50TGlzdHNcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ClientTreeList/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ2xpZW50VHJlZUxpc3RcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ContentWhiteList/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ29udGVudFdoaXRlTGlzdFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ContentWhiteList/_AddEditWhiteListContent.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ29udGVudFdoaXRlTGlzdFxfQWRkRWRpdFdoaXRlTGlzdENvbnRlbnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ContentWhiteList/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ29udGVudFdoaXRlTGlzdFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/Country/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ291bnRyeVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/Country/_AddOrEditCountry.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ291bnRyeVxfQWRkT3JFZGl0Q291bnRyeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/Country/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ291bnRyeVxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/CreditConfiguration/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ3JlZGl0Q29uZmlndXJhdGlvblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/CreditConfiguration/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ3JlZGl0Q29uZmlndXJhdGlvblxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/CreditConfiguration/_TransferFunds.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ3JlZGl0Q29uZmlndXJhdGlvblxfVHJhbnNmZXJGdW5kcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/CustomCDRUpdate/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ3VzdG9tQ0RSVXBkYXRlXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/CustomCDRUpdate/_ShowStatusCount.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcQ3VzdG9tQ0RSVXBkYXRlXF9TaG93U3RhdHVzQ291bnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/DateWiseStatistics/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGF0ZVdpc2VTdGF0aXN0aWNzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/DateWiseStatistics/_CommonSearchingPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGF0ZVdpc2VTdGF0aXN0aWNzXF9Db21tb25TZWFyY2hpbmdQYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/DeliveryBaseUserReports/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRGVsaXZlcnlCYXNlVXNlclJlcG9ydHNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/DLTBulkUploader/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRExUQnVsa1VwbG9hZGVyXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/DLTBulkUploader/_ColoumDropdown.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRExUQnVsa1VwbG9hZGVyXF9Db2xvdW1Ecm9wZG93bi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/EmailSendingConfiguration/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcRW1haWxTZW5kaW5nQ29uZmlndXJhdGlvblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/GlobalNumbers/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcR2xvYmFsTnVtYmVyc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/GlobalNumbers/_AddOrEditGlobalNumber.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcR2xvYmFsTnVtYmVyc1xfQWRkT3JFZGl0R2xvYmFsTnVtYmVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/GlobalNumbers/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcR2xvYmFsTnVtYmVyc1xfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/LowCredit/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTG93Q3JlZGl0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageAlerts/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlQWxlcnRzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageAlerts/_AddEditAlerts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlQWxlcnRzXF9BZGRFZGl0QWxlcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageAlerts/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlQWxlcnRzXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageChannel/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlQ2hhbm5lbFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageChannel/_AddEditChannel.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlQ2hhbm5lbFxfQWRkRWRpdENoYW5uZWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageChannel/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlQ2hhbm5lbFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageMissCallNumber/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlTWlzc0NhbGxOdW1iZXJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageMissCallNumber/_AddEditNumber.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlTWlzc0NhbGxOdW1iZXJcX0FkZEVkaXROdW1iZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageMissCallNumber/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlTWlzc0NhbGxOdW1iZXJcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageUserRates/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlVXNlclJhdGVzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageUserRates/_AddOrEditRates.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlVXNlclJhdGVzXF9BZGRPckVkaXRSYXRlcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageUserRates/_AddOrEditUserRates.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlVXNlclJhdGVzXF9BZGRPckVkaXRVc2VyUmF0ZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageUserRates/_RcsUserRatesIndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlVXNlclJhdGVzXF9SY3NVc2VyUmF0ZXNJbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageUserRoute/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlVXNlclJvdXRlXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageUserRoute/_AddChangeRoute.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlVXNlclJvdXRlXF9BZGRDaGFuZ2VSb3V0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/ManageUserRoute/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWFuYWdlVXNlclJvdXRlXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/MissCallConfiguration/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWlzc0NhbGxDb25maWd1cmF0aW9uXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/MissCallConfiguration/_AddMissCallCampaingConfig.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTWlzc0NhbGxDb25maWd1cmF0aW9uXF9BZGRNaXNzQ2FsbENhbXBhaW5nQ29uZmlnLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/MoConfiguration/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTW9Db25maWd1cmF0aW9uXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/MoConfiguration/_AddOrEditKeyword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTW9Db25maWd1cmF0aW9uXF9BZGRPckVkaXRLZXl3b3JkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/MoConfiguration/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTW9Db25maWd1cmF0aW9uXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/MoConfiguration/_SubKeywordGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcTW9Db25maWd1cmF0aW9uXF9TdWJLZXl3b3JkR3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/PushedCampaigns/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUHVzaGVkQ2FtcGFpZ25zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/RCSConfiguration/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUkNTQ29uZmlndXJhdGlvblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/RCSConfiguration/_AccountSetting.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUkNTQ29uZmlndXJhdGlvblxfQWNjb3VudFNldHRpbmcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/RCSConfiguration/_AddEditRCSAgent.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUkNTQ29uZmlndXJhdGlvblxfQWRkRWRpdFJDU0FnZW50LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/RCSConfiguration/_AgentGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUkNTQ29uZmlndXJhdGlvblxfQWdlbnRHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/RCSConfiguration/_AgentList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUkNTQ29uZmlndXJhdGlvblxfQWdlbnRMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/RCSConfiguration/_APIReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUkNTQ29uZmlndXJhdGlvblxfQVBJUmVwb3J0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/RCSConfiguration/_APIReportGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUkNTQ29uZmlndXJhdGlvblxfQVBJUmVwb3J0R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/RCSConfiguration/_DeliveryReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUkNTQ29uZmlndXJhdGlvblxfRGVsaXZlcnlSZXBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/RCSConfiguration/_DeliveryReportGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUkNTQ29uZmlndXJhdGlvblxfRGVsaXZlcnlSZXBvcnRHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/RCSConfiguration/_TemplateGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUkNTQ29uZmlndXJhdGlvblxfVGVtcGxhdGVHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/RCSConfiguration/_TemplateList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUkNTQ29uZmlndXJhdGlvblxfVGVtcGxhdGVMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SiteBranding/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU2l0ZUJyYW5kaW5nXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SMPPClient/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU01QUENsaWVudFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SMPPClient/_AddOrEditSMPPClient.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU01QUENsaWVudFxfQWRkT3JFZGl0U01QUENsaWVudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SMPPClient/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU01QUENsaWVudFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/SenderIdIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxTZW5kZXJJZEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/SentSMSReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxTZW50U01TUmVwb3J0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/TemplateIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxUZW1wbGF0ZUluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_AccountSetting.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfQWNjb3VudFNldHRpbmcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_AddOrEditSenderId.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfQWRkT3JFZGl0U2VuZGVySWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_AddOrEditSMPPClient.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfQWRkT3JFZGl0U01QUENsaWVudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_AddOrEditTemplate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfQWRkT3JFZGl0VGVtcGxhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_EditSentSMSStatus.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfRWRpdFNlbnRTTVNTdGF0dXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_LowCredit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfTG93Q3JlZGl0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_MessageManagement.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfTWVzc2FnZU1hbmFnZW1lbnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_SenderIdAndTemplate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfU2VuZGVySWRBbmRUZW1wbGF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_SenderIdGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfU2VuZGVySWRHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_SentSMSGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfU2VudFNNU0dyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_SMPPClientAccount.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfU01QUENsaWVudEFjY291bnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_SMPPClientGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfU01QUENsaWVudEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_TemplateGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfVGVtcGxhdGVHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_TrafficRouting.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfVHJhZmZpY1JvdXRpbmcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SmsConfiguration/_TrafficRoutingGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU21zQ29uZmlndXJhdGlvblxfVHJhZmZpY1JvdXRpbmdHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SpamKeywords/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3BhbUtleXdvcmRzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SpamKeywords/_AddEditKeywords.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3BhbUtleXdvcmRzXF9BZGRFZGl0S2V5d29yZHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SpamKeywords/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3BhbUtleXdvcmRzXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SystemCreditHistory/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3lzdGVtQ3JlZGl0SGlzdG9yeVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SystemCreditHistory/_Combined.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3lzdGVtQ3JlZGl0SGlzdG9yeVxfQ29tYmluZWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SystemCreditHistory/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3lzdGVtQ3JlZGl0SGlzdG9yeVxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SystemTraffic/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3lzdGVtVHJhZmZpY1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/SystemTraffic/_CommonSystemTrafficPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcU3lzdGVtVHJhZmZpY1xfQ29tbW9uU3lzdGVtVHJhZmZpY1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/UserManagement/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlck1hbmFnZW1lbnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/UserManagement/_AddUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlck1hbmFnZW1lbnRcX0FkZFVzZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/UserManagement/_Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlck1hbmFnZW1lbnRcX1Byb2ZpbGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/UserProductsConfiguration/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlclByb2R1Y3RzQ29uZmlndXJhdGlvblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/UserSenderIdRequest/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlclNlbmRlcklkUmVxdWVzdFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/UserSenderIdRequest/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlclNlbmRlcklkUmVxdWVzdFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/UserSenderIdRequest/_SenderIdRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlclNlbmRlcklkUmVxdWVzdFxfU2VuZGVySWRSZXF1ZXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/UserTemplateRequest/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlclRlbXBsYXRlUmVxdWVzdFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/UserTemplateRequest/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlclRlbXBsYXRlUmVxdWVzdFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/UserTemplateRequest/_SMSTemplateApproval.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVXNlclRlbXBsYXRlUmVxdWVzdFxfU01TVGVtcGxhdGVBcHByb3ZhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/ClickToCall.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXENsaWNrVG9DYWxsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/FileGallery.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXEZpbGVHYWxsZXJ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/Incoming.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXEluY29taW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/LowCredit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXExvd0NyZWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/OutGoing.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXE91dEdvaW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/TextToSpeech.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXFRleHRUb1NwZWVjaC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/_AddClickToCall.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXF9BZGRDbGlja1RvQ2FsbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/_AddIncoming.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXF9BZGRJbmNvbWluZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/_AddOutgoing.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXF9BZGRPdXRnb2luZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/_AddTextToSpeech.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXF9BZGRUZXh0VG9TcGVlY2guY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/_ClickToCallGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXF9DbGlja1RvQ2FsbEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/_EditCTCConfiguration.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXF9FZGl0Q1RDQ29uZmlndXJhdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/_FileGalleryGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXF9GaWxlR2FsbGVyeUdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/_IncomingGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXF9JbmNvbWluZ0dyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/_OutGoingGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXF9PdXRHb2luZ0dyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/_TextToSpeechGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXF9UZXh0VG9TcGVlY2hHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/VoiceConfiguration/_TTSTemplateGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcVm9pY2VDb25maWd1cmF0aW9uXF9UVFNUZW1wbGF0ZUdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/WhiteListNumber/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcV2hpdGVMaXN0TnVtYmVyXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/WhiteListNumber/_AddWhiteListNumber.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcV2hpdGVMaXN0TnVtYmVyXF9BZGRXaGl0ZUxpc3ROdW1iZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/WhiteListNumber/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcV2hpdGVMaXN0TnVtYmVyXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/WhiteListSenderId/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcV2hpdGVMaXN0U2VuZGVySWRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/WhiteListSenderId/_AddEditWhiteListSenderId.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcV2hpdGVMaXN0U2VuZGVySWRcX0FkZEVkaXRXaGl0ZUxpc3RTZW5kZXJJZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Admin/Views/WhiteListSenderId/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcV2hpdGVMaXN0U2VuZGVySWRcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/BlackListNumbers/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXEJsYWNrTGlzdE51bWJlcnNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/BlackListNumbers/_AddEditBlackListNumbers.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXEJsYWNrTGlzdE51bWJlcnNcX0FkZEVkaXRCbGFja0xpc3ROdW1iZXJzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/BlackListNumbers/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXEJsYWNrTGlzdE51bWJlcnNcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ChangePassword/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXENoYW5nZVBhc3N3b3JkXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ExportContacts/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXEV4cG9ydENvbnRhY3RzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ExportContacts/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXEV4cG9ydENvbnRhY3RzXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/Groups/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXEdyb3Vwc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/Groups/_AddEditGroup.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXEdyb3Vwc1xfQWRkRWRpdEdyb3VwLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/Groups/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXEdyb3Vwc1xfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ImportGroup/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXEltcG9ydEdyb3VwXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ManageAPI/ASPNETScript.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXE1hbmFnZUFQSVxBU1BORVRTY3JpcHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ManageAPI/CSHARPScript.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXE1hbmFnZUFQSVxDU0hBUlBTY3JpcHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ManageAPI/JAVAScript.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXE1hbmFnZUFQSVxKQVZBU2NyaXB0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ManageAPI/ManageAPICodes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXE1hbmFnZUFQSVxNYW5hZ2VBUElDb2Rlcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ManageAPI/ManageHTTPAPI.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXE1hbmFnZUFQSVxNYW5hZ2VIVFRQQVBJLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ManageAPI/ManageXMLAPI.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXE1hbmFnZUFQSVxNYW5hZ2VYTUxBUEkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ManageAPI/PHPScript.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXE1hbmFnZUFQSVxQSFBTY3JpcHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ManageAPI/_ParametersInfo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXE1hbmFnZUFQSVxfUGFyYW1ldGVyc0luZm8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ManageContacts/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXE1hbmFnZUNvbnRhY3RzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ManageContacts/_EditContacts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXE1hbmFnZUNvbnRhY3RzXF9FZGl0Q29udGFjdHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/ManageContacts/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXE1hbmFnZUNvbnRhY3RzXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Client/Views/MyProfile/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQ2xpZW50XFZpZXdzXE15UHJvZmlsZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/CampaignReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcQ2FtcGFpZ25SZXBvcnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/CampaignReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcQ2FtcGFpZ25SZXBvcnRcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ComposeSMS/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcQ29tcG9zZVNNU1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ComposeSMS/_DropdownOptions.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcQ29tcG9zZVNNU1xfRHJvcGRvd25PcHRpb25zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ComposeSMS/_FailOverData.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcQ29tcG9zZVNNU1xfRmFpbE92ZXJEYXRhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ComposeSMS/_FileUpload.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcQ29tcG9zZVNNU1xfRmlsZVVwbG9hZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ComposeSMS/_GroupGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcQ29tcG9zZVNNU1xfR3JvdXBHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ComposeSMS/_TemplateGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcQ29tcG9zZVNNU1xfVGVtcGxhdGVHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ComposeSMS/_TemplateTable.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcQ29tcG9zZVNNU1xfVGVtcGxhdGVUYWJsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/CreditHistory/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcQ3JlZGl0SGlzdG9yeVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/CreditHistory/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcQ3JlZGl0SGlzdG9yeVxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DailyCampaignActivity/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGFpbHlDYW1wYWlnbkFjdGl2aXR5XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DailyCampaignActivity/_CampaignGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGFpbHlDYW1wYWlnbkFjdGl2aXR5XF9DYW1wYWlnbkdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DailyCampaignActivity/_CampaignReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGFpbHlDYW1wYWlnbkFjdGl2aXR5XF9DYW1wYWlnblJlcG9ydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DailyCampaignActivity/_DeliveryReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGFpbHlDYW1wYWlnbkFjdGl2aXR5XF9EZWxpdmVyeVJlcG9ydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DailyCampaignActivity/_DeliveryReportGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGFpbHlDYW1wYWlnbkFjdGl2aXR5XF9EZWxpdmVyeVJlcG9ydEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DailyCampaignActivity/_ReScheduleSms.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGFpbHlDYW1wYWlnbkFjdGl2aXR5XF9SZVNjaGVkdWxlU21zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DailyCampaignActivity/_ScheduleGridReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGFpbHlDYW1wYWlnbkFjdGl2aXR5XF9TY2hlZHVsZUdyaWRSZXBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DailyCampaignActivity/_ScheduleReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGFpbHlDYW1wYWlnbkFjdGl2aXR5XF9TY2hlZHVsZVJlcG9ydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DeliveryMIS/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGVsaXZlcnlNSVNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DeliveryMIS/_DateWiseSMSStatistics.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGVsaXZlcnlNSVNcX0RhdGVXaXNlU01TU3RhdGlzdGljcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DeliveryMIS/_DeliveryGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGVsaXZlcnlNSVNcX0RlbGl2ZXJ5R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DeliveryMIS/_DeliveryIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGVsaXZlcnlNSVNcX0RlbGl2ZXJ5SW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DeliveryMIS/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGVsaXZlcnlNSVNcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DeliveryReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGVsaXZlcnlSZXBvcnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DeliveryReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGVsaXZlcnlSZXBvcnRcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DeliveryStatisticsInfo/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGVsaXZlcnlTdGF0aXN0aWNzSW5mb1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DeliveryStatisticsInfo/_DateRangeReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGVsaXZlcnlTdGF0aXN0aWNzSW5mb1xfRGF0ZVJhbmdlUmVwb3J0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DeliveryStatisticsInfo/_DeliveryGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGVsaXZlcnlTdGF0aXN0aWNzSW5mb1xfRGVsaXZlcnlHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/DeliveryStatisticsInfo/_DeliveryIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRGVsaXZlcnlTdGF0aXN0aWNzSW5mb1xfRGVsaXZlcnlJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/FileCampaignReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRmlsZUNhbXBhaWduUmVwb3J0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/FileCampaignReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcRmlsZUNhbXBhaWduUmVwb3J0XF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/GenerateAPI/BalanceAPI.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcR2VuZXJhdGVBUElcQmFsYW5jZUFQSS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/GenerateAPI/DeliveryAPI.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcR2VuZXJhdGVBUElcRGVsaXZlcnlBUEkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/GenerateAPI/SendSmsAPI.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcR2VuZXJhdGVBUElcU2VuZFNtc0FQSS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageAPI/ASPNETScript.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlQVBJXEFTUE5FVFNjcmlwdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageAPI/CSHARPScript.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlQVBJXENTSEFSUFNjcmlwdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageAPI/JAVAScript.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlQVBJXEpBVkFTY3JpcHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageAPI/ManageAPICodes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlQVBJXE1hbmFnZUFQSUNvZGVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageAPI/ManageHTTPAPI.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlQVBJXE1hbmFnZUhUVFBBUEkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageAPI/ManageXMLAPI.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlQVBJXE1hbmFnZVhNTEFQSS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageAPI/PHPScript.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlQVBJXFBIUFNjcmlwdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageAPI/_ParametersInfo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlQVBJXF9QYXJhbWV0ZXJzSW5mby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageSenderId/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlU2VuZGVySWRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageSenderId/_AddEditSenderId.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlU2VuZGVySWRcX0FkZEVkaXRTZW5kZXJJZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageSenderId/_ColumnDropdown.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlU2VuZGVySWRcX0NvbHVtbkRyb3Bkb3duLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageSenderId/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlU2VuZGVySWRcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageSenderId/_SenderIdBulkUploads.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlU2VuZGVySWRcX1NlbmRlcklkQnVsa1VwbG9hZHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageTemplate/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlVGVtcGxhdGVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageTemplate/_AddEditTemplate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlVGVtcGxhdGVcX0FkZEVkaXRUZW1wbGF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageTemplate/_ColumnDropdown.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlVGVtcGxhdGVcX0NvbHVtbkRyb3Bkb3duLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageTemplate/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlVGVtcGxhdGVcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ManageTemplate/_TemplateBulkUploads.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTWFuYWdlVGVtcGxhdGVcX1RlbXBsYXRlQnVsa1VwbG9hZHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/MyRoute/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTXlSb3V0ZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/MyRoute/_RouteList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcTXlSb3V0ZVxfUm91dGVMaXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/PauseCampaigns/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcUGF1c2VDYW1wYWlnbnNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/PauseCampaigns/_DeliveryStatusDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcUGF1c2VDYW1wYWlnbnNcX0RlbGl2ZXJ5U3RhdHVzRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/PauseCampaigns/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcUGF1c2VDYW1wYWlnbnNcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ScheduleCampaign/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcU2NoZWR1bGVDYW1wYWlnblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ScheduleCampaign/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcU2NoZWR1bGVDYW1wYWlnblxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/ScheduleCampaign/_ReScheduleSms.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcU2NoZWR1bGVDYW1wYWlnblxfUmVTY2hlZHVsZVNtcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/SenderIdReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcU2VuZGVySWRSZXBvcnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/SenderIdReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcU2VuZGVySWRSZXBvcnRcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/SmsArchiveReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcU21zQXJjaGl2ZVJlcG9ydFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/SmsArchiveReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcU21zQXJjaGl2ZVJlcG9ydFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/SmsSystemTraffic/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcU21zU3lzdGVtVHJhZmZpY1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/SmsSystemTraffic/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcU21zU3lzdGVtVHJhZmZpY1xfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/SmsSystemTraffic/_SMSSystemTrafficPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcU21zU3lzdGVtVHJhZmZpY1xfU01TU3lzdGVtVHJhZmZpY1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/SmsSystemTraffic/_UserSentSmsGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcU21zU3lzdGVtVHJhZmZpY1xfVXNlclNlbnRTbXNHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/SmsSystemTraffic/_UserSentSmsIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcU21zU3lzdGVtVHJhZmZpY1xfVXNlclNlbnRTbXNJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/TinyCampaignReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcVGlueUNhbXBhaWduUmVwb3J0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/TinyCampaignReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcVGlueUNhbXBhaWduUmVwb3J0XF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/TinyURLDetailReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcVGlueVVSTERldGFpbFJlcG9ydFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/EMAIL/Views/TinyURLDetailReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRU1BSUxcVmlld3NcVGlueVVSTERldGFpbFJlcG9ydFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Exchange/Views/AsteriskServer/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRXhjaGFuZ2VcVmlld3NcQXN0ZXJpc2tTZXJ2ZXJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Exchange/Views/AsteriskServer/_AddEditAsteriskServer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRXhjaGFuZ2VcVmlld3NcQXN0ZXJpc2tTZXJ2ZXJcX0FkZEVkaXRBc3Rlcmlza1NlcnZlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Exchange/Views/AsteriskServer/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRXhjaGFuZ2VcVmlld3NcQXN0ZXJpc2tTZXJ2ZXJcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Exchange/Views/CallingChannels/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRXhjaGFuZ2VcVmlld3NcQ2FsbGluZ0NoYW5uZWxzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Exchange/Views/CallingChannels/_AddOrEditCallingChannel.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRXhjaGFuZ2VcVmlld3NcQ2FsbGluZ0NoYW5uZWxzXF9BZGRPckVkaXRDYWxsaW5nQ2hhbm5lbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Exchange/Views/CallingChannels/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRXhjaGFuZ2VcVmlld3NcQ2FsbGluZ0NoYW5uZWxzXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Exchange/Views/PRINumbers/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRXhjaGFuZ2VcVmlld3NcUFJJTnVtYmVyc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Exchange/Views/PRINumbers/_AddOrEditPRINumber.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRXhjaGFuZ2VcVmlld3NcUFJJTnVtYmVyc1xfQWRkT3JFZGl0UFJJTnVtYmVyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Exchange/Views/PRINumbers/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcRXhjaGFuZ2VcVmlld3NcUFJJTnVtYmVyc1xfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/Agents/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXEFnZW50c1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/Agents/_AddOrEditAgent.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXEFnZW50c1xfQWRkT3JFZGl0QWdlbnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/Agents/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXEFnZW50c1xfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/CampaignInfo/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXENhbXBhaWduSW5mb1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/CampaignInfo/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXENhbXBhaWduSW5mb1xfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/Department/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXERlcGFydG1lbnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/Department/_AddOrEditDepartment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXERlcGFydG1lbnRcX0FkZE9yRWRpdERlcGFydG1lbnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/Department/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXERlcGFydG1lbnRcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/IVRCDRReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXElWUkNEUlJlcG9ydFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/IVRCDRReport/_AddRemarks.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXElWUkNEUlJlcG9ydFxfQWRkUmVtYXJrcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/IVRCDRReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXElWUkNEUlJlcG9ydFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/IVRStatistics/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXElWUlN0YXRpc3RpY3NcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/IVRStatistics/_CampaignList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXElWUlN0YXRpc3RpY3NcX0NhbXBhaWduTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/IVRStatistics/_IVRStatisticsCountView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXElWUlN0YXRpc3RpY3NcX0lWUlN0YXRpc3RpY3NDb3VudFZpZXcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/ManageCampaign/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXE1hbmFnZUNhbXBhaWduXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/ManageCampaign/_BalanceDetailGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXE1hbmFnZUNhbXBhaWduXF9CYWxhbmNlRGV0YWlsR3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/ManageCampaign/_CampaignDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXE1hbmFnZUNhbXBhaWduXF9DYW1wYWlnbkRldGFpbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/ManageCampaign/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXE1hbmFnZUNhbXBhaWduXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/MSCCodes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXE1TQ0NvZGVzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/MSCCodes/_AddOrEditMSCCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXE1TQ0NvZGVzXF9BZGRPckVkaXRNU0NDb2RlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/MSCCodes/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXE1TQ0NvZGVzXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/Remarks/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXFJlbWFya3NcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/Remarks/_AddOrEditRemark.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXFJlbWFya3NcX0FkZE9yRWRpdFJlbWFyay5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/IVR/Views/Remarks/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcSVZSXFZpZXdzXFJlbWFya3NcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/DeliveryStatistics/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xEZWxpdmVyeVN0YXRpc3RpY3NcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/DeliveryStatistics/_DateRangeReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xEZWxpdmVyeVN0YXRpc3RpY3NcX0RhdGVSYW5nZVJlcG9ydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/DeliveryStatistics/_DeliveryGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xEZWxpdmVyeVN0YXRpc3RpY3NcX0RlbGl2ZXJ5R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/DeliveryStatistics/_DeliveryIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xEZWxpdmVyeVN0YXRpc3RpY3NcX0RlbGl2ZXJ5SW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/DeliveryStatistics/_RCSDateWiseStatistics.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xEZWxpdmVyeVN0YXRpc3RpY3NcX1JDU0RhdGVXaXNlU3RhdGlzdGljcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/ManageRCSFlow/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xNYW5hZ2VSQ1NGbG93XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/ManageRCSFlow/_AddEditRCSFlow.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xNYW5hZ2VSQ1NGbG93XF9BZGRFZGl0UkNTRmxvdy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/ManageRCSFlow/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xNYW5hZ2VSQ1NGbG93XF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSAgents/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NBZ2VudHNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSAgents/UserAgentIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NBZ2VudHNcVXNlckFnZW50SW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSAgents/_AddEditRCSAgent.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NBZ2VudHNcX0FkZEVkaXRSQ1NBZ2VudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSAgents/_DownloadAgentDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NBZ2VudHNcX0Rvd25sb2FkQWdlbnREZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSAgents/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NBZ2VudHNcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSAgents/_RCSAgentRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NBZ2VudHNcX1JDU0FnZW50UmVxdWVzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSAgents/_UserIndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NBZ2VudHNcX1VzZXJJbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSCampaignReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NDYW1wYWlnblJlcG9ydFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSCampaignReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NDYW1wYWlnblJlcG9ydFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RcsCTAReports/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSY3NDVEFSZXBvcnRzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RcsCTAReports/_RcsCTAResponseIndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSY3NDVEFSZXBvcnRzXF9SY3NDVEFSZXNwb25zZUluZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSDailyCampaignActivity/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NEYWlseUNhbXBhaWduQWN0aXZpdHlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RcsDeliveryBaseUser/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSY3NEZWxpdmVyeUJhc2VVc2VyXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RcsDeliveryBaseUser/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSY3NEZWxpdmVyeUJhc2VVc2VyXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSDeliveryReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NEZWxpdmVyeVJlcG9ydFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSDeliveryReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NEZWxpdmVyeVJlcG9ydFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSSendMessage/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NTZW5kTWVzc2FnZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSSendMessage/_FailOverData.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NTZW5kTWVzc2FnZVxfRmFpbE92ZXJEYXRhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSSendMessage/_GroupGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NTZW5kTWVzc2FnZVxfR3JvdXBHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RcsSystemTraffic/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSY3NTeXN0ZW1UcmFmZmljXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RcsSystemTraffic/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSY3NTeXN0ZW1UcmFmZmljXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RcsSystemTraffic/_RCSSystemTrafficPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSY3NTeXN0ZW1UcmFmZmljXF9SQ1NTeXN0ZW1UcmFmZmljUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSTemplate/AddEditTemplate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NUZW1wbGF0ZVxBZGRFZGl0VGVtcGxhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSTemplate/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NUZW1wbGF0ZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSTemplate/UserTempIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NUZW1wbGF0ZVxVc2VyVGVtcEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSTemplate/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NUZW1wbGF0ZVxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSTemplate/_MobilePrivew.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NUZW1wbGF0ZVxfTW9iaWxlUHJpdmV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSTemplate/_RCSTemplateRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NUZW1wbGF0ZVxfUkNTVGVtcGxhdGVSZXF1ZXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSTemplate/_UserIndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NUZW1wbGF0ZVxfVXNlckluZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSUserManagement/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NVc2VyTWFuYWdlbWVudFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSUserManagement/_AddUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NVc2VyTWFuYWdlbWVudFxfQWRkVXNlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/RCSUserManagement/_Profile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xSQ1NVc2VyTWFuYWdlbWVudFxfUHJvZmlsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/SentBoxapiReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xTZW50Qm94YXBpUmVwb3J0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/SentBoxapiReport/_APIReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xTZW50Qm94YXBpUmVwb3J0XF9BUElSZXBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/SentBoxapiReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xTZW50Qm94YXBpUmVwb3J0XF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/RCSMessage/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUkNTTWVzc2FnZVxWaWV3c1xfVmlld0ltcG9ydHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/CampaignSummary/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xDYW1wYWlnblN1bW1hcnlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/CampaignSummary/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xDYW1wYWlnblN1bW1hcnlcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/DeliveryBaseUserRefund/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xEZWxpdmVyeUJhc2VVc2VyUmVmdW5kXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/DeliveryBaseUserRefund/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xEZWxpdmVyeUJhc2VVc2VyUmVmdW5kXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/ExportSenderId/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xFeHBvcnRTZW5kZXJJZFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/GatewayReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xHYXRld2F5UmVwb3J0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/ManageCustomDLR/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xNYW5hZ2VDdXN0b21ETFJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/ManageResellerDlr/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xNYW5hZ2VSZXNlbGxlckRsclxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/ManageResellerDlr/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xNYW5hZ2VSZXNlbGxlckRsclxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/MessageStatistics/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xNZXNzYWdlU3RhdGlzdGljc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/MessageStatistics/UsersSentMessagesReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xNZXNzYWdlU3RhdGlzdGljc1xVc2Vyc1NlbnRNZXNzYWdlc1JlcG9ydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/MessageStatistics/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xNZXNzYWdlU3RhdGlzdGljc1xfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/SearchReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xTZWFyY2hSZXBvcnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/SearchReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xTZWFyY2hSZXBvcnRcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Reports/Views/UserDeliveryRefund/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcUmVwb3J0c1xWaWV3c1xVc2VyRGVsaXZlcnlSZWZ1bmRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/EsmeConfig/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xFc21lQ29uZmlnXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/EsmeConfig/_AddEditGateway.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xFc21lQ29uZmlnXF9BZGRFZGl0R2F0ZXdheS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/EsmeConfig/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xFc21lQ29uZmlnXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/GatewayErrorCodes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xHYXRld2F5RXJyb3JDb2Rlc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/GatewayErrorCodes/_AddEditErrorCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xHYXRld2F5RXJyb3JDb2Rlc1xfQWRkRWRpdEVycm9yQ29kZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/GatewayErrorCodes/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xHYXRld2F5RXJyb3JDb2Rlc1xfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/SmppServices/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xTbXBwU2VydmljZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/SmscConfigs/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xTbXNjQ29uZmlnc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/SmscConfigs/_AddEditServer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xTbXNjQ29uZmlnc1xfQWRkRWRpdFNlcnZlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/SmscConfigs/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xTbXNjQ29uZmlnc1xfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/TrafficRouting/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xUcmFmZmljUm91dGluZ1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/TrafficRouting/_AddEditRouting.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xUcmFmZmljUm91dGluZ1xfQWRkRWRpdFJvdXRpbmcuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/TrafficRouting/_AddGatewaywithRoute.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xUcmFmZmljUm91dGluZ1xfQWRkR2F0ZXdheXdpdGhSb3V0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/TrafficRouting/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xUcmFmZmljUm91dGluZ1xfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SmppConfig/Views/TrafficRouting/_TrafficRouteList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU21wcENvbmZpZ1xWaWV3c1xUcmFmZmljUm91dGluZ1xfVHJhZmZpY1JvdXRlTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/CampaignReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXENhbXBhaWduUmVwb3J0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/CampaignReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXENhbXBhaWduUmVwb3J0XF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ComposeSMS/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXENvbXBvc2VTTVNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ComposeSMS/_DropdownOptions.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXENvbXBvc2VTTVNcX0Ryb3Bkb3duT3B0aW9ucy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ComposeSMS/_FailOverData.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXENvbXBvc2VTTVNcX0ZhaWxPdmVyRGF0YS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ComposeSMS/_FileUpload.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXENvbXBvc2VTTVNcX0ZpbGVVcGxvYWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ComposeSMS/_GroupGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXENvbXBvc2VTTVNcX0dyb3VwR3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ComposeSMS/_TemplateGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXENvbXBvc2VTTVNcX1RlbXBsYXRlR3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ComposeSMS/_TemplateTable.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXENvbXBvc2VTTVNcX1RlbXBsYXRlVGFibGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/CreditHistory/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXENyZWRpdEhpc3RvcnlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/CreditHistory/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXENyZWRpdEhpc3RvcnlcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DailyCampaignActivity/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERhaWx5Q2FtcGFpZ25BY3Rpdml0eVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DailyCampaignActivity/_CampaignGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERhaWx5Q2FtcGFpZ25BY3Rpdml0eVxfQ2FtcGFpZ25HcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DailyCampaignActivity/_CampaignReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERhaWx5Q2FtcGFpZ25BY3Rpdml0eVxfQ2FtcGFpZ25SZXBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DailyCampaignActivity/_DeliveryReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERhaWx5Q2FtcGFpZ25BY3Rpdml0eVxfRGVsaXZlcnlSZXBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DailyCampaignActivity/_DeliveryReportGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERhaWx5Q2FtcGFpZ25BY3Rpdml0eVxfRGVsaXZlcnlSZXBvcnRHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DailyCampaignActivity/_ReScheduleSms.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERhaWx5Q2FtcGFpZ25BY3Rpdml0eVxfUmVTY2hlZHVsZVNtcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DailyCampaignActivity/_ScheduleGridReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERhaWx5Q2FtcGFpZ25BY3Rpdml0eVxfU2NoZWR1bGVHcmlkUmVwb3J0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DailyCampaignActivity/_ScheduleReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERhaWx5Q2FtcGFpZ25BY3Rpdml0eVxfU2NoZWR1bGVSZXBvcnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DeliveryMIS/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERlbGl2ZXJ5TUlTXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DeliveryMIS/_DateWiseSMSStatistics.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERlbGl2ZXJ5TUlTXF9EYXRlV2lzZVNNU1N0YXRpc3RpY3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DeliveryMIS/_DeliveryGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERlbGl2ZXJ5TUlTXF9EZWxpdmVyeUdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DeliveryMIS/_DeliveryIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERlbGl2ZXJ5TUlTXF9EZWxpdmVyeUluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DeliveryMIS/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERlbGl2ZXJ5TUlTXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DeliveryReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERlbGl2ZXJ5UmVwb3J0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DeliveryReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERlbGl2ZXJ5UmVwb3J0XF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DeliveryStatisticsInfo/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERlbGl2ZXJ5U3RhdGlzdGljc0luZm9cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DeliveryStatisticsInfo/_DateRangeReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERlbGl2ZXJ5U3RhdGlzdGljc0luZm9cX0RhdGVSYW5nZVJlcG9ydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DeliveryStatisticsInfo/_DeliveryGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERlbGl2ZXJ5U3RhdGlzdGljc0luZm9cX0RlbGl2ZXJ5R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/DeliveryStatisticsInfo/_DeliveryIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXERlbGl2ZXJ5U3RhdGlzdGljc0luZm9cX0RlbGl2ZXJ5SW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/FileCampaignReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXEZpbGVDYW1wYWlnblJlcG9ydFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/FileCampaignReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXEZpbGVDYW1wYWlnblJlcG9ydFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/GenerateAPI/BalanceAPI.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXEdlbmVyYXRlQVBJXEJhbGFuY2VBUEkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/GenerateAPI/DeliveryAPI.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXEdlbmVyYXRlQVBJXERlbGl2ZXJ5QVBJLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/GenerateAPI/SendSmsAPI.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXEdlbmVyYXRlQVBJXFNlbmRTbXNBUEkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageAPI/ASPNETScript.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZUFQSVxBU1BORVRTY3JpcHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageAPI/CSHARPScript.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZUFQSVxDU0hBUlBTY3JpcHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageAPI/JAVAScript.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZUFQSVxKQVZBU2NyaXB0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageAPI/ManageAPICodes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZUFQSVxNYW5hZ2VBUElDb2Rlcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageAPI/ManageHTTPAPI.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZUFQSVxNYW5hZ2VIVFRQQVBJLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageAPI/ManageXMLAPI.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZUFQSVxNYW5hZ2VYTUxBUEkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageAPI/PHPScript.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZUFQSVxQSFBTY3JpcHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageAPI/_ParametersInfo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZUFQSVxfUGFyYW1ldGVyc0luZm8uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageSenderId/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZVNlbmRlcklkXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageSenderId/_AddEditSenderId.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZVNlbmRlcklkXF9BZGRFZGl0U2VuZGVySWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageSenderId/_ColumnDropdown.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZVNlbmRlcklkXF9Db2x1bW5Ecm9wZG93bi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageSenderId/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZVNlbmRlcklkXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageSenderId/_SenderIdBulkUploads.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZVNlbmRlcklkXF9TZW5kZXJJZEJ1bGtVcGxvYWRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageTemplate/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZVRlbXBsYXRlXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageTemplate/_AddEditTemplate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZVRlbXBsYXRlXF9BZGRFZGl0VGVtcGxhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageTemplate/_ColumnDropdown.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZVRlbXBsYXRlXF9Db2x1bW5Ecm9wZG93bi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageTemplate/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZVRlbXBsYXRlXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ManageTemplate/_TemplateBulkUploads.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE1hbmFnZVRlbXBsYXRlXF9UZW1wbGF0ZUJ1bGtVcGxvYWRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/MyRoute/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE15Um91dGVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/MyRoute/_RouteList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXE15Um91dGVcX1JvdXRlTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/PauseCampaigns/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFBhdXNlQ2FtcGFpZ25zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/PauseCampaigns/_DeliveryStatusDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFBhdXNlQ2FtcGFpZ25zXF9EZWxpdmVyeVN0YXR1c0RldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/PauseCampaigns/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFBhdXNlQ2FtcGFpZ25zXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ScheduleCampaign/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFNjaGVkdWxlQ2FtcGFpZ25cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ScheduleCampaign/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFNjaGVkdWxlQ2FtcGFpZ25cX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/ScheduleCampaign/_ReScheduleSms.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFNjaGVkdWxlQ2FtcGFpZ25cX1JlU2NoZWR1bGVTbXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/SenderIdReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFNlbmRlcklkUmVwb3J0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/SenderIdReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFNlbmRlcklkUmVwb3J0XF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/SmsArchiveReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFNtc0FyY2hpdmVSZXBvcnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/SmsArchiveReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFNtc0FyY2hpdmVSZXBvcnRcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/SmsSystemTraffic/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFNtc1N5c3RlbVRyYWZmaWNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/SmsSystemTraffic/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFNtc1N5c3RlbVRyYWZmaWNcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/SmsSystemTraffic/_SMSSystemTrafficPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFNtc1N5c3RlbVRyYWZmaWNcX1NNU1N5c3RlbVRyYWZmaWNQYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/SmsSystemTraffic/_UserSentSmsGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFNtc1N5c3RlbVRyYWZmaWNcX1VzZXJTZW50U21zR3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/SmsSystemTraffic/_UserSentSmsIndex.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFNtc1N5c3RlbVRyYWZmaWNcX1VzZXJTZW50U21zSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/TinyCampaignReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFRpbnlDYW1wYWlnblJlcG9ydFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/TinyCampaignReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFRpbnlDYW1wYWlnblJlcG9ydFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/TinyURLDetailReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFRpbnlVUkxEZXRhaWxSZXBvcnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/SMS/Views/TinyURLDetailReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcU01TXFZpZXdzXFRpbnlVUkxEZXRhaWxSZXBvcnRcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CampaignReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2FtcGFpZ25SZXBvcnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CampaignReport/_CampaignReportIndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2FtcGFpZ25SZXBvcnRcX0NhbXBhaWduUmVwb3J0SW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CampaignReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2FtcGFpZ25SZXBvcnRcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CampaignReport/_ViewCampaignReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2FtcGFpZ25SZXBvcnRcX1ZpZXdDYW1wYWlnblJlcG9ydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CampaignsFlow/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2FtcGFpZ25zRmxvd1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CampaignsFlow/_AddOrEditCampaignFlow.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2FtcGFpZ25zRmxvd1xfQWRkT3JFZGl0Q2FtcGFpZ25GbG93LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CampaignsFlow/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2FtcGFpZ25zRmxvd1xfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ClickToCallCampaign/CampaignDetailReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2xpY2tUb0NhbGxDYW1wYWlnblxDYW1wYWlnbkRldGFpbFJlcG9ydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ClickToCallCampaign/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2xpY2tUb0NhbGxDYW1wYWlnblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ClickToCallCampaign/_AddRemarks.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2xpY2tUb0NhbGxDYW1wYWlnblxfQWRkUmVtYXJrcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ClickToCallCampaign/_CampaignDetailGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2xpY2tUb0NhbGxDYW1wYWlnblxfQ2FtcGFpZ25EZXRhaWxHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ClickToCallCampaign/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2xpY2tUb0NhbGxDYW1wYWlnblxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ClickToCallCDR/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2xpY2tUb0NhbGxDRFJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ClickToCallCDR/_AddRemarks.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2xpY2tUb0NhbGxDRFJcX0FkZFJlbWFya3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ClickToCallCDR/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ2xpY2tUb0NhbGxDRFJcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CreateTTSTemplate/AddEditTemplate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ3JlYXRlVFRTVGVtcGxhdGVcQWRkRWRpdFRlbXBsYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CreateTTSTemplate/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ3JlYXRlVFRTVGVtcGxhdGVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CreateTTSTemplate/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ3JlYXRlVFRTVGVtcGxhdGVcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CreateTTSTemplate/_TTSTemplateRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ3JlYXRlVFRTVGVtcGxhdGVcX1RUU1RlbXBsYXRlUmVxdWVzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CtcDeliveryStatistics/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ3RjRGVsaXZlcnlTdGF0aXN0aWNzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CtcDeliveryStatistics/_DateWiseCTCStatistics.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ3RjRGVsaXZlcnlTdGF0aXN0aWNzXF9EYXRlV2lzZUNUQ1N0YXRpc3RpY3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CtcDeliveryStatistics/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ3RjRGVsaXZlcnlTdGF0aXN0aWNzXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CTCSchedule/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ1RDU2NoZWR1bGVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CTCSchedule/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ1RDU2NoZWR1bGVcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CTCSchedule/_ReScheduleCTC.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ1RDU2NoZWR1bGVcX1JlU2NoZWR1bGVDVEMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CuttingRefundReports/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ3V0dGluZ1JlZnVuZFJlcG9ydHNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/CuttingRefundReports/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcQ3V0dGluZ1JlZnVuZFJlcG9ydHNcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/DeliveryStatistics/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRGVsaXZlcnlTdGF0aXN0aWNzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/DeliveryStatistics/_DateWiseVoiceStatistics.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRGVsaXZlcnlTdGF0aXN0aWNzXF9EYXRlV2lzZVZvaWNlU3RhdGlzdGljcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/DeliveryStatistics/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRGVsaXZlcnlTdGF0aXN0aWNzXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/FileGallery/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRmlsZUdhbGxlcnlcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/FileGallery/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRmlsZUdhbGxlcnlcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/FlowBuilder/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRmxvd0J1aWxkZXJcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/FlowBuilder/_AgentTransfer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRmxvd0J1aWxkZXJcX0FnZW50VHJhbnNmZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/FlowBuilder/_AudioFile.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRmxvd0J1aWxkZXJcX0F1ZGlvRmlsZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/FlowBuilder/_AudioFileWithDynamicDTMF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRmxvd0J1aWxkZXJcX0F1ZGlvRmlsZVdpdGhEeW5hbWljRFRNRi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/FlowBuilder/_AudioFileWithGatherDTMF.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRmxvd0J1aWxkZXJcX0F1ZGlvRmlsZVdpdGhHYXRoZXJEVE1GLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/FlowBuilder/_AutoReply.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRmxvd0J1aWxkZXJcX0F1dG9SZXBseS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/FlowBuilder/_MissedCall.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRmxvd0J1aWxkZXJcX01pc3NlZENhbGwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/FlowBuilder/_TimeValidation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRmxvd0J1aWxkZXJcX1RpbWVWYWxpZGF0aW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/FlowBuilder/_VoiceRecording.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRmxvd0J1aWxkZXJcX1ZvaWNlUmVjb3JkaW5nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/FlowBuilder/_WebHookUrl.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRmxvd0J1aWxkZXJcX1dlYkhvb2tVcmwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/FollowupRemarkReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRm9sbG93dXBSZW1hcmtSZXBvcnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/FollowupRemarkReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcRm9sbG93dXBSZW1hcmtSZXBvcnRcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ManagePlans/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcTWFuYWdlUGxhbnNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ManagePlans/_AddOrEditPlanDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcTWFuYWdlUGxhbnNcX0FkZE9yRWRpdFBsYW5EZXRhaWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ManagePlans/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcTWFuYWdlUGxhbnNcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ManageSoundResources/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcTWFuYWdlU291bmRSZXNvdXJjZXNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ManageSoundResources/_FileApprovalRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcTWFuYWdlU291bmRSZXNvdXJjZXNcX0ZpbGVBcHByb3ZhbFJlcXVlc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ManageSoundResources/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcTWFuYWdlU291bmRSZXNvdXJjZXNcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/MyClickToCall/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcTXlDbGlja1RvQ2FsbFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/MyClickToCall/_EditCTCConfiguration.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcTXlDbGlja1RvQ2FsbFxfRWRpdENUQ0NvbmZpZ3VyYXRpb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/MyClickToCall/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcTXlDbGlja1RvQ2FsbFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/NdncBulkUpload/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcTmRuY0J1bGtVcGxvYWRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/OriginateCall/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcT3JpZ2luYXRlQ2FsbFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/OriginateClickToCall/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcT3JpZ2luYXRlQ2xpY2tUb0NhbGxcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/OriginateTtsCall/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcT3JpZ2luYXRlVHRzQ2FsbFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/PushedCampaigns/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcUHVzaGVkQ2FtcGFpZ25zXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ResendVoiceManager/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcUmVzZW5kVm9pY2VNYW5hZ2VyXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ResendVoiceManager/_CampaignList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcUmVzZW5kVm9pY2VNYW5hZ2VyXF9DYW1wYWlnbkxpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ResendVoiceManager/_VoiceStatisticsData.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcUmVzZW5kVm9pY2VNYW5hZ2VyXF9Wb2ljZVN0YXRpc3RpY3NEYXRhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ServerStatisticReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcU2VydmVyU3RhdGlzdGljUmVwb3J0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/ServerStatisticReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcU2VydmVyU3RhdGlzdGljUmVwb3J0XF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSCampaignReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTQ2FtcGFpZ25SZXBvcnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSCampaignReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTQ2FtcGFpZ25SZXBvcnRcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSCampaignReport/_ViewCampaignReport.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTQ2FtcGFpZ25SZXBvcnRcX1ZpZXdDYW1wYWlnblJlcG9ydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSCDRReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTQ0RSUmVwb3J0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSCDRReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTQ0RSUmVwb3J0XF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSDeliveryStatistics/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTRGVsaXZlcnlTdGF0aXN0aWNzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSDeliveryStatistics/_DateWiseTTSStatistics.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTRGVsaXZlcnlTdGF0aXN0aWNzXF9EYXRlV2lzZVRUU1N0YXRpc3RpY3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSDeliveryStatistics/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTRGVsaXZlcnlTdGF0aXN0aWNzXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSSchedule/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTU2NoZWR1bGVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSSchedule/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTU2NoZWR1bGVcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSSchedule/_ReScheduleTTS.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTU2NoZWR1bGVcX1JlU2NoZWR1bGVUVFMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSTemplateConfiguration/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTVGVtcGxhdGVDb25maWd1cmF0aW9uXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSTemplateConfiguration/_AddOrEditTemplateConfig.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTVGVtcGxhdGVDb25maWd1cmF0aW9uXF9BZGRPckVkaXRUZW1wbGF0ZUNvbmZpZy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSTemplateConfiguration/_TemplateConfigGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTVGVtcGxhdGVDb25maWd1cmF0aW9uXF9UZW1wbGF0ZUNvbmZpZ0dyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSTemplate/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTVGVtcGxhdGVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSTemplate/_AddOrEditTemplate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTVGVtcGxhdGVcX0FkZE9yRWRpdFRlbXBsYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/TTSTemplate/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVFRTVGVtcGxhdGVcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/UserWiseReport/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVXNlcldpc2VSZXBvcnRcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/UserWiseReport/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVXNlcldpc2VSZXBvcnRcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/VoiceReports/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVm9pY2VSZXBvcnRzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/VoiceReports/_ViewCommonGSAReportPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVm9pY2VSZXBvcnRzXF9WaWV3Q29tbW9uR1NBUmVwb3J0UGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/VoiceReports/_ViewScheduleReportPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVm9pY2VSZXBvcnRzXF9WaWV3U2NoZWR1bGVSZXBvcnRQYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/VoiceReports/_VoiceReportSearchPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVm9pY2VSZXBvcnRzXF9Wb2ljZVJlcG9ydFNlYXJjaFBhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/VoiceSchedule/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVm9pY2VTY2hlZHVsZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/VoiceSchedule/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVm9pY2VTY2hlZHVsZVxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/VoiceSchedule/_ReScheduleVoice.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVm9pY2VTY2hlZHVsZVxfUmVTY2hlZHVsZVZvaWNlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/VoiceStatistics/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVm9pY2VTdGF0aXN0aWNzXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/VoiceStatistics/_StatisticsCountView.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVm9pY2VTdGF0aXN0aWNzXF9TdGF0aXN0aWNzQ291bnRWaWV3LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/VoiceSystemTraffic/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVm9pY2VTeXN0ZW1UcmFmZmljXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/VoiceSystemTraffic/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVm9pY2VTeXN0ZW1UcmFmZmljXF9JbmRleEdyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/VoiceSystemTraffic/_VoiceStatisticsData.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVm9pY2VTeXN0ZW1UcmFmZmljXF9Wb2ljZVN0YXRpc3RpY3NEYXRhLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/Voice/Views/VoiceSystemTraffic/_VoiceSystemTrafficPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcVm9pY2VcVmlld3NcVm9pY2VTeXN0ZW1UcmFmZmljXF9Wb2ljZVN5c3RlbVRyYWZmaWNQYXJ0aWFsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/AgentList/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXEFnZW50TGlzdFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/AgentList/_AddOrEditAgent.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXEFnZW50TGlzdFxfQWRkT3JFZGl0QWdlbnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/AgentList/_AttributeList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXEFnZW50TGlzdFxfQXR0cmlidXRlTGlzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/AgentList/_ChannelList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXEFnZW50TGlzdFxfQ2hhbm5lbExpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/AgentList/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXEFnZW50TGlzdFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/Templatelibrary/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFRlbXBsYXRlbGlicmFyeVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/UnsubscribedNumbers/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFVuc3Vic2NyaWJlZE51bWJlcnNcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/UnsubscribedNumbers/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFVuc3Vic2NyaWJlZE51bWJlcnNcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/UserChatBox/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFVzZXJDaGF0Qm94XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/UserChatBox/_UserInfo.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFVzZXJDaGF0Qm94XF9Vc2VySW5mby5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WABAChannels/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBQkFDaGFubmVsc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WABAChannels/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBQkFDaGFubmVsc1xfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WAChatBotFlowBuilder/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBQ2hhdEJvdEZsb3dCdWlsZGVyXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WAChatBotFlowBuilder/_BotQuestionMessage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBQ2hhdEJvdEZsb3dCdWlsZGVyXF9Cb3RRdWVzdGlvbk1lc3NhZ2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WAChatBotFlowBuilder/_BotSendMessage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBQ2hhdEJvdEZsb3dCdWlsZGVyXF9Cb3RTZW5kTWVzc2FnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WAChatBotFlowBuilder/_BotSetMultiList.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBQ2hhdEJvdEZsb3dCdWlsZGVyXF9Cb3RTZXRNdWx0aUxpc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WAChatBotFlowBuilder/_EventTrigger.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBQ2hhdEJvdEZsb3dCdWlsZGVyXF9FdmVudFRyaWdnZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WAChatbotFlow/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBQ2hhdGJvdEZsb3dcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WAChatbotFlow/_AddOrEditFlow.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBQ2hhdGJvdEZsb3dcX0FkZE9yRWRpdEZsb3cuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WAChatbotFlow/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBQ2hhdGJvdEZsb3dcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WAContact/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBQ29udGFjdFxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WAContact/_AddOrEditContact.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBQ29udGFjdFxfQWRkT3JFZGl0Q29udGFjdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WAContact/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBQ29udGFjdFxfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WAQRCodes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBUVJDb2Rlc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WAQRCodes/_AddOrEditQRCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBUVJDb2Rlc1xfQWRkT3JFZGl0UVJDb2RlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WAQRCodes/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBUVJDb2Rlc1xfSW5kZXhHcmlkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WATemplate/AddEditTemplate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBVGVtcGxhdGVcQWRkRWRpdFRlbXBsYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WATemplate/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBVGVtcGxhdGVcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WATemplate/_ButtonComponent.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBVGVtcGxhdGVcX0J1dHRvbkNvbXBvbmVudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WATemplate/_CarouselComponent.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBVGVtcGxhdGVcX0Nhcm91c2VsQ29tcG9uZW50LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WATemplate/_IndexGrid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBVGVtcGxhdGVcX0luZGV4R3JpZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WATemplate/_SetupTemplate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBVGVtcGxhdGVcX1NldHVwVGVtcGxhdGUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Areas/WAMessage/Views/WATemplate/_TemplatePreview.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcV0FNZXNzYWdlXFZpZXdzXFdBVGVtcGxhdGVcX1RlbXBsYXRlUHJldmlldy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/MailTemplates/CreditActionTemplate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = TWFpbFRlbXBsYXRlc1xDcmVkaXRBY3Rpb25UZW1wbGF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/MailTemplates/ForgotPassEmail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = TWFpbFRlbXBsYXRlc1xGb3Jnb3RQYXNzRW1haWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/MailTemplates/LoginNotificationEmail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = TWFpbFRlbXBsYXRlc1xMb2dpbk5vdGlmaWNhdGlvbkVtYWlsLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/MailTemplates/NewRegUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = TWFpbFRlbXBsYXRlc1xOZXdSZWdVc2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/MailTemplates/RCSCampaignTemplateEmail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = TWFpbFRlbXBsYXRlc1xSQ1NDYW1wYWlnblRlbXBsYXRlRW1haWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/MailTemplates/TemplateApprovalRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = TWFpbFRlbXBsYXRlc1xUZW1wbGF0ZUFwcHJvdmFsUmVxdWVzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/MailTemplates/TemplateCreatedEmailNotification.cshtml]
+build_metadata.AdditionalFiles.TargetPath = TWFpbFRlbXBsYXRlc1xUZW1wbGF0ZUNyZWF0ZWRFbWFpbE5vdGlmaWNhdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/AdminHome/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5Ib21lXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/ApiHome/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXBpSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Approval/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXBwcm92YWxcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/AuthService/AccessDenied.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFNlcnZpY2VcQWNjZXNzRGVuaWVkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/AuthService/ForgotPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFNlcnZpY2VcRm9yZ290UGFzc3dvcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/AuthService/ResetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFNlcnZpY2VcUmVzZXRQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/AuthService/SignIn.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFNlcnZpY2VcU2lnbkluLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/AuthService/SignUp.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFNlcnZpY2VcU2lnblVwLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/AuthService/TwoFactorAuthorization.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFNlcnZpY2VcVHdvRmFjdG9yQXV0aG9yaXphdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/AuthService/_DisplayAddressPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0aFNlcnZpY2VcX0Rpc3BsYXlBZGRyZXNzUGFydGlhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Credit/_BalanceDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ3JlZGl0XF9CYWxhbmNlRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/DailyConsumption/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFpbHlDb25zdW1wdGlvblxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Dashboard/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Dashboard/_ctcDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXF9jdGNEYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Dashboard/_IvrDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXF9JdnJEYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Dashboard/_OverAllDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXF9PdmVyQWxsRGFzaGJvYXJkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Dashboard/_RcsDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXF9SY3NEYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Dashboard/_SMSDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXF9TTVNEYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Dashboard/_TTSDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXF9UVFNEYXNoYm9hcmQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Dashboard/_VoiceDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXF9Wb2ljZURhc2hib2FyZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Dashboard/_WhatsAppDashboard.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGFzaGJvYXJkXF9XaGF0c0FwcERhc2hib2FyZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/DeveloperTools/Swagger.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV2ZWxvcGVyVG9vbHNcU3dhZ2dlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Home/Service_Unavailable.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxTZXJ2aWNlX1VuYXZhaWxhYmxlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Navbar/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmF2YmFyXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Navbar/ProductSectionNavbarPage.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmF2YmFyXFByb2R1Y3RTZWN0aW9uTmF2YmFyUGFnZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Navbar/_ProductNavbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmF2YmFyXF9Qcm9kdWN0TmF2YmFyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Navbar/_ProductSectionNavbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmF2YmFyXF9Qcm9kdWN0U2VjdGlvbk5hdmJhci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/ProductsHome/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdHNIb21lXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/Components/ErrorWiseStatus/default.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcRXJyb3JXaXNlU3RhdHVzXGRlZmF1bHQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/Components/ProductNotification/defaultTest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXENvbXBvbmVudHNcUHJvZHVjdE5vdGlmaWNhdGlvblxkZWZhdWx0VGVzdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/MvcGrid/_Grid.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXE12Y0dyaWRcX0dyaWQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/MvcGrid/_Pager.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXE12Y0dyaWRcX1BhZ2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/MvcLookup/_Dialog.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXE12Y0xvb2t1cFxfRGlhbG9nLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/themes/default/_LayoutAnonymous.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXHRoZW1lc1xkZWZhdWx0XF9MYXlvdXRBbm9ueW1vdXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/themes/default/_ProductsLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXHRoZW1lc1xkZWZhdWx0XF9Qcm9kdWN0c0xheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/themes/OmniTheme1/_LayoutAnonymous.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXHRoZW1lc1xPbW5pVGhlbWUxXF9MYXlvdXRBbm9ueW1vdXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/themes/OmniTheme1/_ProductsLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXHRoZW1lc1xPbW5pVGhlbWUxXF9Qcm9kdWN0c0xheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/_LayoutForManageUser.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRGb3JNYW5hZ2VVc2VyLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/_Notifications.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9Ob3RpZmljYXRpb25zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/_PartialViewLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9QYXJ0aWFsVmlld0xheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/default/_DefaultLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXGRlZmF1bHRcX0RlZmF1bHRMYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-4lh384gcvu
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/default/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXGRlZmF1bHRcX0xheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = b-y47u8yxn35
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/themes/default/_DefaultLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXHRoZW1lc1xkZWZhdWx0XF9EZWZhdWx0TGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = b-h105dvj9jb
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/themes/default/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXHRoZW1lc1xkZWZhdWx0XF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-xc8mmshngg
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/themes/OmniTheme1/_DefaultLayout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXHRoZW1lc1xPbW5pVGhlbWUxXF9EZWZhdWx0TGF5b3V0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = b-s27t5ya6kw
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/themes/OmniTheme1/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXHRoZW1lc1xPbW5pVGhlbWUxXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-0naz97hv5c
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-f4fwiku2rt
+
+[C:/Users/Shreya/Desktop/qupy/Omni/OmniApp.UI/Views/Shared/_LayoutAnonymous.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXRBbm9ueW1vdXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = b-6bu0gilx1j

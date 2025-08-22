@@ -1,0 +1,176 @@
+﻿@using NonFactors.Mvc.Grid
+@model OmniApp.Data.DBModels.CampaignsFlow
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<style>
+    table{
+        text-align: center;
+    }
+</style>
+<div class="col-lg-12">
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">VoiceCampaign Flow</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Voice</a></li>
+                    <li class="breadcrumb-item text-primary"><a href="#">My Campaign Flow</a></li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+        </div>
+    </div>
+   @*  <img src="~/images/edit.png" /> *@
+    <hr>
+    <div class="row">
+        <div class="col-md-6">
+            <!-- Button trigger modal -->
+            <button type="button" class="btn btn-outline-info btn-sm" data-bs-toggle="modal" id="addCampaignFlow"
+                    data-bs-target="#mdlAddEditCampaignFlow">
+                <i class="fa fa-plus pe-lg-2"></i> Add Flow
+            </button>
+        </div>
+    </div>
+    <div class="accordion mt-2" id="DataFilter">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                <div class="accordion-body">
+                    <form id="frmFilter" class="row mt-2">
+                        <div class="col-md-4">
+                            <label for="validationDefault01" class="form-label">CampaignName</label>
+                            <input type="text" class="form-control" id="CampaignFlowName" value="" required>
+                        </div>
+                        <div class="col-md-4 mt-3 mt-md-4" >          
+                 @* <br> *@
+                            <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                            <button class="btn btn-outline-info mb-1" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                       
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    @Html.AjaxGrid(Url.Action("CampaignFlowList", "CampaignsFlow", new { area = "Voice" }))
+</div>
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditCampaignFlow" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog   modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel"> Add Campaign</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditCampaignFlow">
+                @await Html.PartialAsync("_AddOrEditCampaignFlow")
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+                <script>
+                    function clearForm($form) {
+                            debugger;
+                            $form.find(':input').val('');
+                            $form.find(':checkbox, :radio').prop('checked', false);
+                        }
+
+                    $('#addCampaignFlow').click(function () {
+                        debugger;
+                        clearForm($("#AddOrEditForm"));
+                        $('#staticBackdropLabel').text('Add Voice Campaign');
+                        //$('#VoiceCampaignFlowType').prop('disabled', false);
+                        $('#mdlAddEditCampaignFlow').modal('show');
+                    });
+
+                    const btnFilter = document.getElementById('btnFilter');
+                    const btnClear = document.getElementById('btnClear');
+                    const FilterPlanName = document.getElementById('CampaignFlowName');
+
+                    btnFilter.addEventListener('click', e => {
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        grid.url.searchParams.set("CampaignFlowName", FilterPlanName.value);
+                        grid.reload();
+                    })
+
+                    btnClear.addEventListener('click', e => {
+                        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                        FilterPlanName.value = "";
+                        grid.url.searchParams.set("CampaignFlowName", FilterPlanName.value);
+                        grid.reload();
+                    });
+
+                    function OnEditActoinClicked(id) {
+                        var PlaceHolderElement = $('#dvAddEditCampaignFlow');
+                        var url = "@Url.Action("GetCampaignFlow", "CampaignsFlow", new { area = "Voice" })";
+                        PlaceHolderElement.empty();
+                        let formData = {
+                            CampaignFlowId: id,
+                        };
+                        $.get(url, formData, function (data) {
+                            PlaceHolderElement.html(data);
+                            //$('#VoiceCampaignFlowType').prop('disabled', true);
+                            var data = document.getElementById('mdlAddEditCampaignFlow');
+                        $('#staticBackdropLabel').text('Edit Campaign');
+                            $('#mdlAddEditCampaignFlow').modal('show')
+                        });
+                    }
+
+                 function OnDeleteActionClicked(id) {
+                    Swal.fire({
+                        title: 'Are you sure?',
+                        text: 'Do you really want to delete this item?',
+                        icon: 'warning',
+                        showCancelButton: true,
+                        confirmButtonColor: '#d33',
+                        cancelButtonColor: '#3085d6',
+                        confirmButtonText: 'Yes, delete it!',
+                        cancelButtonText: 'Cancel'
+                    }).then((result) => {
+                        if (result.isConfirmed) {
+                            $.ajax({
+                                type: "POST",
+                                url: '@Url.Action("DeleteCampaignFlow", "CampaignsFlow", new { area = "Voice" })',
+                                data: { VoiceCampaignFlowId: id },
+                                success: function (data) {
+                                    showNotification('success', data.message);
+                                    const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                                    grid.reload();
+                                },
+                                error: function (xhr, status, error) {
+                                    showNotification('danger', 'Error ' + error);
+                                }
+                            });
+                        }
+                    });
+                }
+
+                    function updateHiddenField(fieldName) {
+                        debugger;
+                        var checkbox = document.getElementById('checkbox' + fieldName);
+                        var hiddenField = document.getElementById('hidden' + fieldName);
+                        hiddenField.value = checkbox.checked ? 'true' : 'false';
+                    }
+                </script>
+}

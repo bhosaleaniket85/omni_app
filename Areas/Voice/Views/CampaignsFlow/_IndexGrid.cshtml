@@ -1,0 +1,42 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<CampaignsFlow>
+@using OmniApp.Domain.Commons
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.CreatedOn.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("Created");
+        columns.Add(model => $"<a style='color:#49b1e3;' class=\"btn-outline btn-icon \" href='/Voice/FlowBuilder/Index?id=" + model.CampaignFlowId + "'><i class='fa-solid fa-bezier-curve'></i>&nbsp;<strong>" + model.CampaignFlowName + "</strong></a>").Titled("CampaignFlowName").Encoded(false).Titled("Campaign Flow Name");
+        columns.Add(model => model.Status)
+              .Titled("Status")
+              .RenderedAs(model =>
+              {
+                  if (model.Status == true)
+                  {
+                      return "<i class='fa-solid fa-circle-check text-primary'></i> <span class='text-primary'>Active</span> ";
+                  }
+                  else
+                  {
+                      return "<i class='fa-solid fa-circle-xmark text-danger'></i> <span class='text-danger'>Inactive</span> ";
+                  }
+              }).Sortable(false)
+              .Encoded(false);
+        var flowTypeDict = EnumHelper.GetEnumCampaignFlowType();
+        columns.Add(model => flowTypeDict[(int)model.CampaignFlowType]).Titled("FlowType");
+        columns.Add(model => model.ModifiedOn.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("Modified");
+        columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-info btn-icon mb-1 me-0 me-md-1\" aria-label=\"Bookmark\" onclick=\"OnEditActoinClicked({model.CampaignFlowId})\"> <i class=\"fa fa-pencil\"></i></button><button type=\"button\" class=\"btn btn-outline-danger btn-icon mb-1\" aria-label=\"Bookmark\" onclick=\"OnDeleteActionClicked({model.CampaignFlowId}); \"> <i class=\"fa fa-trash-can\"></i></button>").Encoded(false).Titled("Action");
+    })
+    .Empty("No data found")
+      .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)
+

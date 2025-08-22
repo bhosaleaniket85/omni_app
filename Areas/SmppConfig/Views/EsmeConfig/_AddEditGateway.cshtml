@@ -1,0 +1,201 @@
+﻿@using OmniApp.Data.DBModels
+@model Gateways
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+}
+<style>
+    .labelcl {
+        color: #37715d;
+    }
+</style>
+<form asp-area="SmppConfig" asp-controller="EsmeConfig" asp-action="AddOrEditGateway" method="post" id="AddOrEditForm">
+    @Html.AntiForgeryToken()
+    <label class="mb-2 labelcl"><b>Configuration Details</b></label>
+    <div class="row">
+        <input type="hidden" class="form-control" asp-for="GatewayId">
+
+        <div class="col-md-6 ">
+            <label asp-for="GatewayName" class="">Gateway Name</label>
+            <input class="form-control" type="text" asp-for="GatewayName" name="GatewayName" data-errormessage="Enter Gateway Name" placeholder="" required>
+        </div>
+        <div class="col-md-6 ">
+            <label asp-for="IPAddress" class="">IP Address</label>
+            <input class="form-control" type="text" asp-for="IPAddress" name="IPAddress" placeholder="" data-errormessage="Enter IP Address" required>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 ">
+            <label asp-for="SystemId" class="">System Id</label>
+            <input class="form-control" type="text" asp-for="SystemId" data-errormessage="Enter SystemId" name="SystemId" placeholder="" required>
+        </div>
+        <div class="col-md-4 ">
+            <label asp-for="Password" class="">Password</label>
+            <input class="form-control" type="text" asp-for="Password" name="Password" data-errormessage="Enter Password" placeholder="" required>
+        </div>
+        <div class="col-md-4 ">
+            <br />
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" asp-for="IsActive" value="true" />
+                <label class="form-check-label" for="IsActive">Active</label>
+            </div>
+        </div>
+
+
+    </div>
+    <br>
+    <hr />
+    <label class="mb-3 labelcl"><b>Gateway Properties</b></label>
+    <div class="row">
+        <div class="col-md-4">
+            <label asp-for="OpenTime" class="">OpenTime</label>
+            <input class="form-control" type="text" asp-for="OpenTime" name="OpenTime" placeholder="">
+        </div>
+        <div class="col-md-4">
+            <label asp-for="CloseTime" class=" ">CloseTime</label>
+            <input class=" form-control" type="text" asp-for="CloseTime" name="CloseTime" placeholder="">
+        </div>
+        <div class="col-md-4">
+            <label asp-for="GsmEncoding" class="">Gsm Encoding</label>
+            <select class=" form-select" asp-for="GsmEncoding" required name="GsmEncoding">
+                <option value="">Select Encoding</option>
+                <option value="1">GSM 7bit</option>
+                <option value="2">Default</option>
+            </select>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4 ">
+            <label asp-for="KeepAliveInterval" class="">KeepAliveInterval</label>
+            <input class=" form-control" type="text" asp-for="KeepAliveInterval" name="KeepAliveInterval" placeholder="">
+        </div>
+        <div class="col-md-4 ">
+            <label asp-for="WindowSize" class="">Window Size</label>
+            <input class=" form-control" type="text" asp-for="WindowSize" name="WindowSize" placeholder="">
+        </div>
+        <div class="col-md-4 ">
+            <label asp-for="InterfaceVersion" class="">Interface Version</label>
+            <select class=" form-control" asp-for="InterfaceVersion" name="InterfaceVersion">
+                <option value="3.4">3.4</option>
+                <option value="3.3">3.3</option>
+            </select>
+        </div>
+    </div>
+    <br>
+    <hr />
+
+    <label class="mb-2 labelcl"><b>Sessions</b></label>
+    <div class="row ">
+        <div class="col-md-3 ">
+            <label asp-for="AddressNPI" class="">Address NPI</label>
+            <input type="text" class=" form-control" asp-for="AddressNPI" required name="AddressNPI" placeholder="">
+        </div>
+        <div class="col-md-3 ">
+            <label asp-for="AddressTON" class="">Address TON</label>
+            <input type="text" class=" form-control" asp-for="AddressTON" required name="AddressTON" placeholder="">
+        </div>
+        <div class="col-md-3 ">
+            <label asp-for="DestAddressNPI" class="">DestAddress NPI</label>
+            <input type="text" class=" form-control" asp-for="DestAddressNPI" required name="DestAddressNPI" placeholder="">
+        </div>
+        <div class="col-md-3 ">
+            <label asp-for="DestAddressTON" class="">DestAddress TON</label>
+            <input type="text" class=" form-control" asp-for="DestAddressTON" required name="DestAddressTON" placeholder="">
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <input type="checkbox" onchange="ShowHideUser(this);" class="checkbox__input" id="Transceiver" name="Transceiver">
+            <label for="chkTransceiver">Transceiver</label>
+        </div>
+        <div class="col-md-4 mb-4">
+            <input type="checkbox" onchange="ShowHideTransmitterReceiver(this);" class="checkbox__input" name="TransmitterReceiver" id="TransmitterReceiver">
+            <label for="chkTransmitterReceiver">Transmitter & Receiver</label>
+        </div>
+    </div>
+    <div class="row" id="dvTX" style="display:none;">
+        <div class="col-md-4 mb-4 input-container">
+            <input type="text" asp-for="TxSessions" name="TxSessions" class="input-field form-control" placeholder="" />
+            <label asp-for="TxSessions" class="input-label form-label">Tx Sessions</label>
+
+        </div>
+        <div class="col-md-4 mb-4 input-container">
+            <input type="text" asp-for="RxSessions" name="RxSessions" class="input-field form-control" placeholder="" />
+            <label asp-for="RxSessions" class="input-label form-label">Rx Session</label>
+        </div>
+    </div>
+    <div class="row" id="dvTransRecevier" style="display:none;">
+        <div class="col-md-4 mb-4 input-container">
+            <input type="text" asp-for="TxPort" name="TxPort" class="input-field form-control" placeholder="" />
+            <label asp-for="TxPort" class="input-label form-label">TxPort</label>
+        </div>
+        <div class="col-md-4 mb-4 input-container">
+            <input type="text" asp-for="RxPort" name="RxPort" class="input-field form-control" placeholder="" />
+            <label asp-for="RxPort" class="input-label form-label">RxPort</label>
+
+        </div>
+    </div>
+    <hr />
+
+    <label class="mb-2 labelcl"><b>Other</b></label>
+    <div class="row">
+        <div class="col-md-3 ">
+            <label asp-for="SourceAddressPrefix" class="">Source Address Prefix</label>
+            <input class="form-control" type="text" asp-for="SourceAddressPrefix" name="SourceAddressPrefix" placeholder="">
+        </div>
+        <div class="col-md-3 ">
+            <label asp-for="SystemType" class="">System Type</label>
+            <input class="form-control" type="text" asp-for="SystemType" name="SystemType" required placeholder="">
+        </div>
+       @*  <div class="col-md-3 ">
+            <label asp-for="DefaultSenderId" class="">Default SenderId</label>
+            <input type="text" asp-for="DefaultSenderId" name="DefaultSenderId" class="form-control" placeholder="">
+        </div> *@
+        <div class="col-md-3 ">
+            <label asp-for="TelemarketerId" class="">TelemarketerId</label>
+            <input type="text" asp-for="TelemarketerId" name="TelemarketerId" class="form-control" placeholder="">
+        </div>
+    </div>
+    <br>
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" asp-for="AsyncMode" value="true" />
+                <label class="form-check-label" for="AsyncMode">AsyncMode</label>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" asp-for="ValidityPeriod" value="true" />
+                <label class="form-check-label" for="IsDLTGateway">Validity Period</label>
+            </div>
+        </div>
+        @* <div class="col-md-3 mb-4">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" asp-for="IsCommonTemplateGateway" value="true" />
+                <label class="form-check-label" for="IsCommonTemplateGateway">IsCommonTemplateGateway</label>
+            </div>
+        </div> *@
+        <div class="col-md-3 mb-4">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" asp-for="IsHashGateway" value="true" />
+                <label class="form-check-label" for="IsHashGateway">IsHashGateway</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-footer">
+        <button class="btn btn-secondary w-100 w-sm-auto mb-3 mb-sm-0" type="button" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary w-100 w-sm-auto ms-sm-3" type="submit">Save</button>
+    </div>
+
+
+</form>
+
+<script src="~/projectlibs/commonjs/commonaddeditgridresolvejs.js"></script>
+<script>
+    $(document).ready(function () {
+        // Used for add edit grid reload problem
+        bindFormSubmissionGridResolve('#AddOrEditForm', '#mdlAddEditGateway');
+    });
+</script>

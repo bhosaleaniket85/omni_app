@@ -1,0 +1,50 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<SenderIds>
+@using OmniApp.Domain.Commons
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        @*         columns.Add(model => Html.CheckBox("Check_" + model.UserId)).Titled(Html.CheckBox("CheckAll"));*@
+        columns.Add(model => model.SenderId).Titled("SenderId").Sortable(true);
+        columns.Add(model => model.Purpose).Titled("Purpose").Sortable(true);
+        columns.Add(model => Enum.GetName(typeof(SmsSenderIdType), model.SenderIdType)).Titled("Type").Sortable(true);
+        columns.Add(model => model.EntityId).Titled("EntityId");
+        columns.Add(model => model.Status)
+                   .Titled("Status")
+                   .RenderedAs(model =>
+                   {
+                       if (model.Status == 1)
+                       {
+                           return "<span class=\" badge text-success  bg-opacity-10  fs-xs   \"><i class='fa-solid fa-circle-check'></i> Approved </span>";
+                       }
+                       else if (model.Status == 2)
+                       {
+                           return "<span class=\" badge text-danger  bg-opacity-10  fs-xs \"><i class='fa-solid fa-circle-xmark'></i> Rejected </span>";
+                       }
+                       else
+                       {
+                           return "<span class=\" badge text-info  bg-opacity-10  fs-xs \"><i class='fa-solid fa-clock'></i> Pending </span>";
+                       }
+                   })
+                   .Encoded(false);
+        columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-info btn-icon\" aria-label=\"Bookmark\" onclick=\"OnEditActionClicked({model.SenderUserId})\" title=\"Edit\"> <i class=\"fa fa-pencil\"></i> </button> &nbsp; <button type=\"button\" class=\"btn btn-outline-danger btn-icon\" aria-label=\"Bookmark\" onclick='OnDeleteActionClicked({model.SenderUserId});' \" title=\"Delete\"><i class=\"fa fa-trash-can\"></i> </lord-icon></button>").Encoded(false).Titled("Action");
+
+    })
+     .UsingUrl(Url.Action("SenderList", "ManageSenderId"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+)
+

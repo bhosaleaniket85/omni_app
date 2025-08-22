@@ -1,0 +1,43 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.OutboundModel.StatisticsModels
+@model IQueryable<DeliveryInfoStatus>
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@{
+    var currentArea = ViewContext.RouteData.Values["area"]?.ToString();
+    var usernames = ViewBag.Usernames as Dictionary<long, string> ?? new Dictionary<long, string>();
+}
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.UserId).Titled("User Name").Sortable(true).RenderedAs(model => {var username = usernames.ContainsKey(model.UserId) ? usernames[model.UserId] : "Unknown";
+                     return "<span class='badge text-danger bg-opacity-10 fs-xs'>" + username + "</span>";
+                 })
+                 .Encoded(false);
+        columns.Add(model => model.DateTimeStamp).Titled("Date").Sortable(true).RenderedAs(model => "<strong>" + model.DateTimeStamp.ToString("dd MMMM yyyy | hh:mm:ss tt") + "</strong>").Encoded(false);
+        columns.Add(model => model.TotalCost).Titled("Cost").RenderedAs(model => "<span style='color: #7DE8C3'><strong>" + model.TotalCost + "</strong></span>").Sortable(true).Encoded(false);
+        columns.Add(model => model.Answered).Titled("Answered").RenderedAs(model => "<span style='color: #3ec182'><strong>" + model.Answered + "</strong></span>").Sortable(true).Encoded(false);
+        columns.Add(model => model.Pending).Titled("Pending").RenderedAs(model => "<span style='color: #f4bd16'><strong>" + model.Pending + "</strong></span>").Sortable(true).Encoded(false);
+        columns.Add(model => model.Busy).Titled("Busy").RenderedAs(model => "<span style='color: #ea8a26'><strong>" + model.Busy + "</strong></span>").Sortable(true).Encoded(false);
+        columns.Add(model => model.Blocked).Titled("Blocked").RenderedAs(model => "<span style='color: #238ad7'><strong>" + model.Blocked + "</strong></span>").Sortable(true).Encoded(false);
+        columns.Add(model => model.Rejected).Titled("Rejected").RenderedAs(model => "<span style='color: #5d30cf'><strong>" + model.Rejected + "</strong></span>").Sortable(true).Encoded(false);
+        columns.Add(model => model.Other).Titled("Other").RenderedAs(model => "<span style='color: #c1347a'><strong>" + model.Other + "</strong></span>").Sortable(true).Encoded(false);
+        columns.Add(model => model.Total).Titled("Total").RenderedAs(model => "<span style='color: #ef1f10'><strong>" + model.Total + "</strong></span>").Sortable(true).Encoded(false);
+    })
+    .UsingUrl(Url.Action("DeliveryStatisticsList", "DeliveryStatistics"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+    .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<int, string> { { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows ??0;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = Model.Any() ? Model.Count() : 10;
+    })
+    .Sortable()
+)

@@ -1,0 +1,291 @@
+﻿@model OmniApp.Domain.OutboundModel.BotModels.TimeValidationModel
+
+<style>
+    .mb-3 .d-flex {
+        margin-bottom: 1.7rem !important;
+    }
+</style>
+
+<form id="frmTimeValidationBot">
+    @if (Model != null)
+    {
+        @Html.HiddenFor(a => a.DayTimeOptionData)
+        @Html.HiddenFor(a => a.NodeId)
+        @Html.HiddenFor(a => a.FlowType)
+        @Html.HiddenFor(a => a.FlowChatBotId)
+        @Html.HiddenFor(a => a.FromNodeId)
+        @Html.HiddenFor(a => a.ToNodeId)
+        @Html.HiddenFor(a => a.FromOptionId)
+        @Html.HiddenFor(a => a.ToOptionId)
+    }
+    <!-- Node Info -->
+    <div class="alert alert-info d-flex" role="alert">
+        <i class="fa-solid fa-circle-info lead me-2 me-sm-3"></i>
+        <div class="text-break">
+            <p class="mb-2" style="text-align: justify;">When the caller reaches this action, they will Validate for <span class="fw-semibold"> Day and Time</span> is Valid or not. If Valid Then Extecute Furture Action.</p>
+        </div>
+    </div>
+    <!-- Node Text Title -->
+    <div class="mb-3 mt-3">
+        <label>Node Text Title To Be Display :<code>*</code></label>
+        @Html.TextBoxFor(a => a.BotTitle, new { @class = "form-control" })
+        <div class="form-text">The header name of the node.</div>
+    </div>
+    <!-- Upload SoundFile -->
+    <div class="col-sm-12">
+        <button class="btn btn-outline-primary w-100 mb-3" type="button" data-bs-toggle="modal" data-bs-target="#mdlUploadFile" id="addFile">Upload File</button>
+    </div>
+    <!-- Time Validation Input Controls -->
+    <section class="border-0 mb-4" id="accordion-default">
+        <div class="tab-content">
+            <div class="tab-pane fade show active" id="preview1" role="tabpanel" style="max-width: 44rem;">
+                <div class="accordion" id="accordionDefault">
+                    <div class="accordion-item">
+                        <h3 class="accordion-header" id="headingOne">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">Set OpenTime-CloseTime</button>
+                        </h3>
+                        <div class="accordion-collapse collapse show" id="collapseOne" aria-labelledby="headingOne" data-bs-parent="#accordionDefault">
+                            <div class="accordion-body fs-sm" style="margin-top:15px">
+                                <!-- Template for each day -->
+                                <div data-bind="foreach: dayModels">
+                                    <div class="row">
+                                        <div class="col-sm-4">
+                                            <div class="mb-3 d-flex mt-2">
+                                                <label data-bind="text: Day"></label> &nbsp;
+                                                <div class="form-check form-switch mt-1">
+                                                    <input class="form-check-input" type="checkbox" data-bind="checked: isChecked">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <select class="form-control form-select" data-bind="options: $root.soundFilesOptions, optionsText: 'text', optionsValue: 'value', value: ErrorSoundFileId, optionsCaption: 'Select ErrorSoundFile'"></select>
+                                        </div>
+                                        <div class="col-sm-4"></div>
+                                        <div class="col-sm-8">
+                                            <div class="input-group">
+                                                <input type="time" class="form-control" placeholder="00:00" data-bind="value: OpenTime">
+                                                <span class="input-group-addon mt-2"> To </span>
+                                                <input type="time" class="form-control" placeholder="00:00" data-bind="value: CloseTime">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <br /><hr />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div class="clearfix"></div>
+    <footer class="stickyFooter border-top">
+        <button class="btn btn-primary" data-bind='click: saveTimeValidationNode.bind($data)'>Save</button>
+    </footer>
+</form>
+
+<script>
+    var dvBoxId = $('#NodeId').val();
+    var DayTimeOptionData = $('#DayTimeOptionData').val();
+
+    // Region: DayTimeModel
+    function DayModel(Day, isChecked, ErrorSoundFileId, OpenTime, CloseTime) {
+        var self = this;
+        self.Day = ko.observable(Day);                // Name of the day
+        self.isChecked = ko.observable(isChecked);    // Checkbox status
+        self.ErrorSoundFileId = ko.observable(ErrorSoundFileId); // Selected sound file ID
+        self.OpenTime = ko.observable(OpenTime);      // Opening time
+        self.CloseTime = ko.observable(CloseTime);    // Closing time
+    }
+    // End Region: DayTimeModel
+
+
+    // Region: saveTimeValidation
+    function SaveTimeValidationViewModel() {
+        var self = this;
+
+        self.Id = ko.observable(''); // Assuming Id() returns a unique identifier
+
+        self.dayModels = ko.observableArray([
+            new DayModel('Mon', true, '', '', ''), // Monday
+            new DayModel('Tue', true, '', '', ''), // Tuesday
+            new DayModel('Wed', true, '', '', ''), // Wednesday
+            new DayModel('Thu', true, '', '', ''), // Thursday
+            new DayModel('Fri', true, '', '', ''), // Friday
+            new DayModel('Sat', true, '', '', ''), // Saturday
+            new DayModel('Sun', true, '', '', '')  // Sunday
+        ]);
+
+        // Function to load data if available
+        self.loadData = function (data) {
+            if (data && data.trim()) {
+                try {
+                    // Parse the incoming data
+                    var dataList = JSON.parse(data);
+
+                    // Populate the dayModels array with the dataList
+                    var newDayModels = dataList.map(function (dayData) {
+                        // Set initial selected values (ensure options are loaded first)
+                        return new DayModel(dayData.Day, dayData.isChecked, dayData.ErrorSoundFileId, dayData.OpenTime, dayData.CloseTime);
+                    });
+
+                    // Update the dayModels observableArray with the new data
+                    self.dayModels(newDayModels);
+                } catch (e) {
+                    console.error('Error parsing data:', e);
+                    // Optionally handle the error, e.g., show a message to the user
+                }
+            }
+        };
+
+        if (DayTimeOptionData != null && DayTimeOptionData != "" && DayTimeOptionData != undefined) {
+            // Load data into the ViewModel
+            self.loadData(DayTimeOptionData);
+        }
+
+        // Method to collect and convert data to JSON
+        self.collectData = function () {
+            // Convert the observableArray to a plain JavaScript array
+            var plainData = ko.toJS(self.dayModels);
+
+            // Convert the plain array to a JSON string
+            var jsonData = JSON.stringify(plainData, null, 4);
+            return jsonData;
+        };
+
+        // Observable array to store the dropdown options
+        self.soundFilesOptions = ko.observableArray([]);
+
+        // Observable array to store the selected options
+        self.selectedSoundFiles = ko.observableArray([]);
+
+        // Load SoundFiles using AJAX and update the observable array
+        self.LoadSoundFiles = function () {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetSoundFileResourceList", "FlowBuilder")',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    debugger;
+                    // Update the observable array with the response data
+                    self.soundFilesOptions(response);
+                },
+                failure: function (response) {
+                    alert(response.responseText);
+                },
+                error: function (response) {
+                    alert(response.responseText);
+                }
+            });
+        };
+
+        self.saveTimeValidationNode = function () {
+            var flowChatBotId = getUrlVars()["id"].replace('#', '');
+            var FromNodeId = $('#FromNodeId').val();
+            var ToNodeId = $('#ToNodeId').val();
+            var FromOptionId = $('#FromOptionId').val();
+            var ToOptionId = $('#ToOptionId').val();
+            var ParentNodeId = $('#parentId_' + dvBoxId).val();
+            var BotTitle = $('#BotTitle').val();
+            var FlowType = $('#FlowType').val();
+            // field with validation
+            if (BotTitle == null || BotTitle == "") {
+                Swal.fire({ title: 'Data Missing', html: 'Enter Bot Title Name.' });
+                return;
+            }
+            // Collect form data into modelToPass
+            var dataToSend = self.collectData();
+
+            var modelToPass = {
+                FlowChatBotId: flowChatBotId,
+                NodeId: dvBoxId,
+                ParentNodeId: ParentNodeId,
+                BotTitle: BotTitle,
+                FlowType: FlowType,
+                FromOptionId: FromOptionId,
+                ToOptionId: ToOptionId,
+                DayTimeOptionData: dataToSend,
+            };
+            // Method to handle form submission
+            $.ajax({
+                url: '@Url.Action("SaveTimeValidationNodeData", "FlowBuilder")',
+                type: "POST",
+                data: JSON.stringify(modelToPass),
+                FromNodeId: FromNodeId,
+                ToNodeId: ToNodeId,
+                contentType: "application/json",
+                success: function (data) {
+                    var _dvBoxItems = document.getElementById('dvTimeValidationBoxItems_' + dvBoxId);
+                    _dvBoxItems.innerHTML = "";
+
+                    // Step 1: Create the parent <div> element
+                    const parentDiv = document.createElement('div');
+                    parentDiv.classList.add('pt-2', 'mt-1');
+
+                    // Step 1a: Add inline styles to the parent <div>
+                    parentDiv.style.textAlign = 'center';
+
+                    // Step 2: Create the <h3> element
+                    const heading = document.createElement('h3');
+                    heading.classList.add('h5', 'mb-1');
+                    heading.textContent = BotTitle;
+
+                    // Step 3: Create the <p> element
+                    const paragraph = document.createElement('p');
+                    paragraph.classList.add('fs-sm', 'text-body-secondary', 'mb-0');
+                    paragraph.textContent = 'When the caller reaches this action, they will Validate for Day and Time is Valid or not.';
+
+                    // Step 4: Append the <h3> and <p> elements to the parent <div>
+                    parentDiv.appendChild(heading);
+                    parentDiv.appendChild(paragraph);
+
+                    // Step 5: Append the parent <div> to the DOM
+                    _dvBoxItems.appendChild(parentDiv);
+
+                    editor.drawflow.drawflow.Home.data[dvBoxId].html = '<div id="dvTimeValidationBox_' + dvBoxId + '">' + document.getElementById('dvTimeValidationBox_' + dvBoxId).innerHTML + '</div>';
+                    flowChat.UpdateFlowData();
+                    Swal.fire({ title: 'AudioFile', html: data.message });
+                },
+                failure: function (response) {
+                    Swal.fire({ title: 'File Upload Failure', html: response.responseText });
+                },
+                error: function (xhr, ajaxOptions, thrownError) {
+                    Swal.fire({ title: 'File Upload Error', html: xhr.status });
+                }
+            });
+        };
+
+        self.updateConnectionNodeLine = function () {
+            try {
+                editor.updateConnectionNodes('node-' + dvBoxId);
+            } catch (e) {
+                console.error('Error updating connection node line:', e);
+            }
+        };
+
+        self.getUniqueIdForDtmfOptions = function () {
+            return '_' + Math.random().toString(36).substr(2, 15);
+        };
+    }
+    // End Region: saveTimeValidation
+
+
+    // Region: Apply Binding
+    var viewModel = new SaveTimeValidationViewModel();
+
+    // Load SoundFiles when the page is ready
+    viewModel.LoadSoundFiles();
+
+    var domElement = document.getElementById('frmTimeValidationBot');
+    ko.cleanNode(domElement);
+    ko.applyBindings(viewModel, domElement);
+    var dvBoxItemsElement = document.getElementById('dvTimeValidationBoxItems_' + dvBoxId);
+    if (dvBoxItemsElement != null) {
+        ko.applyBindings(viewModel, dvBoxItemsElement);
+    }
+    viewModel.updateConnectionNodeLine();
+    // End Region: Apply Binding
+
+</script>
+

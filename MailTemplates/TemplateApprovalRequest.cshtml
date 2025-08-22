@@ -1,0 +1,67 @@
+﻿@model OmniApp.Domain.EmailTemplateModels.TemplateApprovalRequestModel
+
+@{
+    var requestTypeConfig = Model.RequestType switch
+    {
+        "RCS Agent" => new { Title = "RCS Agent Approval Notification", FieldLabel = "Agent Name:" },
+        "SenderId" => new { Title = "SenderId Approval Notification", FieldLabel = "Sender Id:" },
+        "Voice File" => new { Title = "Voice File Approval Notification", FieldLabel = "File Name:" },
+        _ => new { Title = "Template Approval Notification", FieldLabel = "Template Name:" }
+    };
+
+    var statusColor = Model.RequestStatus switch
+    {
+        "Approved" => "green",
+        "Disapproved" or "Rejected" or "Deleted" => "red",
+        "Pending" => "orange",
+        _ => "black"
+    };
+}
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Template Approval Request</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; margin: 0;">
+    <table style="border: 1px solid #ddd; border-radius: 8px; padding: 20px; background-color: #ffffff; width: 100%; max-width: 600px; margin: auto;">
+        <tr>
+            <td style="font-size: 16px; color: #333;">
+                <p><strong>@requestTypeConfig.Title</strong></p>
+                <p>Dear <strong>@Model.UserName</strong>,</p>
+                <p>Your @(Model.RequestType == "SenderId" || Model.RequestType == "Voice File" || Model.RequestType == "RCS Agent" ? Model.RequestType.ToLower() : "template") request has been <strong>@Model.RequestStatus</strong>. Below are the details of the request:</p>
+
+                <table style="border-collapse: collapse; margin-top: 10px; width: 100%;">
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold; width: 40%;">Date & Time:</td>
+                        <td style="padding: 8px;">@Model.DateTimeTag</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold;">Request Type:</td>
+                        <td style="padding: 8px;">@Model.RequestType</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold;">@requestTypeConfig.FieldLabel</td>
+                        <td style="padding: 8px;">@Model.TagName</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold;">Requested By:</td>
+                        <td style="padding: 8px;">@Model.UserName</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold;">Request Status:</td>
+                        <td style="padding: 8px; color: @statusColor;">@Model.RequestStatus</td>
+                    </tr>
+                </table>
+
+                <p style="margin-top: 20px;">If you have any questions, please contact us at <a href="mailto:@Model.SupportEmail">@Model.SupportEmail</a>.</p>
+                <p>Thanks & Regards,<br><strong>@Model.CompanyName</strong></p>
+                <div style="margin-top: 25px; font-size: 13px; color: #777777;">
+                    This is an automated message. Please do not reply.
+                </div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

@@ -1,0 +1,37 @@
+﻿@model OmniApp.Domain.GroupContactModels.ContactViewModel;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+<script src="~/js/site.js"></script>
+
+<form method="post" asp-area="Client" asp-controller="ManageContacts" asp-action="EditContacts" id="EditContactsForm">
+    <div class="modal-body pb-2">
+        <input type="hidden" asp-for="ContactId" class="form-control" />
+        <input type="hidden" asp-for="GroupId" class="form-control" />
+        <input type="hidden" asp-for="UserId" class="form-control" />
+        <div class="mb-2 mt-2">
+            <label id="CellNumber" class="form-label">Mobile Number </label>
+            <input type="tel" asp-for="CellNumber" value="@Model?.CellNumber" name="CellNumber" class="form-control mobileNumber" data-errormessage="Mobile Number is not blank accepted" required />
+            <span id="CellNumberError" class="text-danger" style="display: none;"></span>
+        </div>
+        <div class="mb-2">
+            <label id="EmailId" class="form-label">Email Id </label>
+            <input type="email" asp-for="EmailId" value="@Model?.EmailId" name="EmailId" class="form-control" data-errormessage="Email Address is not blank accepted" required />
+            <span id="EmailIdError" class="text-danger" style="display: none;"></span>
+        </div>
+        <div class="mb-2">
+            <label id="Name" class="form-label">Name</label>
+            <input type="text" asp-for="Name" value="@Model?.Name" name="Name" class="form-control" data-errormessage="Name is not blank accepted" required>
+        </div>
+    </div>
+    <div class="modal-footer">
+       <input type="submit" class="btn btn-primary" value="Save" />&nbsp;
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> 
+    </div>
+</form>
+
+<script src="~/projectlibs/commonjs/commonaddeditgridresolvejs.js"></script>
+<script>
+    $(document).ready(function () {
+        // Used for add edit grid reload problem
+        bindFormSubmissionGridResolve('#EditContactsForm', '#myModel');
+    });
+</script>

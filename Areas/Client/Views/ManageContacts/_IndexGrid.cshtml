@@ -1,0 +1,33 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels;
+@model IQueryable<Contacts>
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => Html.CheckBox("Check_" + model.ContactId, false, new { @class = "row-checkbox form-check-input", @value = model.ContactId }))
+       .Titled(Html.CheckBox("CheckAll", false, new { @class = "check-all form-check-input", @id = "CheckAll" }));
+        columns.Add(column => column.CellNumber).Titled("Mobile Number").Sortable(false);
+        columns.Add(column => column.EmailId).Titled("Email Id").Sortable(false);
+        columns.Add(column => column.Name).Titled("Name").Sortable(false);
+        columns.Add(column => "").Titled("Actions").Encoded(false).RenderedAs(model => $@"
+        <button class='btn btn-outline-info btn-icon mb-1' title='Edit Contact' onclick='EditData({model.ContactId})'><i class='fa fa-pencil'></i></button>
+      
+"
+        );
+    })
+    .UsingUrl(Url.Action("ContactList", "ManageContacts", new { area = "Client" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

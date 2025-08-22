@@ -1,0 +1,13 @@
+﻿@{
+
+    bool IsAuthenticated = User != null && User.Identity.IsAuthenticated;
+    if (IsAuthenticated)
+    {
+        var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+        TempData["CurretTheme"] = theme;
+        Layout = $"~/Views/Shared/themes/{theme}/_Layout.cshtml";
+    }
+  //      Layout = "~/Views/Shared/themes/default/_Layout.cshtml";
+    else
+        Layout = "_LayoutAnonymous.cshtml";
+}

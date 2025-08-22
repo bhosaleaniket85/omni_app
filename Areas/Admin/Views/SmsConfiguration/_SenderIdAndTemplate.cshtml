@@ -1,0 +1,40 @@
+﻿@using NonFactors.Mvc.Grid
+@* @addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers *@
+
+<div class="tab-content">
+    <div id="tabSenderIdAndTemplate" class="tab-pane active">
+        <div class="d-flex">
+            <div>
+                <button onclick="return ViewUserSenderId();" class="btn btn-outline-info"><i class="fa-regular fa-address-book"></i> &nbsp; Manage SenderId</button>
+            </div> &nbsp;&nbsp;&nbsp;&nbsp;
+            <br />
+            <div>
+                <button onclick="return ViewUserTemplates();" class="btn btn-outline-info"> <i class="fa-regular fa-address-book"></i> &nbsp; Manage Template</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    //For User senderIds
+    function ViewUserSenderId() {
+        var user = document.getElementById('Username').value;
+        var encodedUser = btoa(user);
+        window.open('/Admin/SmsConfiguration/SenderIdIndex?UserName=' + encodedUser, '', 'width=1150,height=750,scrollbars=yes');
+        return false;
+    }
+    //For User templates
+    function ViewUserTemplates() {
+        var user = document.getElementById('Username').value;
+        var encodedUser = btoa(user);
+        window.open('/Admin/SmsConfiguration/TemplateIndex?UserName=' + encodedUser, '', 'width=1150,height=750,scrollbars=yes');
+        return false;
+    }
+    // function encodeUsername(username) {
+    //     var encoded = '';
+    //     for (var i = 0; i < username.length; i++) {
+    //         encoded += String.fromCharCode(username.charCodeAt(i) + 1);
+    //     }
+    //     return encoded;
+    // }
+</script>

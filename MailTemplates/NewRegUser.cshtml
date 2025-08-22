@@ -1,0 +1,91 @@
+﻿@model OmniApp.Domain.EmailTemplateModels.NewUserEmailModel
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Welcome</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 6px;
+            color: #333333;
+        }
+
+        .table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+        }
+
+            .table td {
+                padding: 8px 4px;
+            }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #777777;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p><strong>Dear @Model.UserName,</strong></p>
+
+        <p>Congratulations! Your account has been successfully created.</p>
+
+        <p>Your account details are as follows:</p>
+
+        <table class="table">
+            <tr>
+                <td><b>User Name</b></td>
+                <td>::</td>
+                <td>@Model.UserName</td>
+            </tr>
+            <tr>
+                <td><b>Email ID</b></td>
+                <td>::</td>
+                <td>@Model.UserEmail</td>
+            </tr>
+            <tr>
+                <td><b>Mobile Number</b></td>
+                <td>::</td>
+                <td>@Model.MobileNumber</td>
+            </tr>
+            <tr>
+                <td><b>Reset Password Link</b></td>
+                <td>::</td>
+                <td>
+                    <a href="@Model.BaseUrl/reset-password?token=@Model.Token" class="">
+                        Reset Password
+                    </a>
+                    <br />
+                    <small style="color: #888;">
+                        This link is valid for <strong>1 hour</strong> and can only be used <strong>once</strong>.
+                    </small>
+                </td>
+            </tr>
+        </table>
+
+        <p>If you experience any issues, please contact us at <strong>@Model.SupportEmail</strong>.</p>
+
+        <p>Best Regards, <br /><strong>@Model.CompanyName</strong></p>
+
+        <div class="footer">
+            This is an automated message. Please do not reply.
+        </div>
+    </div>
+</body>
+</html>
+

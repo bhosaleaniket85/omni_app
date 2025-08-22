@@ -1,0 +1,200 @@
+﻿@using NonFactors.Mvc.Grid
+@model IQueryable<OmniApp.Data.DBModels.ViewVoiceTTSReport>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@{
+    ViewData["Title"] = "TTSCDRReport";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+    string apiKey = "";
+    string ttsAPI = "";
+    string ttsCdrApi = "";
+ 
+    if (TempData["APIKey"] != null)
+    {
+        apiKey = TempData["APIKey"].ToString();
+    }
+    if (TempData["API"] != null)
+    {
+        ttsAPI = TempData["API"].ToString();
+    }
+    if (TempData["ttsCDRAPI"] != null)
+    {
+        ttsCdrApi = TempData["ttsCDRAPI"].ToString();
+    }
+}
+ 
+ 
+<div>
+<div class="d-flex justify-content-between">
+<div>
+<h5 class="mb-0">TTS CDR Report </h5>
+<nav aria-label="breadcrumb">
+<ol class="breadcrumb">
+<li class="breadcrumb-item"><a href="#">Voice</a></li>
+<li class="breadcrumb-item"><a href="#">TTS CDR Report </a></li>
+</ol>
+</nav>
+</div>
+ 
+    </div>
+<hr>
+</div>
+ 
+<!-- buttons  -->
+<div class="">
+<div class="row">
+<div class="col-md-9">
+<button class="btn btn-outline-info float-start btn-sm mb-2" id="reportrange" type="submit"><i
+                    class="fa-solid fa-calendar-days"></i>&nbsp; Date range </button>
+</div>
+<div class="col-md-3 d-flex float-right">
+<div>
+<button class="btn btn-outline-primary float-end btn-sm" onclick="exportData();" type="button"><i
+                        class="fa-solid fa-download"></i> &nbsp;Export</button>
+</div>
+&nbsp; &nbsp; &nbsp; &nbsp;
+            @*   <div>
+<button class="btn btn-outline-primary float-end btn-sm" id="btnDownload" onclick="APIDocument();" type="button"><i class="fa-solid fa-file"></i> &nbsp;API Document</button>
+</div> *@
+ 
+            <div>
+<button class="btn btn-outline-primary float-end btn-sm" type="button" data-bs-toggle="modal"
+                    data-bs-target="#mdlAPIDocument" id="addFile">
+<i class="fa-solid fa-file"></i> &nbsp;API Document
+</button>
+</div>
+</div>
+</div>
+</div>
+ 
+<div class="">
+<header class="card-header mx-2" style="color: #2e489d; padding: 15px 0">
+<strong>APIKey : @apiKey</strong>
+</header> 
+<div class="card-body p-0 mb-3 mt-4">        
+<div class="activity-desk">
+<div class="card" style="background-color: aliceblue;">
+<div class="card-body" style="padding: 10px 20px;">
+<div class="arrow-alt"></div>
+<i class="fa fa-code" style="color: #576071;"></i>
+<h4 style="color: #2e489d;font-size: 17px;">TTS Call API</h4>
+<p id="cText" style="color: #494b52;">@ttsAPI</p>
+</div>
+</div>
+</div>
+</div>
+<div class="card-body p-0 mb-4">
+<div class="activity-desk">
+<div class="card" style="background-color: aliceblue;">
+<div class="card-body" style="padding: 10px 20px;">
+<div class="arrow-alt"></div>
+<i class="fa fa-code" style="color: #576071;"></i>
+<h4 style="color: #2e489d;font-size: 17px;">TTSCDR API  </h4>
+<p id="cttsApiText" style="color: #494b52;">@ttsCdrApi</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+ 
+<div class="accordion" id="DataFilter">
+<div class="accordion-item">
+<h2 class="accordion-header" id="headingOne">
+<button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+<i class="ai-collapse pe-lg-3"></i>  Filter Records
+</button>
+</h2>
+<div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+<div class="accordion-body">
+<form id="frmFilter" class="row">
+<div class="col-md-3 mt-2">
+<label for="validationDefault01" class="form-label">MobileNumber</label>                     
+<input type="number" class="form-control" id="FilterMobileNumber" value="" required>
+</div>
+<div class="col-md-3 mt-2">
+<label for="CallerId" class="form-label">CallerId</label>
+<input type="text" class="form-control" id="FilterCallerId" value="" required>
+</div>
+<div class="col-md-3 mt-2">
+<label for="Disposition" class="form-label">Status</label>
+<input type="text" class="form-control" id="FilterStatus" value="" required>
+</div>
+<div class="col-md-3">
+<br />
+<button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+<button class="btn btn-outline-info mb-1" id="btnClear" type="button"><i class="fa-solid fa-rotate-right"></i>&nbsp; Clear Filter</button>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+ 
+ 
+@Html.AjaxGrid(Url.Action("GetOTPOBDReport", "TTSCDRReport", new { area = "Voice" }))
+ 
+<!--All Parameters Info -->
+<div class="modal fade" id="mdlAPIDocument" data-bs-backdrop="false" data-bs-keyboard="false" tabindex="-1"
+     aria-labelledby="staticBackdropLabel" aria-hidden="true" aria-modal="true" role="dialog">
+<div class="modal-dialog modal-xl">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="staticBackdropLabel">TTS Call Parameter Info</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+</div>
+<div class="table-responsive">
+<br />           
+<table class="table" style="--ar-table-bg: transparent;">
+<thead>
+<tr>
+<th scope="col">Parameter Name</th>
+<th scope="col">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-primary bg-opacity-10">
+<td>apikey</td>                         
+<td>Your User Authentication Key (Ex. @apiKey)</td>
+</tr>
+<tr class="bg-secondary">
+<td>number</td>
+<td>Recipient mobile number (pass with comma separated if need to send on more than one number)</td>
+</tr>
+<tr class="bg-success bg-opacity-10">
+<td>callerid </td>
+<td>Your calling line identification</td>
+</tr>
+<tr class="bg-info bg-opacity-10">
+<td>isdtmffile</td>
+<td>1-true, 0-false (is dtmf file)</td>
+</tr>
+<tr class="bg-warning bg-opacity-10">
+<td>templateId</td>
+<td>Template Id which user created</td>
+</tr>
+<tr class="bg-danger bg-opacity-10">
+<td>F1 to F20</td>
+<td>Filename with extensions (audio file name)</td>
+</tr>
+<tr class="bg-primary bg-opacity-10">
+<td>V1 to V20</td>
+<td>Variable name</td>
+</tr>
+<tr class="bg-secondary">
+<td>FTNX</td>
+<td>Voice CampaignId</td>
+</tr>
+<tr class="bg-success bg-opacity-10">
+<td>IsayD1 to IsayD9</td>
+<td>Say Digit set value to true</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+ 
+<script src="~/projectlibs/Voice/TTSCDRReport.js"></script>

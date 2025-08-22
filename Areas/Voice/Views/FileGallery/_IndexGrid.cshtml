@@ -1,0 +1,53 @@
+﻿@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Common
+@using OmniApp.Data.DBModels
+
+@model IQueryable<ViewSoundFileResources>
+
+@(
+Html.Grid(Model)
+        .Build(columns =>
+        {
+            columns.Add(column => column.SoundFileResourcesId).Titled("Media Id");
+            columns.Add(column => column.UploadDateTime).Titled("Date");
+            columns.Add(column => column.UserName).Titled("UserName").RenderedAs(model => model.UserName);
+            columns.Add(column => column.SoundFileName).Titled("File Name");
+            columns.Add(column => column.TotalSeconds).Titled("File Duration ");
+            columns.Add(model => "").Titled("Play")
+                .RenderedAs(model =>
+                {
+                    return $@"<audio controls><source src='/TempSoundFiles/{model.UserName}/{model.AliasName}' type='audio/wav'> </audio>";
+                }).Encoded(false);
+            columns.Add(model => model.Status)
+                 .Titled("Status").Sortable(false)
+                 .RenderedAs(model =>
+                 {
+                     if (model.Status == 1)
+                     {
+                         return new HtmlString("<h4><span class='text-primary fs-xl\'><i class='fa-solid fa-circle-check'></i></span></h4>");
+                     }
+                     else if (model.Status == 2)
+                     {
+                         return new HtmlString("<h4><span class='  text-danger fs-xl\'><i class='fa-solid fa-circle-xmark'></i></span></h4>");
+                     }
+                     else
+                     {
+                         return new HtmlString("<h4><span class='  text-dark fs-xl\'><i class='fa-solid fa-clock'></i></span></h4>");
+                     }
+                 });
+
+            columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-danger btn-icon \" aria-label=\"Bookmark\" onclick=\"OnDeleteActionClicked({model.SoundFileResourcesId}); \"> <i class=\"fa fa-trash-can\"></i></button>").Encoded(false).Titled("Action");
+        })
+        .Empty("No data found")
+        .Using(GridProcessingMode.Manual)
+        .Pageable(pager =>
+        {
+            pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+            pager.TotalRows = ViewBag.TotalRows;
+            pager.ShowPageSizes = true;
+            pager.PagesToDisplay = 5;
+            pager.RowsPerPage = 2;
+        })
+        .Sortable()
+)

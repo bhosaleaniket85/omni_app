@@ -1,0 +1,65 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model IQueryable<ViewCampaign>
+
+@(
+    Html.Grid(Model)
+        .Build(columns =>
+        {
+            columns.Add(model => $@"
+                      <div class='gap-5'>
+                        <button type=""button"" title=""Delivery Report"" class=""btn btn-sm btn-outline-primary btn-icon "" onclick=""OnReportActoinClicked({model.SmsCampaignId},'{model.UserName}')""><i class=""fa fa-list""></i></button> 
+                        <button type=""button"" title=""Delivery Status info"" class=""btn btn-sm btn-outline-info btn-icon my-1"" aria-label=""Bookmark"" onclick=""OnStatusCount({model.SmsCampaignId})""> <i class=""fa fa-info""></i></button> 
+                        <button type=""button"" title=""Download Report"" class=""btn btn-sm btn-outline-danger btn-icon "" aria-label=""Bookmark"" onclick=""ExportCsvData({model.SmsCampaignId},'{model.CampaignDate}')""> <i class=""fa fa-download""></i></button> 
+                    </div>").Encoded(false).Titled("View");
+
+
+            columns.Add(model => model.CampaignDate).Titled("CampaignDate").RenderedAs(model => model.CampaignDate.ToString("dd-MMM-yyyy HH:mm:ss")).Sortable(true);
+            columns.Add(model => model.UserName).Titled("Username").Sortable(true);
+            columns.Add(model => model.CampaignName).Titled("CampaignName").Sortable(true);
+            columns.Add(model => model.SenderId).Titled("SenderId").Sortable(true);
+            columns.Add(model => model.Message).Titled("Message").Sortable(true).Css("minWidth");
+            columns.Add(model => ((EnumInterfaceType)model.Interface).ToString()).Titled("Interface").Sortable(true);
+            columns.Add(model => ((EnumChannelType)model.SmsChannel).ToString()).Titled("SmsChannel").Sortable(true);
+            columns.Add(model => ((int)model.CreditUsed).ToString()).Titled("CreditUsed").Sortable(true);
+            columns.Add(model => model.SmsCampaignId)
+                .Titled("Action")
+                .Encoded(false)
+                .RenderedAs(model =>
+                {
+                    var action = model.CampaignStatus == 1 ? "<i class=\"fa fa-play-circle\"></i>" : "<i class=\"fa fa-stop\"></i>";
+                    var actionId = model.CampaignStatus == 1 ? 0 : 1;
+
+                    return $@"
+                    <div class=""d-flex justify-content-around"">
+                                <a href=""javascript:;"" style="""" class=""camp-data-Action btn btn-sm btn-outline-primary btn-icon "" id=""aAction"" data=""{model.SmsCampaignId}"" name=""{actionId}"" onclick=""CampaignAction({model.SmsCampaignId}, '{actionId}')""><u>{action}</u>
+                                </a>
+                                <div class=""dropdown1 "">
+                                    <a class=""dropbtn1 btn btn-sm btn-outline-primary btn-icon "" data-bs-toggle=""dropdown"" aria-haspopup=""true"" aria-expanded=""false"">
+                                        <i class=""fa fa-gear "" style="""" type="""" ></i> 
+                                    <a/>
+                                    <div class=""dropdown-content1"">
+                                        <button type=""button"" title=""Repush campaign"" class=""btn btn-sm btn-outline-primary btn-icon "" onclick=""GetMasterData({model.SmsCampaignId},'{model.UserId}')""><i class=""fa fa-list""></i></button> &nbsp
+                                        <button type=""button"" title=""Update Delivery Status info"" class=""btn btn-sm btn-outline-info btn-icon "" aria-label=""Bookmark"" onclick=""ChnageDLR({model.SmsCampaignId},'{model.UserId}')""> <i class=""fa fa-info""></i></button> &nbsp
+                                    </div>
+                                </div>
+                    </div>
+                        ";
+                });
+        })
+        .UsingUrl(Url.Action("SenderIdList", "PauseCampaigns", new { area = "SMS" }))
+        .Empty("No data found")
+        .Using(GridProcessingMode.Manual)
+        .Pageable(pager =>
+        {
+            pager.PageSizes = new Dictionary<int, string> { { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+            pager.TotalRows = ViewBag.TotalRows;
+            pager.ShowPageSizes = true;
+            pager.PagesToDisplay = 5;
+            pager.RowsPerPage = 2;
+        })
+        .Sortable()
+        .Css("css-classes")
+        .AppendCss("table-hover")
+)

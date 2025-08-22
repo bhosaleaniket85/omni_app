@@ -1,0 +1,145 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons
+@model IQueryable<OmniApp.Data.DBModels.CtcCdr>
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    int roleid = workContext.CurrentUser.RoleId;
+    string currentUsername = workContext.CurrentUser.UserName;
+
+    ViewData["Title"] = "CTC CampaignReport";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "PushedXMLHttpRequest";
+    Layout = isAjax ? null : $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<div class="">
+    <div class="col-lg-12">
+        <div class="">
+            <div>
+                @if (roleid == 1 || roleid == 2)
+                {
+                    @if (!isAjax)
+                    {
+                        <h6>CTC Pushed Campaigns Report</h6>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="#">IVR</a></li>
+                                <li class="breadcrumb-item"><a href="#">CTC</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">PushedCampaign Report</li>
+                            </ol>
+                        </nav>
+                    }
+                    else
+                    {
+                        <h6>CTC Pushed Campaigns Report</h6>
+                    }
+                    <hr />
+
+                }
+                else
+                {
+                    <h5>CTC Campaign Report</h5>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#">CTC</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Campaign Report</li>
+                        </ol>
+                    </nav>
+                    <hr />
+                }
+            </div>
+
+            <div class="">
+                <div class="row">
+                    <div class="col-md-6">
+                        <button class="btn btn-outline-info float-start btn-sm mb-2" id="reportrange" type="submit"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date range </button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="accordion" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row mt-2">
+                                <div class="col-md-3">
+                                    <label for="validationDefault01" class="form-label">Channel Number</label>
+                                    <input type="text" class="form-control" id="FilterCTCChannelNumber" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="AgentNumber" class="form-label">Agent Number</label>
+                                    <input type="text" class="form-control" id="FilterCTCAgentNumber" required>
+                                </div>
+                                @if (roleid == 1 || roleid == 2)
+                                {
+                                    <div class="col-md-3">
+                                        <label for="UserName" class="form-label">User Name</label>
+                                        <input type="text" class="form-control" id="FilterCTCUserName" required>
+                                    </div>
+                                }
+                                <div class="col-md-3">
+                                    <br>
+                                    <button class="btn btn-outline-primary" id="btnCTCFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                                    <button class="btn btn-outline-info" id="btnCTCClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+<div id="spinner-container" class="d-flex justify-content-center align-items-center ">
+    <div id="spinner" role="status" class="mt-5">
+        <span class="visually-hidden">Loading...</span>
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
+    </div>
+</div>
+            <div id="ctcCampaignGridContainer">
+                @Html.AjaxGrid(Url.Action("GetCTCCampaignReport", "ClickToCallCampaign", new { area = "Voice" }),new{id="ctc-campaignGrid"})
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/projectlibs/voice/clicktocallcampaign.js"></script>
+<script>
+
+    function exportData(idType, idValue) {
+        if (idValue !== null && idValue !== 0) {
+            var url = `/Voice/ClickToCallCampaign/ExportCampaignReport?${idType}=${idValue}`;
+
+            $.ajax({
+                url: url,
+                type: 'GET',
+                success: function (response) {
+                    if (typeof response === "object" && response.success === false) {
+                        showNotification('danger', response.message);
+                    } else {
+                        // Now trigger the real download
+                        window.location.href = url;
+                        showNotification('success', 'File download started.');
+                    }
+                },
+                error: function () {
+                    showNotification('danger', 'Export failed. Please try again later.');
+                }
+            });
+        } else {
+            console.error(`${idType} is null or 0. No ID found.`);
+        }
+    }
+        function OnDownloadClicked(CtcCdrId) {
+        exportData('CtcCdrId', CtcCdrId);
+    }
+
+</script>

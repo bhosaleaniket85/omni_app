@@ -1,0 +1,93 @@
+﻿@using NonFactors.Mvc.Grid
+@using Newtonsoft.Json
+@using OmniApp.Domain.UserModels
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@{
+    Layout = "~/Views/Shared/_PartialViewLayout.cshtml";
+    @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+
+    int roleId = workContext.CurrentUser.RoleId;
+    string deliveryStatus = null;
+    int? userId = null; // Make userId nullable
+    DateTime fromDate = DateTime.Now;
+    DateTime toDate = DateTime.Now;
+    if (TempData["DeliveryStatus"] != null)
+    {
+        deliveryStatus = TempData["DeliveryStatus"] as string;
+    }
+    if (TempData["Fromdate"] != null)
+    {
+        string strFromDate = TempData["Fromdate"] as string;
+        if (DateTime.TryParse(strFromDate, out DateTime tempDate))
+        {
+            fromDate = tempDate;
+            toDate = new DateTime(fromDate.Year, fromDate.Month, fromDate.Day, 23, 59, 59, 999);
+        }
+    }
+    if (TempData["UserId"] != null)
+    {
+        userId = (int)TempData["UserId"];
+    }
+    string username = TempData["Username"] as string;
+}
+
+<style>
+    table {
+        text-align: center;
+    }
+
+    .mvc-grid {
+        padding-inline: 20px;
+    }
+</style>
+
+
+@if ((EnumUserRoles)roleId == EnumUserRoles.Admin)
+{
+    if (deliveryStatus != null && deliveryStatus.Contains("others"))
+    {
+        string[] includedStatuses = new string[] { "blacklist","pending" };
+        foreach (var status in includedStatuses)
+        {
+                @await Component.InvokeAsync("ErrorWiseStatus", new
+                {
+                        deliveryStatus = status,
+                        fromDate = fromDate,
+                        toDate = toDate,
+                        userId = userId
+                })
+        }
+    }
+    else
+    {
+        @await Component.InvokeAsync("ErrorWiseStatus", new
+            {
+                deliveryStatus = deliveryStatus,
+                fromDate = fromDate,
+                toDate = toDate,
+                userId = userId
+            })
+    }
+
+   @* 
+    <!-- Display Error Wise Status Information using View Component -->
+    @await Component.InvokeAsync("ErrorWiseStatus", new
+    {
+            deliveryStatus = deliveryStatus,
+            fromDate = fromDate,
+            toDate = toDate,
+            userId = userId
+    }) *@
+}
+else
+{
+    <div class="col-lg-2" style="display: none;">
+    </div>
+}
+<br />
+<br />
+<!-- Display Delivery Information Grid List -->
+@Html.AjaxGrid(Url.Action("DeliveryInfoList", "DeliveryMIS", new { area = "Sms", username = username }))
+

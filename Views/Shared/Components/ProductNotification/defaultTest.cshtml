@@ -1,0 +1,36 @@
+﻿@using OmniApp.Data.DBModels;
+@using OmniApp.Domain.Commons;
+
+@model List<NotificationAlertDetail>
+
+@*This view expects a list of Alert notification message as its model.*@
+
+<style>
+    span{
+        font-size: 13px;
+    }
+</style>
+<div id="dvMessageAlerts" style="transform: scaleX(1);">
+    @if (Model != null && Model.Count > 0)
+    {
+        <marquee>
+        <lord-icon src="https://cdn.lordicon.com/ltgbpeiv.json" trigger="loop" style="width:40px;height:30px;transform: scaleX(-1);translate: 0 9px;"></lord-icon>:
+            @foreach (var un in Model)
+            {
+                switch (un.AlertType)
+                {
+                    case (int)EnumAlertType.Alert:
+                        <span class="text-danger"><strong class="">Alert <i class="fa-solid fa-bell"></i> </strong> @un.Message &nbsp;|&nbsp;</span> 
+                        break;
+                    case (int)EnumAlertType.Promo:
+                        <span class="text-info"><strong>Promo <i class="fa-solid fa-bullhorn"></i></strong> @un.Message &nbsp;|&nbsp;</span>
+                        break;
+                    case (int)EnumAlertType.Update:
+                        <span class="text-success"><strong>Update <i class="fa-solid fa-bell"></i>  </strong> @un.Message &nbsp;|&nbsp;</span>
+                        break;
+                }
+            }
+        
+        </marquee>
+    }
+</div>

@@ -1,0 +1,39 @@
+﻿@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.OutboundModel.StatisticsModels
+@model IEnumerable<SystemTrafficModel>
+
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.ParentUserName).Titled("ParentUserName").Sortable(true) .RenderedAs(model => "<span class=\' badge text-success bg-opacity-10 fs-xs \'>" + (model.ParentUserName) +
+    "</span>")
+    .Encoded(false);
+        columns.Add(model => model.UserName).Titled("UserName").Sortable(true) .RenderedAs(model => "<span class=\' badge text-info bg-opacity-10 fs-xs \'>" + (model.UserName) +
+    "</span>")
+    .Encoded(false);
+        columns.Add(model => model.SentCall).Titled("SentCall");
+        columns.Add(model => model.Pending).Titled("Pending");
+        columns.Add(model => "").Titled("Action").RenderedAs(model => $"<button type=\"button\" class=\"btn btn-outline-info btn-icon \" aria-label=\"Bookmark\" onclick=\"OnDisplayDataClicked({model.UserId})\"> <i class=\"fa fa-list\"></i></button>").Encoded(false);
+    })
+    .UsingUrl(Url.Action("GetSystemTrafficList", "VoiceSystemTraffic", new { area = "Voice" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String>
+    { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+    )
+

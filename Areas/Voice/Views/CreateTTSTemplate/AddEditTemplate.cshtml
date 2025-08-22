@@ -1,0 +1,582 @@
+﻿@using Newtonsoft.Json
+@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.Commons;
+@model OmniApp.Domain.OutboundModels.TtsModels.TtsTemplateModel
+
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-latest.js" integrity="sha512-2AL/VEauKkZqQU9BHgnv48OhXcJPx9vdzxN1JrKDVc4FPU/MEE/BZ6d9l0mP7VmvLsjtYwqiYQpDskK9dG8KBA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/knockout-validation/2.0.4/knockout.validation.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+
+@{
+    bool isEdit = Model?.TtsTemplateId != null && Model.TtsTemplateId > 0;
+    string pageTitle = isEdit ? "Edit Template" : "Add Template";
+    ViewData["Title"] = pageTitle;
+    Layout = "~/Views/Shared/themes/default/_Layout.cshtml";
+}
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">@pageTitle</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/Voice/CreateTTSTemplate/Index">TTS Template List</a></li>
+                <li class="breadcrumb-item"><a href="#">@pageTitle</a></li>
+            </ol>
+        </nav>
+    </div>
+    <div>
+        <div class="text-end">
+            <button type="button" class="btn btn-outline-danger btn-sm" data-bind="click: goBackToList">
+                <i class="bi bi-arrow-left me-1"></i> Back to List
+            </button>
+        </div>
+    </div>
+</div>
+<hr>
+
+<form id="ttsTemplateForm" method="post">
+    <input type="hidden" id="TtsTemplateId" asp-for="TtsTemplateId">
+
+    <div class="p-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">
+                    <i class="fas fa-file-alt me-2 text-primary"></i> Basic Info
+                </h5>
+                <hr class="mb-4" />
+                <div class="mb-4">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="TemplateName" class="form-label">Template name</label>
+                            <input class="form-control" placeholder="Enter Template Name..." type="text" asp-for="TemplateName" data-bind="value: templateName" required maxlength="40" />
+                            <small class="form-text">The user-defined template name.</small>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Language" class="form-label">Language</label>
+                            <select class="form-control form-select" asp-for="Language" data-bind="value: language" required>
+                                <option value="">Select Language</option>
+                                <option value="1" selected>English</option>
+                                <option value="2">Hindi</option>
+                            </select>
+                            <small class="form-text text-muted">Select the language in which the template content will be spoken or presented.</small>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="RetryCount" class="form-label">Retry Count</label>
+                            <select class="form-control form-select" asp-for="RetryCount" data-bind="value: retryCount" required>
+                                <option value="0" selected>0</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                            </select>
+                            <small class="form-text text-muted">Specify how many times the message should be retried if the first attempt fails.</small>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="TemplateType" class="form-label">Template Type</label>
+                            <select class="form-control" data-bind="value: ttsMode">
+                                <option value="1">Partial TTS (Mixed Audio)</option>
+                                <option value="2">Full TTS (Everything in Text)</option>
+                            </select>
+                            <small class="form-text text-muted">
+                                Choose how the template should be converted to voice:
+                                <br />
+                                <strong>Partial TTS</strong>: Static parts use audio files, dynamic variables use TTS.
+                                <br />
+                                <strong>Full TTS</strong>: Entire template (including static text) will be converted using Text-To-Speech.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="form-check mt-2">
+                            <input type="checkbox" class="form-check-input" id="isDTMFCheckbox" data-bind="checked: isDTMF" />
+                            <label class="form-check-label" for="isDTMFCheckbox">
+                                <strong>Template expects user input via keypad (DTMF)</strong>
+                            </label>
+                            <small class="form-text text-muted d-block">
+                                Enable if template includes user input through phone keypad.
+                            </small>
+                        </div>
+                    </div>
+
+                    <!-- ko if: isDTMF -->
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Thank You File</label>
+                        <select class="form-control"
+                                data-bind="value: thankYouAudioFile,
+                           options: uploadedFiles,
+                           optionsText: 'text',
+                           optionsValue: 'value',
+                           optionsCaption: 'Select Thank You File'">
+                        </select>
+                        <small class="form-text text-muted">File to play after key press.</small>
+                    </div>
+                    <!-- /ko -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="p-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title text-primary">
+                    <i class="fas fa-puzzle-piece me-2 text-primary"></i>Custom Template
+                </h5>
+                <hr class="mb-4" />
+                <div class="mb-4">
+                    <div class="row">
+                        <label asp-for="TemplateText" class="form-label">Template Text</label>
+                        <div class="row mb-2">
+                            <div class="col-md-12">
+                                <textarea class="form-control" id="TemplateText" rows="3" maxlength="1000" data-bind="value: templateText, valueUpdate: 'input'" placeholder="Write your template text here...">@Model?.TemplateText</textarea>
+                                <small class="form-text text-muted">Enter the text content for the template. You can include variables where needed.</small>
+                            </div>
+                        </div>
+
+                        <div class="text-end">
+                            <button type="button" class="btn btn-outline-info btn-sm" id="addVar">
+                                <i class="bi bi-plus-circle me-1"></i> Add Variable
+                            </button>
+                            <button type="button" class="btn btn-outline-warning" data-bind="click: addStaticBlock, visible: ttsMode() == '1'">
+                                <i class="bi bi-music-note-beamed"></i> &nbsp;Add Static Audio Block
+                            </button>
+                        </div>
+                        <div class="d-flex justify-content-end">
+                            <div class="col-md-3">
+                                <input type="file" id="fileUploadInput" class="form-control mt-2" data-bind="event: { change: onFileSelected }" />
+                            </div>
+                            <div class="col-auto">
+                                <button type="button" id="uploadFileButton" class="btn btn-primary w-100 mt-2" data-bind="click: uploadFile">
+                                    Upload
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Dynamic Variables List -->
+                <!-- ko foreach: variableFields -->
+                <div class="row align-items-end mb-3">
+                    <hr />
+                    <!-- Asterisk Variable Dropdown -->
+                    <div class="col-md-5">
+                        <label class="col-form-label" data-bind="text: 'Asterisk Variable {{' + ($index() + 1) + '}}'"></label>
+                        <select class="form-control form-select" data-bind="value: asteriskVariable">
+                            <option value="">Select Variable</option>
+                            <option value="TemplateText">TemplateText</option>
+                            <option value="TTS">TTS</option>
+                            <option value="SayDigit">SayDigit</option>
+                            <option value="SayNumber">SayNumber</option>
+                        </select>
+                    </div>
+
+                    <!-- Parameter Data Input Section -->
+                    <!-- ko if: asteriskVariable -->
+                    <div class="col-md-5">
+                        <label class="col-form-label" data-bind="text:'Parameter Data {{' + ($index() + 1) + '}}'"></label>
+
+                        <!-- Boolean Dropdown -->
+                        <!-- ko if: isBooleanBased -->
+                        <label class="form-label">Static Text</label>
+                        <input type="text"
+                               class="form-control"
+                               placeholder="Enter static text"
+                               maxlength="200"
+                               data-bind="value: staticTextContent" />
+
+                        <!-- /ko -->
+                        <!-- File Upload + Dropdown -->
+                        <!-- ko if: isFileBased -->
+                        @*  <div class="row mt-2 g-2">
+                        <div class="col">
+                        <input type="file" id="fileUploadInput" class="form-control mt-2" data-bind="event: { change: onFileSelected }" />
+                        </div>
+                        <div class="col-auto">
+                        <button type="button" id="uploadFileButton" class="btn btn-primary w-100 mt-2" data-bind="click: $root.uploadFile">
+                        Upload
+                        </button>
+                        </div>
+                        </div> *@
+
+                        @* <div data-bind="if: isFileBased">
+                        <select class="form-control form-select mt-2"
+                        data-bind="options: $root.uploadedFiles,
+                        optionsText: 'text',
+                        optionsValue: 'value',
+                        value: parameterData,
+                        optionsCaption: 'Select a file'">
+                        </select>
+                        </div> *@
+                        <select class="form-control form-select mt-2"
+                                data-bind="value: parameterData,
+                        options: $root.uploadedFiles,
+                        optionsText: 'text',
+                        optionsValue: 'value',
+                        optionsCaption: 'Select File'">
+                        </select>
+                        <!-- /ko -->
+                    </div>
+                    <!-- /ko -->
+                    <!-- Action Buttons -->
+                    <div class="col-md-2">
+                        <div class="btn-group mt-4" role="group">
+                            <button type="button" class="btn btn-sm btn-outline-danger" title="Remove"
+                                    data-bs-toggle="tooltip" data-bind="click: $parent.removeVariable">
+                                <i class="bi bi-x-circle"></i>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-info" title="Move Up"
+                                    data-bs-toggle="tooltip" data-bind="click: $parent.moveUp">
+                                <i class="bi bi-arrow-up-short"></i>
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-primary" title="Move Down"
+                                    data-bs-toggle="tooltip" data-bind="click: $parent.moveDown">
+                                <i class="bi bi-arrow-down-short"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- /ko -->
+                <!-- Footer Buttons -->
+                <div class="d-flex justify-content-center mt-4">
+                    <button type="button" class="btn btn-primary px-4 me-2" data-bind="click: submitTemplate">
+                        <i class="bi bi-check-circle me-1"></i> Submit For Approval
+                    </button>
+                    <button type="button" class="btn btn-outline-danger px-4" data-bind="click: resetForm">
+                        <i class="bi bi-arrow-repeat me-1"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+@* <script src="~/projectlibs/voice/ttstemplates.js" defer></script>*@
+
+
+<script>
+    function VariableField(index, parent, isDynamic = true, asteriskVariable = "", parameterData = "", staticTextContent = "") {
+        var self = this;
+        debugger;
+        self.labelIndex = ko.observable(index);
+        self.isDynamic = ko.observable(isDynamic);
+        self.asteriskVariable = ko.observable(asteriskVariable);
+        self.parameterData = ko.observable(parameterData);
+        self.staticTextContent = ko.observable(staticTextContent);
+
+        self.isFileBased = ko.computed(() => {
+            return self.asteriskVariable() && self.asteriskVariable() === "TemplateText";
+        });
+
+        self.isBooleanBased = ko.computed(() => {
+            return self.asteriskVariable() && ["TTS", "SayNumber", "SayDigit"].includes(self.asteriskVariable());
+        });
+
+        self.asteriskVariable.subscribe(function () {
+            self.parameterData("");
+        });
+    }
+
+    function TemplateFormViewModel(data) {
+        var self = this;
+        debugger;
+        self.variableFields = ko.observableArray([]);
+        self.templateName = ko.observable(data.templateName || "");
+        self.templateText = ko.observable(data.templateText || "");
+        self.uploadedFiles = ko.observableArray(data.uploadedFiles || []);
+        self.ttsMode = ko.observable(data.ttsMode || "1");
+        self.isDTMF = ko.observable(data.isDTMF || false);
+        self.language = ko.observable(data.language || "1");
+        self.retryCount = ko.observable(data.retryCount || "0");
+        self.thankYouAudioFile = ko.observable("");
+        self.parameterData = ko.observable();
+
+         self.ttsMode.subscribe(function (newMode) {
+            if (newMode === "2") {
+                self.variableFields([]);
+
+                const cleanedText = self.templateText().replace(/{{\d+}}/g, '');
+                self.templateText(cleanedText.trim());
+            }
+        });
+
+
+        self.onFileSelected = function (data, event) {
+            const file = event.target.files[0];
+            if (file && !parent.uploadedFiles().includes(file.value)) {
+                parent.uploadedFiles.push(file.value);
+            }
+            if (file) {
+                self.parameterData(file.value);
+            }
+        };
+
+
+        self.templateText.subscribe(function (newText) {
+            const matches = [...newText.matchAll(/\{\{(\d+)\}\}/g)].map(m => parseInt(m[1]));
+            const uniqueIndexes = [...new Set(matches)].sort((a, b) => a - b);
+
+            const currentDynamic = self.variableFields().filter(f => f.isDynamic);
+            const currentStatic = self.variableFields().filter(f => !f.isDynamic);
+
+            const currentIndexes = self.variableFields().filter(f => f.isDynamic()).map(f => parseInt(f.labelIndex()));
+            //const currentIndexes = currentDynamic.map(f => parseInt(f.labelIndex()));
+            const toAdd = uniqueIndexes.filter(x => !currentIndexes.includes(x));
+            const toRemove = currentIndexes.filter(x => !uniqueIndexes.includes(x));
+
+            toRemove.forEach(idx => {
+                const match = self.variableFields().find(f => f.labelIndex() === idx && f.isDynamic);
+                if (match) self.variableFields.remove(match);
+            });
+
+            toAdd.forEach(idx => {
+                self.variableFields.push(new VariableField(idx, self, true)); // isDynamic = true
+            });
+
+            const combined = [...self.variableFields()];
+            combined.sort((a, b) => parseInt(a.labelIndex()) - parseInt(b.labelIndex()));
+            self.variableFields(combined);
+        });
+
+
+        self.addVariable = function () {
+            const indexes = self.variableFields().map(f => f.labelIndex());
+            const nextIndex = indexes.length ? Math.max(...indexes) + 1 : 1;
+            const insertText = `{{${nextIndex}}}`;
+
+            const textarea = document.querySelector("textarea[data-bind*='templateText']");
+
+            if (!textarea) return;
+
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const original = self.templateText();
+            const updated = original.slice(0, start) + insertText + original.slice(end);
+
+            self.templateText(updated);
+
+            setTimeout(() => {
+                textarea.focus();
+                textarea.selectionStart = textarea.selectionEnd = start + insertText.length;
+            }, 0);
+        };
+
+        self.addStaticBlock = function () {
+            const indexes = self.variableFields().map(f => parseInt(f.labelIndex()));
+            const nextIndex = indexes.length ? Math.max(...indexes) + 1 : 1;
+
+            const staticBlock = new VariableField(nextIndex, self, false);
+            staticBlock.asteriskVariable("TemplateText");
+            self.variableFields.push(staticBlock);
+        };
+
+        self.removeVariable = function (item) {
+            const placeholder = `{{${item.labelIndex()}}}`;
+            const regex = new RegExp(placeholder.replace(/[{}]/g, '\\$&'), 'g');
+
+            self.templateText(self.templateText().replace(regex, ''));
+            self.variableFields.remove(item);
+        };
+        // self.removeVariable = function (item) {
+        //     const index = self.variableFields.indexOf(item);
+        //     if (index !== -1) {
+        //         // Build variable placeholder to remove
+        //         const placeholder = `{{${index + 1}}}`;
+        //         //const placeholder = `{{${item.labelIndex()}}}`;
+        //         const regex = new RegExp(placeholder.replace(/[{}]/g, '\\$&'), 'g');
+
+        //         // Remove placeholder from template text
+        //         self.templateText(self.templateText().replace(regex, ''));
+
+        //         // Remove variable block
+        //         self.variableFields.remove(item);
+
+        //         // 🔁 Optional: Re-number remaining placeholders
+        //         self.rebuildTemplateText();
+        //     }
+        // };
+
+        self.rebuildTemplateText = function () {
+            let text = self.templateText();
+            let updatedText = text;
+
+            updatedText = updatedText.replace(/{{\d+}}/g, '');
+
+            self.variableFields().forEach((field, idx) => {
+                updatedText += ` {{${idx + 1}}}`;
+            });
+
+            self.templateText(updatedText.trim());
+        };
+
+
+        self.moveUp = function (item) {
+            let index = self.variableFields.indexOf(item);
+            if (index > 0) {
+                let temp = self.variableFields()[index];
+                self.variableFields.splice(index, 1);
+                self.variableFields.splice(index - 1, 0, temp);
+            }
+        };
+
+        self.moveDown = function (item) {
+            let index = self.variableFields.indexOf(item);
+            if (index < self.variableFields().length - 1) {
+                let temp = self.variableFields()[index];
+                self.variableFields.splice(index, 1);
+                self.variableFields.splice(index + 1, 0, temp);
+            }
+        };
+
+        self.uploadFile = function () {
+            var fileInput = document.getElementById('fileUploadInput');
+            var file = fileInput.files[0];
+
+            function ValidateFile(file) {
+                var validTypes = ['audio/wav', 'audio/ogg'];
+                var maxSize = 10 * 1024 * 1024;
+
+                if (!file) {
+                    Swal.fire({ title: 'Data Missing', html: 'No file selected.' });
+                    return false;
+                }
+
+                if ($.inArray(file.type, validTypes) === -1) {
+                    Swal.fire({ title: 'Invalid Data', html: 'Invalid file type. Please upload an audio file.' });
+                    return false;
+                }
+
+                if (file.size > maxSize) {
+                    Swal.fire({ title: 'Invalid Data', html: 'File size exceeds 10 MB.' });
+                    return false;
+                }
+
+                return true;
+            }
+
+            if (ValidateFile(file)) {
+                var formData = new FormData();
+                formData.append('file', file);
+
+                $.ajax({
+                    url: '/Voice/OriginateCall/UploadFile',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function (response) {
+                        Swal.fire({ icon: 'success', title: 'Uploaded!', html: 'File uploaded successfully.' });
+                        self.LoadSoundFiles();
+                        self.uploadedFiles.push({ text: file.name, value: file.value });
+                    },
+                    error: function () {
+                        Swal.fire({ title: 'Upload Failed', html: 'Error uploading file.' });
+                    }
+                });
+            }
+        };
+
+        self.getFormDataAsJson = function () {
+            return {
+                TtsTemplateId: $('#TtsTemplateId').val(),
+                TemplateName: self.templateName(),
+                Language: self.language(),
+                RetryCount: self.retryCount(),
+                TemplateText: self.templateText(),
+                TemplateType: self.ttsMode(),
+                IsDTMF: self.isDTMF(),
+                ThankYouFile: self.thankYouAudioFile() || "0",
+                Blocks: ko.toJS(self.variableFields)
+            };
+        };
+
+        self.submitTemplate = function () {
+            debugger;
+
+            const data = viewModel.getFormDataAsJson();
+
+            $.ajax({
+                url: '/Voice/CreateTTSTemplate/AddUpdateTemplateData',
+                type: 'POST',
+                data: JSON.stringify(data),
+                contentType: 'application/json; charset=utf-8',
+                success: function (response) {
+                    if (response.success) {
+                        window.location.href = response.redirectUrl;
+                        showNotification('success', 'Template submitted successfully!');
+                    }
+                    else {
+                        showNotification('danger', response.message);
+                    }
+                },
+                error: function (xhr) {
+                    alert('Error submitting template!');
+                    console.error(xhr.responseText);
+                }
+            });
+        };
+
+        self.resetForm = function () {
+            self.templateText("");
+            self.language("1");
+            self.retryCount("0");
+            self.ttsMode("1");
+            self.isDTMF(false);
+            self.thankYouAudioFile("0");
+            self.variableFields([]);
+        };
+
+        self.goBackToList = function () {
+            window.location.href = '@Url.Action("Index", "CreateTTSTemplate", new { Areas = "Voice" })';
+        };
+
+        self.LoadSoundFiles = function () {
+            $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetSoundFileResourceList", "OriginateCall")',
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: function (response) {
+                    self.uploadedFiles(response);
+
+                    if (data.blocks && Array.isArray(data.blocks)) {
+                        self.variableFields(data.blocks.map(function (block) {
+                            return new VariableField(
+                                block.labelIndex,
+                                self,
+                                block.isDynamic,
+                                block.asteriskVariable,
+                                block.parameterData,
+                                block.staticTextContent
+                            );
+                        }));
+                    }
+                    debugger;
+                    self.thankYouAudioFile(data.thankYouFile);
+                },
+                error: function (response) {
+                    showNotification('danger', response.responseText);
+                }
+            });
+        };
+
+        self.LoadSoundFiles();
+    }
+
+    debugger;
+    window.templateModel = @Html.Raw(Json.Serialize(Model));
+    console.log(window.templateModel);
+    var templateData = window.templateModel;
+    var viewModel = new TemplateFormViewModel(templateData);
+    ko.applyBindings(viewModel);
+
+    document.getElementById("addVar").addEventListener("click", function () {
+        viewModel.addVariable();
+    });
+
+</script>
+

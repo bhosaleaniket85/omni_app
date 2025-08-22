@@ -1,0 +1,78 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "ASP.NET Script";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<div class="card">
+    <div class="col-lg-12">
+        <div class="card-body">
+            <div class="card-header">
+                <h4 class="c-grey-900 mB-20">ASP.NET Script</h4>
+                <div class="pb-3" style="margin-top: -45px; margin-left: 80%;">
+                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" OnClick="DownloadPdf()"> Download Sample Code </button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div style="width: 100%;">
+                            <h3 style="text-align: center;">@ViewBag.DomainName</h3>
+                        </div>
+                        <div class="container" id="ScriptContent">
+                            <h6>
+                                &lt;%Set the values same as you use in your @ViewBag.DomainName account<br />
+                                username = "user"<br />
+                                pwd ="password"<br />
+                                'Set the mobile number on which you want to send SMS<br />
+                                mobileno = "918488886677"<br />
+                                'Your Message<br />
+                                smsg = "Test SMS from @ViewBag.DomainName"<br />
+                                ' You approved sender id<br />
+                                senderid = "WebSMS"<br />
+                                channel="promo"<br />
+                                msg="testmsg"<br />
+                                routeId="15"<br />
+                                Dim objXmlHttpMain , sURL<br />
+                                sURL="http://@ViewBag.DomainName/api/mt/SendSMS?user="&amp;username&amp;"&amp;password="&amp;&amp;"&amp;senderid="&amp;senderid&amp;"&amp;channel="&amp;channel&amp;DCS=0&amp;flashsms=0&amp;number="&amp;mobileno&amp;"&amp;text="&amp;msg&amp;"&amp;route="&amp;routeId&amp;"
+                                <br />
+                                Set objXmlHttpMain = Server.CreateObject("Msxml2.ServerXMLHTTP")<br />
+                                on error resume next<br />
+                                objXmlHttpMain.open "GET",sURL, False<br />
+                                objXmlHttpMain.setRequestHeader "Content-Type", "text/url encoded"<br />
+                                objXmlHttpMain.send<br />
+                                'Store response<br />
+                                response.Write (objXmlHttpMain.responseText)<br />
+                                %&gt;
+                            </h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+    function DownloadPdf() {
+        const { jsPDF } = window.jspdf; // Get the jsPDF object
+
+        const doc = new jsPDF(); // Create a new PDF document
+
+        // Add the heading to the PDF
+        doc.setFontSize(18);
+        doc.text('ASP.NET Script', 10, 10);
+
+        // Get the content of the #ScriptContent div
+        const content = document.getElementById('ScriptContent').innerText;
+
+        // Add the content to the PDF starting below the heading
+        doc.setFontSize(12); // Set font size for the content
+        doc.text(content, 10, 20); // Start adding content at position (10, 20)
+
+        // Save the PDF with the filename "SampleCode.pdf"
+        doc.save('SampleCode.pdf');
+    }
+</script>

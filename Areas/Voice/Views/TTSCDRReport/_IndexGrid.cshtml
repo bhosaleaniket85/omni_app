@@ -1,0 +1,30 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model IQueryable<ViewVoiceTTSReport>
+
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(column => column.RequestDateTime).Titled("Call Date");
+        columns.Add(column => column.MobileNumber).Titled("Number");
+        columns.Add(column => column.CallerId).Titled("CallerId");
+        columns.Add(column => column.Disposition).Titled("Status");
+        columns.Add(column => column.Duration).Titled("duration");
+        columns.Add(column => column.Userfield).Titled("Input Value");
+
+    })
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)

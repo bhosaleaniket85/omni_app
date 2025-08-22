@@ -1,0 +1,12 @@
+﻿@model OmniApp.Domain.DashboardModels.NavbarDashboardModel
+
+@{
+	var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+	Layout = $"~/Views/Shared/themes/{theme}/_Layout.cshtml";
+
+}
+
+<div id="content-area">
+	@Html.Partial("_ProductSectionNavbar", Model)
+</div>
+

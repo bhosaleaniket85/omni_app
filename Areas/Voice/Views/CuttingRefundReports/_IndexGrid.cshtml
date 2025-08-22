@@ -1,0 +1,32 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<ViewVoiceCuttingRefundHistory>
+@using OmniApp.Domain.Commons
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.FromUser).Titled("FromUser").Sortable(true);
+        columns.Add(model => model.ToUser).Titled("ToUser").Sortable(true);
+        columns.Add(model => model.Credit).Titled("Credit").Sortable(false).RenderedAs(model => "<span class=\' badge text-info bg-opacity-10 fs-xs \'>" + ((int)model.Credit).ToString() +
+    "</span>")
+    .Encoded(false);
+        columns.Add(model => model.Datetime).Titled("Date Time").Sortable(true).Formatted("{0:yyyy-MM-dd HH:mm:ss }");
+        columns.Add(model => Enum.GetName(typeof(EnumCreditType), model.CreditType)).Titled("CreditType").Sortable(true).RenderedAs(model => "<span class=\' badge text-info bg-opacity-10 fs-xs \'>" + Enum.GetName(typeof(EnumCreditType), model.CreditType) +"</span>").Encoded(false);
+        columns.Add(model => model.Remark).Titled("Remark").Sortable(false).RenderedAs(model => "<span class=\' badge text-success bg-opacity-10 fs-xs \'>" + ( model.Remark) +"</span>").Encoded(false);
+     })
+     .UsingUrl(Url.Action("CuttingRefundList", "CuttingRefundReports"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)
+

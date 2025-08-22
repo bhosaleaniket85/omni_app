@@ -1,0 +1,109 @@
+﻿@model OmniApp.Domain.EmailTemplateModels.RCSCampaignSummaryEmailModel
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>RCS Campaign Summary</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 6px;
+            color: #333333;
+        }
+
+        .table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+        }
+
+            .table td {
+                padding: 8px 4px;
+            }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #777777;
+        }
+
+        .highlight {
+            background-color: #e7f3ff;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p><strong>Dear @Model.UserName,</strong></p>
+
+        <p>We are pleased to inform you that your RCS campaign has been successfully processed. Below are the details of your campaign:</p>
+
+        <div class="highlight">
+            <b>Campaign Summary:</b>
+        </div>
+
+        <table class="table">
+            <tr>
+                <td><b>Campaign Name</b></td>
+                <td>::</td>
+                <td>@Model.CampaignName</td>
+            </tr>
+          @*   <tr>
+                <td><b>Agent ID</b></td>
+                <td>::</td>
+                <td>@Model.AgentId</td>
+            </tr> *@
+            <tr>
+                <td><b>Template Name</b></td>
+                <td>::</td>
+                <td>@Model.TemplateName</td>
+            </tr>
+            <tr>
+                <td><b>Message Type</b></td>
+                <td>::</td>
+                <td>@Model.MessageType</td>
+            </tr>
+            <tr>
+                <td><b>Uploaded Excel File</b></td>
+                <td>::</td>
+                <td>@(string.IsNullOrEmpty(Model.FileName) ? "N/A" : Model.FileName)</td>
+            </tr>
+            <tr>
+                <td><b>Total Mobile Numbers</b></td>
+                <td>::</td>
+                <td>@Model.TotalNumbers</td>
+            </tr>
+            <tr>
+                <td><b>Duplicate Numbers Count</b></td>
+                <td>::</td>
+                <td>@Model.DuplicateNumbers</td>
+            </tr>
+        </table>
+
+        <p>If you have any questions or need assistance, please contact our support team at <strong>@Model.SupportEmail</strong>.</p>
+
+        <p>Thank you for using our service!</p>
+
+        <p>Best regards, <br /><strong>@Model.CompanyName</strong></p>
+
+        <div class="footer">
+            This is an automated message. Please do not reply to this email.
+        </div>
+    </div>
+</body>
+</html>

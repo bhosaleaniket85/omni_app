@@ -1,0 +1,38 @@
+﻿@model IEnumerable<OmniApp.Data.DBModels.WAQRCodes>
+@using NonFactors.Mvc.Grid
+
+@(
+	Html.Grid(Model)
+		.Build(columns =>
+		{
+			columns.Add(m => m.WABANumber).Titled("WABA Number").Sortable(true);
+			columns.Add(m => m.ShortLink).Titled("QR Link").Sortable(true);
+			columns.Add(m => m.CreatedDate).Titled("Created On").Formatted("{0:dd MMM yyyy hh:mm:ss tt}").Sortable(true);
+			columns.Add(m => m.MessageText).Titled("Message Text").Sortable(true);
+			columns.Add(model => $@"
+    <button type='button' class='btn btn-link p-0 me-2' title='Edit' onclick='OnEditQRCodeClicked({model.WAQRCodeId})'>
+        <i class='fa-solid fa-pen-to-square text-info'></i>
+    </button>
+    <button type='button' class='btn btn-link p-0 me-2' title='Delete' onclick='OnDeleteQRCodeClicked({model.WAQRCodeId})'>
+        <i class='fa-solid fa-trash text-danger'></i>
+    </button>
+    ")
+	.Encoded(false).Titled("Action").Sortable(false);
+
+		})
+	.UsingUrl(Url.Action("QRCodeList", "WAQRCodes", new { area = "WAMessage" }))
+	.Empty("No data found")
+	.Using(GridProcessingMode.Manual)
+		.Pageable(pager =>
+	{
+		pager.PageSizes = new Dictionary<Int32, String> { { 0, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+		pager.TotalRows = ViewBag.TotalRows;
+		pager.ShowPageSizes = true;
+		pager.PagesToDisplay = 5;
+		pager.RowsPerPage = 2;
+	})
+	//.Filterable()
+	.Sortable()
+	.Css("css-classes")
+	.AppendCss("table-hover")
+)

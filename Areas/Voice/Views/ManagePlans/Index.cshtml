@@ -1,0 +1,205 @@
+﻿@using NonFactors.Mvc.Grid
+@model OmniApp.Data.DBModels.PlanDetails
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using OmniApp.Domain.Commons
+@{
+    ViewData["Title"] = "Manage Plans";
+    @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+           var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+}
+
+<div class="d-flex justify-content-between">
+    <div>
+        <h5 class="mb-0">Manage Plans</h5>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item"><a href="#">Voice</a></li>
+                <li class="breadcrumb-item"><a href="#">Manage Plans</a></li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<hr>
+
+<!-- Button trigger modal -->
+<button type="button" class="btn btn-outline-info btn-sm mb-2" data-bs-toggle="modal" id="addPlan" data-bs-target="#mdlAddEditPlanDetails">
+    <i class="fa fa-plus pe-lg-2"></i> Add New Plan
+</button>
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row align-items-center">
+
+                    <div class="col-md-4 mt-2">
+                        <label for="validationDefault01" class="form-label">PlanName</label>
+                        <input type="text" class="form-control" id="FilterPlanName" required>
+                    </div>
+                    <div class="col-md-4 mt-2">
+                        <label for="ProductId" class="form-label">Product Name</label>
+                        <select class="form-control form-select" id="FilterProductId">
+                            <option value="-1">Select Product</option>
+                            @foreach (var item in EnumHelper.GetEnumProducts().Where(e => e.Key != (int)EnumProducts.ClickToCall))
+                            {
+                                <option value="@item.Key">@item.Value</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-4 mt-1">
+                        <label class="form-label">&nbsp;</label>
+                        <div>
+                            <button class="btn btn-outline-primary mb-1" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                            <button class="btn btn-outline-info mb-1" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@Html.AjaxGrid(Url.Action("PlansDetailsList", "ManagePlans"))
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<div class="modal fade" id="mdlAddEditPlanDetails" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Manage Plan Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEdit">
+                @await Html.PartialAsync("_AddOrEditPlanDetail")
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const btnFilter = document.getElementById('btnFilter');
+        const btnClear = document.getElementById('btnClear');
+        const FilterPlanName = document.getElementById('FilterPlanName');
+        const FilterProductId = document.getElementById('FilterProductId');
+
+        btnFilter.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.url.searchParams.set("PlanName", FilterPlanName.value);
+            grid.url.searchParams.set("ProductId", FilterProductId.value);
+            grid.reload();
+        })
+
+        btnClear.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            FilterPlanName.value = "";
+            FilterProductId.value = "";
+            grid.url.searchParams.set("PlanName", FilterPlanName.value);
+            grid.url.searchParams.set("ProductId", FilterProductId.value);
+            grid.reload();
+        });
+
+        $(document).ready(function () {
+            initializeFormHandlers();
+
+            window.OnEditActoinClicked = function (id) {
+                var PlaceHolderElement = $('#dvAddEdit');
+                var url = "@Url.Action("GetPlanDetails", "ManagePlans", new { area = "Voice" })";
+                PlaceHolderElement.empty();
+                let formData = { PlanId: id };
+
+                $.get(url, formData, function (data) {
+                    PlaceHolderElement.html(data);
+                    $('#mdlAddEditPlanDetails').modal('show');
+
+                    initializeFormHandlers();
+
+                    // Get the selected Product value and show/hide sections accordingly
+                    var selectedProduct = $("#productDropdown").val();
+
+                    if (selectedProduct == "2") {
+                        $("#VoiceFields").show();
+                        $("#missedCallFields").hide();
+                    } else if (selectedProduct == "4") {
+                        $("#VoiceFields").hide();
+                        $("#missedCallFields").show();
+                    } else {
+                        $("#VoiceFields, #missedCallFields").hide();
+                    }
+                });
+            };
+
+
+            window.OnDeleteActionClicked = function (id) {
+                    Swal.fire({
+            title: 'Are you sure?',
+            text: 'Do you really want to delete this item?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!',
+            cancelButtonText: 'Cancel'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("DeletePlanDetails", "ManagePlans", new { area = "Voice" })',
+                    data: { PlanId: id },
+                    success: function (data) {
+                        showNotification('success', data.message);
+                        new MvcGrid(document.querySelector(".mvc-grid")).reload();
+                    },
+                    error: function (xhr, status, error) {
+                        showNotification('danger', error);
+                    }
+                });
+                }
+                });
+            };
+        });
+
+        function initializeFormHandlers() {
+            $("#VoiceFields, #missedCallFields").hide(); // fields are hidden initially
+
+            $("#productDropdown").off('change').on('change', function () {
+                var selectedProduct = $(this).val();
+                if (selectedProduct == "2") {
+                    $("#VoiceFields").show();
+                    $("#missedCallFields").hide();
+                } else if (selectedProduct == "4") {
+                    $("#VoiceFields").hide();
+                    $("#missedCallFields").show();
+                } else {
+                    $("#VoiceFields, #missedCallFields").hide();
+                }
+            });
+        }
+
+        $('#addPlan').click(function () {
+            clearForm($("#AddOrEditForm"));
+            $('#mdlAddEditPlanDetails').modal('show');
+            $("#VoiceFields, #missedCallFields").hide(); // Hide the extra fields
+        });
+
+        function clearForm($form) {
+            $form.find('input[type="text"], input[type="number"]').val('');
+            $form.find(':checkbox').prop('checked', false);
+            $form.find('select').prop('selectedIndex', 0);
+        }
+
+
+    </script>
+
+}
+

@@ -1,0 +1,114 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.UserModels
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+<div class="">
+    <div class="">
+
+        <div class="col-lg-12">
+
+            <div class="mb-2">
+                <h5 class="mb-0">RCS Template Request</h5>
+            </div>
+
+            <hr>
+            <div class="row">
+                <div>
+                    <div class="col-md-12 d-flex justify-content-between ">
+                        <!-- Button trigger modal -->
+                        @if (workContext.CurrentUser.RoleId == (int)EnumUserRoles.Admin)
+                        {
+                        <button type="button" class="btn btn-danger btn-sm mb-2 float-end" id="deleteRCSTemplateSelected">
+                            <i class="fa fa-trash-can"></i>
+                            &nbsp;
+                            Delete Selected
+                        </button>
+                           
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="accordion" id="DataFilter" style="margin-top: 15px;">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse pe-lg-3"></i> Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body mt-2">
+                            <form id="frmFilter" class="row mt-2">
+
+                                <div class="col-md-3">
+                                    <label for="validationDefault01" class="form-label">Template Name :</label>
+                                    <input type="text" class="form-control" id="FilterRCSTemplateName" value="" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="validationDefault01" class="form-label">User Name :</label>
+                                    <input type="text" class="form-control" id="FilterRCSUserName" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="TemplateStatus" class="form-label">Template Status</label>
+                                    <select class="form-control form-select" id="FilterRCSTemplateStatus">
+                                        <option value="">Select Template Status</option>
+                                        <option value="1">Approve</option>
+                                        <option value="2">Pending</option>
+                                        <option value="3">Reject</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="TemplateType" class="form-label">Template Type</label>
+                                    <select class="form-control form-select" id="FilterRCSTemplateType">
+                                        <option value="">Select Template Type</option>
+                                        <option value="1">RichCard</option>
+                                        <option value="2">Carousel</option>
+                                        <option value="3">TextMeassage</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <br>
+                                    <button class="btn btn-outline-primary mb-1" id="btnRCSTemplateFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                                    <button class="btn btn-outline-info mb-1" id="btnRCSTemplateClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="RCSTemplateGrid">
+                @Html.AjaxGrid(Url.Action("AllUserTemlateList", "RCSTemplate", new { area = "RCSMessage" }), new { id = "rcstemplate-grid" })
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Template Bulk Uploads start-->
+<div class="modal fade" id="mdlTemplateBulkUploads" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel1">Template Bulk Uploads</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="bulkUploadContent">
+                @* @await Html.PartialAsync("_TemplateBulkUploads") *@
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="offcanvas offcanvas-end" data-bs-scroll="true" data-bs-backdrop="true" data-bs-keyboard="true" tabindex="-1"
+     id="offCanEventAction" aria-labelledby="offcanvasScrollingLabel">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title" id="offcanvasLabel">Mobile Preview</h5>
+        <button class="btn-close text-reset" type="button" data-bs-dismiss="offcanvas" aria-label="Close" id="btnCloseOffCanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div id="dvControlFlow">
+        </div>
+    </div>
+</div>
+

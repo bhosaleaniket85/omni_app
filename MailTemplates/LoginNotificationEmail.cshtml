@@ -1,0 +1,61 @@
+﻿@model OmniApp.Domain.EmailTemplateModels.LoginNotificationEmailModel
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>Login Activity Notification</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 20px; margin: 0;">
+    <table style="border: 1px solid #ddd; border-radius: 8px; padding: 20px; background-color: #ffffff; width: 100%; max-width: 600px; margin: auto;">
+        <tr>
+            <td style="font-size: 16px; color: #333;">
+                <p><strong>Omni new browser login</strong></p>
+
+                <p>Dear <strong>@Model.UserName</strong>,</p>
+
+                <p>We detected a login to your account with the following details:</p>
+
+                <table style="border-collapse: collapse; margin-top: 10px; width: 100%;">
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold; width: 40%;">User Name:</td>
+                        <td style="padding: 8px;">@Model.UserName</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold; width: 40%;">Date & Time of Login:</td>
+                        <td style="padding: 8px;">@Model.LoginDateTime</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold;">IP Address:</td>
+                        <td style="padding: 8px;">@Model.IPAddress</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold;">Browser:</td>
+                        <td style="padding: 8px;">@Model.Browser</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold;">Operating System:</td>
+                        <td style="padding: 8px;">@Model.OperatingSystem</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold;">Device Name:</td>
+                        <td style="padding: 8px;">@Model.DeviceName</td> 
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px; font-weight: bold;">Device Info:</td>
+                        <td style="padding: 8px;">@Model.UserAgent</td>
+                    </tr>
+                </table>
+
+                <p style="margin-top: 20px;">If this was not you, please change your password immediately or contact our support.</p>
+
+                <p>Thanks & Regards,<br><strong>@Model.CompanyName</strong></p>
+
+                <div style="margin-top: 25px; font-size: 13px; color: #777777;">
+                    This is an automated message. Please do not reply. For help, contact <a href="mailto:@Model.SupportEmail">@Model.SupportEmail</a>.
+                </div>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

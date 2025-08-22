@@ -1,0 +1,160 @@
+﻿@using NonFactors.Mvc.Grid
+@model IQueryable<OmniApp.Data.DBModels.WhiteListedSenderids>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "WhiteListedSenderid";
+    // var registerUrl = Url.RouteUrl("Register", new { returnUrl = Context.Request.Query["returnUrl"] });
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<!--Sweete alert js-->
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<div>
+      <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Whitelist SenderId</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Whitelist SenderId</a></li>
+                </ol>
+            </nav>
+        </div>
+    
+    </div>
+    <hr>
+</div>
+
+<div>
+
+<button type="button" class="btn btn-outline-info btn-sm mb-2" data-bs-toggle="modal" id="addWhitelistSenderid" data-bs-target="#mdlAddEditWhiteListSenderid">
+    <i class="fa fa-plus pe-lg-2"></i> Add WhiteListSenderid</button>
+</div>
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row g-5">
+                    <div class="col-md-4">
+                        <label for="validationDefault01" class="form-label">SenderId</label>
+                        <input type="text" class="form-control" id="FiltterSenderId" value="" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="validationDefault01" class="form-label">&nbsp;</label>
+                        <div>
+
+                            <button class="btn btn-outline-primary" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                            <button class="btn btn-outline-info" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                  
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.AjaxGrid(Url.Action("GetwhitelistSenderid", "WhiteListSenderId", new { area = "Admin" }))
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+
+<div class="modal fade" id="mdlAddEditWhiteListSenderid" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog ">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Whitelist SenderId</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddEditSenderId">
+                @await Html.PartialAsync("_AddEditWhiteListSenderId")
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+
+    const btnFilter = document.getElementById('btnFilter');
+    const btnClear = document.getElementById('btnClear');
+    const FiltterSenderId = document.getElementById('FiltterSenderId');
+
+    btnFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("SenderId", FiltterSenderId.value);
+        grid.reload();
+    })
+
+    btnClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        FiltterSenderId.value = "";
+        grid.url.searchParams.set("SenderId", FiltterSenderId.value);
+        grid.reload();
+    });
+
+    $('#addWhitelistSenderid').click(function () {
+        debugger;
+         const UserName = document.getElementById('SearchUsername');
+        const SenderId  = document.getElementById('SenderId');
+        SenderId.value = '';
+        UserName.value = '';
+        $('#mdlAddEditWhiteListSenderid').modal('show');
+    });
+
+    function OnEditActoinClicked(id) {
+        var PlaceHolderElement = $('#dvAddEditSenderId');
+        var url = "@Url.Action("GetWhiteList", "WhiteListSenderId")";
+        PlaceHolderElement.empty();
+        let formData = {
+            WhiteListedSenderId: id,
+        };
+        $.get(url, formData, function (data) {
+            PlaceHolderElement.html(data);
+            var data = document.getElementById('mdlAddEditWhiteListSenderid');
+            $('#mdlAddEditWhiteListSenderid').modal('show')
+        });
+    }
+   
+   
+   function OnDeleteActionClicked(WhiteListedSenderId) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Do you want to delete this Whitelisted SenderId?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: 'var(--ar-primary)',
+            cancelButtonColor: 'var(--ar-danger)',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                DeleteSenderId(WhiteListedSenderId);
+            }
+        });
+    }
+            
+       function DeleteSenderId(WhiteListedSenderId) {
+        var url = '@Url.Action("DeleteWhiteListSenderId", "WhiteListSenderId", new { area = "Admin" })';
+        let formData = {
+            WhiteListedSenderId: WhiteListedSenderId
+        };
+
+        $.post(url, formData, function (data, status) {
+                showNotification('danger', data.message);
+                 const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+               grid.reload();
+                    
+        }).fail(function (error) {
+             showNotification('danger', 'Error: ' + error.responseText);
+        });
+
+        return false;
+    }
+
+</script>
+
+

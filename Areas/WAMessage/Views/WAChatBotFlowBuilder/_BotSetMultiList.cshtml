@@ -1,0 +1,248 @@
+﻿@model OmniApp.Domain.WhatsAppModels.WAChatBotModel.BotMultiListModel
+<script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1.0.0/index.js"></script>
+<style>
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+    }
+
+
+    button {
+        width: auto;
+        background-color: #007BFF;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+    .sectionTitle {
+        margin-bottom: 5px;
+    }
+
+    .section {
+        margin-bottom: 20px;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+        .section .row {
+            /*display: flex;*/
+            width: 95%;
+            margin: 7px 0px;
+            border: 1px solid #c4c4c4;
+            padding: 5px;
+        }
+
+    .row input {
+        /*flex: 2;*/
+        margin: 3px 0px;
+    }
+
+    .row:last-child input {
+        margin-right: 10px;
+    }
+
+    .row > button {
+        padding: 8px 10px;
+        background-color: #dc3545;
+        border-radius: 5px;
+    }
+
+    #dvDynamicList {
+        display: none;
+    }
+
+    #dvDynamicList {
+        display: none;
+    }
+
+    .btn-font {
+        padding: 4px 10px;
+    }
+
+
+    .btn-group > .btn {
+        padding: 0px 7px 0px 7px !important;
+    }
+
+    .emoji-container > .btn {
+        padding: 0px 7px 0px 7px !important;
+    }
+</style>
+<form id="frmBotMultiList">
+   
+
+    @if (Model != null)
+    {
+        @Html.HiddenFor(a => a.MultiListData)
+        @Html.HiddenFor(a => a.NodeId)
+        @Html.HiddenFor(a => a.FlowType)
+        @Html.HiddenFor(a => a.WAFlowChatBotId)
+        @Html.HiddenFor(a => a.FromNodeId)
+        @Html.HiddenFor(a => a.ToNodeId)
+        @Html.HiddenFor(a => a.FromOptionId)
+        @Html.HiddenFor(a => a.ToOptionId)
+        @Html.HiddenFor(a => a.DynamicListBtnId)
+        @Html.HiddenFor(a => a.ParentNodeId)
+
+    }
+    <!-- Hidden field to store BotId -->
+    <input type="hidden" id="FlowChatBotId" value="@Model.WAFlowChatBotId" />
+
+    <input type="hidden" name="" id="hfOptionIds" value="" />
+    <!-- BotTitle -->
+    <div class="form-group">
+
+        <label for="BotTitle">Bot Title:</label>
+        <textarea type="text" class="form-control" maxlength="120" id="BotTitle" placeholder="Enter bot title"></textarea><span class="text-sm">max 120 charectors allowed</span>
+        <div class="btn-group me-2 mt-1" role="group">
+            <div class="emoji-container" style="position: relative; display: inline-block;">
+                <button type="button" id="emojiButton_BotTitle" class="btn btn-light mb-3 btn-font">😊</button>
+                <emoji-picker id="emojiPicker_BotTitle" style="display:none; position:absolute; z-index:999;"></emoji-picker>
+            </div>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="bold_BotTitle">B</button>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="italic_BotTitle">I</button>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="strike_BotTitle"><del>X</del></button>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="code_BotTitle">&lt;&gt;</button>
+        </div>
+
+    </div>
+
+    <!-- Header -->
+    <div class="form-group">
+        <label for="header">Header:</label>
+        <textarea class="form-control" maxlength="60" id="header" placeholder="Enter header" required></textarea><span class="text-sm">max 60 charectors allowed</span>
+        <small id="headerError" style="color:red; display:none;">
+            Formatting (* _ ~ `) is not allowed in header (Meta restriction).
+        </small>
+        <div class="btn-group me-2 mt-1" role="group">
+            <div class="emoji-container" style="position: relative; display: inline-block;">
+                <button type="button" id="emojiButton_header" class="btn btn-light mb-3 btn-font">😊</button>
+                <emoji-picker id="emojiPicker_header" style="display:none; position:absolute; z-index:999;"></emoji-picker>
+            </div>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="bold_header">B</button>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="italic_header">I</button>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="strike_header"><del>X</del></button>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="code_header">&lt;&gt;</button>
+        </div>
+    </div>
+
+
+    <!-- Body -->
+    <div class="form-group">
+        <label for="body">Body:</label>
+        <select id="ddlVeriables" name="ddlVeriables" class="custom-select" onchange="SetVariableToControl(this.options[this.selectedIndex].text)"></select>
+        <textarea id="body" class="form-control" maxlength="1024" placeholder="Enter the main message for this message type" required></textarea><span class="text-sm">max 1024 charectors allowed</span>
+        <div class="btn-group me-2 mt-1" role="group">
+            <div class="emoji-container" style="position: relative; display: inline-block;">
+                <button type="button" id="emojiButton_body" class="btn btn-light mb-3 btn-font">😊</button>
+                <emoji-picker id="emojiPicker_body" style="display:none; position:absolute; z-index:999;"></emoji-picker>
+            </div>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="bold_body">B</button>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="italic_body">I</button>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="strike_body"><del>X</del></button>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="code_body">&lt;&gt;</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="form-group">
+        <label for="footer">Footer (Optional):</label>
+        <textarea class="form-control" maxlength="60" id="footer" placeholder="Enter footer text"></textarea><span class="text-sm">max 60 charectors allowed</span>
+        <small id="footerError" style="color:red; display:none;">
+            Formatting (* _ ~ `) is not allowed in footer (Meta restriction).
+        </small>
+        <div class="btn-group me-2 mt-1" role="group">
+            <div class="emoji-container" style="position: relative; display: inline-block;">
+                <button type="button" id="emojiButton_footer" class="btn btn-light mb-3 btn-font">😊</button>
+                <emoji-picker id="emojiPicker_footer" style="display:none; position:absolute; z-index:999;"></emoji-picker>
+            </div>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="bold_footer">B</button>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="italic_footer">I</button>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="strike_footer"><del>X</del></button>
+            <button type="button" class="btn btn-light mb-3 btn-font" id="code_footer">&lt;&gt;</button>
+        </div>
+    </div>
+
+    <!-- Button Label -->
+    <div class="form-group">
+        <label for="buttonLabel">Menu Label Text:</label>
+        <input type="text" maxlength="20" class="form-control" id="buttonLabel" placeholder="Enter menu text" required /><span class="text-sm">max 20 charectors allowed</span>
+    </div>
+
+    <label>
+        <input type="checkbox" id="chkDynamicList" onchange="toggleSectionsVisibility()" />
+        Enable Dynamic List
+    </label>
+
+
+    <div id="dvDynamicList">
+        <div class="form-group">
+            <label for="txtFetchVariable">Store Response In Variable:</label>
+            <input type="text" class="form-control" id="txtFetchFromVariable" placeholder="Enter variable name to store response" />
+        </div>
+        <div class="form-group">
+            <label for="txtJsonFilterPath">Filter Value from JSON Response:</label>
+            <input type="text" class="form-control" id="txtDynamicItemFilter" placeholder="Enter JSON path to extract value" />
+            <span class="text-sm">Provide a valid path to extract a value from JSON</span>
+        </div>
+    </div>
+
+    <!-- Sections -->
+    <div id="sectionsContainer"></div>
+    <button type="button" title="Add New Section" id="btnAddSection" onclick="addSection()"><i class="fa fa-plus" aria-hidden="true"></i> Section</button>
+
+    <div class="clearfix"><br /></div>
+
+    <!-- VariableName -->
+    <div class="form-group">
+        <label for="VariableName">VariableName:</label>
+        <input type="text" class="form-control" id="VariableName" placeholder="Enter variable name" />
+    </div>
+
+    <!-- Button Label -->
+    <div class="form-group">
+        <label for="ddlVariableValidationType">Variable validator :</label>
+        <select id="ddlVariableValidationType" class="form-select" onchange="" aria-label="Default select example">
+            <option value="1">Text</option>
+            <option value="2">Number</option>
+            <option value="3">Email</option>
+            <option value="4">Phone</option>
+            <option value="5">URL</option>
+            <option value="6">First name</option>
+            <option value="7">Last name</option>
+            <option value="8">Image</option>
+            <option value="9">File</option>
+            <option value="10">Location</option>
+            <option value="11">Custom Range</option>
+        </select><span class="text-sm">Please select the Variable Validate Type</span>
+    </div>
+
+    <!-- Button Label -->
+    <div class="form-group">
+        <label for="VariableErrorMessage">Variable Error Message:</label>
+        <input type="text" class="form-control" id="VariableErrorMessage" placeholder="Enter error message on wrong input" />
+        <span class="text-sm">Please Enter the Variable ErrorMessage</span>
+    </div>
+
+    <div class="clearfix"></div>
+    <footer class="stickyFooter">
+        <button class="btn btn-success" onclick="return submitForm()">Save</button>
+    </footer>
+    <script src="~/projectlibs/WhatsApp/ChatBot/BotSetMultiList.js"></script>
+</form>
+
+<script src="~/Scripts/jquery-3.7.1.min.js"></script>

@@ -1,0 +1,79 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Common.Infrastructure
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model IQueryable<SenderIds>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using OmniApp.Domain.UserModels
+@inject  IWorkContext workContext
+@{
+    int roleId = workContext.CurrentUser.RoleId;
+}
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.SenderId).Titled("SenderId").Sortable(false);
+        columns.Add(model => Enum.GetName(typeof(SmsSenderIdType), model.SenderIdType)).Titled("SenderId Type").Sortable(false);
+        columns.Add(model => model.EntityId).Titled("EntityId").Sortable(false);
+        columns.Add(model => model.Purpose).Titled("Purpose").Sortable(false);
+        columns.Add(model => model.Status).Titled("Status").Encoded(false).RenderedAs(model =>
+             {
+                 if (model.Status == (int)SenderIdTemplateStatusType.Approved)
+                 {
+                     return "<span class=\" badge text-success  bg-opacity-10  fs-xs   \"><i class='fa-solid fa-circle-check'></i> <span> Approved</span></span>";
+                 }
+                 else if (model.Status == (int)SenderIdTemplateStatusType.Rejected)
+                 {
+                     return "<span class=\" badge text-danger  bg-opacity-10  fs-xs   \"> <i class='fa-solid fa-circle-xmark'></i> Rejected</span>";
+                 }
+                 else
+                 {
+                     return "<span class=\"  badge text-dark  bg-opacity-10  fs-xs   \"><i class='fa-solid fa-clock'></i> Pending</span>";
+                 }
+             }).Sortable(false);
+        columns.Add(model => model.IsDefault).Titled("IsDefault?").Sortable(false).Encoded(false).RenderedAs(model => model.IsDefault == true ? "<span class=\" badge text-success  bg-opacity-10  fs-xs   \"><i class='fa-solid fa-circle-check'></i> True</span>" : "<span class=\"  badge text-danger  bg-opacity-10  fs-xs\"><i class='fa-solid fa-circle-xmark'></i> False</span>");
+        columns.Add(model => "").Titled("Actions").Encoded(false).RenderedAs(model =>
+        {
+            string EditDeleteButtons = $@"
+                    <button class='btn btn-outline-info btn-icon btn-sm edit-btn mb-1' title='Edit' onclick='EditSenderId({model.SenderUserId})'><i class='fa fa-pencil'></i></button>
+                    <button class='btn btn-outline-danger btn-icon btn-sm mb-1' title='Delete' onclick='DeleteSenderId({model.SenderUserId});'><i class='fa fa-trash-can'></i></button>&nbsp;";
+            string ApproveButton = $@"<button class='btn btn-outline-success btn-icon btn-sm mb-1' title='Approve' onclick='ApproveSenderId({model.SenderUserId});'><i class='fa fa-check'></i></button>&nbsp;";
+            string RejectButton = $@"<button class='btn btn-outline-dark btn-icon btn-sm mb-1' title='Reject' onclick='RejectSenderId({model.SenderUserId});'><i class='fa fa-xmark'></i></button>";
+
+            if (model.Status == (int)SenderIdTemplateStatusType.Pending)
+            {
+                if (roleId == (int)EnumUserRoles.Reseller)
+                {
+                    return EditDeleteButtons + RejectButton;
+                }
+                else
+                {
+                    return EditDeleteButtons + ApproveButton + RejectButton;
+                }
+            }
+            else if (model.Status == (int)SenderIdTemplateStatusType.Approved)
+            {
+                return EditDeleteButtons + RejectButton;
+            }
+            else
+            {
+                return EditDeleteButtons;
+            }
+        });
+    })
+    .UsingUrl(Url.Action("SenderList", "SmsConfiguration", new { area = "Admin" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+    .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover").Id("SenderIdGrid")
+)

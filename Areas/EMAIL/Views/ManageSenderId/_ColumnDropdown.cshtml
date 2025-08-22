@@ -1,0 +1,27 @@
+﻿@using Newtonsoft.Json
+@model string
+
+@{
+    var labl = Model;
+    if (TempData["ColumnList"] != null)
+    {
+        var columnListJson = TempData["ColumnList"] as string;
+        if (columnListJson != null)
+        {
+            var list = JsonConvert.DeserializeObject<List<SelectListItem>>(columnListJson);
+            var containsSpecificOption = list.Any(item => item.Value == Model);
+            if (containsSpecificOption)
+            {
+                <option value="@Model">@Model</option>
+            }
+            else
+            {
+                <option value="">--Select--</option>
+                foreach (var item in list)
+                {
+                    <option value="@item.Value">@item.Text</option>
+                }
+            }
+        }
+    }
+}

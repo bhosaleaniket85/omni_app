@@ -1,0 +1,118 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<Schedulesmscampaigns>
+
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        //columns.Add(model => model.CampaignDate.ToString("dd-MMM-yyyy hh:mm:ss tt")).Titled("Date").Sortable(true);
+        columns.Add(column => "").Titled("Date").Encoded(false).RenderedAs(model =>
+      {
+          var campaignDate = model.CampaignDate.ToString("dd-MMM-yy");
+          var dateOnly = model.CampaignDate.ToString("ddd, MMM dd, yyyy");
+          var timeOnly = model.CampaignDate.ToString("hh:mm tt");
+
+          return $@"
+                <div style='width: 100px;' class='float-start'>
+                    <div class='align-middle text-end time text-center'>
+                        <div class=''>
+                            <i class='fa-regular fa-calendar'></i>&nbsp;<span class='text-body fw-semibold'>{campaignDate}</span>
+                          
+                        </div>
+                    </div>
+                </div>";
+      }).Sortable(true).Width(10);
+        //columns.Add(model => model.CampaignName).Titled("Name").Sortable(true);
+        columns.Add(column => "").Titled("Schedule Info").Encoded(false).RenderedAs(model =>
+      {
+          var campaignDate = model.ScheduleDate.ToString("dd-MMM-yy hh:mm tt");
+          var dateOnly = model.ScheduleDate.ToString("ddd, MMM dd, yyyy");
+          var timeOnly = model.ScheduleDate.ToString("hh:mm tt");
+
+          return $@"
+                <div style='width: 250px;' class='float-start'>
+                    Campaign Name: {model.CampaignName}<br>
+                    <div class='align-middle text-end time text-center'>
+                        <div class=''>
+                            <i class='fa-regular fa-calendar'></i>&nbsp;<span class='text-body fw-semibold'>{dateOnly}</span>
+                            <i class='fa-regular fa-clock'></i>&nbsp;<span class='text-body fw-semibold'>{timeOnly}</span>
+                        </div>
+                    </div>
+                </div>";
+      }).Sortable(true).Width(80);
+        //columns.Add(model => model.SenderId).Titled("SenderId");
+        columns.Add(column => column.SenderId)
+      .Titled("SenderID")
+      .Encoded(false).Width(10)
+      .RenderedAs(model =>
+      {
+          // Predefined badge styles
+          var badgeStyles = new[]
+          {
+            "badge bg-success bg-opacity-10 text-success fs-sm rounded-1",
+            "badge bg-info bg-opacity-10 text-info fs-sm rounded-1",
+            "badge bg-danger bg-opacity-10 text-danger fs-sm rounded-1"
+               };
+
+          // Randomly select a style
+          var random = new Random();
+          var selectedBadgeStyle = badgeStyles[random.Next(badgeStyles.Length)];
+
+          return $"<span class='{selectedBadgeStyle}'>{model.SenderId}</span>";
+      })
+      .Sortable(true);
+        columns.Add(model => model.Message).Titled("Message").Width(500);
+        columns.Add(model => model.CreditUsed).Titled("Spent").Sortable(true)
+           .RenderedAs(model => "<span class='badge text-danger bg-opacity-10 fs-xs'>" + model.CreditUsed.ToString("0.000") + "</span>")
+           .Encoded(false)
+           .Width(50);
+
+        columns.Add(column => "").Titled("Sessions").Encoded(false).RenderedAs(model => $@"
+        <label class='text-dark'>Interface : {model.Interface} </label> | 
+        <label class='text-dark'>Data coding : {model.DataCoding}</label></br>
+        <label class='text-dark'>Status : {model.CampaignStatus}</label> | 
+        <label class='text-dark'>Channel : {model.SmsChannel}</label>"
+       );
+
+        //columns.Add(model => model.Interface).Titled("Interface");
+        //columns.Add(model => model.DataCoding).Titled("Data Coding");
+        //columns.Add(model => model.CampaignStatus).Titled("Campaign Status");
+        @* columns.Add(model => model.CampaignStatus)
+    .Titled("Campaign Status")
+    .RenderedAs(model =>
+        model.CampaignStatus == 1 ? "Active" :
+        model.CampaignStatus == 0 ? "Inactive" :
+        model.CampaignStatus == -1 ? "Pending" :
+        "Unknown")
+    .Encoded(false)  // Optional: Set to true if you want to HTML encode the output
+    .Sortable(true); *@ // Optional: Set to true if you want the column to be sortable
+
+        //columns.Add(model => model.ScheduleDate.ToString("dd-MMM-yyyy hh:mm:ss tt")).Titled("Schedule Date").Width(100);
+      
+        //columns.Add(model => model.SmsChannel).Titled("Channel");
+        //columns.Add(model => model.CreditUsed).Titled("Spent").RenderedAs(model => Convert.ToInt32(model.CreditUsed)).Sortable(true);
+       
+        //columns.Add(model => model.Error).Titled("Error");
+        columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-success btn-icon \" aria-label=\"Bookmark\" onclick=\"ReScheduleActoinClicked({model.ScheduleSmsCampaignsId}, '{model.ScheduleDate}')\"> <i class='fa-regular fa-clock style='color: #d94312;'></i></button> &nbsp; <button type=\"button\" class=\"btn btn-outline-danger btn-icon \" aria-label=\"Bookmark\" onclick=\"OnDeleteActionClicked({model.ScheduleSmsCampaignsId}); \"><i class='fa fa-trash-can'></i></button>")
+            .Titled("Action")
+            .Encoded(false).Width(100);
+            //.Css("min-width-column");
+    })
+    .UsingUrl(Url.Action("ScheduleReportList", "DailyCampaignActivity"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String>{ { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    //.Filterable()
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+    )

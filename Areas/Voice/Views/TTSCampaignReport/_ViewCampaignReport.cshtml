@@ -1,0 +1,150 @@
+﻿@model IQueryable<viewttscampaign>
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using OmniApp.Domain.Commons
+
+@{
+
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<style>
+    /* Hide the filter button */
+    .mvc-grid-filter {
+        display: none;
+    }
+</style>
+
+<h3>Campaign Detail</h3>
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#">Voice</a></li>
+        <li class="breadcrumb-item"><a href="#">TTSCampaign Report</a></li>
+        <li class="breadcrumb-item active" aria-current="page">CampaignReport Detail</li>
+    </ol>
+</nav>
+<hr />
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                 <form id="frmFilter" class="row g-5">
+                    <div class="col-md-4">
+                        <label for="validationDefault01" class="form-label">Number :</label>
+                        <input type="text" class="form-control" id="FilterNumber" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label for="validationDefault01" class="form-label">CallerId :</label>
+                        <input type="text" class="form-control" id="FilterCallerId" value="" required>
+                    </div> 
+                    <div class="col-md-4">
+                        <label for="validationDefault01" class="form-label">CallStatus :</label>
+                        <input type="text" class="form-control" id="FilterCallStatus" value="" required>
+                    </div>
+                    <div class="col-md-4" style="margin-top: 75px;">
+                        <button class="btn btn-primary" id="btnFilter" type="button">Filter</button>
+                        <button class="btn btn-info" id="btnClear" type="button">Clear Filter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@(Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.Number).Titled("Number").UsingDefaultFilterMethod("equals");
+        columns.Add(model => model.CallerId).Titled("CallerId").UsingDefaultFilterMethod("equals");
+        columns.Add(model => model.CallInitDate).Titled("CallInitDate ").UsingDefaultFilterMethod("equals");
+        columns.Add(model => model.CallAnsDate).Titled("CallAnsDate").UsingDefaultFilterMethod("equals");
+        columns.Add(model => model.CallEndDate).Titled("CallEndDate").UsingDefaultFilterMethod("equals");
+      //  columns.Add(model => Enum.GetName(typeof(EnumCallType), model.CallType)).Titled("Type").Sortable(true); 
+        columns.Add(model => model.CallStatus).Titled("CallStatus ").UsingDefaultFilterMethod("equals"); 
+        columns.Add(model => model.CallDuration).Titled("CallDuration ").UsingDefaultFilterMethod("equals"); 
+        columns.Add(model => model.CreditUsed).Titled("CreditUsed ").UsingDefaultFilterMethod("equals"); 
+        columns.Add(model => model.ExtentionKey).Titled("ExtentionKey ").UsingDefaultFilterMethod("equals"); 
+
+    })
+
+    .Empty("No data found")
+    .Sortable()
+    .Filterable() // Enables single filtering for not explicitly configured property expression columns.
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+)
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Retrieve and set the filter values from sessionStorage if available
+        const storedFilterNumber = sessionStorage.getItem('filterNumber');
+        const storedFilterCallerId = sessionStorage.getItem('filterCallerId');
+        const storedFilterCallStatus = sessionStorage.getItem('filterCallStatus');
+
+        if (storedFilterNumber !== null) {
+            FilterNumber.value = storedFilterNumber;
+        }
+
+        if (storedFilterCallerId !== null) {
+            FilterCallerId.value = storedFilterCallerId;
+        } 
+        if (storedFilterCallStatus !== null) {
+            FilterCallStatus.value = storedFilterCallStatus;
+        }
+    });
+
+    btnFilter.addEventListener('click', e => {
+        // Store filter values in sessionStorage
+        sessionStorage.setItem('filterNumber', FilterNumber.value);
+        sessionStorage.setItem('filterCallerId', FilterCallerId.value);
+        sessionStorage.setItem('filterCallStatus', FilterCallStatus.value);
+
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("Number", FilterNumber.value);
+        grid.url.searchParams.set("CallerId", FilterCallerId.value);
+        grid.url.searchParams.set("CallStatus", FilterCallStatus.value);
+        grid.reload();
+    });
+
+    btnClear.addEventListener('click', e => {
+        // Clear filter values from sessionStorage
+        sessionStorage.removeItem('filterNumber');
+        sessionStorage.removeItem('filterCallerId');
+        sessionStorage.removeItem('filterCallStatus');
+
+        // Clear filter values from textboxes
+        FilterNumber.value = "";
+        FilterCallerId.value = "";
+        FilterCallStatus.value = "";
+
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.delete("Number"); // Remove Number from URL
+        grid.url.searchParams.delete("CallerId"); // Remove CallerId from URL
+        grid.url.searchParams.delete("CallStatus"); // Remove CallerId from URL
+        grid.reload();
+    });
+
+   
+
+    document.getElementById("CheckAll").addEventListener("change", function () {
+        document.querySelectorAll("[id^='Check_'").forEach(checkbox => checkbox.checked = this.checked);
+    });
+   
+</script>
+  

@@ -1,0 +1,241 @@
+﻿@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using OmniApp.Common.Infrastructure
+@using OmniApp.Domain.UserModels
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@inject IWorkContext workContext
+@{
+    Layout = "~/Views/Shared/_PartialViewLayout.cshtml";
+}
+@{
+    var UserName = ViewBag.UserName;
+    var UserId = ViewBag.UserId;
+    var FromDate = ViewBag.FromDate;
+    var ToDate = ViewBag.ToDate;
+    var SmsCampaignId = ViewBag.SmsCampaignId;
+    if (UserId == null)
+    {
+        UserId = 0;
+    }
+}
+<style>
+    .my-custom-scrollbar {
+        position: relative;
+        overflow-y: auto;
+        height: 160px;
+    }
+</style>
+<div class="px-4">
+    <div class="col-lg-12">
+        <div class="">
+            <div class="row">
+                <div class="col-6">
+                    <h4>Message Sent</h4>
+                </div>
+                <!-- Date Range Button-->
+                <div class="col-6 d-flex justify-content-end">
+                    <button type="button" class="btn btn-outline-primary btn-sm" id="daterange"><i class="fa fa-calendar-check"></i>&nbsp; Date range </button>
+                    &nbsp;&nbsp;&nbsp;
+                    <button class="btn btn-outline-info btn-sm" id="btnExport" onclick="ExportData();" type="button"><i class="fa fa-download"></i> &nbsp;Export</button>
+                </div>
+            </div>
+            <br>
+            <!-- Add Component-->
+            @if (workContext.CurrentUser.RoleId == (int)EnumUserRoles.Admin)
+            {
+                <div id="divComponents">
+                </div>
+            }
+            <br>
+            <!--Filter Data-->
+            <div class="accordion" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="ai-collapse me-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row g-3">
+                                <div class="col-md-3">
+                                    <label class="form-label">Sender Id</label>
+                                    <input type="text" class="form-control" id="FilterSenderId" value="" placeholder="Enter Sender-Id">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Mobile Number</label>
+                                    <input type="text" class="form-control" id="FilterMobileNumber" value="" placeholder="Enter Mobile Number">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">DLT Template</label>
+                                    <input type="text" class="form-control" id="FilterDLTTemplateId" value="" placeholder="Enter DLT Template">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Delivery Status</label>
+                                    <input type="text" class="form-control" id="FilterDeliveryStatus" value="" placeholder="Enter Delivery Status">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label">Error Code</label>
+                                    <input type="text" class="form-control" id="FilterErrorCode" value="" placeholder="Enter Error Code">
+                                </div>
+                                <div class="col-md-5 pt-4">
+                                    <button class="btn btn-outline-primary  mb-1" id="btnFilter" type="button">Filter</button>
+                                    <button class="btn btn-outline-info mb-1" id="btnClear" type="button">Clear Filter</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                @Html.AjaxGrid(Url.Action("SentSMSList", "SmsConfiguration", new { area = "Admin", userName = UserName, startDate = FromDate, endDate = ToDate, smsCampaignId = SmsCampaignId }))
+            </div>
+        </div>
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlBindRoute" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5">Update Route/Status</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvChangeStatus">
+                @await Html.PartialAsync("_EditSentSMSStatus")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const btnFilter = document.getElementById('btnFilter');
+    const btnClear = document.getElementById('btnClear');
+    const FilterSenderId = document.getElementById('FilterSenderId');
+    const FilterMobileNumber = document.getElementById('FilterMobileNumber');
+    const FilterDLTTemplateId = document.getElementById('FilterDLTTemplateId');
+    const FilterDeliveryStatus = document.getElementById('FilterDeliveryStatus');
+    const FilterErrorCode = document.getElementById('FilterErrorCode');
+
+    btnFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        grid.url.searchParams.set("Number", FilterMobileNumber.value);
+        grid.url.searchParams.set("DLTTemplateId", FilterDLTTemplateId.value);
+        grid.url.searchParams.set("DeliveryStatus", FilterDeliveryStatus.value);
+        grid.url.searchParams.set("ErrorCode", FilterErrorCode.value);
+        grid.reload();
+    });
+
+    btnClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        FilterSenderId.value = "";
+        FilterMobileNumber.value = "";
+        FilterDLTTemplateId.value = "";
+        FilterDeliveryStatus.value = "";
+        grid.url.searchParams.set("SenderId", FilterSenderId.value);
+        grid.url.searchParams.set("Number", FilterMobileNumber.value);
+        grid.url.searchParams.set("DLTTemplateId", FilterDLTTemplateId.value);
+        grid.url.searchParams.set("DeliveryStatus", FilterDeliveryStatus.value);
+        grid.url.searchParams.set("ErrorCode", FilterErrorCode.value);
+        grid.reload();
+    });
+
+    $(function () {
+        var start = moment().subtract(2, 'days');
+        var end = moment();
+
+        function cb(start, end) {
+            $('#daterange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY'));
+            updateGridData(start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'));
+        }
+
+        $('#daterange').daterangepicker({
+            "showDropdowns": true,
+            "linkedCalendars": false,
+            startDate: start,
+            endDate: end,
+            ranges: {
+                'Today': [moment(), moment()],
+                'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                'This Month': [moment().startOf('month'), moment().endOf('month')],
+                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+            },
+            "cancelClass": "btn-warning",
+        }, cb);
+        cb(start, end);
+
+        $('#daterange').on('apply.daterangepicker', function (ev, picker) {
+            var startDate = picker.startDate.format('YYYY-MM-DD');
+            var endDate = picker.endDate.format('YYYY-MM-DD');
+            updateGridData(startDate, endDate);
+        });
+    });
+    //Update grid after change date range
+    function updateGridData(startDate, endDate) {
+        GetMessageSentTablesData(startDate, endDate);
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("startDate", startDate);
+        grid.url.searchParams.set("endDate", endDate);
+        grid.reload();
+    }
+    //
+    function GetMessageSentTablesData(startDate, endDate) {
+        var Url = '@Url.Action("GetMessageSentTablesData", "SmsConfiguration", new { area = "Admin" })';
+        let formData = {
+            fromDate: startDate,
+            toDate: endDate
+        };
+        $.get(Url, formData, function (data) {
+            $('#divComponents').html(data);
+        });
+    }
+    //Bind route or status based on UniqueId
+    function BindRoute(UserId, UniqueId) {
+        $('#mdlBindRoute').modal('show');
+        $('.modal-title').text('Update Route/Status');
+        var Url = '@Url.Action("GetSentSMSList", "SmsConfiguration", new { area = "Admin" })';
+        let formData = {
+            userId: UserId,
+            uniqueId: UniqueId
+        };
+        $.get(Url, formData, function (data) {
+            $('#UniqueId').val(data.uniqueId);
+            $('#UserId').val(data.userId);
+            $('#Number').val(data.number);
+            $('#DeliveryStatus').val(data.deliveryStatus);
+            $('#ReceivedDate').val(data.receivedDate);
+            $('#dvRoute select').val(data.routeId);
+            // // $('#selectedRouteId').text("Selected Route Id: " + data.routeId);
+        });
+    }
+    //Show or hide based on action
+    function DropdownChangeAccordingItem(element) {
+        if (element.value == 1) {
+            $('#dvRoute').show();
+            $('#dvStatus').hide();
+        }
+        else if (element.value == 2) {
+            $('#dvStatus').show();
+            $('#dvRoute').hide();
+        }
+        else {
+            $('#dvStatus').hide();
+            $('#dvRoute').hide();
+        }
+    }
+    //Export the records
+    function ExportData() {
+        var userId = @UserId;
+        var startDate = $('#daterange').data('daterangepicker').startDate.format('YYYY-MM-DD');
+        var endDate = $('#daterange').data('daterangepicker').endDate.format('YYYY-MM-DD');
+        var url = `/Admin/SmsConfiguration/ExportReport?userId=${userId}&fromDate=${startDate}&toDate=${endDate}`;
+        window.location.href = url;
+    }
+</script>

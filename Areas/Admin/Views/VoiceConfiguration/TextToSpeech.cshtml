@@ -1,0 +1,158 @@
+﻿@using NonFactors.Mvc.Grid;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<script src="~/js/site.js"></script>
+
+<ul class="nav nav-tabs" id="ttsTab" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="ttslist-tab" data-bs-toggle="tab" data-bs-target="#ttslist" type="button" role="tab" aria-controls="ttslist" aria-selected="true">
+            TTS List
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="ttstemplate-tab" data-bs-toggle="tab" data-bs-target="#ttstemplate" type="button" role="tab" aria-controls="ttstemplate" aria-selected="false">
+            TTS Template
+        </button>
+    </li>
+</ul>
+
+<div class="tab-content mt-3" id="ttsTabContent">
+    <div class="tab-pane fade show active" id="ttslist" role="tabpanel" aria-labelledby="ttslist-tab">
+        <div class="row margin-bottom">
+            <div class="mb-sm-6" style="display:flex;justify-content:space-between">
+                <button type="button" class="btn btn-outline-info btn-sm" data-bs-toggle="modal" id="addTextToSpeech" data-bs-target="#mdlAddTextToSpeech">
+                    <i class="fa fa-plus me-2"></i>Add New
+                </button>
+            </div>
+        </div>
+        <div class="mt-3">
+            <div class="accordion" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="fa fa-collapse pe-lg-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row align-items-center">
+                                <div class="col-md-3 mt-2">
+                                    <label for="validationDefault01" class="form-label">Number</label>
+                                    <input type="number" class="form-control" id="FilterTextToSpeechNumber" value="" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <br>
+                                    <button class="btn btn-outline-primary mb-1" id="btnTextToSpeechFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                                    <button class="btn btn-outline-info mb-1" id="btnTextToSpeechClearFilter" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div class="" id="divGridContent3">
+            @Html.AjaxGrid(Url.Action("TextToSpeechList", "VoiceConfiguration", new { area = "Admin" }))
+        </div>
+        </div>
+    </div>
+
+    <div class="tab-pane fade" id="ttstemplate" role="tabpanel" aria-labelledby="ttstemplate-tab">
+        <div class="">
+            <div class="accordion" id="DataFilter">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            <i class="fa fa-collapse pe-lg-3"></i>  Filter Records
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                        <div class="accordion-body">
+                            <form id="frmFilter" class="row align-items-center">
+                                <div class="col-md-3 mt-2">
+                                    <label for="validationDefault01" class="form-label">Template Name</label>
+                                    <input type="text" class="form-control" id="FilterTTSTemplateName" value="" required>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="TemplateStatus" class="form-label">Template Status</label>
+                                    <select class="form-control form-select" id="FilterTTSStatus">
+                                        <option value="">Select Template Status</option>
+                                        <option value="1">Approved</option>
+                                        <option value="2">Pending</option>
+                                        <option value="3">Rejected</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <br>
+                                    <button class="btn btn-outline-primary mb-1" id="btnTTSFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                                    <button class="btn btn-outline-info mb-1" id="btnTTSClearFilter" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <div id="divGridContent7">
+            @Html.AjaxGrid(Url.Action("TemplateList", "VoiceConfiguration", new { area = "Admin" }))
+        </div>
+        </div>
+    </div>
+</div>
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddTextToSpeech" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modaltitle"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddTTS">
+                @await Html.PartialAsync("_AddTextToSpeech")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+        btnTextToSpeechFilter.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector("#divGridContent3 .mvc-grid"));
+            grid.url.searchParams.set("Number", FilterTextToSpeechNumber.value);
+            grid.reload();
+        })
+
+
+        btnTextToSpeechClearFilter.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector("#divGridContent3 .mvc-grid"));
+            FilterTextToSpeechNumber.value = "";
+
+            grid.url.searchParams.set("Number", FilterTextToSpeechNumber.value);
+            grid.reload();
+        });
+
+         btnTTSFilter.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector("#divGridContent7 .mvc-grid"));
+            grid.url.searchParams.set("TemplateName", FilterTTSTemplateName.value);
+            grid.url.searchParams.set("Status", FilterTTSStatus.value);
+            grid.reload();
+        })
+
+
+        btnTTSClearFilter.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector("#divGridContent7 .mvc-grid"));
+            FilterTTSTemplateName.value = "";
+            FilterTTSStatus.value="";
+            grid.url.searchParams.set("TemplateName", FilterTTSTemplateName.value);
+            grid.url.searchParams.set("Status", FilterTTSStatus.value);
+            grid.reload();
+        });
+    $(document).ready(function () {
+        $('#divGridContent3').load('@Url.Action("TextToSpeechList", "VoiceConfiguration", new { area = "Admin" })');
+        $('#divGridContent7').load('@Url.Action("TemplateList", "VoiceConfiguration", new { area = "Admin" })');
+    });
+</script>

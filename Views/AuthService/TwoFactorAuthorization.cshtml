@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "SignIn";
+    Layout = "~/Views/Shared/_LayoutAnonymous.cshtml";
+
+    //register URL with return URL (if specified)
+    var registerUrl = Url.RouteUrl("Register", new { returnUrl = Context.Request.Query["returnUrl"] });
+}
+
+<!-- Sign in form-->
+<div class="d-flex flex-column align-items-center w-lg-50 h-100 px-3 px-lg-5 pt-5">
+    <div class="w-100 mt-auto" style="max-width: 526px;">
+        <h1>Two Factor Authorization</h1>
+
+        <form asp-route="TwoFactorAuthorization" asp-route-returnurl="@Context.Request.Query["ReturnUrl"]" ref="form" v-on:submit.prevent="handleSubmit(formSubmit)" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label name="token" class="col-form-label">DigitCode</label>
+                <input name="token" required type="text" data-errormessage="OTP can not be blank"
+                       class="form-control" autofocus />
+            </div><br />
+            <div class="form-group">
+                <input class="btn btn-info" type="submit" value="Verify" />
+            </div>
+        </form>
+    </div>
+    <p class="nav w-100 fs-sm pt-5 mt-auto mb-5" style="max-width: 526px;">
+
+    <p class="">Already have an account?&nbsp;&nbsp;<a href="signup">Login here!</a></p>
+    <p class="">Don't have an account yet?&nbsp;&nbsp;<a href="signup">Register here!</a></p>
+    </p>
+
+
+</div>

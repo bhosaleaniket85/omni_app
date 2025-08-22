@@ -1,0 +1,98 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "JAVA Script";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<div >
+    <div class="col-lg-12">
+        <div class="">
+            <div class="">
+
+               
+                 <div class="d-flex justify-content-between">
+                <div>
+                    <h5 class="mb-0">Java Script</h5>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="#">SMS</a></li>
+                            <li class="breadcrumb-item"><a href="#">Java Script</a></li>
+                        </ol>
+                    </nav>
+                </div>              
+            </div>
+            <hr>
+            </div>
+            @*  <div class="">
+                    <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" OnClick="DownloadPdf()"> <i class="fa fa-download"></i> &nbsp;  Download Sample Code </button>
+                </div> *@
+            <div class="">
+                <div class="" id="content">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div style="width: 100%;">
+                                <h5 style="text-align: center;">@ViewBag.DomainName</h5>
+                            </div>
+                            <div>
+                                <h6>
+                                    import java.io.BufferedReader;<br />
+                                    import java.io.InputStreamReader;<br />
+                                    import java.io.OutputStreamWriter;<br />
+                                    import java.net.URL;<br />
+                                    import java.net.URLConnection;<br />
+                                    import java.net.URLEncoder;<br />
+                                    import java.util.*;<br />
+
+                                    public class sendsmsApi<br />
+                                    {<br />
+                                    public static String retval = "";<br />
+
+                                    public static String SMSSender(String APIKey, String number, String text, String senderid,String channel ,String flashsms,String route)<br />
+                                    {<br />
+                                    String rsp = "";<br />
+                                    try {<br />
+                                    // Construct The Post Data<br />
+                                    String data = URLEncoder.encode("APIKey", "UTF-8") + "=" + URLEncoder.encode(APIKey, "UTF-8");<br />
+                                    data += "&" + URLEncoder.encode("senderid", "UTF-8") + "=" + URLEncoder.encode(senderid, "UTF-8");<br />
+                                    data += "&" + URLEncoder.encode("channel", "UTF-8") + "=" + URLEncoder.encode(channel, "UTF-8");<br />
+                                    data += "&" + URLEncoder.encode("DCS", "UTF-8") + "=" + URLEncoder.encode("0", "UTF-8");<br />
+                                    data += "&" + URLEncoder.encode("flashsms", "UTF-8") + "=" + URLEncoder.encode(flashsms, "UTF-8");<br />
+                                    data += "&" + URLEncoder.encode("number", "UTF-8") + "=" + URLEncoder.encode(number, "UTF-8");<br />
+                                    data += "&" + URLEncoder.encode("text", "UTF-8") + "=" + URLEncoder.encode(text, "UTF-8");<br />
+                                    data += "&" + URLEncoder.encode("route", "UTF-8") + "=" + URLEncoder.encode(route, "UTF-8");<br />
+
+                                    String url1="http://smppsmshub.in/api/mt/SendSMS";<br />
+                                    url1+="?"+data;<br />
+                                    URL url=new URL(url1);<br />
+                                    URLConnection connection = url.openConnection();<br />
+                                    BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));<br />
+                                    StringBuilder sb = new StringBuilder();<br />
+                                    String line;<br />
+                                    while ((line = reader.readLine()) != null)<br />
+                                    {<br />
+                                    sb = sb.append(line);<br />
+                                    }<br />
+                                    rsp = sb.toString();<br />
+                                    }<br />
+                                    catch (Exception e)<br />
+                                    {<br />
+                                    e.printStackTrace();<br />
+                                    }<br />
+                                    return rsp;<br />
+                                    }<br />
+
+                                    public static void main(String[] args) {<br />
+                                    <br />
+                                    String response = SMSSender("Enter your API key", "Enter your number", "Enter test message", "Enter SenderID"," Enter Channel" ,"Flash", "Route");<br />
+                                    System.out.println("Response"+response);<br />
+                                    }<br />
+                                    }<br />
+                                </h6>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

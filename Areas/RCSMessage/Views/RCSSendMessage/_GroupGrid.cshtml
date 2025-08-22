@@ -1,0 +1,32 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels;
+@model IQueryable<Groups>
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add().Encoded(false).RenderedAs(model => Html.CheckBox("checked", new
+        {
+            @class = "check-item form-check-input",
+            ID = model.GroupId,
+            onchange = $"onSelectGroupCheckbox(this, '{model.TotalContacts}')"
+        }));
+        columns.Add(model => model.GroupName).Titled("Group Name");
+        columns.Add(model => model.TotalContacts).Titled("Total Contacts");
+    })
+    .UsingUrl(Url.Action("GroupList", "RCSSendMessage", new { area = "RCSMessage" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        //pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        //pager.ShowPageSizes = true;
+        //pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 10;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+    .Id("GroupGrid")
+)

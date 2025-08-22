@@ -1,0 +1,112 @@
+﻿[2025-08-22 14:00:43.427 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Starting Detection version 7.4.0.0
+[2025-08-22 14:00:53.010 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= DB tables already exist. Exit install
+[2025-08-22 14:00:58.238 WRN] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= No XML encryptor configured. Key {037a9b89-2e2f-4871-b302-35d258fb6765} may be persisted to storage in unencrypted form.
+[2025-08-22 14:00:59.025 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Starting Hangfire Server using job storage: 'Server: 194.233.71.234@hangfire.omni'
+[2025-08-22 14:00:59.025 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Using the following options for SQL Server job storage:
+[2025-08-22 14:00:59.026 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation=     Queue poll interval: 00:00:15.
+[2025-08-22 14:00:59.027 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Using the following options for Hangfire Server:
+    Worker count: 10
+    Listening queues: 'default'
+    Shutdown timeout: 00:00:15
+    Schedule polling interval: 00:00:15
+[2025-08-22 14:00:59.428 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:6360:5efd6a64 successfully announced in 366.1347 ms
+[2025-08-22 14:00:59.436 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:6360:5efd6a64 is starting the registered dispatchers: ServerWatchdog, ServerJobCancellationWatcher, ExpirationManager, CountersAggregator, Worker, DelayedJobScheduler, RecurringJobScheduler...
+[2025-08-22 14:00:59.506 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:6360:5efd6a64 all the dispatchers started
+[2025-08-22 14:00:59.872 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= 1 servers were removed due to timeout
+[2025-08-22 14:06:00.010 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= 1 servers were removed due to timeout
+[2025-08-22 14:16:00.315 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= 1 servers were removed due to timeout
+[2025-08-22 14:26:00.626 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= 2 servers were removed due to timeout
+[2025-08-22 14:31:00.758 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= 2 servers were removed due to timeout
+[2025-08-22 14:43:40.159 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:6360:5efd6a64 caught stopping signal...
+[2025-08-22 14:43:40.223 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:6360:5efd6a64 All dispatchers stopped
+[2025-08-22 14:43:40.383 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:6360:5efd6a64 successfully reported itself as stopped in 153.3319 ms
+[2025-08-22 14:43:40.383 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:6360:5efd6a64 has been stopped in total 223.2285 ms
+[2025-08-22 14:45:03.656 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Starting Detection version 7.4.0.0
+[2025-08-22 14:45:12.258 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= DB tables already exist. Exit install
+[2025-08-22 14:45:18.379 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Starting Hangfire Server using job storage: 'Server: 194.233.71.234@hangfire.omni'
+[2025-08-22 14:45:18.379 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Using the following options for SQL Server job storage:
+[2025-08-22 14:45:18.380 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation=     Queue poll interval: 00:00:15.
+[2025-08-22 14:45:18.381 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Using the following options for Hangfire Server:
+    Worker count: 10
+    Listening queues: 'default'
+    Shutdown timeout: 00:00:15
+    Schedule polling interval: 00:00:15
+[2025-08-22 14:45:18.869 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:7900:298dc4f9 successfully announced in 454.2414 ms
+[2025-08-22 14:45:18.905 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:7900:298dc4f9 is starting the registered dispatchers: ServerWatchdog, ServerJobCancellationWatcher, ExpirationManager, CountersAggregator, Worker, DelayedJobScheduler, RecurringJobScheduler...
+[2025-08-22 14:45:18.974 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:7900:298dc4f9 all the dispatchers started
+[2025-08-22 14:46:16.910 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:7900:298dc4f9 caught stopping signal...
+[2025-08-22 14:46:16.927 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:7900:298dc4f9 All dispatchers stopped
+[2025-08-22 14:46:17.128 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:7900:298dc4f9 successfully reported itself as stopped in 146.9067 ms
+[2025-08-22 14:46:17.128 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:7900:298dc4f9 has been stopped in total 217.4635 ms
+[2025-08-22 14:56:26.275 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Starting Detection version 7.4.0.0
+[2025-08-22 14:56:41.302 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= DB tables already exist. Exit install
+[2025-08-22 14:57:23.737 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Starting Detection version 7.4.0.0
+[2025-08-22 14:57:32.013 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= DB tables already exist. Exit install
+[2025-08-22 14:57:40.828 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Starting Hangfire Server using job storage: 'Server: 194.233.71.234@hangfire.omni'
+[2025-08-22 14:57:40.828 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Using the following options for SQL Server job storage:
+[2025-08-22 14:57:40.829 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation=     Queue poll interval: 00:00:15.
+[2025-08-22 14:57:40.830 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Using the following options for Hangfire Server:
+    Worker count: 10
+    Listening queues: 'default'
+    Shutdown timeout: 00:00:15
+    Schedule polling interval: 00:00:15
+[2025-08-22 14:57:41.842 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:4156:3423ce02 successfully announced in 489.525 ms
+[2025-08-22 14:57:41.857 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:4156:3423ce02 is starting the registered dispatchers: ServerWatchdog, ServerJobCancellationWatcher, ExpirationManager, CountersAggregator, Worker, DelayedJobScheduler, RecurringJobScheduler...
+[2025-08-22 14:57:42.319 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= 1 servers were removed due to timeout
+[2025-08-22 14:57:42.546 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:4156:3423ce02 all the dispatchers started
+[2025-08-22 15:02:42.971 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= 1 servers were removed due to timeout
+[2025-08-22 15:15:13.261 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Starting Detection version 7.4.0.0
+[2025-08-22 15:15:21.538 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= DB tables already exist. Exit install
+[2025-08-22 15:15:30.275 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Starting Hangfire Server using job storage: 'Server: 194.233.71.234@hangfire.omni'
+[2025-08-22 15:15:30.276 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Using the following options for SQL Server job storage:
+[2025-08-22 15:15:30.290 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation=     Queue poll interval: 00:00:15.
+[2025-08-22 15:15:30.291 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Using the following options for Hangfire Server:
+    Worker count: 10
+    Listening queues: 'default'
+    Shutdown timeout: 00:00:15
+    Schedule polling interval: 00:00:15
+[2025-08-22 15:15:31.442 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:10224:c186d486 successfully announced in 896.4972 ms
+[2025-08-22 15:15:31.535 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:10224:c186d486 is starting the registered dispatchers: ServerWatchdog, ServerJobCancellationWatcher, ExpirationManager, CountersAggregator, Worker, DelayedJobScheduler, RecurringJobScheduler...
+[2025-08-22 15:15:31.892 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= 1 servers were removed due to timeout
+[2025-08-22 15:15:32.420 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:10224:c186d486 all the dispatchers started
+[2025-08-22 15:18:26.357 ERR] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= BackgroundService failed
+MySqlConnector.MySqlException (0x80004005): Connect Timeout expired.
+ ---> MySqlConnector.MySqlException (0x80004005): The Command Timeout expired before the operation completed.
+   at MySqlConnector.Protocol.Serialization.SocketByteHandler.DoReadBytesAsync(Memory`1 buffer) in /_/src/MySqlConnector/Protocol/Serialization/SocketByteHandler.cs:line 76
+   at MySqlConnector.Protocol.Serialization.BufferedByteReader.ReadBytesAsync(IByteHandler byteHandler, ArraySegment`1 buffer, Int32 totalBytesToRead, IOBehavior ioBehavior) in /_/src/MySqlConnector/Protocol/Serialization/BufferedByteReader.cs:line 34
+   at MySqlConnector.Protocol.Serialization.ProtocolUtility.ReadPayloadAsync(BufferedByteReader bufferedByteReader, IByteHandler byteHandler, Func`1 getNextSequenceNumber, ArraySegmentHolder`1 previousPayloads, ProtocolErrorBehavior protocolErrorBehavior, IOBehavior ioBehavior) in /_/src/MySqlConnector/Protocol/Serialization/ProtocolUtility.cs:line 420
+   at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 1070
+   at MySqlConnector.Core.ServerSession.TryResetConnectionAsync(ConnectionSettings cs, MySqlConnection connection, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 783
+   at MySqlConnector.Core.ConnectionPool.GetSessionAsync(MySqlConnection connection, Int64 startingTimestamp, Int32 timeoutMilliseconds, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ConnectionPool.cs:line 78
+   at MySqlConnector.Core.ConnectionPool.GetSessionAsync(MySqlConnection connection, Int64 startingTimestamp, Int32 timeoutMilliseconds, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ConnectionPool.cs:line 150
+   at MySqlConnector.MySqlConnection.CreateSessionAsync(ConnectionPool pool, Int64 startingTimestamp, Activity activity, Nullable`1 ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlConnection.cs:line 1092
+   at MySqlConnector.MySqlConnection.CreateSessionAsync(ConnectionPool pool, Int64 startingTimestamp, Activity activity, Nullable`1 ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlConnection.cs:line 1114
+   at MySqlConnector.MySqlConnection.OpenAsync(Nullable`1 ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlConnection.cs:line 567
+   at Dapper.SqlMapper.QueryAsync[T](IDbConnection cnn, Type effectiveType, CommandDefinition command) in /_/Dapper/SqlMapper.Async.cs:line 433
+   at OmniApp.BackgroundServices.OutboundBGServices.ClickToCall.ApiCallingService.CtcCampaignManagerWorker.GetNewCampaignIds() in C:\Users\Shreya\Desktop\qupy\Omni\OmniApp.BackgroundServices\OutboundBGServices\ClickToCall\ApiCallingService\CtcCampaignManagerWorker.cs:line 74
+   at OmniApp.BackgroundServices.OutboundBGServices.ClickToCall.ApiCallingService.CtcCampaignManagerWorker.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\Shreya\Desktop\qupy\Omni\OmniApp.BackgroundServices\OutboundBGServices\ClickToCall\ApiCallingService\CtcCampaignManagerWorker.cs:line 40
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+[2025-08-22 15:18:26.371 FTL] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= The HostOptions.BackgroundServiceExceptionBehavior is configured to StopHost. A BackgroundService has thrown an unhandled exception, and the IHost instance is stopping. To avoid this behavior, configure this to Ignore; however the BackgroundService will not be restarted.
+MySqlConnector.MySqlException (0x80004005): Connect Timeout expired.
+ ---> MySqlConnector.MySqlException (0x80004005): The Command Timeout expired before the operation completed.
+   at MySqlConnector.Protocol.Serialization.SocketByteHandler.DoReadBytesAsync(Memory`1 buffer) in /_/src/MySqlConnector/Protocol/Serialization/SocketByteHandler.cs:line 76
+   at MySqlConnector.Protocol.Serialization.BufferedByteReader.ReadBytesAsync(IByteHandler byteHandler, ArraySegment`1 buffer, Int32 totalBytesToRead, IOBehavior ioBehavior) in /_/src/MySqlConnector/Protocol/Serialization/BufferedByteReader.cs:line 34
+   at MySqlConnector.Protocol.Serialization.ProtocolUtility.ReadPayloadAsync(BufferedByteReader bufferedByteReader, IByteHandler byteHandler, Func`1 getNextSequenceNumber, ArraySegmentHolder`1 previousPayloads, ProtocolErrorBehavior protocolErrorBehavior, IOBehavior ioBehavior) in /_/src/MySqlConnector/Protocol/Serialization/ProtocolUtility.cs:line 420
+   at MySqlConnector.Core.ServerSession.ReceiveReplyAsync(IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 1070
+   at MySqlConnector.Core.ServerSession.TryResetConnectionAsync(ConnectionSettings cs, MySqlConnection connection, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ServerSession.cs:line 783
+   at MySqlConnector.Core.ConnectionPool.GetSessionAsync(MySqlConnection connection, Int64 startingTimestamp, Int32 timeoutMilliseconds, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ConnectionPool.cs:line 78
+   at MySqlConnector.Core.ConnectionPool.GetSessionAsync(MySqlConnection connection, Int64 startingTimestamp, Int32 timeoutMilliseconds, Activity activity, IOBehavior ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/Core/ConnectionPool.cs:line 150
+   at MySqlConnector.MySqlConnection.CreateSessionAsync(ConnectionPool pool, Int64 startingTimestamp, Activity activity, Nullable`1 ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlConnection.cs:line 1092
+   at MySqlConnector.MySqlConnection.CreateSessionAsync(ConnectionPool pool, Int64 startingTimestamp, Activity activity, Nullable`1 ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlConnection.cs:line 1114
+   at MySqlConnector.MySqlConnection.OpenAsync(Nullable`1 ioBehavior, CancellationToken cancellationToken) in /_/src/MySqlConnector/MySqlConnection.cs:line 567
+   at Dapper.SqlMapper.QueryAsync[T](IDbConnection cnn, Type effectiveType, CommandDefinition command) in /_/Dapper/SqlMapper.Async.cs:line 433
+   at OmniApp.BackgroundServices.OutboundBGServices.ClickToCall.ApiCallingService.CtcCampaignManagerWorker.GetNewCampaignIds() in C:\Users\Shreya\Desktop\qupy\Omni\OmniApp.BackgroundServices\OutboundBGServices\ClickToCall\ApiCallingService\CtcCampaignManagerWorker.cs:line 74
+   at OmniApp.BackgroundServices.OutboundBGServices.ClickToCall.ApiCallingService.CtcCampaignManagerWorker.ExecuteAsync(CancellationToken stoppingToken) in C:\Users\Shreya\Desktop\qupy\Omni\OmniApp.BackgroundServices\OutboundBGServices\ClickToCall\ApiCallingService\CtcCampaignManagerWorker.cs:line 40
+   at Microsoft.Extensions.Hosting.Internal.Host.TryExecuteBackgroundServiceAsync(BackgroundService backgroundService)
+[2025-08-22 15:18:26.376 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:10224:c186d486 caught stopping signal...
+[2025-08-22 15:18:27.185 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:10224:c186d486 caught stopped signal...
+[2025-08-22 15:18:28.314 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:10224:c186d486 All dispatchers stopped
+[2025-08-22 15:18:29.433 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:10224:c186d486 successfully reported itself as stopped in 255.8459 ms
+[2025-08-22 15:18:29.433 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Server oprekin-pc:10224:c186d486 has been stopped in total 3053.5714 ms
+[2025-08-22 15:24:12.810 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= Starting Detection version 7.4.0.0
+[2025-08-22 15:24:22.529 INF] (User= IP= Ctrl= Act=) [ ] UA= Trace= Correlation= DB tables already exist. Exit install

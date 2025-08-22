@@ -1,0 +1,240 @@
+﻿@using NonFactors.Mvc.Grid
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<script src="~/js/site.js"></script>
+@{
+    int userId = ViewBag.UserId;
+    var userWalletBalance = ViewBag.UserWalletBalance;
+    bool isUser = ViewBag.RoleId != null && ViewBag.RoleId.ToString() == "3";
+}
+
+<div class="tab-content">
+    <div id="tabFunds" class="tab-pane active">
+        <div class="row" style="">
+            <div class="col-md-6">
+
+                <button type="button" class="btn btn-outline-primary mt-1" data-bs-toggle="modal" id="transferFunds" data-bs-target="#mdlTransferFunds">
+                    <i class="fa fa-retweet me-2"></i>Transfer Funds
+                </button>
+                &nbsp;&nbsp;
+                @*  <form id="manageUserRatesForm" method="post" action="@Url.Action("IndexData", "ManageUserRates", new { area = "Admin" })">
+                <input type="hidden" id="HiddenUserId" name="HiddenUserId" value="@userId" />
+            </form> *@
+
+                <button type="button" id="btnManageUserRates" class="btn btn-outline-primary mt-1">
+                    <i class="fa fa-rupee me-2"></i> Manage User Rates
+                </button>
+
+
+
+            </div>
+            <div class="col-md-6 text-md-end">
+
+
+                <button id="walletBalanceLabel" class="btn btn-sm btn-brand btn-block btn-checkout mt-1" style="background: #7952B3;color: #ffffff;cursor: not-allowed;">
+                    Available Wallet Balance : Loading...
+                </button>
+
+                &nbsp;
+                <button id="OversellwalletBalanceLabel" class="btn btn-sm btn-brand btn-block btn-checkout mt-1" style="background: #7952B3;color: #ffffff;cursor: not-allowed;">
+                    Available OversellWallet Balance : Loading...
+                </button>
+
+            </div>
+        </div>
+        @* <div class="text-end">
+            <b class="badge fs-sm" style="translate: -5px 13px;filter: drop-shadow(2px 3px 2px gray);background-color: rgb(41 96 161) !important;color:white">
+                Available Wallet Balance : @userWalletBalance
+            </b>
+        </div> *@
+
+
+    </div>
+</div>
+<br />
+@Html.AjaxGrid(Url.Action("UserCreditList", "CreditConfiguration", new { area = "Admin" }))
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlTransferFunds" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-m">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modalTitle"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddKeywordManage">
+                @await Html.PartialAsync("_TransferFunds")
+            </div>
+        </div>
+    </div>
+</div>
+
+<button type="button" class="btn btn-outline-primary hide" style="display:none;" data-bs-toggle="modal" id="addUserRates" data-bs-target="#mdlAddEditUserRates" data-bs-title="Add Rates">
+    <i class="fa fa-plus me-2"></i>Add Rates
+</button>
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditUserRates" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modal-title">Manage User Rates</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="dvUserPriceList">
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+     $('#btnManageUserRates').click(function () {
+
+        // $('#mdlAddOrEditRates').modal('show');
+        // $('#modal-title').text('Create User Rate');
+        // $('#UserId').prop('disabled', false);
+        // ClearData($("#AddOrEditUserRateForm"));
+        AddEditUserRates();
+    });
+
+    //For update user rates
+    function AddEditUserRates() {
+        //$('#mdlAddOrEditRates').modal('show');
+        //$('#modal-title').text('Edit User Rate');
+          debugger;
+       var  userName = $('#Username').val();
+
+        var PlaceHolderElement = $('#dvUserPriceList');
+        let formData = {
+            UserName: userName
+        };
+        var url = "@Url.Action("GetUserRateList", "ManageUserRates", new { area = "Admin" })";
+        $.get(url, formData, function (data) {
+            debugger;
+            PlaceHolderElement.html(data);
+            $('#modal-title').text('Add/Edit User Rate');
+            $('#mdlAddEditUserRates').modal('show');
+        });
+    }
+
+    $(document).ready(function () {
+       refreshWalletBalance();
+    });
+       // Function to refresh wallet balance
+    function refreshWalletBalance() {
+        var userId = @userId;
+        var isUser = @isUser.ToString().ToLower();
+
+        $.ajax({
+            url: '/Admin/CreditConfiguration/GetUserWalletBalance',
+            type: 'GET',
+            data: { userId: userId },
+            success: function (data) {
+                $('#walletBalanceLabel').text("Wallet Balance : " + data.walletBalance);
+
+                if (!isUser) {
+                    $('#OversellwalletBalanceLabel').text("Oversell Wallet Balance : " + data.oversellBalance);
+                } else {
+                    $('#OversellwalletBalanceLabel').hide();
+                }
+            },
+            error: function () {
+                $('#walletBalanceLabel').text("Wallet Balance : Error");
+                $('#OversellwalletBalanceLabel').hide();
+            }
+        });
+    }
+
+
+
+    // function refreshWalletBalance() {
+    //     var userId = @Html.Raw(Json.Serialize(userId))
+    //     $.ajax({
+    //         url: '/Admin/CreditConfiguration/GetUserWalletBalance',
+    //         type: 'GET',
+    //         data: { userId: userId },
+    //         success: function (data) {
+    //             $('#walletBalanceLabel').text("Available Wallet Balance : " + data);
+    //             $('#OversellwalletBalanceLabel').text("Available Wallet Balance : " + data);
+    //         },
+    //         error: function () {
+    //             $('#walletBalanceLabel').text("Available Wallet Balance : Error");
+    //         }
+    //     });
+    // }
+    //On form submit
+     $(document).ready(function () {
+        $('#UserCreditTransferForm').on('submit', function (event) {
+            event.preventDefault();
+
+            var credit = $('#Credits').val();
+            if (credit.startsWith("0")) {
+                showNotification('danger', "Credit can not be zero(0).");
+                return false;
+            }
+
+            var form = $(this);
+            var url = form.attr('action');
+            var formData = form.serialize();
+
+            var submitButton = $('#btnSubmit');
+            submitButton.prop('disabled', true);
+            submitButton.html('<span class="spinner-border spinner-border-sm me-1"></span> Processing...');
+
+            $.post(url, formData, function (response) {
+                if (response.success) {
+                    form[0].reset();
+                    $('#mdlTransferFunds').modal('hide');
+
+                    const grid = new MvcGrid(document.getElementById("CreditGrid"));
+                    grid.reload();
+
+                    showNotification('success', response.message);
+                    refreshWalletBalance();
+
+                    submitButton.html('Done');
+                } else {
+                    showNotification('danger', response.message);
+                    submitButton.prop('disabled', false).html('Save');
+                }
+            }).fail(function (error) {
+                alert('Error : ' + error.responseText);
+                submitButton.prop('disabled', false).html('Save');
+            });
+        });
+
+        // Reset button when modal opens
+        $('#transferFunds').click(function () {
+            $('#mdlTransferFunds').modal('show');
+            $('#modalTitle').text('Fund Transfer');
+            var submitButton = $('#btnSubmit');
+            submitButton.prop('disabled', false).html('Save');
+            $('#UserCreditTransferForm')[0].reset();
+        });
+    });
+
+
+
+
+
+    // $('#divCalAmount').on('keyup mouseup', function () {
+    //     calculateAmount();
+    // });
+    // function calculateAmount() {
+    //     try {
+    //         var noOfSMS = parseFloat($('#NoOfUnits').val());
+    //         noOfSMS = isNaN(noOfSMS) ? 0 : noOfSMS;
+    //         var taxPer = parseFloat($('#Tax').val());
+    //         taxPer = isNaN(taxPer) ? 0 : taxPer;
+    //         var amount = noOfSMS;
+    //         taxAmt = amount * (taxPer / 100);
+    //         var netAmt = isNaN(amount + taxAmt) ? 0 : (amount + taxAmt);
+    //         $('#lblFinalAmount').text(parseInt(netAmt, 10));
+    //         $('#lblFinalAmount').val(netAmt.toFixed(2));
+    //     }
+    //     catch (ex) {
+    //         alert("Error occurred while calculating the amount.");
+    //     }
+    // }
+</script>

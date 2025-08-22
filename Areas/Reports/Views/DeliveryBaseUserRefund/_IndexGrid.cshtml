@@ -1,0 +1,27 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Domain.SmsModels
+@model IQueryable<DeliveryBaseRefundViewModel>
+
+@(Html.Grid(Model)
+          .Build(columns =>
+          {
+              columns.Add(model => model.UserId).Titled("UserId").Hidden();
+              if (Model.Any(item => item.UserName != null))
+              {
+                  columns.Add(model => $"<strong>{model.UserName}</strong>").Titled("User Name").Encoded(false).Sortable(false);
+              }
+              columns.Add(model => model.DeliveryStatus).Titled("Status").Encoded(false).Sortable(false);
+              columns.Add(model => model.StatusCount).Titled("Count").Encoded(false).Sortable(false);
+              if (Model.Any(item => item.UserName == null))
+              {
+                  columns.Add().Titled("Action").Encoded(false).RenderedAs(model => model.UserName == null ? Html.CheckBox("checked", new { @class = "check-item", id = model.UserId }) : "");
+              }
+          })
+          .UsingUrl(Url.Action("GridList", "DeliveryBaseUserRefund", new { area = "Reports" }))
+          .Empty("No data found")
+          .Using(GridProcessingMode.Manual)
+          .Using(GridFilterMode.Header)
+          .Sortable()
+          .Css("css-classes")
+          .AppendCss("table-hover")
+    )

@@ -1,0 +1,59 @@
+﻿@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@model CtcUserCampaign
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-controller="VoiceConfiguration" asp-action="AddNewCTCCampaign" class="needs-validation" method="post" id="AddClickToCallForm">
+    <div class="modal-body">
+        <div class="col-md-12">
+            <input type="hidden" class="form-control" asp-for="CTCUserCampaignId">
+        </div>
+        <div class="mt-2">
+            <label asp-for="CampaignName" class=""> Campaign Name :</label>
+            <input type="text" asp-for="CampaignName" class="form-control" minlength="4" maxlength="100" required data-errormessage="campaignname length should be between 4 to 100" />
+        </div>
+        <div class="mt-2">
+            <label asp-for="AgentAllowed" class=""> Agent Allowed :</label>
+            <input type="number" asp-for="AgentAllowed" class="form-control" minlength="1" maxlength="5" required data-errormessage="only 5 Agents are allowed" />
+        </div>
+        <div class="mt-2">
+            <label asp-for="PriNumberId" class="">Select ChannelNumber :</label>
+            <select asp-for="PriNumberId" asp-items="ViewBag.pRINumbers" placeholder="" class=" form-control form-select" required data-errormessage="channel number must be required">
+                <option value="">Select ChannelNumber </option>
+            </select>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="submit" class="btn btn-primary" id="submit">Save</button> &nbsp;
+        <button type="button" class="btn btn-secondary d-flex" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+<script>
+    $(document).ready(function () {
+        $('#divGridContent2').load('@Url.Action("ClickToCallList", "VoiceConfiguration", new { area = "Admin" })');
+
+        $('#AddClickToCallForm').on('submit', function (event) {
+            event.preventDefault();
+
+            var form = $(this);
+            var url = form.attr('action');
+            var formData = form.serialize();
+
+            $.post(url, formData, function (response) {
+                if (response.success) {
+                    $('#mdlAddC2C').modal('hide');
+                    form.trigger('reset');
+                    showNotification('success', response.message);
+                    const grid = new MvcGrid(document.querySelector("#divGridContent2 .mvc-grid"));
+                    grid.reload();
+                } else {
+                    showNotification('danger', response.message);
+                }
+            }).fail(function (error) {
+                alert('Error: ' + error.responseText);
+            });
+        });
+    });
+
+
+</script>

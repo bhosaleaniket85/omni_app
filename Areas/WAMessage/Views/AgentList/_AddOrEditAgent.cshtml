@@ -1,0 +1,80 @@
+﻿@model OmniApp.Data.DBModels.WAAgents;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-area="WAMessage" asp-controller="AgentList" asp-action="AddOrEditAgent" id="AddOrEditForm">
+    <div class="modal-body pb-1">
+		<input type="hidden" asp-for="WAAgentId" />
+		<input type="hidden" asp-for="UserId" />
+		<input type="hidden" id="hfagentPassword" value="@Model?.Password" />
+
+		<div class="mb-3 mt-2">
+            <label asp-for="AgentName" class="form-label">Agent Name </label>
+			<input type="text" asp-for="AgentName" class=" form-control" placeholder="Enter the agent name" data-errormessage="Agent name is not null accepted." required />
+			<div id="AgentName-error" class="error-message text-danger" style="display: block;font-size: 11px;"></div>
+			@Html.ValidationMessageFor(model => model.AgentName, "", new { @class = "text-danger" })
+        </div>
+
+
+		<div class="mb-3 mt-2 position-relative">
+			<label asp-for="Password" class="form-label">Password</label>
+
+			<div class="input-group">
+				<input type="text" asp-for="Password" class="form-control" id="Password" placeholder="Enter the password" data-errormessage="Password is not null accepted." required />
+				<button type="button" class="btn btn-outline-secondary" id="togglePassword" onclick="ShowHidePassword(this)" tabindex="-1" title="show">
+					<i class="fa fa-eye" id="togglePasswordIcon"></i>
+				</button>
+			</div>
+
+			<div id="Password-error" class="text-danger" style="display: none;font-size: 11px;"></div>
+			@Html.ValidationMessageFor(model => model.Password, "", new { @class = "text-danger" })
+		</div>
+
+
+		<div class="mb-3 mt-2">
+			<label asp-for="MobileNumber" class="form-label">Mobile Number </label>
+			<input type="number" asp-for="MobileNumber" class=" form-control" placeholder="Enter the mobile number" data-errormessage="Mobile number is not null accepted." required />
+			<div id="MobileNumber-error" class="text-danger" style="display: none;font-size: 11px;"></div>
+			@Html.ValidationMessageFor(model => model.MobileNumber, "", new { @class = "text-danger" })
+		</div>
+
+
+		<div class="mb-3 mt-2">
+			<label asp-for="EmailId" class="form-label">EmailId</label>
+			<input type="email" asp-for="EmailId" class=" form-control" placeholder="Enter the email" data-errormessage="Email is not null accepted." required />
+			<div id="EmailId-error" class="text-danger" style="display: none;font-size: 11px;"></div>
+			@Html.ValidationMessageFor(model => model.EmailId, "", new { @class = "text-danger" })
+		</div>
+
+		
+		<div class="mb-3 mt-2">
+			<label asp-for="AccountExpiryDate" class="form-label">Account Expiry Date </label>
+			<input type="date" asp-for="AccountExpiryDate" class=" form-control" data-errormessage="Date is not null accepted." required />
+			<div id="AccountExpiryDate-error" class="text-danger"></div>
+			@Html.ValidationMessageFor(model => model.AccountExpiryDate, "", new { @class = "text-danger" })
+        </div>
+
+		@* <div class="row">
+						<div class="mb-1">
+							<span class="col-md-3">Account Type </span>
+							<select id="ddlUserRoles" data-placeholder="Account" class="form-control form-select">
+								<option value="0">Select</option>
+								<option value="@((int)EnumUserRoles.Agent)">Agent</option>
+							</select>
+						</div>
+					</div> *@
+
+
+    </div>
+    <div class="modal-footer">
+		<input type="submit" id="saveAgentBtn" class="btn btn-primary" value="Save" onclick=" return submitAddAgentForm();" /> &nbsp;
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+</form>
+
+<script src="~/projectlibs/commonjs/commonaddeditgridresolvejs.js"></script>
+<script>
+	$(document).ready(function () {
+		// Used for add edit grid reload problem
+		bindFormSubmissionGridResolve('#AddOrEditForm', '#addEditAgentModal');
+	});
+</script>

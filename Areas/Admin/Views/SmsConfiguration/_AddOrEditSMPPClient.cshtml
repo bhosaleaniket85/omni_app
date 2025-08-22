@@ -1,0 +1,165 @@
+﻿@using OmniApp.Domain.Commons
+@model OmniApp.Data.DBModels.SmppClients;
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<script src="~/js/site.js"></script>
+
+<form id="SMPPClientForm" method="post" asp-area="Admin" asp-controller="SmsConfiguration" asp-action="AddOrEditSMPPClient">
+    <div class="modal-body row">
+        <input type="hidden" class="form-control" asp-for="SmppClientId">
+        <div class="col-md-6">
+            <label class="from-label">System Id  </label>
+            <input asp-for="SystemId" type="text" placeholder="Enter Syatem Id" class=" form-control" />
+        </div>
+        <div class="col-md-6">
+            <label class="">Password </label>
+            <div class="password-toggle">
+                <input type="password" asp-for="Password" id="InputPassword" class="form-control" placeholder="Enter Password" 
+                       data-errormessage="Password is not null accepted." pattern="[a-zA-Z0-9]+" title="Not allow special characters in password" required />
+                <input id="HiddenPassword" type="hidden" name="Password" value="@ViewData["HiddenPassword"]">
+                <label class="password-toggle-btn" aria-label="Show/hide password" style="    float: right;translate: -2px -3px;">
+                    <input class="password-toggle-check d-none" type="checkbox">      <span class="password-indicator">
+                <i class="fas fa-eye"></i>
+            </span>
+                </label>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="col-md-6 mt-2">
+            <label class=" from-label">Account Type  </label>
+            <select asp-for="AccountType" placeholder="" class="form-control form-select">
+                <option value="">Select Account Type</option>
+                @foreach (var AccountType in Enum.GetValues(typeof(EnumCallType)))
+                {
+                    <option value="@((int)AccountType)">@AccountType</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-6 mt-2">
+            <label class=" from-label">Default Route  </label>
+            <select asp-for="RouteId" asp-items="ViewBag.DefualtRouteList" placeholder="" class=" form-control form-select">
+                <option value="">Select Route </option>
+            </select>
+        </div>
+        <div class="col-md-6 mt-2">
+            <label class=" from-label">White List IP's  </label>
+            <textarea asp-for="WhiteListedIP" type="text" maxlength="1120" lengthcut="true" placeholder="e.g 127.0.0.1,192.168.1.1" class="form-control " style="height:80px"></textarea>
+        </div>
+         <div class="col-md-6 mt-2">
+            <label class="">Status</label>
+            <select asp-for="Status" placeholder="" class="form-control form-select">
+                <option value="">Select Status</option>
+                @foreach (var Status in Enum.GetValues(typeof(EnumStatus)))
+                {
+                    <option value="@((int)Status)">@Status</option>
+                }
+            </select>
+        </div>
+        <br>
+
+        <div class="row mt-2">
+            <div class="col-md-4 ">
+                <label class=" from-label"> Tx  </label>
+                <input asp-for="Tx" type="number" placeholder="1" min="1" max="30" class=" form-control" />
+            </div>
+            <div class="col-md-4 ">
+                <label class=" from-label"> Rx  </label>
+                <input asp-for="Rx" type="number" placeholder="1" min="1" max="30" class=" form-control" />
+            </div>
+            <div class="col-md-4 ">
+                <label class=" from-label"> TxRx  </label>
+                <input asp-for="TxRx" type="number" placeholder="1" min="1" max="30" class=" form-control" />
+            </div>
+        </div>
+        <div class="col-md-6 mt-2">
+            <label class=" from-label">TPS </label>
+            <input asp-for="TPS" type="number" placeholder="50" min="50" max="5000" class=" form-control" />
+        </div>
+        <div  class="col-md-6 mt-2">
+            <label class=" from-label">Notify On Low Credit </label>
+            <input asp-for="NotifyOnLowCredit" type="number" placeholder="1" min="1"  class=" form-control" />
+        </div>
+       <br>
+        <div class="row mt-2">
+            
+            <div class="col-md-6">
+                <label class="from-label">TmId  </label>
+                <input asp-for="TmId" type="text" placeholder="Enter TmId " class=" form-control" />
+            </div>
+            <div class="col-md-3">
+                <div class="form-check form-switch mt-2">
+                    <input asp-for="IsLoggingEnabled" type="checkbox" class="form-check-input">
+                    <label class="form-check-label" for="">Logging</label>
+                </div>
+
+            </div>
+            <div class="col-md-3">
+                <div class="form-check form-switch mt-2">
+                    <label class="form-check-label"> Cutting  </label>
+                    <input asp-for="IsCuttingEnabled" type="checkbox" class="form-check-input" />
+                </div>
+            </div>
+        </div>
+        @*  <div>
+        <label class="from-label">Pin  </label>
+        <div class="password-toggle">
+        <input type="password" name="Pin" id="Pin" placeholder="Enter Pin" class=" form-control" />
+        <label class="password-toggle-btn" aria-label="Show/hide password">
+        <input class="password-toggle-check" type="checkbox"><span class="password-toggle-indicator"></span>
+        </label>
+        </div>
+        </div> *@
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> &nbsp;
+        <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+</form>
+
+<script>
+    $(document).ready(function () {
+        $('#SMPPClientForm').on('submit', function (event) {
+            event.preventDefault();
+            var form = $(this);
+            var url = form.attr('action');
+            var formData = form.serialize();
+            $.post(url, formData, function (response) {
+                if (response.success) {
+                    $('#mdlSMPPClient').modal('hide');
+                    $('#divGridContent').load('@Url.Action("SMPPClientList", "SmsConfiguration", new { area = "Admin" })');
+                    showNotification('success', response.message); 
+                } else {
+                    showNotification('danger', response.message);
+                }
+            }).fail(function (error) {
+                alert('Error : ' + error.responseText);
+            });
+        });
+    });
+</script>
+
+   <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const passwordInput = document.getElementById('InputPassword');
+            const passwordToggleCheck = document.querySelector('.password-toggle-check');
+            const passwordIndicator = document.querySelector('.password-indicator i');
+
+            passwordToggleCheck.addEventListener('change', function () {
+                if (passwordToggleCheck.checked) {
+                    passwordInput.type = 'text';
+                    passwordIndicator.classList.remove('fa-eye');
+                    passwordIndicator.classList.add('fa-eye-slash');
+                } else {
+                    passwordInput.type = 'password';
+                    passwordIndicator.classList.remove('fa-eye-slash');
+                    passwordIndicator.classList.add('fa-eye');
+                }
+            });
+
+            // Add an event listener to the label to toggle the checkbox
+            document.querySelector('.password-toggle-btn').addEventListener('click', function () {
+                passwordToggleCheck.checked = !passwordToggleCheck.checked;
+                passwordToggleCheck.dispatchEvent(new Event('change'));
+            });
+        });
+    </script>

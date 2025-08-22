@@ -1,0 +1,59 @@
+﻿@model string
+
+<div class="row">
+    <div class="rounded-end mt-0 mb-0" style="width: fit-content; background-color: rgb(237 237 237) !important; padding: 9px; margin-left: auto; border-left: 0.25rem solid;">
+        <p class="mb-0">
+            <i class="bi bi-info-square"></i>&nbsp;
+            <code style="font-style:italic;">Please note: Reports are available for max. 30 days period.</code>
+        </p>
+    </div>
+</div>
+
+<div class="row">
+    <form id="frmFilter" class="col-md-12 row">
+        <div class="col-md-3">
+            <label for="dateRange" class="">Date Range</label><span class="text-info" data-bs-toggle="tooltip"
+                                                                    data-bs-placement="right" title="Fields are mandatory to fill">
+                <i class="fa-solid fa-circle-exclamation"></i>
+            </span>
+            <input id="dateRange" name="dateRange" placeholder="Select Date.." type="text" class="form-control" data-errormessage="Please select a date range" required />
+        </div>
+
+        <div class="col-md-3">
+            <div class="">
+                <label class="">
+                    Search Username<span class="text-info" data-bs-toggle="tooltip"
+                                         data-bs-placement="right" title="Fields are mandatory to fill">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    </span>
+                </label>
+                <div mvc-lookup-for="Id" url="People" name="Person" add-handler="true"></div>
+                <div class="widget-content me-3">
+                    <div data-url="People" data-multi="False" data-title="People" data-for="Autocomplete" class="mvc-lookup mvc-lookup-browseless">
+                        <div class="mvc-lookup-values" data-for="Autocomplete">
+                            <input autocomplete="off" class="mvc-lookup-value" id="Autocomplete" name="Autocomplete" type="hidden" value="" />
+                        </div>
+                        <div class=" mvc-lookup-control" style="border-radius: 8px !important" data-for="Autocomplete">
+                            <input placeholder="Enter UserName" required id="UserName" value="" autocomplete="off" class="form-control mvc-lookup-input" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <br />
+            <button class="btn btn-outline-primary" id="btnFilter" type="button">
+                <i class="fa-solid fa-magnifying-glass-chart"></i>&nbsp;Search
+            </button>
+            <button id="downloadButton" type="button" class="btn btn-outline-info">
+                <i class="fa-regular fa-file-zipper"></i>&nbsp;&nbsp;Download
+            </button>
+        </div>
+
+        <input type="hidden" id="FilterFromDate" />
+        <input type="hidden" id="FilterToDate" />
+    </form>
+</div>
+<br />
+<br />

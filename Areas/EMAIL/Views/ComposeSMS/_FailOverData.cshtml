@@ -1,0 +1,70 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.UI.Areas.SMS.Models
+@model SmsFailOverDataViewModel
+@* @model FailOverDataViewModel
+ *@
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<div class="form-group col-md-12 row">
+    <!-- Sender ID Dropdown -->
+    <div class="col-md-4">
+        <label>Sender ID</label>
+        <select class="form-control" id="SenderId">
+            @if (Model.SenderIds != null && Model.SenderIds.Any())
+            {
+                @foreach (var sender in Model.SenderIds)
+                {
+                    <option value="@sender.SenderUserId"
+                            data-peid="@sender.Peid">@sender.SenderId</option>
+                }
+            }
+            else
+            {
+                <option value="">No Sender IDs Available</option>
+            }
+        </select>
+    </div>
+
+    <!-- Template Dropdown -->
+    <div class="col-md-4">
+        <label>Template</label>
+        <select class="form-control" id="TemplateId">
+            <option value="">Select Template</option>
+        </select>
+    </div>
+
+    <!-- Excel Column Selector (Only show if file has data) -->
+    @if (Model.ExcelFileData != null && Model.ExcelFileData.Any())
+    {
+        var headers = Model.ExcelFileData.First().Keys.ToList();
+        <div class="col-md-4">
+            <label>Select Excel Column</label>
+            <select class="form-control" id="ExcelColumnSelector" name="SelectedExcelColumn">
+                <option value="">--Select--</option>
+                @foreach (var header in headers)
+                {
+                    <option value="@header">@header</option>
+                }
+            </select>
+        </div>
+    }
+</div>
+
+<!-- Template Text -->
+<div class="form-group col-md-12 mt-3">
+    <label>DLT Template ID</label>
+    <input type="text" class="form-control" id="DltTemplateId" readonly />
+</div>
+<div class="form-group col-md-12 mt-3">
+    <label>PEID</label>
+    <input type="text" class="form-control" id="DltPeId" readonly />
+</div>
+<div class="form-group col-md-12 mt-3">
+    <label>Template Text</label>
+    <textarea class="form-control" id="SelectedTemplateText" rows="4"></textarea>
+</div>
+
+<br />
+<div class="form-group col-md-12">
+    <button type="button" class="btn btn-primary" id="btnSaveFailOver">Save</button>
+</div>

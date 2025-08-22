@@ -1,0 +1,49 @@
+﻿@using OmniApp.Domain.OutboundModel.OgCallModels
+@model List<DeliveryStatus>
+
+@{
+    int totalCount = 0;
+    if (Model != null && Model.Any())
+    {
+        totalCount = Model.Sum(d => d.StatusCount);
+    }
+}
+<div class="mvc-grid-table">
+<table class="css-classes table-hover">
+    <thead>
+            <tr class="mvc-grid-headers">
+            <th>Call Status</th>
+            <th>Status Count</th>
+        </tr>
+    </thead>
+    <tbody id="modal-body">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td> <input type="checkbox" id="@item.CallStatus"></input> &nbsp;&nbsp; @item.CallStatus</td>
+                    <td>@item.StatusCount</td>
+                </tr>
+            }
+            <tr>
+                <td> &nbsp;&nbsp;Total</td>
+                <td>@totalCount</td>
+            </tr>
+        }
+        else
+        {
+            <tr>
+                <td colspan="2">No data available</td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>
+<br />
+<div>
+    <button class="btn btn-outline-info" id="btnResendvoice" onclick="OnResendvoiceClicked();"
+            type="button">  <i class="fa-regular fa-share-from-square"></i> &nbsp;
+        Resend Voice
+    </button>
+</div>

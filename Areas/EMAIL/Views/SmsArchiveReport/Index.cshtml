@@ -1,0 +1,224 @@
+﻿@using Newtonsoft.Json
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.SmsModels
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@using OmniApp.Common
+@using OmniApp.Common.Infrastructure
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+@using OmniApp.Domain.UserModels
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewData["Title"] = "Index";
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "ArchiveReportXMLHttpRequest";
+    Layout = isAjax ? null : $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+    <h3 hidden>@ViewBag.dvDisplay;</h3>
+    var currentMonth = DateTime.Now.ToString("MMMM yyyy");
+}
+
+<style>
+    .notification {
+        position: absolute;
+        top: 1em;
+        right: 1em;
+        z-index: 100000;
+    }
+</style>
+
+<div>
+    <div class="d-flex justify-content-between">
+        <div>
+            @if (!isAjax)
+            {
+                <h5 class="mb-0">Archive Report</h5>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item"><a href="#">Reports</a></li>
+                        <li class="breadcrumb-item"><a href="#">Archive Report</a></li>
+                    </ol>
+                </nav>
+            }
+            else
+            {
+                <h5>SMS Archive Report</h5>
+            }
+        </div>
+    </div>
+    <hr>
+</div>
+
+<div class="row overflow-hidden d-flex justify-content-end">
+    <div class="rounded-end mt-0 mb-2 mb-md-0 transformEffect" style="background-color: rgb(237 237 237) !important;padding: 9px;border-left: 0.25rem solid black; width: 510px;">
+        <p class="mb-0">
+            <i class="bi bi-info-square ms-1 me-2"></i>&nbsp;<code style="font-style:italic;">Please-note:Reports are available for max.30 days period.</code>
+        </p>
+    </div>
+</div>
+
+<div class="col-lg-12">
+    <form class="row row-cols-sm-auto g-3 align-items-center" method="post" asp-area="Reports" asp-controller="SmsArchiveReport" asp-action="StatisticsReport">
+        <div class="col-lg-2">
+            <div class="mb-1">
+                <label>Start Date</label>
+                <input id="FromDate" name="FromDate" placeholder="Select Date.." type="date" class="form-control" required />
+            </div>
+        </div>
+        <div class="col-lg-2">
+            <div class="mb-1">
+                <label>End Date</label>
+                <input id="ToDate" name="ToDate" placeholder="Select Date.." type="date" class="form-control" required />
+            </div>
+        </div>
+        @if (workContext.CurrentUser.RoleId == (int)EnumUserRoles.Admin || workContext.CurrentUser.RoleId == (int)EnumUserRoles.Reseller)
+        {
+            <div class="col-lg-3">
+                <div class="mb-1">
+                    <label>Search Username</label>
+                    <div mvc-lookup-for="Id" url="People" name="Person" add-handler="true"></div>
+                    <div class="widget-content me-3">
+                        <div data-url="People" data-multi="False" data-title="People" data-for="Autocomplete" class="mvc-lookup mvc-lookup-browseless">
+                            <div class="mvc-lookup-values" data-for="Autocomplete">
+                                <input autocomplete="off" class="mvc-lookup-value" id="Autocomplete" name="Autocomplete" type="hidden" value="" />
+                            </div>
+                            <div class="mvc-lookup-control" data-for="Autocomplete">
+                                <input placeholder="Enter UserName" required id="UserName" value="" autocomplete="off" class="form-control mvc-lookup-input" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="col-lg-2" style="display: none;">
+                <input id="UserName" name="UserName" type="text" class="form-control" value="" required />
+            </div>
+        }
+
+        <div class="col-lg-3 d-flex" style="margin-top:39px;">
+            <div>
+                <button type="button" class="btn btn-outline-primary" onclick="DeliveryCountData();">
+                    <i class='fa-solid fa-table-list'></i>&nbsp;&nbsp;Show Data
+                </button>
+            </div>
+            <div id="downloadbtn" class="ms-2">
+                <button id="downloadButton" type="button" class="btn btn-outline-info" onclick="DownloadFile();">
+                    <span id="beforedownload">
+                        <i class="fa-solid fa-file-arrow-down"></i>&nbsp;&nbsp;Download
+                    </span>
+                    <span id="duringdownload">
+                        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>&nbsp;&nbsp;Downloading...
+                        <span class="visually-hidden">Loading...</span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <br /><br />
+    <div id="spinner-container" class="d-flex justify-content-center align-items-center ">
+        <div id="loader" role="status" class="mt-4" style="display: none;">
+            <span class="visually-hidden">Loading...</span>
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
+        </div>
+    </div>
+
+    <div id="ArchiveDataContainer">
+    </div>
+</div>
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<script>
+       function formatDate(dateString) {
+    var date = new Date(dateString);
+    var month = String(date.getMonth() + 1).padStart(2, '0');
+    var day = String(date.getDate()).padStart(2, '0');
+    var year = date.getFullYear();
+    return `${month}/${day}/${year}`;
+            }
+
+    function DeliveryCountData() {
+           $('#ArchiveDataContainer').hide();
+        $('#loader').css('display', 'block');
+        var url = '/SMS/SmsArchiveReport/DeliveryCountReport';
+        var username = document.getElementById('UserName').value;
+        var FromDate = document.getElementById('FromDate').value;
+        var ToDate = document.getElementById('ToDate').value;
+
+            // Format the dates
+            var formattedFromDate = formatDate(FromDate);
+            var formattedToDate = formatDate(ToDate);
+
+            // Prepare form data
+            let formData = {
+                username: username,
+                FromDate: formattedFromDate,
+                ToDate: formattedToDate
+            };
+
+        $.post(url, formData, function (response) {
+            if (response.success === false) {
+              $('#loader').css('display', 'none');
+                showNotification('danger',response.errorMessage);
+            } else {
+            $('#loader').css('display', 'none');
+                $('#ArchiveDataContainer').show();
+                $('#ArchiveDataContainer').html(response);
+            }
+        }).fail(function () {
+              $('#loader').css('display', 'none');
+              showNotification('danger',"Failed to load");
+        });
+    }
+
+    $('#beforedownload').css('display', 'block');
+    $('#duringdownload').css('display', 'none');
+
+    function DownloadFile() {
+        var url = '/SMS/SmsArchiveReport/ExportCsvFile';
+        var username = document.getElementById('UserName').value;
+        var FromDate = document.getElementById('FromDate').value;
+        var ToDate = document.getElementById('ToDate').value;
+
+          var formattedFromDate = formatDate(FromDate);
+            var formattedToDate = formatDate(ToDate);
+        $('#beforedownload').css('display', 'none');
+        $('#duringdownload').css('display', 'block');
+
+        let formData = {   username: username, FromDate: formattedFromDate, ToDate: formattedToDate };
+
+        $.post(url, formData, function (response) {
+            $('#beforedownload').css('display', 'block');
+            $('#duringdownload').css('display', 'none');
+
+            if (response.success) {
+                var byteCharacters = atob(response.fileContent);
+                var byteNumbers = new Array(byteCharacters.length);
+                for (var i = 0; i < byteCharacters.length; i++) {
+                    byteNumbers[i] = byteCharacters.charCodeAt(i);
+                }
+                var byteArray = new Uint8Array(byteNumbers);
+                var blob = new Blob([byteArray], { type: 'application/zip' });
+
+                var link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.download = response.fileName;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                    showNotification('success',"File Downloaded successfully.");
+            } else {
+                showNotification('danger',response.errorMessage || "Failed to download the ZIP file.");
+            }
+        }).fail(function (jqXHR, textStatus, errorThrown) {
+            $('#beforedownload').css('display', 'block');
+            $('#duringdownload').css('display', 'none');
+            console.error("AJAX error: ", textStatus, errorThrown);
+            showNotification('danger','Failed to download the ZIP file.');
+        });
+    }
+</script>

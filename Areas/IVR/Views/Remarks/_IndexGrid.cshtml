@@ -1,0 +1,36 @@
+﻿@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+
+@model IQueryable<Remarks>
+
+@{
+    var enumProducts = EnumHelper.GetEnumProducts(); //EnumHelper method
+}
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+      @*   columns.Add(column => column.UserId).Titled("UserId"); *@
+       @*  columns.Add(column => column.ProductId).Titled("ProductId"); *@
+        columns.Add(model => model.ProductId).Titled("Product").RenderedAs(model => enumProducts[model.ProductId]).Encoded(false);
+        columns.Add(column => column.RemarkName).Titled("RemarkName");
+        columns.Add(column => column.RemarkDate.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("RemarkDate");
+        columns.Add(column => column.Status).Titled("Is Active").RenderedAs(model => model.Status == true ? "<span class=\"text-primary fs-xl\"><i class='fa-solid fa-circle-check'></i></span></span><span class=\" text-primary fs-md fw-bolder \"> Active</span> " : "<span class=\" text-danger fs-xl\"><i class='fa-solid fa-circle-xmark'></i></span> </span><span class=\" text-danger fs-md fw-bolder \"> InActive</span> ").Encoded(false);
+        columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-info btn-icon mb-1\" aria-label=\"Bookmark\" onclick=\"OnEditActoinClicked({model.RemarkId})\"> <i class=\"fa fa-pencil\"></i></button> &nbsp; <button type=\"button\" class=\"btn btn-outline-danger btn-icon mb-1\" aria-label=\"Bookmark\" onclick=\"OnDeleteActionClicked({model.RemarkId}); \"> <i class=\"fa fa-trash-can\"></i></button>").Encoded(false).Titled("Action");
+
+    })
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)

@@ -1,0 +1,164 @@
+﻿@model OmniApp.Data.DBModels.Keywords;
+@using NonFactors.Mvc.Grid
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<div class="tab-content">
+    <div id="tabMO" class="tab-pane active">
+        <div class="mb-sm-6" style="display:flex;">
+            <button type="button" class="btn btn-primary" data-bs-toggle="modal" id="addKeywordManage" data-bs-target="#mdlKeywordManage">
+                <i class="fa fa-plus me-2"></i>Add New
+            </button>
+        </div>
+    </div>
+</div>
+
+@Html.AjaxGrid(Url.Action("KeywordList", "MoConfiguration", new { area = "Admin" }))
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlKeywordManage" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-m">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title fs-5" id="modalTitle"></h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div id="dvAddKeywordManage">
+                @await Html.PartialAsync("_AddOrEditKeyword")
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $('#addKeywordManage').click(function () {
+        $('#mdlKeywordManage').modal('show');
+        $('#modalTitle').text('Create Keyword');
+        ClearData($("#AddOrEditForm"));
+    });
+    function ClearData($form) {
+        $form.find(':input:not(:submit)').val('');
+        $form.find(':checkbox, :radio').prop('checked', false);
+    }
+    function EditKeyword(KeywordId) {
+        $('#mdlKeywordManage').modal('show');
+        $('#modalTitle').text('Edit Keyword');
+        var PlaceHolderElement = $('#dvAddKeywordManage');
+        let formData = {
+            KeywordId: KeywordId
+        };
+        var url = '@Url.Action("GetKeyword", "MoConfiguration", new { area = "Admin" })';
+        $.get(url, formData, function (data) {
+            PlaceHolderElement.html(data);
+            $('#mdlKeywordManage').modal('show');
+        });
+    }
+
+    function DeleteKeyword(KeywordId) {
+        if (confirm("Are you sure you want to delete this record ?")) {
+            var Url = '@Url.Action("DeleteKeyword", "MoConfiguration", new { area = "Admin" })';
+            $.post(Url, { KeywordId: KeywordId }, function (response) {
+                const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                grid.reload();
+                if (response.success) {
+                    showNotification('success', response.message);
+                }
+                else { 
+                    showNotification('danger', response.message); 
+                }
+            }).fail(function (error) {
+                showNotification('danger', response.message);
+            });
+        }
+    }
+
+    function BindSubKeyword(KeywordId) {
+        var arrowIcon = $(event.currentTarget).find('i');
+        // var arrowIcon = $('.gridContainer i');
+        //var Url = 'Url.Action("GetSubKeywordList", "MO", new { area = "Admin" })';
+        //var data = { keywordId: KeywordId };
+        if (arrowIcon.hasClass('fa-plus')) {
+            arrowIcon.removeClass('fa-plus').addClass('fa-minus');
+            //$.get(Url, data, function (data) {
+                // // $(event.currentTarget).closest('tr').after('<tr><td colspan="' + columnsCount + '">' + data + '</td></tr>');
+                // // const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                // // grid.reload();
+            //}).fail(function () {
+               // console.error('Error fetching partial grid.');
+            //});
+            // // if (data != '') {
+            // //     $(event.currentTarget).closest('tr').after('No Data Found');
+            // // }
+        } else {
+            arrowIcon.removeClass('fa-minus').addClass('fa-plus');
+            //$(event.currentTarget).closest('tr').next('tr').remove();
+            // $('#gridContainer').html('');
+        }
+    }
+
+    $(document).ready(function () {
+        $('#AddOrEditForm').on('submit', function (event) {
+            event.preventDefault();
+            var form = $(this);
+            var url = form.attr('action');
+            var formData = form.serialize();
+            $.post(url, formData, function (response) {
+                if (response.success) {
+                    $('#mdlSMPPClient').modal('hide'); 
+                    const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                    grid.reload();
+                    showNotification('success', response.message);
+                } else {
+                    showNotification('danger', response.message);
+                }
+            }).fail(function (error) {
+                alert('Error : ' + error.responseText);
+            });
+        });
+    });
+    // function SubKeyword(KeywordId) {
+    //     var hasSubkeywords = true;
+    //     if (hasSubkeywords) {
+    //         $('#otherGridContainer').load('Url.Action("SubKeywordList", "MO", new { area = "Admin" })', { keywordId: KeywordId }, function () {
+    //             var keywordElement = $('#keyword_' + KeywordId);
+    //             var gridContainer = $('#otherGridContainer');
+    //             keywordElement.after(gridContainer);
+    //         });
+    //     } else {
+    //         $('#otherGridContainer').html('<div class="alert alert-warning">No subkeywords found for this keyword.</div>');
+    //     }
+    // }
+    // function SubKeyword(KeywordId) {
+    //     $.get('Url.Action("SubKeywordList", "MO", new { area = "Admin" })', { keywordId: KeywordId }, function (data) {
+    //         var otherGridContainer = $('#otherGridContainer');
+    //         otherGridContainer.html(data);
+    //         $('html, body').animate({
+    //             scrollTop: otherGridContainer.offset().top
+    //         }, 500);
+    //     });
+    // }
+
+</script>
+<script>
+    $(document).ready(function () {
+        $('#notifyTab a').on('click', function (e) {
+            e.preventDefault();
+            $(this).tab('show');
+        })
+        $('#notifyTab li:first-child a').tab('show'); // Select first tab
+    });
+
+    $("input[type=checkbox]").change(function () {
+        var checkboxValue = $(this).prop("checked");
+        $(this).val(checkboxValue);
+        DisplayOption($(this).attr("id"), checkboxValue);
+    });
+    function DisplayOption(checkboxId, isChecked) {
+        var correspondingDivId = "#div" + checkboxId;
+        if (isChecked) {
+            $(correspondingDivId).show();
+        } else {
+            $(correspondingDivId).hide();
+        }
+    }
+</script>

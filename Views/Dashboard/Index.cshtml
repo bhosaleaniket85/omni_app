@@ -1,0 +1,164 @@
+﻿@using NonFactors.Mvc.Grid
+
+@{
+    // ViewData["Title"] = "Index";
+    //   var registerUrl = Url.RouteUrl("Register", new { returnUrl = Context.Request.Query["returnUrl"] });
+    var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_Layout.cshtml";
+
+    // string selectedProduct = Context.Session.GetString("product") ?? "sms";
+}
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+<link rel="stylesheet" href="~/wwwroot/css/theme-body.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+
+    #dvMessageAlerts {
+        display: none;
+    }
+
+    .DashboardCard {
+        width: 64px;
+        height: 55px;
+        margin-top: -34px;
+        padding-top: 13px;
+        border-radius: 10px;
+        color: white;
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    }
+
+    .slow-spin {
+        animation: fa-spin 3s;
+    }
+
+    .myCard:hover {
+        transform: perspective(900px) translateY(-5%) rotateX(25deg) translateZ(0);
+        transition: .8s;
+    }
+
+    h6 {
+        font-family: math;
+    }
+
+
+    .icon {
+        width: 3rem;
+        height: 3rem;
+    }
+
+        .icon i {
+            font-size: 2.25rem;
+        }
+
+    .icon-shape {
+        display: inline-flex;
+        padding: 12px;
+        text-align: center;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .icon-shape i {
+            font-size: 1.25rem;
+        }
+
+    table {
+        text-align: center;
+    }
+</style>
+
+<div class="row mt-3 px-xl-3">
+    <div class="col-md-3 col-sm-6 col-7" style="background-color: #ecf2fa;height: 38px;border-left: 4px solid #180c04;">
+        <h6 class="text-dark " style="margin-top: 6px;">
+            <div class="spinner-grow text-body-secondary " style="width: 16px;height: 16px;" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div> <span class="text-gradient" style="font-size: 22px;font-family: roboto;font-weight: 600;">
+                Live Tracking
+            </span>
+        </h6>
+    </div>
+    <div class="col-md-9 col-sm-6 col-5" style="background-color: #f4f6f9;height: 38px;">
+        <marquee behavior="" class="pt-2" direction="">
+
+            <span id="Allreportdata" style=" text-transform: uppercase;font-weight: 800;">
+
+            </span>
+        </marquee>
+    </div>
+</div>
+<div class="col-lg-12">
+    <br>
+    <div class="border-0">
+        <div class="">
+            <div id="body-content">
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        loadDashboard();
+    });
+
+    function loadDashboard() {
+        debugger;
+        var startDate = moment().subtract(1, 'days').format('YYYY-MM-DD');
+        var endDate = moment().endOf('day').format('YYYY-MM-DD');
+        var product = localStorage.getItem("selectedProduct") || "SMS";
+        $.ajax({
+            url: '/Dashboard/LoadProductDashboard',
+            type: 'GET',
+            data: {
+                product: product,  // Ensured correct product reference
+                startDate: startDate,
+                endDate: endDate
+            },
+           success: function (response, textStatus, jqXHR) {
+
+            if (response.status === "error") {
+                Swal.fire("Warning", response.message, "warning").then(() => {
+                    if (response.redirect) {
+                        window.location.href = response.redirect;
+                    }
+                });
+             }
+                $("#body-content").html(response);
+            },
+
+
+            error: function () {
+                alert("Failed to load dashboard.");
+            }
+        });
+    }
+</script>
+
+@* <script>
+    $(document).ready(function () {
+       OnTabChange('overAll');
+    });
+    function OnTabChange(tabName) {
+
+        var PlaceHolderElement, url;
+
+        if (tabName == 'overAll') {
+            PlaceHolderElement = $('#dvOverAllDashBoard');
+            url = '/Dashboard/OverAllDashboardData';
+        } else if (tabName == 'SMS') {
+            PlaceHolderElement = $('#dvSMSDashBoard');
+            url = '/Dashboard/SMSDashboardData';
+        }
+        $.post(url, function (data) {
+
+            PlaceHolderElement.html(data);
+        });
+    }
+
+</script> *@
+
+
+

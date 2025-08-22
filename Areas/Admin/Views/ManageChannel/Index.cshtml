@@ -1,0 +1,178 @@
+﻿@model OmniApp.Data.DBModels.Channels
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+
+<div class="col-lg-12">
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">   Manage MO Channel</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Admin</a></li>
+                    <li class="breadcrumb-item"><a href="#">   Manage MO Channel</a></li>
+                </ol>
+            </nav>
+        </div>
+        <div>
+        </div>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-md-4">
+
+            <button type="button" class="btn btn-outline-info btn-sm" data-bs-toggle="modal" id="addchannel" data-bs-target="#mdlAddEditChannel">
+                <i class="fa fa-plus pe-lg-2"></i> Add Channel
+            </button>
+        </div>
+
+        <form id="frmFilter" class="row col-md-8">
+            <div class="col-md-8">
+                <input type="text" class="form-control" placeholder="Channel" id="FilterChannel" value="" required>
+            </div>
+            <div class="col-4">
+
+                <button class="btn btn-outline-primary" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                <button class="btn btn-outline-info" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+
+            </div>
+        </form>
+    </div>
+
+
+    <br>
+
+    @Html.AjaxGrid(Url.Action("ChannelList", "ManageChannel"))
+    <div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="mdlAddEditChannel" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel">Manage Channel</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div id="dvAddEditChannel">
+                    @await Html.PartialAsync("_AddEditChannel")
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // For clearing fields
+        function clearForm($form) {
+            debugger;
+            $form.find(':input').val('');
+            $form.find(':checkbox, :radio').prop('checked', false);
+        }
+            // $('#addchannel').click(function () {
+            //     clearForm($("#AddEditChannel"));
+            //     $('#mdlAddEditChannel').modal('show');
+            // });
+
+            $('#addchannel').click(function () {
+                clearForm($("#AddOrEditForm"));
+                $('#mdlAddEditChannel').modal('show');
+            });
+
+
+        // Filtering function when the filter button is clicked
+        const btnFilter = document.getElementById('btnFilter');
+        const btnClear = document.getElementById('btnClear');
+        const FilterChannel = document.getElementById('FilterChannel');
+        btnFilter.addEventListener('click', e => {
+            debugger;
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            grid.url.searchParams.set("Channel", FilterChannel.value);
+            grid.reload();
+        })
+
+        // Clearing the filter when the clear button is clicked
+        btnClear.addEventListener('click', e => {
+            const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+            FilterChannel.value = "";
+            grid.url.searchParams.set("Channel", FilterChannel.value);
+            grid.reload();
+        });
+
+        // Function to handle the click event for editing an action
+        function OnEditActionClicked(id) {
+            var PlaceHolderElement = $('#dvAddEditChannel');
+            var url = "@Url.Action("GetChannelById", "ManageChannel", new { area = "Admin" })";
+            PlaceHolderElement.empty();
+            let formData = {
+                ChannelId: id,
+            };
+            $.get(url, formData, function (data) {
+                debugger;
+                PlaceHolderElement.html(data);
+                var data = document.getElementById('mdlAddEditChannel');
+                $('#mdlAddEditChannel').modal('show')
+            });
+        }
+
+        // Function to handle the click event for deleting an action
+        // function OnDeleteActionClicked(id) {
+        //     $.ajax({
+        //         type: "POST",
+        //         url: '@Url.Action("DeleteChannel", "ManageChannel", new { area = "Admin" })',
+        //         data: { ChannelId: id },
+        //         success: function (data) {
+        //             const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        //             grid.reload();
+        //         },
+        //         error: function (xhr, status, error) {
+        //             alert("Error: " + error);
+        //         },
+        //         complete: function () {
+        //             location.reload(true);
+        //         }
+        //     });
+        // }
+        function confirmDelete(ChannelId) {
+            Swal.fire({
+                title: 'Are you sure?',
+                text: "You won't be able to revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: 'var(--ar-primary)',
+                cancelButtonColor: 'var(--ar-danger)',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    OnDeleteActionClicked(ChannelId);
+                }
+            });
+        }
+
+        function OnDeleteActionClicked(ChannelId) {
+            var url = "@Url.Action("DeleteChannel", "ManageChannel")";
+            let formData = {
+                ChannelId: ChannelId,
+            };
+
+            $.get(url, formData, function (data, status) {
+                if(data.success){
+                    showNotification('success', data.message);
+                    const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+                    grid.reload();
+                }else{
+                   showNotification('danger', data.message);
+                }
+            });
+            return false;
+        }
+
+    </script>
+}

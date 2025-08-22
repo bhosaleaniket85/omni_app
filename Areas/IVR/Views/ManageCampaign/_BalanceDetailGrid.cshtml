@@ -1,0 +1,35 @@
+﻿@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+
+@model IQueryable<ViewBalanceDetail>
+
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(column => column.UserName).Titled("UserName");
+        columns.Add(column => column.MobileNumber).Titled("MobileNumber");
+        columns.Add(column => column.EmailId).Titled("Email Id");
+        columns.Add(column => column.ChannelNumber).Titled("ChannelNumber");
+        columns.Add(column => column.CampaignName).Titled("Campaign Name");
+        columns.Add(column => column.StartDate.ToString("dd-MMM-yyyy  hh:mm:ss tt")).Titled("Start Date");
+        columns.Add(column => column.EndDate.ToString("dd-MMM-yyyy hh:mm:ss tt")).Titled("End Date");                
+@*         columns.Add(model => Enum.GetName(typeof(EnumIVRChannelType), model.CreditType)).Titled("Type");
+ *@        columns.Add(column => "<span class=\' badge text-info bg-opacity-10 fs-xs \'>" + ((int)column.WalletBalance).ToString() + "</span>").Encoded(false).Titled("Balance");
+    
+    })
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)

@@ -1,0 +1,44 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.OutboundModels.TtsModels
+@model IQueryable<ViewTTSDeliveryStatistics>
+
+@{
+    DateTime? lastDate = null;
+}
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+
+        columns.Add(model => model.CallInitDate).Titled("Date").Sortable(true).RenderedAs(model => "<strong>" + model.CallInitDate.ToString("dd-MMM-yyyy") + "</strong>").Encoded(false).Sortable(true);
+
+        columns.Add(model => model.UserName).Titled("Username").RenderedAs(model => $"<strong class=\"badge text-danger bg-opacity-10 fs-xs\">{model.UserName}</strong>").Encoded(false).Sortable(true);
+
+        columns.Add(model => model.Answered).Titled("Answered").RenderedAs(model => $"<span style='color: #3ec182'><strong>{model.Answered}</strong></span>").Encoded(false).Sortable(true);
+
+        columns.Add(model => model.Pending).Titled("Pending").RenderedAs(model => $"<span style='color: #f4bd16'><strong>{model.Pending}</strong></span>").Encoded(false).Sortable(true);
+
+        columns.Add(model => model.Busy).Titled("Busy").RenderedAs(model => $"<span style='color: #ea8a26'><strong>{model.Busy}</strong></span>").Encoded(false).Sortable(true);
+
+        columns.Add(model => model.Rejected).Titled("Rejected").RenderedAs(model => $"<span style='color: #5d30cf'><strong>{model.Rejected}</strong></span>").Encoded(false).Sortable(true);
+
+        columns.Add(model => model.Other).Titled("Other").RenderedAs(model => $"<span style='color: #c1347a'><strong>{model.Other}</strong></span>").Encoded(false).Sortable(true);
+
+        columns.Add(model => model.TotalCalls).Titled("Total").RenderedAs(model => $"<span style='color: #ef1f10'><strong>{model.TotalCalls}</strong></span>").Encoded(false).Sortable(true);
+    })
+    .UsingUrl(Url.Action("TTSDeliveryStatisticsList", "TTSDeliveryStatistics"))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+    .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<int, string> { { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows ?? 0;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = Model.Any() ? Model.Count() : 10;
+    })
+    .Sortable()
+)

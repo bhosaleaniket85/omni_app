@@ -1,0 +1,165 @@
+﻿@model OmniApp.Domain.UserModels.User;
+@using NonFactors.Mvc.Grid
+@{
+    ViewData["Title"] = "Client List Index";
+    var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+}
+<style>
+    .bs-popover-auto {
+        width: 275px;
+    }
+
+    .rounded-pill {
+        font-size: 14px;
+    }
+
+    .list-group-numbered > .list-group-item::before {
+        content: counters(section, ".") ". ";
+        counter-increment: section;
+        margin-top: 4px;
+    }
+</style>
+<div>
+    <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Client List</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Client List</a></li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <hr>
+</div>
+
+<!-- Button trigger modal -->
+<div class="accordion" id="DataFilter">
+    <div class="accordion-item">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                <i class="ai-collapse pe-lg-3"></i>  Filter Records
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse hide" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+            <div class="accordion-body">
+                <form id="frmFilter" class="row">
+                    <div class="col-md-4 mt-2">
+                        <label for="validationDefaultUserName" class="form-label">User Name</label>
+                        <input type="text" class="form-control" id="FilterUserName" placeholder="Enter User Name" value="">
+                    </div>
+                    <div class="col-md-4 mt-2">
+                        <label for="validationDefaultMobileNumber" class="form-label">Mobile Number</label>
+                        <input type="number" class="form-control mobileNumber" id="FilterMobileNumber" placeholder="Enter Mobile Number" min="0">
+                    </div>
+                    <div class="col-md-4 mt-0 mt-md-2">
+                        <br>
+                        <button class="btn btn-outline-primary mb-1 mb-lg-0" id="btnFilter" type="button"><i class="fa-solid fa-filter"></i>&nbsp; Filter</button>
+                        <button class="btn btn-outline-info mb-1 mb-lg-0" id="btnClear" type="button"> <i class="fa-solid fa-rotate-right"></i>&nbsp;Clear Filter</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@Html.AjaxGrid(Url.Action("UserList", "ClientLists", new { area = "Admin" }))
+
+<div id="divClientWalletsInfo">
+</div>
+
+<script>
+    //Filter Data
+    const UserName = document.getElementById('UserName');
+    const MobileNumber = document.getElementById('MobileNumber');
+    const btnFilter = document.getElementById('btnFilter');
+    const btnClear = document.getElementById('btnClear');
+    const FilterUserName = document.getElementById('FilterUserName');
+    const FilterMobileNumber = document.getElementById('FilterMobileNumber');
+    btnFilter.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        grid.url.searchParams.set("UserName", FilterUserName.value);
+        grid.url.searchParams.set("MobileNumber", FilterMobileNumber.value);
+        grid.reload();
+    })
+    btnClear.addEventListener('click', e => {
+        const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+        FilterUserName.value = "";
+        FilterMobileNumber.value = "";
+        grid.url.searchParams.set("UserName", FilterUserName.value);
+        grid.url.searchParams.set("MobileNumber", FilterMobileNumber.value);
+        grid.reload();
+    });
+
+
+    function ClientWalletData(userId, button) {
+        var PlaceHolderElement = $('#divClientWalletsInfo');
+        var url = "@Url.Action("ClientWalletInfo", "ClientLists")";
+        var popoverTrigger = $(button);
+
+        $.ajax({
+            url: url,
+            method: 'POST',
+            data: { userId: userId },
+            success: function (data) {
+                $('.showData').each(function () {
+                    var popover = bootstrap.Popover.getInstance(this);
+                    if (popover && $(this).attr('id') !== $(button).attr('id')) {
+                        popover.dispose();
+                    }
+                });
+
+                var popoverContent = `
+                    <div style="position: relative; padding: 10px;">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <strong>Wallet Info</strong>
+                                <button type="button" class="btn-close close-popover" aria-label="Close" title="close"></button>
+                        </div>
+                        <hr>
+                        <div class="popover-body p-3">${data}</div>
+                    </div>
+                `;
+                
+                popoverTrigger.popover({
+                    html: true,
+                    placement: 'left',
+                    content: popoverContent,
+                    sanitize: false 
+                }).popover('show');
+
+                popoverTrigger.on('shown.bs.popover', function () {
+                    document.querySelector('.close-popover').addEventListener('click', function () {
+                        popoverTrigger.popover('hide');
+                    });
+                });
+            }
+        });
+    }
+
+    
+    
+    document.addEventListener('DOMContentLoaded', function () {
+        var popovers = document.querySelectorAll('[data-bs-toggle="popover"]');
+        var activePopover = null;
+
+        popovers.forEach(function (popoverTriggerEl) {
+            var popover = new bootstrap.Popover(popoverTriggerEl);
+
+            popoverTriggerEl.addEventListener('shown.bs.popover', function () {
+                // Close the previously opened popover
+                if (activePopover && activePopover !== popover) {
+                    activePopover.hide();
+                }
+                activePopover = popover;
+            });
+
+            popoverTriggerEl.addEventListener('hidden.bs.popover', function () {
+                if (activePopover === popover) {
+                    activePopover = null;
+                }
+            });
+        });
+    });
+</script>

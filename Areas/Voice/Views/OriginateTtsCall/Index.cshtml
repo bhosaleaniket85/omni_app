@@ -1,0 +1,825 @@
+﻿@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@model OmniApp.Domain.OutboundModels.TtsModels.TtsCampaignModel
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+	var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+	Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-latest.js"
+	integrity="sha512-2AL/VEauKkZqQU9BHgnv48OhXcJPx9vdzxN1JrKDVc4FPU/MEE/BZ6d9l0mP7VmvLsjtYwqiYQpDskK9dG8KBA=="
+	crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/knockout-validation/2.0.4/knockout.validation.min.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+
+<style>
+	.form-text {
+    color: #a5a5a5;
+}
+	.hidden {
+		display: none;
+	}
+
+	
+</style>
+@* <div class="d-flex justify-content-between">
+	<div>
+		<h5 class="mb-0">Originate TtsCall</h5>
+		<nav aria-label="breadcrumb">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+				<li class="breadcrumb-item"><a href="#">Voice</a></li>
+				<li class="breadcrumb-item active" aria-current="page">Originate TtsCall</li>
+			</ol>
+		</nav>
+	</div>
+</div> *@
+<hr>
+
+<form id="ttsCampaignForm" method="post" enctype="multipart/form-data">
+
+	<div class="" data-bind="with: viewModel">
+		<div class="card mb-3 shadow-sm">
+			<div class="card-body">
+				<div class="d-flex justify-content-between align-items-center">
+					<h6 class="card-title text-green"><i class="fas fa-bullhorn text-green"></i> Campaign Details</h6>
+
+				</div>
+				<hr />
+
+				<div class="row">
+					<div class="col-md-6 mb-2">
+						<label class="form-label">Campaign Name <code>*</code></label>
+
+						<input class="form-control" asp-for="CampaignName" type="text"
+							placeholder="Enter Campaign Name">
+						<small class="form-text">The user-defined campaign name.</small>
+
+					</div>
+					<div class="col-md-6 mb-2">
+						<label class="form-label">VoicePlan <code>*</code></label>
+						<select name="PlanId" id="PlanId" class="form-control form-select"
+							asp-items="@(new SelectList(ViewBag.PlanId, "Value", "Text"))">
+							<option value="">Select VoicePlan</option>
+						</select>
+						<small class="form-text">The voice plans operate on a 15-second or 30-second pulse.</small>
+					</div>
+
+					<div class="col-md-6 mb-2">
+						<label class="form-label">CallerId <code>*</code></label>
+						<select name="PriNumberId" id="PriNumberId" multiple="multiple"
+							class="form-control form-select select2"
+							asp-items="@(new SelectList(ViewBag.PriNumberId, "Value", "Text"))">
+							<option value="">Select CallerId</option>
+						</select>
+						<small class="form-text">The caller ID assigned to the user.</small>
+					</div>
+
+					<div class="col-md-6 mb-2">
+						<label class="form-label">TTS Template <code>*</code></label>
+						<select name="TtsTemplateId" id="TtsTemplateId" class="form-control form-select"
+							data-bind="value: selectedTemplateId"
+							asp-items="@(new SelectList(ViewBag.TtsTemplateId, "Value", "Text"))">
+							<option value="">Select TTS Template</option>
+						</select>
+						<small class="form-text">Select a pre-designed Tts Template.</small>
+					</div>
+					<div class="col-md-12 mb-2">
+						<div class="row">
+							<div class="col-md-6">
+								<label class="form-label">Call Mode <code>*</code></label>
+								<div class="form-check form-check-inline">
+									<input class="form-check-input" type="radio" asp-for="CallMode" value="single"
+										data-bind="checked: callMode">
+									<label class="form-check-label">Single</label>
+								</div>
+								<div class="form-check form-check-inline">
+									<input class="form-check-input" type="radio" asp-for="CallMode" value="bulk"
+										data-bind="checked: callMode">
+									<label class="form-check-label">Bulk</label>
+								</div>
+							</div>
+							<div class="col-md-6">
+							
+								<div class="text-end">
+									<span class="bg-info text-light  border rounded px-2 py-1 fs-xs">Total Counts: <span
+											data-bind="text: count"></span></span>
+								</div>
+							</div>
+						</div>
+
+					</div>
+					<div class="col-md-12">
+						<div class="" data-bind="visible: callMode() === 'single'">
+							<div class="">
+								<label class="form-label" for="">Numbers</label>
+								<textarea class="form-control" asp-for="MobileNumbers" style="height: 80px;"
+									data-bind="value: mobileNumbers, event: { input: filterLiveInput,blur: formatNumbers }"
+									placeholder="09712726868,09712724242,..."></textarea>
+								<small class="form-text">Enter multiple numbers separated by commas.</small>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-12">
+						<div class="row mb-3" data-bind="visible: callMode() === 'bulk'">
+							<div class="col-md-6">
+							<label class="form-label">Bulk Upload</label>
+								<div class="d-flex align-items-center">
+									<input class="form-control" type="file" id="fileUpload" asp-for="File"
+										data-bind="event: { change: uploadFile }">
+
+									<div class="btn-group ms-2" role="group">
+										<button type="button" class="btn btn-sm btn-outline-info"
+											data-bind="click: showFileData" title="Show File Data"
+											data-bs-toggle="tooltip">
+											<i class="bi bi-eye"></i>
+										</button>
+										<button type="button" class="btn btn-sm btn-outline-warning"
+											data-bind="click: clearFileData" title="Clear File Data"
+											data-bs-toggle="tooltip">
+											<i class="bi bi-trash"></i>
+										</button>
+										<button type="button" class="btn btn-sm btn-outline-danger"
+											data-bind="click: resetForm" title="Reset" data-bs-toggle="tooltip">
+											<i class="bi bi-arrow-clockwise"></i>
+										</button>
+									</div>
+								</div>
+								<small class="form-text">Upload a CSV or Excel file containing phone numbers.</small>
+							</div>
+							<div class="row mb-3" data-bind="visible: progressVisible">
+						
+								<div class="col-md-6">
+									<div class="progress">
+										<div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+											role="progressbar"
+											data-bind="style: { width: progressValue() + '%' }, attr: { 'aria-valuenow': progressValue }">
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-md-6">
+						<div class="row">
+
+						
+						<div class="col-md-6">
+							<input type="checkbox" asp-for="RemoveDuplicate" class="form-check-input">
+							<small class=""><strong>Removes duplicate numbers.</strong></small>
+						</div>
+						<div class="col-md-6">
+							<input type="checkbox" asp-for="RemoveBlacklist" class="form-check-input">
+							<small class=""><strong>Removes blacklisted numbers.</strong></small>
+						</div>
+						</div>
+					</div>
+
+
+
+
+				</div>
+
+				<br />
+
+			</div>
+		</div>
+
+		<div class="card mb-3 shadow-sm">
+			<div class="card-body">
+				<h6 class="card-title text-green"><i class="fas fa-users text-green"></i> Template Blocks</h6>
+				<hr />
+				<div data-bind="if: templateText()">
+					<div class="alert alert-info d-flex mb-4" role="alert">
+						<i class="ai-circle-info lead me-2 me-sm-3"></i>
+						<div class="text-break">
+							<span class="fw-semibold" style="font-size:15px;">TemplateText</span>
+							<div class="alert alert-info" data-bind="text: templateText"></div>
+						</div>
+					</div>
+				</div>
+				<div data-bind="if: variables().length === 0">
+					<div class="alert alert-info mt-3"><i class="ai-triangle-alert fs-xl me-2"></i> Please select a template to load blocks.</div>
+				</div>
+				<div data-bind="visible: variables().length > 0">
+					<div data-bind="foreach: variables">
+						<div class="row align-items-end mb-3">
+							<div class="col-md-5">
+								<label class="col-form-label"
+									data-bind="text: 'Asterisk Variable ' + labelIndex()"></label>
+								<select class="form-control form-select" data-bind="value: asteriskVariable">
+									<option value="">Select Variable</option>
+									<option value="TemplateText">TemplateText</option>
+									<option value="TTS">TTS</option>
+									<option value="SayDigit">SayDigit</option>
+									<option value="SayNumber">SayNumber</option>
+								</select>
+							</div>
+
+							<!-- Column Mapping Dropdown -->
+							<div class="col-md-5" data-bind="visible: showHeaderDropdown">
+								<label class="form-label">Map to Column</label>
+								<select class="form-control form-select" data-bind="value: selectedHeaderColumn,
+					   options: $parent.columnHeaders,
+					   optionsCaption: 'Select column from file'">
+								</select>
+							</div>
+
+							<!-- Static Text Input -->
+							<div class="col-md-5"
+								data-bind="visible: showStaticTextBox() && !$root.viewModel.columnHeaders().length">
+								<label class="form-label">Static Text</label>
+								<input type="text" class="form-control" placeholder="Enter static text" maxlength="200"
+									data-bind="value: parameterData" />
+							</div>
+
+							<!-- Sound File Dropdown -->
+							<div class="col-md-5" data-bind="visible: showSoundFileDropdown">
+								<label class="form-label">Select File</label>
+								<select class="form-control form-select" data-bind="value: soundFile,
+								   options: $root.viewModel.uploadedFiles,
+								   optionsText: 'text',
+								   optionsValue: 'value',
+								   optionsCaption: 'Select File'">
+								</select>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		
+
+		@if (ViewBag.IsRetryModeEnabled == true)
+		{
+			<div class="card mb-3 shadow-sm">
+				<div class="card-body">
+					<h6 class="card-title text-green"><i class="fas fa-redo text-green"></i> Retries</h6>
+					<hr />
+					<div class="row mb-3">
+						<div class="col-md-6">
+						<label class="form-label">Retry Count</label>
+							<select name="RetryCount" id="RetryCount" class="form-control form-select">
+								<option value="0">No Retry</option>
+								<option value="1">1 Retry</option>
+								<option value="2">2 Retries</option>
+								<option value="3">3 Retries</option>
+							</select>
+							<small class="form-text">Select the number of retries to attempt for failed calls.</small>
+						</div>
+				<!-- Time Interval -->
+
+					<div class="col-md-6">
+					<label class="form-label">Time Interval (Minutes)</label>
+						<select name="TimeInterval" id="TimeInterval" class="form-control form-select">
+							<option value="2">2 Minutes</option>
+							<option value="3">3 Minutes</option>
+							<option value="5">5 Minutes</option>
+						</select>
+						<small class="form-text">Select the interval (in minutes) between retry attempts.</small>
+					</div>
+					</div>
+		<!-- Retry on Call Status (Checkboxes) -->
+					<div class="row mb-3" style="display:flex;">
+						<label class="form-label">Retry on Call Status</label>
+						<div class="col-md-10 d-flex flex-wrap gap-3" data-bind="foreach: retryStatuses">
+							<div class="form-check form-check-inline">
+								<input class="form-check-input" type="checkbox"
+									data-bind="checked: $data.selected, attr: { id: $data.id, value: $data.value }" />
+								<label class="form-check-label" data-bind="attr: { for: $data.id }">
+									<span data-bind="text: $data.label"></span>
+								</label>
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+		
+
+			
+			</div>
+		}
+		<div class="row pt-2">
+			<div class="col text-center">
+				<button class="btn btn-outline-success btn-sm" data-bind="click: SubmitCampaign"><i
+						class="fas fa-phone"></i>&nbsp; Originate Call</button>
+				<span class="mx-3">OR</span>
+				<button class="btn btn-outline-info btn-sm" data-bind="click: ScheduleTts"><i class="fas fa-clock"></i>&nbsp;
+					Schedule Later</button>
+			</div>
+		</div>
+		<br>
+		</div>
+	</div>
+</form>
+
+<div class="modal fade" id="mdlScheduleTts" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+	aria-labelledby="staticBackdropLabel" aria-hidden="true">
+	<div class="modal-dialog modal-md">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="staticBackdropLabel">Schedule Tts</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div id="dvScheduleTts">
+				<form id="ScheduleTtsCampaign" enctype="multipart/form-data">
+					<div class="modal-body">
+						<div class="row">
+							<div class="col-md-12">
+								<div class="mb-3">
+									<label asp-for="ScheduleDate" class="form-label">Schedule Date:</label>
+									<input type="date" id="ScheduleDate" class="form-control"
+										data-bind="value: viewModel.scheduleDate"
+										data-errormessage="Schedule date cannot be blank">
+								</div>
+								<div class="mb-3">
+									<label asp-for="ScheduleTime" class="form-label">Schedule Time:</label>
+									<input type="time" id="ScheduleTime" class="form-control"
+										data-bind="value: viewModel.scheduleTime"
+										data-errormessage="Schedule time cannot be blank">
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+						<button class="btn btn-primary" data-bind="click: viewModel.SaveScheduleTts">
+							<i class="fa fa-calendar"></i>&nbsp;&nbsp;Schedule Later
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="modal fade" id="filePreviewModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+	aria-labelledby="staticBackdropLabel" aria-hidden="true">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="staticBackdropLabel">File Preview</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body" style="max-height: 500px; overflow-y: auto;">
+				<table class="table table-bordered table-sm">
+					<thead>
+						<tr data-bind="foreach: columnHeaders">
+							<th data-bind="text: $data"></th>
+						</tr>
+					</thead>
+					<tbody data-bind="foreach: filePreview">
+						<tr data-bind="foreach: $parent.columnHeaders">
+							<td data-bind="text: $parent[$data]"></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+
+<script type="text/javascript">
+	function VariableField(index, parent, isDynamic = true, asteriskVariable = "", parameterData = "", staticTextContent = "") {
+		debugger;
+		var self = this;
+
+		self.labelIndex = ko.observable(index);
+		self.isDynamic = ko.observable(isDynamic);
+		self.asteriskVariable = ko.observable(asteriskVariable || "");
+		self.soundFile = ko.observable("");
+		self.selectedHeaderColumn = ko.observable();
+
+		const key = `staticTextContent_${index}`; // Make it unique per field
+		const initialStatic = staticTextContent || localStorage.getItem(key) || "";
+
+		self.staticTextContent = ko.observable(initialStatic);
+		self.staticTextContent.subscribe(function (newValue) {
+			localStorage.setItem(key, newValue);
+			if (['TTS', 'SayDigit', 'SayNumber'].includes(self.asteriskVariable())) {
+				_paramData(newValue);
+			}
+		});
+		debugger;
+		var _paramData = ko.observable(parameterData ? parameterData.toString() : "");
+
+		if (self.asteriskVariable() === "TemplateText" && parameterData) {
+			self.soundFile(parameterData);
+		}
+
+		self.parameterData = ko.pureComputed({
+			read: function () {
+				return _paramData();
+			},
+			write: function (value) {
+				debugger;
+				const variable = self.asteriskVariable();
+				if (['TTS', 'SayDigit', 'SayNumber'].includes(variable) && self.staticTextContent()) {
+					_paramData(self.staticTextContent());
+				} else if ((variable === "SayDigit" || variable === "SayNumber") && typeof value === 'string') {
+					const digitsOnly = value.replace(/\D/g, '');
+					_paramData(digitsOnly);
+				} else {
+					_paramData(value ? value.toString() : '');
+				}
+			}
+		});
+
+		self.soundFile.subscribe(function (newValue) {
+			if (self.asteriskVariable() === "TemplateText") {
+				_paramData(newValue);
+			}
+		});
+
+		self.asteriskVariable.subscribe(function () {
+			_paramData("");
+		});
+
+		self.selectedHeaderColumn.subscribe(function (newHeader) {
+			if (self.showHeaderDropdown()) {
+				self.staticTextContent(newHeader || "");
+			}
+		});
+
+		self.showSoundFileDropdown = ko.computed(function () {
+			return self.asteriskVariable() === 'TemplateText';
+		});
+
+		self.showStaticTextBox = ko.computed(function () {
+			return ['TTS', 'SayDigit', 'SayNumber'].includes(self.asteriskVariable());
+		});
+
+
+		self.showHeaderDropdown = ko.computed(function () {
+			return self.showStaticTextBox() && parent.columnHeaders().length > 0;
+		});
+	}
+
+	function ViewModel() {
+		var self = this;
+		self.templateText = ko.observable("");
+		self.selectedTemplateId = ko.observable();
+		self.variables = ko.observableArray([]);
+		self.filePreview = ko.observableArray([]);
+		self.columnHeaders = ko.observableArray([]);
+		self.filePreview = ko.observableArray([]);
+		self.selectedColumn = ko.observable();
+		self.callMode = ko.observable("single");
+
+		self.mobileNumbers = ko.observable('');
+		self.uploadedNumbers = ko.observableArray([]);
+		self.invalidNumbers = ko.observableArray([]);
+
+		self.scheduleDate = ko.observable("");
+		self.scheduleTime = ko.observable("");
+
+		self.updateCount = function () {
+			var mobileNumbersValue = self.mobileNumbers() || '';
+			var uploadedNumbersCount = self.uploadedNumbers().length;
+			var totalCount = 0;
+
+			if (mobileNumbersValue) {
+				var numbers = mobileNumbersValue.split(',').filter(number => number.trim() !== '');
+				totalCount += numbers.length;
+			}
+
+			totalCount += uploadedNumbersCount;
+			self.count(totalCount);
+		};
+
+		self.formatNumbers = function () {
+			let current = self.mobileNumbers() || '';
+			let formatted = current
+				.split(/[\n,]+/)
+				.map(num => num.replace(/\D/g, ''))
+				.filter(num => num.length > 0)
+				.join(',');
+
+			self.mobileNumbers(formatted);
+		};
+		self.filterLiveInput = function (_, event) {
+			const input = event.target;
+			input.value = input.value.replace(/[^\d,\n]/g, '');
+			self.mobileNumbers(input.value);
+		};
+		self.retryStatuses = ko.observableArray([
+			{ id: 'retryNoAnswer', value: 'NOANSWER', label: 'No Answer', selected: ko.observable(false) },
+			{ id: 'retryBusy', value: 'BUSY', label: 'Busy', selected: ko.observable(false) },
+			{ id: 'retryFailed', value: 'FAILED', label: 'Failed', selected: ko.observable(false) },
+			{ id: 'retryCongestion', value: 'CONGESTION', label: 'Congestion', selected: ko.observable(false) }
+		]);
+
+		self.getSelectedRetryStatuses = function () {
+			var selectedStatuses = self.retryStatuses().filter(function (status) {
+				return status.selected();
+			}).map(function (status) {
+				return status.value;
+			});
+			return selectedStatuses.join(',');
+		};
+
+		self.uploadFile = function (data, event) {
+			const input = event.target;
+			if (!input || !input.files || !input.files[0]) return;
+
+			const file = input.files[0];
+			self.progressVisible(true);
+			self.progressValue(20);
+
+			const fileName = file.name.toLowerCase();
+			const reader = new FileReader();
+
+			const completeProgress = () => {
+				self.progressValue(100);
+				setTimeout(() => self.progressVisible(false), 1000);
+			};
+
+			if (fileName.endsWith('.csv')) {
+				reader.onload = function (event) {
+					const text = event.target.result;
+					const rows = text.split('\n').map(r => r.trim()).filter(r => r !== '');
+					if (rows.length === 0) {
+						showNotification('warning', 'CSV file is empty.');
+						self.progressVisible(false);
+						return;
+					}
+
+					const headers = rows[0].split(',').map(h => h.trim());
+					self.columnHeaders(headers);
+					const previewData = [];
+
+					for (let i = 1; i < rows.length; i++) {
+						const cols = rows[i].split(',').map(c => c.trim());
+						const rowData = {};
+						headers.forEach((header, index) => {
+							rowData[header] = cols[index] || '';
+						});
+						previewData.push(rowData);
+					}
+					self.uploadedNumbers(numbers);
+					self.filePreview(previewData);
+					completeProgress();
+				};
+				reader.readAsText(file);
+
+			} else if (fileName.endsWith('.xls') || fileName.endsWith('.xlsx')) {
+				reader.onload = function (event) {
+					const data = new Uint8Array(event.target.result);
+					const workbook = XLSX.read(data, { type: 'array' });
+					const sheet = workbook.Sheets[workbook.SheetNames[0]];
+
+					const sheetData = XLSX.utils.sheet_to_json(sheet, { defval: '' });
+
+					if (sheetData.length === 0) {
+						showNotification('warning', 'Excel file is empty or unreadable.');
+						self.progressVisible(false);
+						return;
+					}
+
+					const headers = Object.keys(sheetData[0]);
+					self.columnHeaders(headers);
+					self.filePreview(sheetData);
+					completeProgress();
+				};
+				reader.readAsArrayBuffer(file);
+
+			} else {
+				showNotification('danger', 'Unsupported file type. Upload .csv or .xlsx only.');
+				self.progressVisible(false);
+			}
+		};
+
+
+		self.showFileData = function () {
+			if (!self.filePreview() || self.filePreview().length === 0) {
+				showNotification('warning', 'No file data available to preview.');
+				return;
+			}
+
+			const modal = document.getElementById("filePreviewModal");
+			ko.cleanNode(modal);
+			ko.applyBindings(self, modal);
+
+			$('#filePreviewModal').modal('show');
+		};
+
+
+
+		self.clearFileData = function () {
+			self.columnHeaders([]);
+			self.filePreview("");
+			document.getElementById("fileUpload").value = "";
+			self.count(0);
+			self.progressValue(0);
+			self.progressVisible(false);
+		};
+
+		self.resetForm = function () {
+			self.callMode("single");
+			self.mobileNumbers("");
+			self.columnHeaders([]);
+			self.filePreview("");
+			document.getElementById("fileUpload").value = "";
+			self.count(0);
+			self.progressValue(0);
+			self.progressVisible(false);
+		};
+
+		self.LoadSoundFiles = function () {
+			$.ajax({
+				type: "POST",
+				url: '@Url.Action("GetSoundFileResourceList", "OriginateCall")',
+				contentType: "application/json; charset=utf-8",
+				dataType: "json",
+				success: function (data) {
+					self.uploadedFiles(data || []);
+				},
+				error: function (response) {
+					showNotification('danger', response.responseText || "Failed to load sound files.");
+				}
+			});
+		};
+
+		self.selectedTemplateId.subscribe(function (templateId) {
+			if (templateId) {
+				$.get('/Voice/OriginateTtsCall/GetTemplateComponentById', { templateId: templateId }, function (data) {
+					debugger;
+					if (!data || !Array.isArray(data.blocks)) {
+						console.error("Blocks not found in response:", data);
+						self.variables([]);
+						return;
+					}
+
+					const blocks = data.blocks.map((b, index) =>
+						new VariableField(
+							index + 1,
+							self,
+							b.isDynamic,
+							b.asteriskVariable,
+							b.parameterData?.toString(),
+							b.staticTextContent
+						)
+					);
+
+					self.variables(blocks);
+
+					if (data.templateText && data.templateText.trim() !== "") {
+						self.templateText(data.templateText); // Store templateText in observable
+					}
+
+					self.variables().forEach(function (block) {
+						const paramValue = block.parameterData();
+
+						if (block.asteriskVariable() === "TemplateText" && paramValue && paramValue.trim() !== "") {
+							const matchingFile = self.uploadedFiles().find(file => file.value === paramValue);
+							if (matchingFile) {
+								block.parameterData(matchingFile.value); // ensure it's synced
+							}
+						}
+					});
+				});
+			} else {
+				self.variables([]);
+				self.templateText("");
+			}
+		});
+
+		self.mobileNumbers = ko.observable("");
+		self.count = ko.computed(() => self.mobileNumbers().split(',').filter(Boolean).length);
+		self.progressVisible = ko.observable(false);
+		self.progressValue = ko.observable(0);
+
+		self.SubmitCampaign = function () {
+			debugger;
+			var formData = new FormData(document.getElementById('ttsCampaignForm'));
+
+			formData.append('MobileNumbers', self.mobileNumbers());
+			formData.append('UploadedNumbers', JSON.stringify(self.uploadedNumbers()));
+			formData.append('RetryOnCallStatus', self.getSelectedRetryStatuses());
+
+			var selectedCallerIds = $('#PriNumberId').val();
+			if (selectedCallerIds) {
+				selectedCallerIds.forEach(function (callerId) {
+					// Append the caller id value
+					formData.append('PriNumberIds', callerId);
+
+					// Retrieve the text for the selected option
+					var textValue = $("#PriNumberId option[value='" + callerId + "']").text();
+					formData.append('PriNumbers', textValue);
+				});
+			}
+
+			var variablesData = ko.toJS(self.variables);
+			formData.append('TtsVariables', JSON.stringify(variablesData));
+
+			$.ajax({
+				url: '/Voice/OriginateTtsCall/SubmitCampaign',
+				type: 'POST',
+				data: formData,
+				contentType: false,
+				processData: false,
+				success: function (response) {
+					debugger;
+					if (response.success) {
+						window.location.href = response.redirectUrl;
+					} else {
+						showNotification('danger', response.message);
+					}
+				},
+				error: function (error) {
+					showNotification('danger', 'Error submitting campaign:', error);
+				}
+			});
+		}
+
+		self.ScheduleTts = function () {
+			$('#mdlScheduleTts').modal('show');
+		}
+
+		self.SaveScheduleTts = function () {
+			debugger;
+			if (!self.scheduleDate() || !self.scheduleTime()) {
+				showNotification('danger', "Schedule Date and Time are required.");
+				return;
+			}
+
+			var scheduleDateTime = self.scheduleDate() + 'T' + self.scheduleTime();
+
+			var formData = new FormData();
+
+			var fileInput = document.getElementById("fileUpload");
+
+			if (fileInput.files.length > 0) {
+				formData.append("File", fileInput.files[0]);  // Append the file with the correct name
+			}
+
+			formData.append("ScheduleDateTime", scheduleDateTime);
+			formData.append("IsScheduleCall", true);
+
+			$('#campaignForm').serializeArray().forEach(function (field) {
+				formData.append(field.name, field.value);
+			});
+
+			formData.append('MobileNumbers', self.mobileNumbers());
+			formData.append('UploadedNumbers', JSON.stringify(self.uploadedNumbers()));
+			formData.append('RetryOnCallStatus', self.getSelectedRetryStatuses());
+
+			var selectedCallerIds = $('#PriNumberId').val();
+			if (selectedCallerIds) {
+				selectedCallerIds.forEach(function (callerId) {
+					formData.append('PriNumberIds', callerId);
+
+					var textValue = $("#PriNumberId option[value='" + callerId + "']").text();
+					formData.append('PriNumbers', textValue);
+				});
+			}
+
+			var variablesData = ko.toJS(self.variables);
+			formData.append('TtsVariables', JSON.stringify(variablesData));
+
+			$.ajax({
+				url: '/Voice/OriginateTtsCall/ScheduleTtsCampaign',
+				type: 'POST',
+				data: formData,
+				contentType: false,  // Required for FormData
+				processData: false,   // Required for FormData
+				success: function (response) {
+					debugger;
+					$('#mdlScheduleTts').modal('hide');
+					if (response.success) {
+						window.location.href = response.redirectUrl;
+					} else {
+						showNotification('danger', response.message);
+					}
+				},
+				error: function (xhr, status, error) {
+					showNotification('danger', "Error: " + error);
+				},
+				complete: function () {
+					location.reload(true);
+				}
+			});
+		};
+
+		$(document).ready(function () {
+			$('#PriNumberId').select2({
+				placeholder: "Select CallerId",
+				allowClear: true
+			});
+		});
+	}
+
+	const viewModel = new ViewModel();
+	viewModel.LoadSoundFiles();
+	ko.applyBindings({ viewModel: viewModel });
+</script>

@@ -1,0 +1,37 @@
+﻿@using Microsoft.AspNetCore.Html
+@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+
+@model IQueryable<ViewAgents>
+
+@(
+Html
+    .Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => Html.CheckBox("Check_" + model.AgentId, false, new { @class = "row-checkbox form-check-input", @value = model.AgentId }))
+        .Titled(Html.CheckBox("CheckAll", false, new { @class = "check-all form-check-input" }));
+        columns.Add(column => column.UserName).Titled("User Name");
+        columns.Add(column => column.AgentName).Titled("Agent Name");        
+        columns.Add(column => column.Password).Titled("Password");
+        columns.Add(column => column.EmailId).Titled("EmailId");
+        columns.Add(column => column.MobileNumber).Titled("MobileNumber");
+        columns.Add(column => column.Status).Titled("Is Active").RenderedAs(model => model.Status == true ? "<span class=\"text-primary fs-xl\"><i class='fa-solid fa-circle-check'></i></span><span class=\" text-primary fs-md fw-bolder \"> Active</span> " : "<span class=\" text-danger fs-xl\"><i class='fa-solid fa-circle-xmark'></i></span> <span class=\" text-danger fs-md fw-bolder \">InActive</span> ").Encoded(false);
+        columns.Add(column => column.CreatedDateTime.ToString("dd-MMM-yyyy | hh:mm:ss tt")).Titled("Created DateTime");
+    @*     columns.Add(column => column.DepartmentName).Titled("Department"); *@
+    @*     columns.Add(column => column.UserId).Titled("Login to Agent"); *@      
+        columns.Add(model => $"<button type=\"button\" class=\"btn btn-outline-info btn-icon \" aria-label=\"Bookmark\" onclick=\"OnEditActionClicked({model.AgentId})\"> <i class=\"fa fa-pencil\"></i></button>").Encoded(false).Titled("Action");
+
+    })
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+)

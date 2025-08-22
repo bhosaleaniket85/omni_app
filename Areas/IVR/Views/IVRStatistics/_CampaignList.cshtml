@@ -1,0 +1,12 @@
+﻿
+@if (ViewBag.CampaignList != null && ((List<SelectListItem>)ViewBag.CampaignList).Any())
+{
+    <label for="IVRChannel" class="form-label">Select Campaign :</label>
+    <select id="IVRChannel" class="form-control form-select w-50" required onchange="onIVRChannelChange()">
+        <option value="">Select Campaign</option>
+        @foreach (var campaign in (List<SelectListItem>)ViewBag.CampaignList)
+        {
+            <option value="@campaign.Value">@campaign.Text</option>
+        }
+    </select>
+}

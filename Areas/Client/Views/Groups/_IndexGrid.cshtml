@@ -1,0 +1,36 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels;
+@model IQueryable<Groups>
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => model.GroupName).Titled("Group Name").Encoded(false).Sortable(false);
+      @*   columns.Add(model => model.IsActive).Titled("Is Active").RenderedAs(model => model.IsActive == true ? "<span class='text-primary fs-xs '><i class='fa-solid fa-circle-check'></i> Active</span>" : "<span class=' text-danger fs-xs'><i class='fa-solid fa-circle-xmark'></i> InActive</span>").Encoded(false).Sortable(false); *@
+        columns.Add(model => model.TotalContacts).Titled("Total Contacts").Encoded(false).Sortable(false);
+        @* columns.Add(model => model.IsOptinGroup).Titled("Is Optin Group").RenderedAs(model => model.IsOptinGroup == true ? "<span><i class='fa-solid fa-circle-check text-success fs-xs'></i></span>  <span class=\"text-success  fs-sm\">True</span>" : "<span><i class='fa-solid fa-circle-xmark text-danger fs-xs'></i></span><span class=\" text-danger fs-sm\"> False</span>").Encoded(false).Sortable(false);
+        columns.Add(model => model.OptinGroupName).Titled("Optin Group Name").Encoded(false).Sortable(false); *@
+        columns.Add(model => "").Titled("Actions").Encoded(false).RenderedAs(model => $@"
+        <button class='btn btn-outline-secondary btn-icon mb-1' title='Manage Contacts' onclick='ManageContact({model.GroupId});'><lord-icon src='https://cdn.lordicon.com/egmlnyku.json' trigger='hover'></lord-icon></button>
+        <button class='btn btn-outline-secondary btn-icon mb-1' title='Import Group' onclick='ImportGroups({model.GroupId});'><lord-icon src='https://cdn.lordicon.com/fgsdcsla.json' trigger='hover' colors='primary:#000000,secondary:#ebe6ef' style='transform: rotateX(190deg);' ></lord-icon></button>
+        <button class='btn btn-outline-secondary btn-icon mb-1' title='Export Group' onclick='ExportCsvData(""{model.GroupId}"");'><lord-icon src='https://cdn.lordicon.com/fgsdcsla.json' trigger='hover' colors='primary:#000000,secondary:#ebe6ef' style='transform: rotateX(0deg);' ></lord-icon></button>
+        <button class='btn btn-outline-info btn-icon mb-1' title='Edit Group' onclick='EditData({@model.GroupId},""{@model.GroupName}"")'><i class='fa fa-pencil'></i></button>
+        <button class='btn btn-outline-danger btn-icon mb-1' title='Delete Group' onclick='DeleteData({model.GroupId});'><i class='fa fa-trash-can'></i></button>"
+        );
+    })
+    .UsingUrl(Url.Action("GroupList", "Groups", new { area = "Client" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+    .Attributed("myGrid")
+)

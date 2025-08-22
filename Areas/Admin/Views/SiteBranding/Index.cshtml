@@ -1,0 +1,1778 @@
+﻿@model OmniApp.UI.Areas.Admin.Models.ResellerDetailsModel
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+
+@{
+    @* var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{themes}/_Layout.cshtml"; *@
+        var theme = Context.Items["UserTheme"]?.ToString() ?? "default";
+    Layout = $"~/Views/Shared/themes/{theme}/_ProductsLayout.cshtml";
+    var resellerDetailsJson = Newtonsoft.Json.JsonConvert.SerializeObject(Model);
+    var routeList = ViewBag.routeList ?? new List<SelectListItem>();
+    // var SenderIdList = ViewBag.SenderIdList ?? new List<SelectListItem>();
+    // var themesJson = Newtonsoft.Json.JsonConvert.SerializeObject(ViewBag.Themes);
+}
+
+<!-- Include Knockout.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/knockout/3.5.1/knockout-latest.js" integrity="sha512-2AL/VEauKkZqQU9BHgnv48OhXcJPx9vdzxN1JrKDVc4FPU/MEE/BZ6d9l0mP7VmvLsjtYwqiYQpDskK9dG8KBA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/knockout-validation/2.0.4/knockout.validation.min.js"></script>
+<!-- Cropper.js CDN -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet" />
+
+<style>
+    .modal-dialog {
+        margin: auto;
+    }
+
+    .modal-content {
+        border-radius: 8px;
+    }
+
+    .form-switch .form-check-input {
+        background-color: #ef2323;
+    }
+
+    .invalid-feedback {
+        display: none;
+        color: red;
+    }
+
+    .button-container {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .border-class {
+        border-radius: 20px;
+        box-shadow: rgb(185 205 195) 0px 5px 15px;
+        padding-bottom: 15px;
+    @* height: 162px !important; *@
+    }
+
+    .form-check-input:checked + label {
+        font-weight: bold;
+        color: #448c74;
+    }
+
+    .modal-body {
+        height: 100vh;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+    }
+
+    .main {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+    }
+
+    .item1 {
+        width: 267px;
+        height: 110px;
+        list-style-type: none;
+        position: absolute;
+        top: 76%;
+        right: 6%;
+        transform: translateY(-50%);
+        z-index: 1;
+        background-position: center;
+        background-size: cover;
+        border-radius: 9px;
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        transition: transform 0.1s, left 0.75s, top 0.75s, width 0.75s, height 0.75s;
+        &:nth-child(1), &:nth-child(2)
+
+    {
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        transform: none;
+        border-radius: 0;
+        box-shadow: none;
+        opacity: 1;
+        border-radius: 6px;
+    }
+
+    &:nth-child(4) {
+        left: calc(50% + 316px);
+    }
+
+    &:nth-child(5) {
+        left: calc(50% + 440px);
+    }
+
+    &:nth-child(6) {
+        left: calc(50% + 660px);
+        opacity: 0;
+    }
+
+    }
+
+    .content1 {
+        width: min(30vw,400px);
+        position: absolute;
+        top: 6%;
+        left: 46rem;
+        transform: translateY(-50%);
+        font: 400 0.85rem helvetica,sans-serif;
+        color: white;
+        text-shadow: 0 3px 8px rgba(0,0,0,0.5);
+        opacity: 0;
+        display: none;
+        & .title
+
+    {
+        font-family: 'arial-black';
+        text-transform: uppercase;
+    }
+
+    & .description {
+        line-height: 1.7;
+        margin: 1rem 0 1.5rem;
+        font-size: 0.8rem;
+    }
+
+    }
+
+    .item1:nth-of-type(2) .content1 {
+        display: block;
+        animation: show 0.75s ease-in-out 0.3s forwards;
+    }
+
+    @@keyframes show {
+        0% {
+            filter: blur(5px);
+            transform: translateY(calc(-50% + 75px));
+        }
+
+        100% {
+            opacity: 1;
+            filter: blur(0);
+        }
+    }
+
+    .nav1 {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 5;
+        user-select: none;
+        & .btn
+
+    {
+        background-color: rgba(255,255,255,0.5);
+        color: rgba(0,0,0,0.7);
+        border: 2px solid rgba(0,0,0,0.6);
+        margin: 0 0.25rem;
+        padding: 0.75rem;
+        border-radius: 50%;
+        cursor: pointer;
+        &:hover
+
+    {
+        background-color: rgba(255,255,255,0.3);
+    }
+
+    }
+    }
+
+    @@media(max-width:765px) {
+        .imageblock {
+            display: flex;
+            justify-content: center;
+        }
+
+        .imageDetails {
+            margin-top: 150px;
+            padding-bottom: 15px;
+        }
+    }
+
+    @@media(max-width:576px) {
+        .enble-radio {
+            margin-left: 30% !important;
+        }
+    }
+
+
+    @@media (width > 650px) and (width < 900px) {
+        .content1 {
+            & .title
+
+    {
+        font-size: 1rem;
+    }
+
+    & .description {
+        font-size: 0.7rem;
+    }
+
+    & button {
+        font-size: 0.7rem;
+    }
+
+    right: 14px;
+
+    .item {
+        width: 160px;
+        height: 270px;
+        &:nth-child(3)
+
+    {
+        left: 50%;
+    }
+
+    &:nth-child(4) {
+        left: calc(50% + 170px);
+    }
+
+    &:nth-child(5) {
+        left: calc(50% + 340px);
+    }
+
+    &:nth-child(6) {
+        left: calc(50% + 510px);
+        opacity: 0;
+    }
+
+    }
+    }
+
+    @@media (width < 650px) {
+        .content1 {
+            & .title
+
+    {
+        font-size: 0.9rem;
+    }
+
+    & .description {
+        font-size: 0.65rem;
+    }
+
+    & button {
+        font-size: 0.7rem;
+    }
+
+    }
+
+    .item1 {
+        width: 130px;
+        height: 220px;
+        &:nth-child(3)
+
+    {
+        left: 50%;
+    }
+
+    &:nth-child(4) {
+        left: calc(50% + 140px);
+    }
+
+    &:nth-child(5) {
+        left: calc(50% + 280px);
+    }
+
+    &:nth-child(6) {
+        left: calc(50% + 420px);
+        opacity: 0;
+    }
+
+    }
+</style>
+<style>
+    .list-group-item.active {
+        z-index: 2;
+        color: var(--bs-list-group-active-bg);
+        background-color: transparent;
+        border-color: var(--bs-list-group-active-bg);
+    }
+</style>
+<div class="card-body">
+    <h5>Site Branding</h5>
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">Home</a></li>
+            <li class="breadcrumb-item"><a href="#">Admin</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Site Branding</li>
+        </ol>
+    </nav>
+    <hr />
+    <br />
+    <!-- JavaScript behavior -->
+    <div class="row">
+        <div class="col-md-4">
+            <div class="list-group" role="tablist">
+                <a href="#list-home" id="list-home-list" class="list-group-item list-group-item-action active" data-bs-toggle="list" role="tab" aria-controls="list-home">
+                    <i class="fa fa-globe"></i> &nbsp;&nbsp; Domain
+                </a>
+                <a href="#list-profile" id="list-profile-list" class="list-group-item list-group-item-action" data-bs-toggle="list" role="tab" aria-controls="list-profile">
+                    <i class="fa fa-award"></i> &nbsp;&nbsp; Reseller Infomation
+                </a>
+                @*   <a href="#list-account" id="list-account-list" class="list-group-item list-group-item-action" data-bs-toggle="list" role="tab" aria-controls="list-account">
+                    <i class="fa fa-credit-card"></i> &nbsp;&nbsp; Bank Account
+                </a>
+ *@
+                <a href="#list-settings" id="list-settings-list" class="list-group-item list-group-item-action" data-bs-toggle="list" role="tab" aria-controls="list-settings">
+                    <i class="fa fa-bell"></i> &nbsp;&nbsp; Notification
+                </a>
+                <a href="#list-SMTP" id="list-SMTP-list" class="list-group-item list-group-item-action" data-bs-toggle="list" role="tab" aria-controls="list-SMTP">
+                    <i class="fa-solid fa-gear"></i> &nbsp;&nbsp; SMTP Settings
+                </a>
+                @*   <a href="#list-theme" id="list-theme-list" class="list-group-item list-group-item-action" data-bs-toggle="list" role="tab" aria-controls="list-theme">
+                    <i class="fa fa-dashboard"></i> &nbsp;&nbsp; Theme Layout
+                </a> *@
+            </div>
+        </div>
+        <div class="col-md-8 pt-4 pt-md-0">
+            <div class="tab-content">
+                <!-- Domain Tab Area Start-->
+                <div id="list-home" class="tab-pane fade show active" role="tabpanel" aria-labelledby="list-home-list">
+                    <h6 class="pb-2">Domain</h6>
+                    <hr />
+
+                    <label for="text-input" class="form-label">Domain Name</label>
+                    <div class="input-group px-0">
+                        <span class="input-group-text">
+                            <i class="fa fa-globe"></i>
+                        </span>
+                        <input class="form-control" type="text" id="DomainName" name="DomainName" placeholder="Enter Domain" value="@ViewBag.DomainName">
+                        <button type="submit" class="btn btn-outline-info"> <i class="fa fa-save"> </i>&nbsp;Save</button>
+                    </div>
+                    <div id="error-message" style="color: red; display: none;"></div>
+
+
+                </div>
+                <!-- Domain Tab Area End-->
+                <!-- Reseller Information Tab Area Start-->
+                <div id="list-profile" class="tab-pane fade" role="tabpanel" aria-labelledby="list-profile-list">
+                    <h6 class="pb-2">Reseller Information</h6><hr />
+                    <!-- Text input -->
+                    <div class="mb-2">
+                        <label for="text-input" class="form-label">Company Name</label>
+                        <input class="form-control" type="text" id="text-input" placeholder="Enter Company Name" value="@ViewBag.CompanyName" />
+                        <div id="company-name-error-message" class="text-danger mb-2" style="display: none;">Company Name is required.</div>
+                    </div>
+                    <!-- Email input -->
+                    <div class="mb-2">
+                        <label for="email-input" class="form-label">Email Id</label>
+                        <input class="form-control" type="search" id="email-input" placeholder="Enter Email Id" value="@ViewBag.SupportEmailId" />
+                        <div id="email-error-message" class="text-danger mb-2" style="display: none;">Email Id is required.</div>
+                    </div>
+                    <!-- Number input -->
+                    <div class="mb-2">
+                        <label for="number-input" class="form-label">Support Number</label>
+                        <input class="form-control" type="number" id="number-input" placeholder="Enter Support Number" maxlength="10" value="@ViewBag.SupportNumber" />
+                        <div id="support-number-error-message" class="text-danger mb-2" style="display: none;">Support Number is required.</div>
+                    </div>
+                    <!-- URL Input -->
+                    <div class="mb-2">
+                        <label for="url-input" class="form-label"> Copyright Information </label>
+                        <input class="form-control" type="url" id="url-input" placeholder="Enter Copyright Information" value="@ViewBag.FooterNote" />
+                        <div id="copyright-error-message" class="text-danger mb-2" style="display: none;">Copyright Information is required.</div>
+                    </div>
+                    <!-- Logo Input -->
+                    <div class="mb-2">
+                        <label for="file" class="form-label">Logo</label>
+                        <input class="form-control" type="file" id="file" name="file" accept="image/*">
+                        <div class="form-text float-end">
+                            <span style="color:red;font-size:12px;">Logo Size: Height 35px | Width 50-180px | Max 300KB</span>
+                        </div>
+                        <div id="error-message" class="text-danger mt-1" style="display: none;"></div>
+                    </div>
+
+                    <div id="image-preview" class="mb-2" style="display:none;">
+                        <img id="preview" class="img-fluid" alt="Preview" />
+                    </div>
+
+                    <button type="button" class="btn btn-outline-danger" id="remove" style="display:none;">
+                        <i class="fa-regular fa-circle-xmark"></i>&nbsp;Remove
+                    </button>
+
+                    @if (!string.IsNullOrEmpty(ViewBag.LogoName))
+                    {
+                        <input type="hidden" id="LogoName" name="LogoName" value="@ViewBag.LogoName">
+                        <div class="mb-2">
+                            <img src="~/Logo/@ViewBag.LogoName" alt="Current Logo" style="width:230px; height:63px; margin-top:11px; border:5px outset;">
+                            <button type="button" class="btn btn-sm btn-outline-danger ms-2" id="btnRemoveCurrentLogo">
+                                <i class="fa fa-trash"></i> &nbsp; Remove Current Logo
+                            </button>
+                        </div>
+                    }
+
+
+                    <div class="button-container mt-4">
+                        @*  <button type="button" class="btn btn-outline-danger" id="remove-button" onclick="removeLogo()" style="display: none;">
+                            <i class="fa-regular fa-circle-xmark"></i>&nbsp;Remove
+                        </button> *@
+                        <button type="submit" class="btn btn-outline-info">
+                            <i class="fa fa-save mx-1"></i>Save
+                        </button>
+                    </div>
+                </div>
+                <!-- Reseller Information Tab Area End-->
+                @*      <!-- Bank Account area start -->
+                <div id="list-account" class="tab-pane fade" role="tabpanel" aria-labelledby="list-account-list">
+                    <h6 class="pb-2">Bank Account</h6>
+                    <hr />
+                    <div class="mb-2">
+                        <label for="text-input" class="form-label">Bank Name</label>
+                        <input class="form-control" type="text" id="BankName" name="BankName" placeholder="Enter Bank Name" value="@ViewBag.BankName">
+                        <div id="error-BankName-message" style="color: red; display: none;"></div>
+                    </div>
+                    <div class="mb-2">
+                        <label for="text-input" class="form-label">Branch Name</label>
+                        <input class="form-control" type="text" id="BranchName" name="BranchName" placeholder="Enter Branch Name" value="@ViewBag.BranchName">
+                        <div id="error-BranchName-message" style="color: red; display: none;"></div>
+                    </div>
+                    <div class="mb-2">
+                        <label for="text-input" class="form-label">Account Number</label>
+                        <input class="form-control" type="text" id="AccountNumber" name="AccountNumber" placeholder="Enter Account Number" value="@ViewBag.AccountNumber">
+                        <div id="error-AccountNumber-message" style="color: red; display: none;"></div>
+                    </div>
+                    <div class="mb-2">
+                        <label for="text-input" class="form-label">IFSC Code</label>
+                        <input class="form-control" type="text" id="IFSCCode" name="IFSCCode" placeholder="Enter IFSC Code" value="@ViewBag.IFSCCode">
+                        <div id="error-IFSCCode-message" style="color: red; display: none;"></div>
+                    </div>
+                    <button type="submit" class="btn btn-outline-info"> <i class="fa fa-save ms-1"> </i>&nbsp;Save</button>
+                </div>
+                <!-- Bank Account area end --> *@
+                <!-- Notification  Tab Area Start-->
+                <div id="list-settings" class="tab-pane fade" role="tabpanel" aria-labelledby="list-settings-list">
+                    <h6 class="pb-2">Settings tab</h6><hr />
+                    <div class="row">
+                        <!-- Customer input via Email  -->
+                        <div class="mb-2 col-md-6 d-flex justify-content-between">
+                            <label for="cus-email-input" class="form-label">Notify Customer via Email</label>
+                            <div class="mb-2 d-flex">
+                                <label class="form-check-label" for="cus-email-input" style="color:#ef2323;">
+                                    <i class="fa-solid fa-thumbs-down"></i> No
+                                </label>
+
+                                <div class="form-check form-switch mx-2">
+                                    <input class="form-check-input" type="checkbox" id="cus-email-input" @(ViewBag.NotifyCustViaEmail == true ? "checked" : "")>
+                                </div>
+
+                                <label class="form-check-label" for="cus-email-input" style="color:#448c74;">
+                                    <i class="fa-solid fa-thumbs-up"></i> Yes
+                                </label>
+                            </div>
+
+                        </div>
+                        <!-- Customer input via SMS  -->
+                        <div class="mb-2 col-md-6 d-flex justify-content-between">
+                            <label for="sms-input" class="form-label">Notify Customer via SMS</label>
+                            <div class="mb-2 d-flex">
+                                <label class="form-check-label" for="sms-input" style="color:#ef2323;">
+                                    <i class="fa-solid fa-thumbs-down"></i> No
+                                </label>
+
+                                <div class="form-check form-switch mx-2">
+                                    <input class="form-check-input" type="checkbox" id="sms-input" @(ViewBag.NotifyCustViaMobile == true ? "checked" : "")>
+                                </div>
+
+                                <label class="form-check-label" for="sms-input" style="color:#448c74;">
+                                    <i class="fa-solid fa-thumbs-up"></i> Yes
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <!-- Notify ME input via Email  -->
+                        <div class="mb-2 col-md-6 d-flex justify-content-between">
+                            <label for="email-me-input" class="form-label">Notify ME via Email</label>
+                            <div class="mb-2 d-flex">
+                                <label class="form-check-label" for="email-me-input" style="color:#ef2323;">
+                                    <i class="fa-solid fa-thumbs-down"></i> No
+                                </label>
+
+                                <div class="form-check form-switch mx-2">
+                                    <input class="form-check-input" type="checkbox" id="email-me-input" @(ViewBag.NotifyMeViaEmail == true ? "checked" : "")>
+                                </div>
+
+                                <label class="form-check-label" for="email-me-input" style="color:#448c74;">
+                                    <i class="fa-solid fa-thumbs-up"></i> Yes
+                                </label>
+                            </div>
+
+                        </div>
+
+                        <!-- Send Password input via SMS  -->
+                        <div class="mb-2 col-md-6 d-flex justify-content-between">
+                            <label for="sms-me-input" class="form-label">Send Password via SMS</label>
+                            <div class="mb-2 d-flex">
+                                <label class="form-check-label" for="sms-me-input" style="color:#ef2323;">
+                                    <i class="fa-solid fa-thumbs-down"></i> No
+                                </label>
+
+                                <div class="form-check form-switch mx-2">
+                                    <input class="form-check-input" type="checkbox" id="sms-me-input" @(ViewBag.SentPasswordViaSMS == true ? "checked" : "")>
+                                </div>
+
+                                <label class="form-check-label" for="sms-me-input" style="color:#448c74;">
+                                    <i class="fa-solid fa-thumbs-up"></i> Yes
+                                </label>
+                            </div>
+
+                        </div>
+                    </div>
+                    @*       <!-- Route input  -->
+                    <div class="mb-2 col-md-6">
+                        <div class="mb-3">
+                            <label for="Route-select" class="form-label">Route for notification SMS :</label>
+                        </div>
+                        <div class="mb-2" style="margin-top: -20px; ">
+                            <select id="ddlRouteForSMS" name="Route-select" class="form-select">
+                                <option>Select Route</option>
+                                @foreach (var item in (SelectList)ViewBag.routeList)
+                                {
+                                    var isSelected = item.Value == (ViewBag.RoutForNotificationSMS != null ? ViewBag.RoutForNotificationSMS.ToString() : "") ? "selected" : "";
+                                    <option value="@item.Value" @isSelected>@item.Text</option>
+                                }
+                            </select>
+                            <div id="routeError" style="color: red;"></div>
+                        </div>
+                    </div>
+                    <!-- SenderId input -->
+                    <div class="mb-2 col-md-6">
+                        <div class="mb-3">
+                            <label for="SenderId-select" class="form-label">Sender ID for notification SMS :</label>
+                        </div>
+                        <div class="mb-2" style="margin-top: -20px; ">
+                            <select id="ddlSenderIdForSMS" name="SenderId-select" class="form-select">
+                                <option>Select SenderId</option>
+                                @foreach (var item in (SelectList)ViewBag.SenderIdList)
+                                {
+                                    var isSelected = item.Text == (ViewBag.SenderIdForNotificationSMS?.ToString() ?? "") ? "selected" : "";
+                                    <option value="@item.Text" @isSelected>@item.Text</option>
+                                }
+                            </select>
+                            <div id="senderidError" style="color: red;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Default Route input -->
+                <h6 class="">Default Route assigned to new User</h6>
+                <hr>
+                <div class="mb-2">
+                    <div class="">
+                        <label for="DefaultRoute-select" class="form-label">Default Route assigned to new User :</label>
+                    </div>
+
+                    <div class="" style=" ">
+                        <select id="ddlDefaultRoute" name="DefaultRoute-select" class="form-select">
+                            <option>Select Route</option>
+                            @foreach (var item in (SelectList)ViewBag.routeList)
+                            {
+                                var isSelected = item.Value == (ViewBag.DefaultRoute != null ? ViewBag.DefaultRoute.ToString() : "") ? "selected" : "";
+                                <option value="@item.Value" @isSelected>@item.Text</option>
+                            }
+                        </select>
+                        <div id="defaultrouteError" style="color: red;"></div>
+                    </div>
+                </div> *@
+
+                    <div class="row">
+
+
+                        <!-- Default number input -->
+                        <div class="mb-2 col-md-6">
+                            <div class="mb-3">
+                                <label for="text-input" class="form-label">Default WalletBalance</label>
+                            </div>
+                            <div class="mb-2" style="margin-top: -20px; ">
+                                <input class="form-control" type="number" id="txtDefaultWalletBalance" placeholder="e.g 100" value="@ViewBag.DefaultWalletBalance">
+                            </div>
+                            <div id="smsError" style="color: red;"></div>
+                        </div>
+                        <!-- Default Validity input -->
+                        <div class="mb-2 col-md-6">
+                            <div class="mb-3">
+                                <label for="Validity-select" class="form-label">Default Validity :</label>
+                            </div>
+                            <div class="mb-2" style="margin-top: -20px; ">
+                                <select id="ddlDefaultValidity" name="Validity-select" class="form-select">
+                                    <option>Select Month</option>
+                                    <option value="1" @(ViewBag.DefaultValidityInMonth == 1 ? "selected" : "")>1 Month</option>
+                                    <option value="2" @(ViewBag.DefaultValidityInMonth == 2 ? "selected" : "")>2 Months</option>
+                                    <option value="3" @(ViewBag.DefaultValidityInMonth == 3 ? "selected" : "")>3 Months</option>
+                                    <option value="4" @(ViewBag.DefaultValidityInMonth == 4 ? "selected" : "")>4 Months</option>
+                                    <option value="5" @(ViewBag.DefaultValidityInMonth == 5 ? "selected" : "")>5 Months</option>
+                                    <option value="6" @(ViewBag.DefaultValidityInMonth == 6 ? "selected" : "")>6 Months</option>
+                                    <option value="7" @(ViewBag.DefaultValidityInMonth == 7 ? "selected" : "")>7 Months</option>
+                                    <option value="8" @(ViewBag.DefaultValidityInMonth == 8 ? "selected" : "")>8 Months</option>
+                                    <option value="9" @(ViewBag.DefaultValidityInMonth == 9 ? "selected" : "")>9 Months</option>
+                                    <option value="10" @(ViewBag.DefaultValidityInMonth == 10 ? "selected" : "")>10 Months</option>
+                                    <option value="11" @(ViewBag.DefaultValidityInMonth == 11 ? "selected" : "")>11 Months</option>
+                                    <option value="12" @(ViewBag.DefaultValidityInMonth == 12 ? "selected" : "")>1 Year</option>
+                                    <option value="24" @(ViewBag.DefaultValidityInMonth == 24 ? "selected" : "")>2 Years</option>
+                                    <option value="36" @(ViewBag.DefaultValidityInMonth == 36 ? "selected" : "")>3 Years</option>
+                                    <option value="300" @(ViewBag.DefaultValidityInMonth == 300 ? "selected" : "")>Unlimited</option>
+                                </select>
+                                <div id="monthError" style="color: red;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-outline-info"> <i class="fa fa-save ms-1"> </i> &nbsp;Save</button>
+                </div>
+                <!-- Notification  Tab Area End-->
+                <!-- SMTP Settings Tab Area Start-->
+                <div id="list-SMTP" class="tab-pane fade" role="tabpanel" aria-labelledby="list-SMTP-list">
+                    @Html.AntiForgeryToken()
+                    <h6 class="pb-2">SMTP Settings</h6><hr />
+
+                    <div class="row">
+
+
+                        <!-- SMTP Host input -->
+                        <div class="mb-2 col-md-6">
+                            <label for="text-input-smtphost" class="form-label">SMTP Host</label>
+                            <input class="form-control" type="text" id="text-input-smtphost" placeholder="Enter SMTP Host, e.g., smtp.gmail.com" value="@ViewBag.SmtpHost" />
+                            <div id="smtphost-name-error-message" class="text-danger mb-2" style="display: none;"> SMTP Host is required.</div>
+                        </div>
+                        <!-- SMTP Port input -->
+                        <div class="mb-2 col-md-6">
+                            <label for="text-input-smtpport" class="form-label">SMTP Port</label>
+                            <input class="form-control" type="text" id="text-input-smtpport" placeholder="Enter SMTP Port, e.g., 587" value="@ViewBag.SmtpPort" />
+                            <div id="SmtpPort-name-error-message" class="text-danger mb-2" style="display: none;"> SMTP Port is required.</div>
+                        </div>
+                        <!-- SMTP Username input -->
+                        <div class="mb-2 col-md-6">
+                            <label for="text-input-smtpusername" class="form-label">SMTP Username</label>
+                            <input class="form-control" type="text" id="text-input-smtpusername" placeholder="Enter your email as SMTP Username" value="@ViewBag.SmtpUserName" />
+                            <div id="SmtpUserName-name-error-message" class="text-danger mb-2" style="display: none;"> SMTP Username is required.</div>
+                        </div>
+                        <!-- SMTP Password input -->
+                        <div class="mb-2 col-md-6">
+                            <label for="text-input-smtppassword" class="form-label">SMTP Password</label>
+                            <input class="form-control" type="text" id="text-input-smtppassword" placeholder="Enter your email app password (not your email account password)" value="@ViewBag.SmtpPassword" />
+                            <div id="SmtpPassword-name-error-message" class="text-danger mb-2" style="display: none;"> SMTP Password is required.</div>
+                        </div>
+                    </div>
+                    <div class="mb-2 margin-bottom">
+                        <label for="cus-enable-SSL" class="form-label">Enable SSL:</label>
+                        <div class="mb-2 form-check form-switch enble-radio" style="margin-left:20%;margin-top: -25px;">
+                            <input class="form-check-input" type="checkbox" id="cus-enable-SSL" @(ViewBag.EnableSSL == true ? "checked" : "")>
+                            <label class="form-check-label " for="cus-enable-SSL"></label>
+                            <a class="text-info" href="https://www.ssl.com/how-to/install-an-ssl-tls-certificate-in-iis-10/" id="ssl-link" style="display: none;">Upload SSL Certificate</a>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-outline-primary mb-2"><i class="ai-save ms-1"></i>&nbsp;Save</button>
+                    <br />
+                    <hr>
+                    <!--Test A Mail input -->
+                    <div class="mb-2">
+                        <label for="txtTestEmail" class="form-label">Test A Mail</label>
+                        <div class="input-group px-0">
+
+                            <span class="input-group-text">
+                                <i class="fa fa-paper-plane"></i>
+                            </span>
+                            <input class="form-control" type="email" id="txtTestEmail" placeholder="For testing above SMTP settings" required />
+                            <button type="button" class="btn btn-primary" id="btnTestNow"><i class="fa-solid fa-code-compare"></i>&nbsp; Test Now</button>
+                        </div>
+                        <div id="SmtpSetting-name-error-message" class="text-danger mb-2" style="display: none;">Fill this field.</div><br />
+                    </div>
+                </div>
+                <!-- SMTP Settings Tab Area End-->
+                @*   <div id="list-theme" class="tab-pane fade" role="tabpanel" aria-labelledby="list-theme-list">
+                    <h6 class="pb-2">Theme Layout</h6><hr />
+                    @foreach (var theme in ViewBag.Themes)
+                    {
+                        <section class="border-0 mb-4" id="">
+                            <div class="">
+                                <div class=" pb-0">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" id="radio-@theme" name="themeradio" value="@theme" data-bind="checked: selectedTheme" onchange="updateActiveDiv('@theme')">
+                                        <label class="h6" for="radio-@theme">@theme</label>
+                                    </div>
+                                </div>
+
+
+                                <div class="row activediv mx-2 mt-2 " id="activediv-@theme">
+                                    <div class="col-md-5  ">
+                                        <div class="binded-content">
+                                            <div class="binded-item active" id="item-@theme">
+                                                <div class="imageblock">
+
+                                                    <div class="position-absolute p-4">
+                                                        <img style="width: 250px;border-radius: 9px;" src="~/themeimg/@theme/login.png" />
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-md-7 imageDetails">
+                                        <div class="">
+                                            <div class=" text-center text-md-start mt-2">
+                                                <div class="">
+                                                    <h5>Login Page</h5>
+                                                    <p style="font-size: 14px;font-family: emoji;">consectetur adipiscing elit. Pellentesque varius pulvinar dui eu ullamcorper. Donec a nisl sed felis pretium posuere ut vitae arcu.</p>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-center justify-content-md-start ">
+                                            <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal-@theme">
+                                                <i class="fa-solid fa-broom"></i>&nbsp;  Preview
+                                            </button>
+                                        </div>
+
+                                        <div class="modal fade" id="exampleModal-@theme" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                            <div class="modal-dialog modal-xl">
+                                                <div class="modal-content">
+
+                                                    <div class="modal-body p-0" style="height: 73vh;">
+                                                        <main class="main slider-container">
+                                                            <ul class='slider'>
+                                                                <li class='item1' style="background-image: url('/themeimg/@theme/theme.png')">
+                                                                    <div class='  '>
+
+                                                                        <button type="button" class="btn-close text-dark float-end fs-md fw-bolder text-dark m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                    </div>
+                                                                </li>
+                                                                <li class='item1' style="background-image: url('/themeimg/@theme/login.png')">
+                                                                    <div class=' '>
+
+
+                                                                        <button type="button" class="btn-close text-dark float-end fs-md fw-bolder text-dark m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+
+                                                                    </div>
+                                                                </li>
+                                                                <li class='item1' style="background-image: url('/themeimg/@theme/dashboard.png')">
+                                                                    <div class=' '>
+
+                                                                        <button type="button" class="btn-close text-dark float-end fs-md fw-bolder text-dark m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                    </div>
+                                                                </li>
+                                                                <li class='item1' style="background-image: url('/themeimg/@theme/form.png')">
+                                                                    <div class=''>
+
+                                                                        <button type="button" class="btn-close text-dark float-end fs-md fw-bolder text-dark m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                    </div>
+                                                                </li>
+                                                                <li class='item1' style="background-image: url('/themeimg/@theme/profile.png')">
+                                                                    <div class=''>
+
+                                                                        <button type="button" class="btn-close text-dark float-end fs-md fw-bolder text-dark m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                    </div>
+                                                                </li>
+                                                                <li class='item1' style="background-image: url('/themeimg/@theme/table.png')">
+                                                                    <div class=''>
+
+                                                                        <button type="button" class="btn-close text-dark float-end fs-md fw-bolder text-dark m-3" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                                    </div>
+                                                                </li>
+                                                            </ul>
+                                                            <nav class='nav1'>
+                                                                <ion-icon class='btn prev bg-dark text-white' name="arrow-back-outline"> <i class="fa-solid fa-arrow-left-long"></i></ion-icon>
+                                                                <ion-icon class='btn next bg-dark text-white' name="arrow-forward-outline"> <i class="fa-solid fa-arrow-right-long"></i></ion-icon>
+                                                            </nav>
+                                                        </main>
+
+
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <br>
+                                <br>
+                            </div>
+                        </section>
+                    }
+                    <button type="submit" class="btn btn-primary" data-bind="click: saveTheme"> <i class="fa fa-save ms-1"> </i>&nbsp; Save</button>
+                </div> *@
+            </div>
+        </div>
+        <!-- Admin/Reseller Theme Layout Area End-->
+    </div>
+    <!-- Success Toast -->
+    <div id="liveToast" class="toast notification top-0 end-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+        <div class="toast-header bg-success text-white">
+            <lord-icon src="https://cdn.lordicon.com/guqkthkk.json" colors="primary:#ffffff" trigger="loop" style="width:20px;height:20px"></lord-icon>
+            <span class="me-auto"><h6 style="color:white;">Enable</h6></span>
+        </div>
+        <div class="toast-body text-success" id="toastSuccessMsg"></div>
+    </div>
+    <!-- Error Toast -->
+    <div id="liveToast1" class="toast notification top-0 end-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="false">
+        <div class="toast-header bg-danger text-white">
+            <i class="ai-circle-slash fs-lg me-2"></i>
+            <span class="me-auto"><h6 style="color:white;">Disable</h6></span>
+        </div>
+        <div class="toast-body text-danger" id="toastErrorMsg"></div>
+    </div>
+</div>
+<!-- Cropper Modal -->
+<div class="modal fade" id="cropperModal" tabindex="-1" aria-labelledby="cropperModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 500px;">
+        <div class="modal-content">
+            <div class="modal-header py-2">
+                <h6 class="modal-title" id="cropperModalLabel">Crop Logo</h6>
+                <button type="button" class="btn-close btn-sm" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center p-2" style="max-height: 260px; overflow-y: auto;">
+                <img id="crop-image" class="img-fluid" style="max-height: 180px; object-fit: contain;" />
+                <div id="modal-error" class="text-danger mt-2" style="display:none;"></div>
+            </div>
+            <div class="modal-footer py-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="cancel-crop">Cancel</button> &nbsp;
+                <button type="button" class="btn btn-outline-success btn-sm" id="crop-button">Crop & Use Image</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+<script>
+    let cropper;
+
+    $('#file').change(function () {
+        const file = this.files[0];
+        const errorDiv = $('#error-message');
+        const modalError = $('#modal-error');
+        const cropImage = document.getElementById('crop-image');
+
+        errorDiv.hide().text('');
+        modalError.hide().text('');
+        $('#image-preview').hide();
+
+        if (file) {
+            if (file.size > 300 * 1024) {
+                errorDiv.text("File size must be within 300KB.").show();
+                $(this).val('');
+                return;
+            }
+            $('#btnRemoveCurrentLogo').hide();
+            $('input#LogoName').remove(); // Optional: remove the hidden input field
+            $('img[src*="Logo/"]').hide();
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const tempImage = new Image();
+                tempImage.onload = function() {
+                    const imageWidth = tempImage.naturalWidth;
+                    const imageHeight = tempImage.naturalHeight;
+
+                    if (imageHeight === 35 && imageWidth >= 50 && imageWidth <= 180) {
+                        useImageDirectly(file);
+                    } else {
+                        showCropperModal(e.target.result);
+                    }
+                };
+                tempImage.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    function useImageDirectly(file) {
+        const previewURL = URL.createObjectURL(file);
+        $('#preview').attr('src', previewURL).css({
+            'width': '35%',
+            'height': '67px',
+            'border': '5px solid',
+            'border-style': 'outset'
+        });
+
+        $('#image-preview').show();
+        $('#remove').show();
+    }
+
+    function showCropperModal(imageSrc) {
+        const cropImage = document.getElementById('crop-image');
+        cropImage.src = imageSrc;
+
+        const cropperModal = new bootstrap.Modal(document.getElementById('cropperModal'));
+        cropperModal.show();
+
+        setTimeout(() => {
+            if (cropper) cropper.destroy();
+
+            cropper = new Cropper(cropImage, {
+                viewMode: 1,
+                dragMode: 'move',
+                autoCrop: true,
+                autoCropArea: 1,
+                aspectRatio: NaN,
+                ready: function () {
+                    const imageData = cropper.getImageData();
+                    const scaleY = imageData.naturalHeight / imageData.height;
+                    const fixedHeight = 35 / scaleY;
+                    const minWidth = 50 / (imageData.naturalWidth / imageData.width);
+                    const maxWidth = 180 / (imageData.naturalWidth / imageData.width);
+
+                    cropper.setCropBoxData({
+                        height: fixedHeight,
+                        width: maxWidth,
+                        top: (imageData.height - fixedHeight) / 2,
+                        left: (imageData.width - maxWidth) / 2
+                    });
+                },
+                cropmove: function () {
+                    const cropBoxData = cropper.getCropBoxData();
+                    const imageData = cropper.getImageData();
+                    const scaleY = imageData.naturalHeight / imageData.height;
+                    const fixedHeight = 35 / scaleY;
+                    let newWidth = cropBoxData.width;
+                    const minWidth = 50 / (imageData.naturalWidth / imageData.width);
+                    const maxWidth = 180 / (imageData.naturalWidth / imageData.width);
+
+                    if (newWidth < minWidth) newWidth = minWidth;
+                    if (newWidth > maxWidth) newWidth = maxWidth;
+
+                    cropper.setCropBoxData({
+                        width: newWidth,
+                        height: fixedHeight
+                    });
+                }
+            });
+        }, 300);
+    }
+
+    $('#crop-button').click(function () {
+        const modalError = $('#modal-error');
+        const cropData = cropper.getData();
+        const width = Math.round(cropData.width);
+        const height = Math.round(cropData.height);
+
+        if (height !== 35 || width < 50 || width > 180) {
+            modalError.text(`Current dimensions: ${width}x${height}px. Height must be exactly 35px and width must be between 50px and 180px.`).show();
+            return;
+        }
+
+        const canvas = cropper.getCroppedCanvas({ width, height: 35 });
+        canvas.toBlob(blob => {
+            if (!blob) {
+                modalError.text("Unable to crop the image. Please try again.").show();
+                return;
+            }
+
+            const newFile = new File([blob], "cropped-logo.png", { type: "image/png" });
+            const dataTransfer = new DataTransfer();
+            dataTransfer.items.add(newFile);
+            document.getElementById('file').files = dataTransfer.files;
+
+            const previewURL = URL.createObjectURL(blob);
+            $('#preview').attr('src', previewURL).css({
+                'width': '35%',
+                'height': '67px',
+                'border': '5px solid',
+                'border-style': 'outset'
+            });
+
+            $('#image-preview').show();
+            $('#remove').show();
+            $('#cropperModal').modal('hide');
+        });
+    });
+
+    $('#cancel-crop').click(function () {
+        $('#file').val('');
+        $('#cropperModal').modal('hide');
+        $('#preview').attr('src', '');
+        $('#image-preview').hide();
+        $('#remove').hide();
+    });
+
+    $('#remove').click(function () {
+        $('#file').val('');
+        $('#preview').attr('src', '');
+        $('#image-preview').hide();
+        $('#remove').hide();
+        $('#error-message').hide().text('');
+        if (cropper) cropper.destroy();
+            $('#btnRemoveCurrentLogo').show();
+            $('input#LogoName').show();
+            $('img[src*="Logo/"]').show();
+    });
+</script>
+
+<script type="text/javascript">
+      // function ViewModel(data, themes) {
+      //     var self = this;
+      //     self.bgColor = ko.observable('');
+      //     self.fontColor = ko.observable('');
+      //     self.bgColor = ko.observable(data.ResellerNotify.BgColor);
+      //     self.fontColor = ko.observable(data.ResellerNotify.FontColor);
+      //     self.selectedRoute = ko.observable();
+      //     self.selectedSenderId = ko.observable();
+      //     self.themes = ko.observableArray(themes);
+      //     self.selectedTheme = ko.observable(data.Reseller.Theme || themes[0]);
+      //     self.saveResellerInfo = function () {
+      //         alert('Reseller info saved: ' + self.companyName());
+      //     };
+      //     self.saveNotification = function () {
+      //         alert('Notification settings saved');
+      //     };
+      //     self.saveTheme = function () {
+      //         var url='/Admin/SiteBranding/AddUpdateThemeLayout';
+      //         $.ajax({
+      //             url: url,
+      //             type: 'POST',
+      //             data: { theme: self.selectedTheme() },
+      //             success: function (response) {
+      //                 location.reload();
+      //             },
+      //             error: function (xhr, status, error) {
+      //             }
+      //         });
+      //     };
+      // }
+
+      // Deserialize data from the server
+      // var initialData = @Html.Raw(resellerDetailsJson);
+    @* var themes = @Html.Raw(themesJson);*@
+      // // Apply Knockout.js bindings
+      // ko.applyBindings(new ViewModel(initialData, themes));
+      document.addEventListener('DOMContentLoaded', function () {
+          var logoName = '@ViewBag.LogoName';
+          var removeButton = document.getElementById('remove-button');
+          var currentLogo = document.getElementById('current-logo');
+          var fileNameInput = document.getElementById('file-name-input');
+          var fileNameDiv = document.getElementById('file-name-div');
+          if (logoName) {
+              removeButton.style.display = 'block';
+              if (currentLogo) {
+                  currentLogo.style.display = 'block';
+              }
+              fileNameInput.style.display = 'block';
+              fileNameDiv.style.display = 'block';
+          } else {
+              removeButton.style.display = 'none';
+              if (currentLogo) {
+                  currentLogo.style.display = 'none';
+              }
+              fileNameInput.style.display = 'none';
+              fileNameDiv.style.display = 'none';
+          }
+      });
+
+      function updateFileName() {
+          var fileInput = document.getElementById('file');
+          var fileNameInput = document.getElementById('file-name-input');
+          var currentLogo = document.getElementById('current-logo');
+          var removeButton = document.getElementById('remove-button');
+          var preview = document.getElementById('preview');
+          var fileNameDiv = document.getElementById('file-name-div');
+          if (fileInput.files.length > 0) {
+              var file = fileInput.files[0];
+              var reader = new FileReader();
+              reader.onload = function (e) {
+                  preview.src = e.target.result;
+                  preview.style.display = 'block';
+                  removeButton.style.display = 'block';
+                  fileNameInput.style.display = 'none';
+                  fileNameDiv.style.display = 'none';
+              };
+              reader.readAsDataURL(file);
+          } else {
+              preview.style.display = 'none';
+              removeButton.style.display = 'none';
+          }
+      }
+
+      function removeLogo() {
+          var fileInput = document.getElementById('file');
+          var fileNameInput = document.getElementById('file-name-input');
+          var currentLogo = document.getElementById('current-logo');
+          var removeButton = document.getElementById('remove-button');
+          var preview = document.getElementById('preview');
+          var fileNameDiv = document.getElementById('file-name-div');
+          fileInput.value = '';
+          fileNameInput.style.display = 'none';
+          if (currentLogo) {
+              currentLogo.style.display = 'none';
+          }
+          removeButton.style.display = 'none';
+          preview.style.display = 'none';
+          fileNameDiv.style.display = 'none';
+          var logoNameInput = document.getElementById('LogoName');
+          if (logoNameInput) {
+              logoNameInput.value = '';
+          }
+      }
+
+
+
+      $(document).ready(function () {
+          // $('#file').change(function () {
+          //     var file = this.files[0];
+          //     var reader = new FileReader();
+          //     reader.onload = function (e) {
+          //         $('#preview').attr('src', e.target.result);
+          //         $('#image-preview img').css({
+          //             'width': '35%',
+          //             'height': '67px',
+          //             'border': '5px solid',
+          //             'border-style': 'outset'
+          //         });
+          //         $('#image-preview').show();
+          //         $('#remove').show();
+          //     };
+          //     reader.readAsDataURL(file);
+          // });
+          // // Handler for the remove button
+          // $('#remove').click(function () {
+          //     $('#file').val('');
+          //     $('#preview').attr('src', '');
+          //     $('#image-preview').hide();
+          //     $('#remove').hide();
+          // });
+
+
+               // Domain Add&Update Area
+           $('#list-home button[type="submit"]').click(function (event) {
+                  event.preventDefault();
+                  var domainValue = $('#DomainName').val();
+                  if (!domainValue) {
+                      $('#error-message').text('Domain field cannot be empty').show();
+                      return;
+                  } else {
+                      $('#error-message').hide();
+                  }
+
+                  var url='/Admin/SiteBranding/SaveDomain';
+                  $.ajax({
+                      url: url,
+                      type: 'POST',
+                      data: { Domain: domainValue },
+                      beforeSend: function () {
+                          $('#list-home button[type="submit"]').prop('disabled', true);
+                      },
+                      success: function (response) {
+                          if (response.action === 'added') {
+                               showNotification('success', response.message);
+                              $('#list-home button[type="submit"]').html('<i class="fa-solid fa-floppy-disk"></i>&nbsp; Saved');
+                          } else if (response.action === 'updated') {
+                               showNotification('success', response.message);
+                              $('#list-home button[type="submit"]').html('<i class="fa-regular fa-circle-check"></i>&nbsp; Updated');
+                          } else {
+                               showNotification('danger','Error: '+response.message);
+                          }
+                          $('#list-home button[type="submit"]').prop('disabled', false);
+                      },
+                      error: function (xhr, status, error) {
+                          showNotification('danger', error);
+                          $('#list-home button[type="submit"]').prop('disabled', false);
+                      }
+                  });
+              });
+
+                  // Reseller information Area
+      $('#list-profile button[type="submit"]').click(function (event) {
+            event.preventDefault();
+
+            var companyName = $('#text-input').val().trim();
+            var emailId = $('#email-input').val().trim();
+            var supportNumber = $('#number-input').val().trim();
+            var copyrightInfo = $('#url-input').val().trim();
+            var hasErrors = false;
+
+            // Validate Company Name
+            if (companyName === '') {
+                $('#company-name-error-message').show();
+                hasErrors = true;
+            } else {
+                $('#company-name-error-message').hide();
+            }
+
+            // Validate Email
+              if (emailId === '') {
+                    $('#email-error-message').show();
+                    hasErrors = true;
+                } else {
+                    $('#email-error-message').hide();
+                }
+
+            // Validate Support Number
+            if (supportNumber === '') {
+                $('#support-number-error-message').text('Support Number is required.');
+                $('#support-number-error-message').show();
+                hasErrors = true;
+            } else if (!/^\d{10}$/.test(supportNumber)) {
+                $('#support-number-error-message').text('Support Number should be exactly 10 digits.');
+                $('#support-number-error-message').show();
+                hasErrors = true;
+            } else {
+                $('#support-number-error-message').hide();
+            }
+
+            // Validate Copyright Info
+            if (copyrightInfo === '') {
+                $('#copyright-error-message').text('Copyright Information is required.');
+                $('#copyright-error-message').show();
+                hasErrors = true;
+            } else {
+                $('#copyright-error-message').hide();
+            }
+
+            // Validate Logo File (client-side basic validation)
+            var logoFile = $('#file')[0].files[0];
+            if (logoFile) {
+                var fileType = logoFile.type;
+                var allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+
+                if (!allowedTypes.includes(fileType)) {
+                    $('#error-message').text("Invalid file type. Please select a .jpg, .jpeg, .png, or .gif file.");
+                    $('#error-message').show();
+                    hasErrors = true;
+                } else if (logoFile.size > 2 * 1024 * 1024) { // 2MB limit
+                    $('#error-message').text("File size should not exceed 2MB.");
+                    $('#error-message').show();
+                    hasErrors = true;
+                } else {
+                    $('#error-message').hide();
+                }
+            } else {
+                $('#error-message').hide();
+            }
+
+            // Stop if there are validation errors
+            if (hasErrors) {
+                return;
+            }
+
+            // Disable submit button to prevent double submission
+            var submitButton = $('#list-profile button[type="submit"]');
+            var originalButtonText = submitButton.html();
+            submitButton.prop('disabled', true).html('<i class="fa fa-spinner fa-spin"></i>&nbsp; Processing...');
+
+            // Prepare form data
+            var formData = new FormData();
+            formData.append('CompanyName', companyName);
+            formData.append('SupportEmailId', emailId);
+            formData.append('SupportNumber', supportNumber);
+            formData.append('FooterNote', copyrightInfo);
+
+            if (logoFile) {
+                formData.append('file', logoFile);
+            }
+
+            // Add hidden LogoName if exists (for updates without new logo)
+            var existingLogoName = $('#LogoName').val();
+            if (existingLogoName) {
+                formData.append('LogoName', existingLogoName);
+            }
+
+            var url = '/Admin/SiteBranding/ResellerInformation';
+
+            $.ajax({
+                url: url,
+                type: 'POST',
+                data: formData,
+                contentType: false,
+                processData: false,
+                timeout: 30000, // 30 seconds timeout
+                success: function (response) {
+                    if (response.success) {
+                        if (response.action === 'added') {
+                            showNotification('success', response.message);
+                            submitButton.html('<i class="fa-regular fa-circle-check"></i>&nbsp; Saved');
+                            if(logoFile){
+                              location.reload();
+                            }
+                        } else if (response.action === 'updated') {
+                            showNotification('success', response.message);
+                            submitButton.html('<i class="fa-solid fa-check-to-slot"></i>&nbsp; Updated');
+                             if(logoFile){
+                              location.reload();
+                            }
+                        }
+
+                        // Re-enable button after 3 seconds
+                        setTimeout(function() {
+                            submitButton.prop('disabled', false).html(originalButtonText);
+                        }, 3000);
+
+                    } else {
+                        showNotification('danger', 'Error: ' + response.message);
+                        submitButton.prop('disabled', false).html(originalButtonText);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    var errorMessage = 'An error occurred while processing your request.';
+
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
+                    } else if (xhr.responseText) {
+                        try {
+                            var errorResponse = JSON.parse(xhr.responseText);
+                            errorMessage = errorResponse.message || errorMessage;
+                        } catch (e) {
+                            errorMessage = xhr.responseText;
+                        }
+                    } else if (status === 'timeout') {
+                        errorMessage = 'Request timed out. Please try again.';
+                    } else if (status === 'error') {
+                        errorMessage = 'Network error. Please check your connection and try again.';
+                    }
+
+                    showNotification('danger', errorMessage);
+                    submitButton.prop('disabled', false).html(originalButtonText);
+                    console.error('Ajax error:', xhr, status, error);
+                },               
+            });
+        });
+
+        // Input validation event handlers (removed duplicates)
+        $('#text-input').on('input', function () {
+            if ($(this).val().trim() !== '') {
+                $('#company-name-error-message').hide();
+            } else {
+                $('#company-name-error-message').show();
+            }
+        });
+
+        $('#email-input').on('input', function () {
+            if ($(this).val().trim() !== '') {
+                $('#email-error-message').hide();
+            } else {
+                $('#email-error-message').show();
+            }
+        });
+
+        $('#number-input').on('input', function () {
+            var supportNumber = $(this).val().trim();
+            if (supportNumber !== '' && supportNumber.length === 10) {
+                $('#support-number-error-message').hide();
+            } else if (supportNumber.length !== 10) {
+                $('#support-number-error-message').text('Support Number should be 10 digits long.');
+                $('#support-number-error-message').show();
+            } else {
+                $('#support-number-error-message').text('Support Number is required.');
+                $('#support-number-error-message').show();
+            }
+        });
+
+        $('#url-input').on('input', function () {
+            if ($(this).val().trim() !== '') {
+                $('#copyright-error-message').hide();
+            } else {
+                $('#copyright-error-message').show();
+            }
+        });
+
+        $('#file').on('change', function() {
+            var file = this.files[0];
+            if (file) {
+                var fileType = file.type;
+                var allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif'];
+
+                if (!allowedTypes.includes(fileType)) {
+                    $('#error-message').text("Invalid file type. Please select a .jpg, .jpeg, .png, or .gif file.").show();
+                    $(this).val(''); // Clear the file input
+                } else if (file.size > 2 * 1024 * 1024) {
+                    $('#error-message').text("File size should not exceed 2MB.").show();
+                    $(this).val(''); // Clear the file input
+                } else {
+                    $('#error-message').hide();
+                }
+            }
+        });
+
+     $(document).on('click', '#btnRemoveCurrentLogo', function () {
+         Swal.fire({
+                title: 'Are you sure?',
+                text: 'Do you really want to delete this item?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!',
+                cancelButtonText: 'Cancel'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                $.ajax({
+                    url: '/Admin/SiteBranding/RemoveCurrentLogo',
+                    type: 'POST',
+                    data: { logoName: $('#LogoName').val() },
+                    success: function (response) {
+                        if (response.success) {
+                            $('#LogoName').remove();
+                            $('#btnRemoveCurrentLogo').remove();
+                            $('img[src*="Logo/"]').remove();
+                            showNotification('success',response.message);
+                            location.reload();
+                        } else {
+                            showNotification('danger',response.message);
+                        }
+                    },
+                    error: function () {
+                        showNotification('danger','Error while removing logo.');
+                    }
+                });
+             }
+        });
+    });
+
+
+    });
+      //Notfication Tab start
+      $(document).on('click', '#list-settings button[type="submit"]', function (event) {
+       event.preventDefault();
+          // Validate SMS input field
+              var smsValue = $('#txtDefaultWalletBalance').val();
+          if (!isValidSMS(smsValue)) {
+              $('#smsError').text('Please enter a value between 1 and 100 for default walletbalance.');
+              event.preventDefault();
+              return;
+          } else {
+              $('#smsError').text('');
+              $('#smsError').hide();
+          }
+          // var routeValue = $('#ddlRouteForSMS').val();
+          // if (routeValue === 'Select Route') {
+          //     $('#routeError').text('Please select a route for notification SMS.');
+          //     return;
+          // }
+          $('#routeError').text('');
+    @* var senderidValue = $('#ddlSenderIdForSMS').val();
+        if (senderidValue === 'Select SenderId') {
+            $('#senderidError').text('Please select a senderid for notification SMS.');
+            return;
+        } *@
+          $('#senderidError').text('');
+          // var defaultrouteValue = $('#ddlDefaultRoute').val();
+          // if (defaultrouteValue === 'Select Route') {
+          //     $('#defaultrouteError').text('Please select a default route .');
+          //     return;
+          // }
+          $('#defaultrouteError').text('');
+          var defaultmonthValue = $('#ddlDefaultValidity').val();
+          if (defaultmonthValue === 'Select Month') {
+              $('#monthError').text('Please select Month.');
+              return;
+          }
+          $('#monthError').text('');
+          var formData = new FormData();
+          formData.append('NotifyCustViaEmail', $('#cus-email-input').is(':checked'));
+          formData.append('NotifyCustViaMobile', $('#sms-input').is(':checked'));
+          formData.append('NotifyMeViaEmail', $('#email-me-input').is(':checked'));
+          formData.append('SentPasswordViaSMS', $('#sms-me-input').is(':checked'));
+          formData.append('RoutForNotificationSMS', $('#ddlRouteForSMS').val());
+          formData.append('SenderIdForNotificationSMS', $('#ddlSenderIdForSMS').val());
+          formData.append('DefaultRoute', $('#ddlDefaultRoute').val());
+              formData.append('DefaultWalletBalance', $('#txtDefaultWalletBalance').val());
+          formData.append('DefaultValidityInMonth', $('#ddlDefaultValidity').val());
+
+         var url='/Admin/SiteBranding/AddUpdateNotification';
+          $.ajax({
+              url: url,
+              type: 'POST',
+              data: formData,
+              contentType: false,
+              processData: false,
+              success: function (response) {
+                  if (response.action === "added") {
+                       showNotification('success', response.message);
+                      $('#list-settings button[type="submit"]').html('<i class="fa-regular fa-circle-check"></i>&nbsp; Saved');
+                  } else if (response.action === "updated") {
+                       showNotification('success', response.message);
+                      $('#list-settings button[type="submit"]').html('<i class="fa-solid fa-check-to-slot"></i>&nbsp; Updated');
+                  } else {
+                     showNotification('danger','Error: '+response.message);
+                  }
+              },
+              error: function (xhr, status, error) {
+                  console.error('Error saving notification:', error);
+                  alert('An error occurred while saving notification. Please try again.');
+              }
+          });
+      });
+      $('#ddlRouteForSMS').change(function () {
+          var routeValue = $(this).val();
+          if (routeValue !== 'Select Route') {
+              $('#routeError').text('');
+          }
+      });
+      $('#ddlSenderIdForSMS').change(function () {
+          var senderidValue = $(this).val();
+          if (senderidValue !== 'Select SenderId') {
+              $('#senderidError').text('');
+          }
+      });
+      $('#ddlDefaultRoute').change(function () {
+          var defaultrouteValue = $(this).val();
+          if (defaultrouteValue !== 'Select DefaultRoute') {
+              $('#defaultrouteError').text('');
+          }
+      });
+      $('#ddlDefaultValidity').change(function () {
+          var defaultmonthValue = $(this).val();
+          if (defaultmonthValue !== 'Select Month') {
+              $('#monthError').text('');
+          }
+      });
+          $('#txtDefaultWalletBalance').on('input', function () {
+              debugger;
+          var smsValue = $(this).val();
+          if (!isValidSMS(smsValue)) {
+              $(this).val(smsValue.slice(0, 3));
+              $('#smsError').text('Please enter a value between 1 and 100 for default Wallet balance.');
+              $('#smsError').show();
+          } else {
+              $('#smsError').text('');
+              $('#smsError').hide();
+          }
+      });
+         function isValidSMS(smsValue) {
+          const num = parseFloat(smsValue);
+          return !isNaN(num) && num >= 1 && num <= 100;
+      }
+
+      $(document).ready(function () {
+          $('input[type="checkbox"]').change(function () {
+              var checkboxId = $(this).attr('id');
+              var labelText = $('label[for="' + checkboxId + '"]').first().text().trim();
+              if ($(this).is(':checked')) {
+                  var successMsg = labelText + " has been enabled.";
+                  $('#SuccessMsg').val(successMsg);
+                  $('#toastSuccessMsg').text(successMsg);
+                  $('#liveToast').toast('show');
+                  setTimeout(function () {
+                      $('#liveToast').toast('hide');
+                  }, 3000);
+              } else {
+                  var errorMsg = labelText + " has been disabled.";
+                  $('#ErrorMsg').val(errorMsg);
+                  $('#toastErrorMsg').text(errorMsg);
+                  $('#liveToast1').toast('show');
+                  setTimeout(function () {
+                      $('#liveToast1').toast('hide');
+                  }, 3000);
+              }
+          });
+      });
+      //Notfication Tab end
+
+      document.addEventListener('click', (e) => {
+          if (e.target.matches('.next') || e.target.matches('.prev')) {
+              const slider = e.target.closest('.slider-container').querySelector('.slider');
+              const items = slider.querySelectorAll('.item1');
+              e.target.matches('.next') && slider.append(items[0]);
+              e.target.matches('.prev') && slider.prepend(items[items.length - 1]);
+          }
+      });
+      function autoClick() {
+          document.querySelectorAll('.slider-container').forEach(container => {
+              const nextButton = container.querySelector('.next');
+              nextButton && nextButton.click();
+          });
+      }
+      setInterval(autoClick, 5000);
+
+      function updateActiveDiv(selectedTheme) {
+          document.querySelectorAll('.activediv').forEach(div => div.classList.remove('border-class'));
+          const selectedDiv = document.getElementById(`activediv-${selectedTheme}`);
+          if (selectedDiv) {
+              selectedDiv.classList.add('border-class');
+          }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+          const selectedRadio = document.querySelector('input[name="themeradio"]:checked');
+          if (selectedRadio) {
+              updateActiveDiv(selectedRadio.value);
+          }
+      });
+
+      // Smtp Setting Tab
+      $('#list-SMTP button[type="submit"]').click(function (event) {
+          event.preventDefault();
+          $('.text-danger').hide();
+          var smtpHost = $('#text-input-smtphost').val().trim();
+          var smtpPort = $('#text-input-smtpport').val().trim();
+          var smtpUserName = $('#text-input-smtpusername').val().trim();
+          var smtpPassword = $('#text-input-smtppassword').val().trim();
+          var hasErrors = false;
+          if (smtpHost === '') {
+              $('#smtphost-name-error-message').show();
+              hasErrors = true;
+          }
+          if (smtpPort === '') {
+              $('#SmtpPort-name-error-message').show();
+              hasErrors = true;
+          }
+          if (smtpUserName === '') {
+              $('#SmtpUserName-name-error-message').show();
+              hasErrors = true;
+          }
+          if (smtpPassword === '') {
+              $('#SmtpPassword-name-error-message').show();
+              hasErrors = true;
+          }
+          if (hasErrors) {
+              return;
+          }
+          var formData = new FormData();
+          formData.append('EnableSSL', $('#cus-enable-SSL').is(':checked'));
+          formData.append('SmtpHost', smtpHost);
+          formData.append('SmtpPort', smtpPort);
+          formData.append('SmtpUserName', smtpUserName);
+          formData.append('SmtpPassword', smtpPassword);
+          var url='/Admin/SiteBranding/AddUpdateSmtpSetting';
+          $.ajax({
+              url: url,
+              type: 'POST',
+              data: formData,
+              contentType: false,
+              processData: false,
+              success: function (response) {
+                  if (response.action === "added") {
+                       showNotification('success', response.message);
+                      $('#list-SMTP button[type="submit"]').html('<i class="fa-regular fa-circle-check"></i>&nbsp; Saved');
+                  } else if (response.action === "updated") {
+                       showNotification('success', response.message);
+                      $('#list-SMTP button[type="submit"]').html('<i class="fa-solid fa-check-to-slot"></i>&nbsp; Updated');
+                  } else {
+                       showNotification('danger','Error: '+response.message);
+                  }
+              },
+              error: function (xhr, status, error) {
+                  console.error('Error saving notification:', error);
+                  showNotification('danger', 'An error occurred while saving notification. Please try again.');
+              }
+          });
+      });
+      document.addEventListener('DOMContentLoaded', function () {
+          var checkbox = document.getElementById('cus-enable-SSL');
+          var sslLink = document.getElementById('ssl-link');
+
+          function toggleLink() {
+              if (checkbox.checked) {
+                  sslLink.style.display = 'inline';
+              } else {
+                  sslLink.style.display = 'none';
+              }
+          }
+          toggleLink();
+          checkbox.addEventListener('change', toggleLink);
+      });
+
+      //Test Mail
+      $(document).ready(function () {
+          $('#btnTestNow').click(function () {
+              debugger;
+              var smtpHost = $('#text-input-smtphost').val().trim();
+              var smtpPort = parseInt($('#text-input-smtpport').val().trim());
+              var smtpUsername = $('#text-input-smtpusername').val().trim();
+              var smtpPassword = $('#text-input-smtppassword').val().trim();
+              var enableSSL = $('#cus-enable-SSL').is(':checked');
+              var testEmail = $('#txtTestEmail').val().trim();
+              if (!testEmail) {
+                  $('#SmtpSetting-name-error-message').text('Please enter valid email address.').show();
+                  return;
+              }
+              var url='/Admin/SiteBranding/TestSmtpSettings';
+              $.ajax({
+                  url: url,
+                  method: 'POST',
+                  data: {
+                      smtpHost: smtpHost,
+                      smtpPort: smtpPort,
+                      smtpUsername: smtpUsername,
+                      smtpPassword: smtpPassword,
+                      enableSSL: enableSSL,
+                      testEmail: testEmail
+                  },
+                  success: function (data) {
+                      if(data.success){
+                           showNotification('success',data.message);
+                           $('#btnTestNow').html('<i class="fab fa-telegram-plane"></i> Sent');
+                      }else{
+                           showNotification('danger',data.message)
+                      }
+                  },
+                  error: function (xhr) {
+                      showNotification('danger',xhr.message);
+                      $('#btnTestNow').text('Failed');
+                  }
+              });
+          });
+      });
+
+      // //Bank Account Tab start
+      //  $('#list-account button[type="submit"]').click(function (event) {
+      //     event.preventDefault();
+      //     var bankName = $('#BankName').val();
+      //     var branchName = $('#BranchName').val();
+      //     var accountNumber = $('#AccountNumber').val();
+      //     var IFSCCode = $('#IFSCCode').val();
+      //     if (!bankName) {
+      //         $('#error-BankName-message').text('BankName field cannot be empty').show();
+      //         return;
+      //     } else {
+      //         $('#error-BankName-message').hide();
+      //     }
+      //     if (!branchName) {
+      //         $('#error-BranchName-message').text('BranchName field cannot be empty').show();
+      //         return;
+      //     } else {
+      //         $('#error-BranchName-message').hide();
+      //     }
+      //     if (!accountNumber) {
+      //         $('#error-AccountNumber-message').text('AccountNumber field cannot be empty').show();
+      //         return;
+      //     } else {
+      //         $('#error-AccountNumber-message').hide();
+      //     }
+      //     if (!IFSCCode) {
+      //         $('#error-IFSCCode-message').text('IFSCCode field cannot be empty').show();
+      //         return;
+      //     } else {
+      //         $('#error-IFSCCode-message').hide();
+      //     }
+
+      //     var url='/Admin/SiteBranding/AddUpdateBankAccount';
+      //     var formData = new FormData();
+      //     formData.append('BankName', bankName);
+      //     formData.append('BranchName', branchName);
+      //     formData.append('AccountNumber', accountNumber);
+      //     formData.append('IFSCCode', IFSCCode);
+
+      //     $.ajax({
+      //         url: url,
+      //         type: 'POST',
+      //         data: formData,
+      //         processData: false,
+      //         contentType: false,
+      //         success: function (response) {
+      //             console.log('Response:', response);
+      //             if (response.action === 'added') {
+      //                  showNotification('success', response.message);
+      //                 $('#list-account button[type="submit"]').html('<i class="fa-solid fa-floppy-disk"></i>&nbsp; Saved');
+      //             } else if (response.action === 'updated') {
+      //                  showNotification('success', response.message);
+      //                 $('#list-account button[type="submit"]').html('<i class="fa-regular fa-circle-check"></i>&nbsp; Updated');
+      //             } else {
+      //                 showNotification('danger','Unknown response: '+response);
+
+      //             }
+      //         },
+      //         error: function (xhr, status, error) {
+      //             console.error('Error:', error);
+      //           showNotification('danger', error);
+      //         }
+      //     });
+      // });
+      // //Bank Accoutn Tab end
+</script>

@@ -1,0 +1,141 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Domain.Commons
+@using OmniApp.Domain.RcsModels
+@using OmniApp.Domain.UserModels
+@using OmniApp.Services.RepoInterfaces
+@inject IUsersService usersService
+
+@inject OmniApp.Common.Infrastructure.IWorkContext workContext
+
+@{
+    int role = workContext.CurrentUser.RoleId;
+    string userName = workContext.CurrentUser.UserName;
+}
+
+@model IQueryable<RCSAgents>
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(model => usersService.GetUserNameByUserId(model.UserId).Result).Titled("User Name").Sortable(true);
+
+        columns.Add(model => model.AgentName)
+            .Titled("Agent Name")
+            .Sortable(true);
+
+        columns.Add(model => model.EmailAddress)
+            .Titled("Email Address")
+            .Sortable(true);
+
+        columns.Add(model => model.PhoneNumber)
+            .Titled("Phone Number")
+            .Sortable(true);
+
+        columns.Add(model => Enum.GetName(typeof(EnumBillingCategory), model.BillingCategory))
+            .Titled("Billing Category")
+            .Sortable(true)
+            .RenderedAs(model =>
+            {
+                var typeName = Enum.GetName(typeof(EnumBillingCategory), model.BillingCategory);
+                var badgeClass = model.BillingCategory switch
+                {
+                    (int)EnumBillingCategory.Basic => "text-info",
+                    (int)EnumBillingCategory.Single => "text-primary",
+                    (int)EnumBillingCategory.Conversational => "text-danger",
+                    _ => "text-muted"
+                };
+                return $"<span class='badge {badgeClass} fs-xs'>{typeName}</span>";
+            })
+            .Encoded(false);
+
+        if (role == (int)RCSEnumUserRoles.Admin)
+        {
+            columns.Add(model => Enum.GetName(typeof(EnumRcsProviders), model.RCSProviderId))
+                .Titled("Rcs Providers")
+                .Sortable(true)
+                .RenderedAs(model =>
+                {
+                    var typeName = Enum.GetName(typeof(EnumRcsProviders), model.RCSProviderId);
+                    var badgeClass = model.RCSProviderId switch
+                    {
+                        (int)EnumRcsProviders.JioJBM => "text-info",
+                        (int)EnumRcsProviders.JioCX => "text-primary",
+                        (int)EnumRcsProviders.Voda => "text-danger",
+                        _ => "text-muted"
+                    };
+                    return $"<span class='badge {badgeClass} fs-xs'>{typeName}</span>";
+                })
+                .Encoded(false);
+
+            columns.Add(model => model.AgentID)
+               .Titled("Agent Id")
+               .Sortable(true);
+        }
+
+        columns.Add(model => model.LastModifyDate.ToString("dd-MMM-yyyy"))
+            .Titled("Last Modify Date");
+
+        columns.Add(model => model.Status)
+  .Titled("Status")
+  .RenderedAs(model =>
+  {
+      var statusName = Enum.GetName(typeof(EnumAgentStatus), model.Status);
+      switch ((EnumAgentStatus)model.Status)
+      {
+          case EnumAgentStatus.Approved:
+              return $"<span class='text-success'><i class='fa-solid fa-circle-check'></i> {statusName}</span>";
+          case EnumAgentStatus.Pending:
+              return $"<span class='text-warning'><i class='fa-solid fa-hourglass-half'></i> {statusName}</span>";
+          case EnumAgentStatus.Deleted:
+              return $"<span class='text-danger'><i class='fa-solid fa-trash'></i> {statusName}</span>";
+          default:
+              return statusName;
+      }
+  })
+  .Sortable(false)
+  .Encoded(false);
+
+
+        if (role == (int)EnumUserRoles.Admin)
+        {
+            columns.Add(model => $@"
+    <button type='button' class='btn btn-outline-info btn-icon' onclick='OnEditActoinClicked({model.RCSAgentId})'>
+        <i class='fa fa-pencil'></i>
+    </button>
+    <button type='button' class='btn btn-outline-danger btn-icon' onclick='OnDeleteActionClicked({model.RCSAgentId});'>
+        <i class='fa fa-trash-can'></i>
+    </button>
+    <button type='button' class='btn btn-outline-dark btn-icon' onclick='OnDownloadActionClicked({model.RCSAgentId});'>
+        <i class='fa fa-download'></i>
+    </button>") // Added the Download button here
+                .Encoded(false)
+                .Titled("Action");
+        }
+    })
+
+@*     .UsingUrl(Url.Action("AllUserAgentList", "RCSAgents", new { area = "RCSMessage" })) *@
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String>
+    { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    //.Filterable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)
+
+@* <script>
+    document.getElementById("CheckAll")?.addEventListener("change", function () {
+        document.querySelectorAll("[id^='Check_']").forEach(checkbox => checkbox.checked = this.checked);
+    });
+</script>
+ *@

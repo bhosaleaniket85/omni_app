@@ -1,0 +1,91 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@using OmniApp.Services.RepoServices
+@using OmniApp.Domain.Commons
+@model IQueryable<ViewPriNumbers>
+@using OmniApp.Domain.UserModels
+@using Microsoft.AspNetCore.Html
+
+@{
+    var currentDate = DateTime.Now;
+    var filteredModel = (Model.Any() && Model.First().ProductId == 2)
+      ? Model.Where(x =>
+          (x.Status == (int)EnumNumberStatus.InUse || x.Status == (int)EnumNumberStatus.Free) &&
+          x.Status != (int)EnumNumberStatus.Deleted)
+      : Enumerable.Empty<ViewPriNumbers>().AsQueryable();
+
+}
+
+@functions {
+    public string FormatEndDateWithDaysCount(DateTime endDate, DateTime currentDate)
+    {
+        var timeSpan = endDate - currentDate;
+        var daysCount = timeSpan.Days;
+        var hoursCount = timeSpan.Hours;
+        var color = endDate > currentDate ? "green" : "red";
+        var formattedEndDate = endDate.ToString("dd MMMM yyyy");
+
+        if (daysCount == 0)
+        {
+            var hoursText = (endDate > currentDate) ? $"{Math.Abs(hoursCount)} hours left" : $"-{Math.Abs(hoursCount)} hours Overdue";
+            return $"{formattedEndDate} <span style=\"color:{color};\">({hoursText})</span>";
+        }
+
+        var daysText = (endDate > currentDate) ? $"{Math.Abs(daysCount)} days left" : $"-{Math.Abs(daysCount)} days OverDue";
+        return $"{formattedEndDate} <span style=\"color:{color};\">({daysText})</span>";
+    }
+}
+@* // not needed already applied on filteredModel condition
+@if (Model.Any() && Model.First().ProductId == 2)
+{ *@
+    @(Html.Grid(filteredModel)
+            .Build(columns =>
+            {
+                columns.Add(model => model.Number)
+                       .Titled("Channel")
+                       .Sortable(true);
+
+                columns.Add(model =>
+                    ((EnumNumberStatus)model.Status) == EnumNumberStatus.Free
+                        ? $"<span style='color: green;'>{((EnumNumberStatus)model.Status)}</span>"
+                        : ((EnumNumberStatus)model.Status).ToString()
+                )
+                .Encoded(false)
+                .Titled("Status")
+                .Sortable(true);
+
+                columns.Add(model =>
+                    ((EnumNumberStatus)model.Status) == EnumNumberStatus.Free
+                        ? $@"
+                        <button type='button' class='btn btn-outline-danger' title='Number is Free' style='height: 33px; width: 61px; color: green;' disabled>
+                            <i class='bi bi-trash'></i>
+                        </button>"
+                        : $@"
+                        <button type='button' class='btn btn-outline-danger' onclick='OnDeletePriNumberClicked({model.PriNumberId},{model.ProductId})' title='Delete' style='height: 33px; width: 61px;'>
+                            <i class='bi bi-trash'></i>
+                        </button>"
+                )
+                .Encoded(false)
+                .Titled("Action");
+            })
+            .UsingUrl(Url.Action("OutgoingList", "VoiceConfiguration"))
+            .Empty("No data found")
+            .Using(GridProcessingMode.Manual)
+            .Pageable(pager =>
+            {
+                pager.PageSizes = new Dictionary<int, string>
+            {
+                { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" }
+            };
+                pager.TotalRows = ViewBag.TotalRows;
+                pager.ShowPageSizes = true;
+                pager.PagesToDisplay = 5;
+                pager.RowsPerPage = 2;
+            })
+            .Sortable()
+        ) 
+@* }
+else
+{
+    <p>No active campaigns.</p>
+} *@

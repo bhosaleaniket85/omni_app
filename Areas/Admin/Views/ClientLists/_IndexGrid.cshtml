@@ -1,0 +1,33 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels;
+@using OmniApp.Domain.UserModels
+@model IQueryable<Users>
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(column => column.UserName).Titled("User Name").Encoded(false);
+        columns.Add(column => column.MobileNumber).Titled("Mobile number").Encoded(false);
+        columns.Add(column => column.EmailId).Titled("Email Id").Encoded(false);
+        columns.Add(model => model.AccountStatus).Titled("Is Active").RenderedAs(model => model.AccountStatus == (int)EnumAccountStatus.Active ? "<span class='text-primary fs-xl'><i class='fa-solid fa-circle-check'></i></span>" : "<span class=' text-danger fs-xl'><i class='fa-solid fa-circle-xmark'></i></span>").Encoded(false);
+        columns.Add(column => column.RegistrationDate).Formatted("{0:dd-MMM-yyyy}").Titled("Registration Date").Encoded(false);
+        columns.Add(column => column.AccountExpiryDate).Formatted("{0:dd-MMM-yyyy}").Titled("Expiry Date").Encoded(false);
+        columns.Add(column => "").Titled("Actions").Encoded(false).RenderedAs(model => $@"
+        <button id='popover-btn-{model.UserId}' class='showData btn btn-outline-info btn-icon btn-sm' onclick='ClientWalletData({model.UserId},this);' ><i class='fa fa-wallet'></i></button>"
+        );
+    })
+    .UsingUrl(Url.Action("UserList", "ClientLists", new { area = "Admin" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

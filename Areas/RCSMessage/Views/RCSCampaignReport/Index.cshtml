@@ -1,0 +1,568 @@
+﻿@model OmniApp.Data.DBModels.RCSCampaigns
+@using NonFactors.Mvc.Grid
+@using Microsoft.AspNetCore.Mvc.ViewEngines
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@{
+    var themes = Context.Items["UserTheme"]?.ToString() ?? "default";
+    var isAjax = Context.Request.Headers["X-Requested-With"] == "RCSDailyCampaignXMLHttpRequest";
+    Layout = isAjax ? null : $"~/Views/Shared/themes/{themes}/_Layout.cshtml";
+}
+<style>
+
+    #download {
+    display: none;
+    position: fixed;
+    right: 4%;
+    bottom: 10%;
+    animation: move .4s linear infinite;
+    }
+
+    @@keyframes move {
+    from {
+    bottom: 20%;
+    opacity: 1;
+    }
+
+    to {
+    bottom: 100%;
+    opacity: 0.2;
+    }
+    }
+
+    .actionbtn {
+    width: 169px !important;
+    }
+</style>
+
+
+
+
+        @if (!isAjax)
+        {
+            <div class="d-flex justify-content-between">
+        <div>
+            <h5 class="mb-0">Campaign Report</h5>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="#">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">RCS</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Campaign Report</li>
+                </ol>
+            </nav>
+        </div>
+
+    </div>
+    <hr>
+        }   
+
+
+
+<div class="">
+
+    <div class="mb-2">
+        <button type="button" class="btn btn-outline-info btn-sm" id="reportrange"><i class="fa-solid fa-calendar-days"></i>&nbsp; Date Range </button>
+    </div>
+    <div class="accordion" id="DataFilter">
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    <i class="ai-collapse pe-lg-3"></i>  Filter Records
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne" data-bs-parent="#DataFilter">
+                <div class="accordion-body">
+                    <form id="frmFilter" class="row mt-2">
+                        <div class="col-md-3">
+                            <label for="FilterCampaignName" class="form-label">Campaign name :</label>
+                            <input type="text" class="form-control" id="FilterRCSCampaignName" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="FilterTemplateName" class="form-label">Template Name :</label>
+                            <input type="text" class="form-control" id="FilterRCSTemplateName" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="TemplateType" class="form-label">Template Type</label>
+                            <select class="form-control form-select" id="FilterRCSTemplateType">
+                                <option value="">Select Template Type</option>
+                                <option value="1">RichCard</option>
+                                <option value="2">Carousel</option>
+                                <option value="3">TextMeassage</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="Interface" class="form-label">Interface</label>
+                            <select class="form-control form-select" id="FilterRCSInterface">
+                                <option value="">Select Interface</option>
+                                <option value="1">Web</option>
+                                <option value="2">Http</option>
+                                <option value="3">Scheduler</option>
+                                <option value="4">File</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mt-1">
+                            <br>
+                            <button class="btn btn-outline-primary mb-1" id="btnRCSFilter" type="button"> <i class="fa fa-filter"></i> &nbsp; Filter</button>
+                            <button class="btn btn-outline-info mb-1" id="btnRCSClear" type="button"><i class="fa-solid fa-rotate-left"></i> &nbsp; Clear Filter</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+<div id="spinner-container" class="d-flex justify-content-center align-items-center ">
+    <div id="spinner" role="status" class="mt-5">
+        <span class="visually-hidden">Loading...</span>
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
+    </div>
+</div>
+    <div id="campaignGridContainer">
+        @Html.AjaxGrid(Url.Action("CampaignList", "RCSCampaignReport", new { area = "RCSMessage" }))
+    </div>
+</div>
+
+<div id="download" style="border: 3px solid gray;border-style: groove;padding: 7px;border-radius: 50px;box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;">
+    <i class="fa-solid fa-upload" style="font-size: 35px;"></i>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="mdlAddEditCampaign" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">Campaign Info <i class="fa-solid fa-circle-info" style="color:#448c74;"></i></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row mt-2" id="dvTable">
+
+                    <div class="col-md-6 ">
+                        <br>
+                        <table class=" table table-sm" id="tblOptionList" style="font-size: small;">
+                            <tr>
+                                <th class="bg-secondary">Delivery Status </th>
+                                <th class="bg-secondary">StatusCount</th>
+                            </tr>
+                            <tbody id="messagesTableCount" class="table" style="width:100%"></tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6 ">
+                        <br>
+                        <div class="border rounded-3">
+                            <div class="" style="padding-left: 14px;">
+                                <canvas id="yourCanvasID"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- this div display the alert -->
+                <div id="noDataAlert" class="alert alert-danger" style="display: none;">
+                    <strong> For This Id  stats are not available!</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="mdlCTAReport" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    CTA Report <i class="fa-solid fa-circle-info" style="color:#448c74;"></i>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+
+            <div class="modal-body">
+
+                <!-- ✅ Download Button Row -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <button type="button" style="margin-top: 1rem;" class="btn btn-outline-info float-end btn-sm" id="btnDownloadCta" onclick="OnDownloadCtaReport()">
+                            <i class="fa-solid fa-download"></i>&nbsp; Download
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Existing Report Content -->
+                <div id="dvCTAReport">
+                    @Html.AjaxGrid(Url.Action("GetRcsCTAReport", "RcsCTAReports", new { area = "RCSMessage" }))
+                </div>
+            </div>
+           @*  <div class="text-bg-secondary">
+                <span id="setSenderId">-</span>
+            </div>
+            <div id="divTemplate">
+                @Html.AjaxGrid(Url.Action("TemplateList", "ComposeSMS", new { area = "SMS" }))
+            </div> *@
+        </div>
+    </div>
+</div>
+@* <!-- Modal -->
+<div class="modal fade" id="mdlCTAReport" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" ar-modal-width="95%" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="staticBackdropLabel">
+                    CTA Report <i class="fa-solid fa-circle-info" style="color:#448c74;"></i>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+
+                <!-- ✅ Download Button Row -->
+                <div class="row">
+                    <div class="col-md-12">
+                        <button type="button" style="margin-top: 1rem;" class="btn btn-outline-info float-end btn-sm" id="btnDownloadCta" onclick="OnDownloadCtaReport()">
+                            <i class="fa-solid fa-download"></i>&nbsp; Download
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Existing Report Content -->
+                <div class="row mt-2" id="dvCTAReport">
+                </div>
+            </div>
+        </div>
+    </div>
+</div> *@
+
+<div id="notificationContainer" class="position-fixed top-0 end-0 p-3" style="z-index: 1100;"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+     btnRCSFilter.addEventListener('click', e => {
+         const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+         grid.url.searchParams.set("CampaignName", FilterRCSCampaignName.value.trim());
+         grid.url.searchParams.set("TemplateName", FilterRCSTemplateName.value.trim());
+         grid.url.searchParams.set("RCSMessageType", FilterRCSTemplateType.value.trim());
+         grid.url.searchParams.set("Interface", FilterRCSInterface.value.trim());
+         grid.reload();
+     });
+
+     //filter button
+
+     //clear button
+     btnRCSClear.addEventListener('click', e => {
+         const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+         FilterRCSCampaignName.value = "";
+         FilterRCSTemplateName.value = "";
+         FilterRCSTemplateType.value = "";
+         FilterRCSInterface.value = "";
+
+         grid.url.searchParams.set("CampaignName", FilterRCSCampaignName.value);
+         grid.url.searchParams.set("TemplateName", FilterRCSTemplateName.value);
+         grid.url.searchParams.set("RCSMessageType", FilterRCSTemplateType.value);
+         grid.url.searchParams.set("Interface", FilterRCSInterface.value);
+         grid.reload();
+     });
+     //clear button
+
+      $(function () {
+        var start = moment();
+        var end = moment();
+
+        function cb(start, end) {
+            $('#reportrange span').html(start.format('DD-MMM-YYYY') + ' - ' + end.format('DD-MMM-YYYY'));
+            updateGridData(start.format('YYYY-MM-DD'), end.format('YYYY-MM-DD'));
+        }
+
+        $('#reportrange').daterangepicker({
+            showDropdowns: true,
+            linkedCalendars: false,
+            startDate: start,
+            endDate: end,
+            ranges: {
+                'Today': [moment(), moment()],
+                'Yesterday': [moment().subtract(1, 'days'), moment().subtract(1, 'days')],
+                'Last 7 Days': [moment().subtract(6, 'days'), moment()],
+                'Last 30 Days': [moment().subtract(29, 'days'), moment()],
+                'This Month': [moment().startOf('month'), moment().endOf('month')],
+                'Last Month': [moment().subtract(1, 'month').startOf('month'), moment().subtract(1, 'month').endOf('month')],
+            },
+            cancelClass: "btn-warning"
+        }, cb);
+
+        // Initial call
+        cb(start, end);
+
+        // Optional: listen to apply event (not needed if cb is sufficient)
+        $('#reportrange').on('apply.daterangepicker', function (ev, picker) {
+            cb(picker.startDate, picker.endDate);
+        });
+    });
+
+
+     function updateGridData(startDate, endDate, selectedOption) {
+         // Encode the date values
+         startDate = encodeURIComponent(startDate);
+         endDate = encodeURIComponent(endDate);
+         const grid = new MvcGrid(document.querySelector(".mvc-grid"));
+         grid.url.searchParams.set("startDate", startDate);
+         grid.url.searchParams.set("endDate", endDate);
+         grid.reload();
+     }
+
+
+     function OnCTAReportClicked(id) {
+        $.ajax({
+            url: '/RCSMessage/RcsCTAReports/GetRcsCTAReport',
+            type: 'GET',
+            data: { CampaignId: id },
+            success: function (data) {
+                // Inject the returned partial into the container
+                $('#dvCTAReport').html(data);
+
+                // ✅ Set campaignId on the Download button
+                $('#btnDownloadCta').attr('onclick', `OnDownloadCtaReport(${id})`);
+
+                // Show the modal
+                $('#mdlCTAReport').modal('show');
+            },
+            error: function () {
+                alert('Failed to load CTA report data.');
+            }
+        });
+    }
+
+
+    // function OnCTAReportClicked(id) {
+    //     $.ajax({
+    //         url: '/RCSMessage/RcsCTAReports/GetRcsCTAReport',
+    //         type: 'GET',
+    //         data: { CampaignId: id },
+    //         success: function (data) {
+    //             // Inject the returned partial into the container
+    //             $('#dvCTAReport').html(data);
+
+    //             // Show the modal (ensure modal HTML exists inside the partial view)
+    //             $('#mdlCTAReport').modal('show');
+    //         },
+    //         error: function () {
+    //             alert('Failed to load CTA report data.');
+    //         }
+    //     });
+    // }
+
+     //Redirecting to Url from CampaignReport to DeliveryReport
+     function OnDeliveryReportClicked(rcsCampaignId) {
+         var url = getDeliveryReportUrl(rcsCampaignId);
+         window.location.href = url;
+     }
+     function getDeliveryReportUrl(rcsCampaignId) {
+         return "/RCSMessage/RCSCampaignReport/OnClickDeliveryReport?area=RCSMessage&rcsCampaignId=" + rcsCampaignId;
+     }
+     //Redirecting to Url from CampaignReport to DeliveryReport
+
+
+     // TO View the data ,to Know about Status
+     function OnViewClicked(id) {
+         var tabNew = $('#messagesTableCount');
+         var canvas = document.getElementById('yourCanvasID');
+         var url = "@Url.Action("CampaignStatCountByCampaignId", "RCSCampaignReport", new { area = "RCSMessage" })";
+
+         $.get(url, { RCSCampaignId: id })
+             .done(function (data) {
+                 var a2 = JSON.parse(data);
+                 tabNew.empty();
+                 var ctx = canvas.getContext('2d');
+                 // Show or hide the alert div based on the presence of data
+                 if (a2.length === 0) {
+                     $('#noDataAlert').show();
+                     $('#dvTable').hide(); // Hide the dvTable
+                     $('#mdlAddEditCampaign').modal('hide'); // Hide the modal
+                     // Clear canvas content
+                     ctx.clearRect(0, 0, canvas.width, canvas.height);
+                 } else {
+                     $('#noDataAlert').hide();
+                     $('#dvTable').show(); // Show the dvTable
+                     $.each(a2, function (key, value) {
+                         tabNew.append('<tr><td>' + value.DeliveryStatus + '</td><td>' + value.StatusCount + '</td></tr>');
+                     });
+                     var chartData = a2;
+                     var labels = [];
+                     var values = [];
+                     var backgroundColors = [];
+                     $.each(chartData, function (index, item) {
+                         labels.push(item.DeliveryStatus);
+                         values.push(item.StatusCount);
+                         if (item.DeliveryStatus === 'Delivered') {
+                             backgroundColors.push('#0842a0');
+                         } else {
+                             backgroundColors.push(getRandomColor());
+                         }
+                     });
+                     if (window.myPieChart) {
+                         window.myPieChart.destroy();
+                     }
+                     // Draw the pie chart only if there is data
+                     window.myPieChart = new Chart(ctx, {
+                         type: 'doughnut',
+                         data: {
+                             labels: labels,
+                             datasets: [{
+                                 data: values,
+                                 backgroundColor: backgroundColors
+                             }]
+                         },
+                         options: {
+                             responsive: false,
+                             plugins: {
+                                 legend: {
+                                     position: 'right',
+                                     labels: {
+
+                                         usePointStyle: true,
+                                         boxWidth: 10,
+                                         boxHeight: 10,
+                                         useBorderRadius: true,
+                                         borderRadius: 8,
+                                         padding: 20,
+                                         font: {
+                                             size: 12
+                                     }
+                                 },
+                                 chartArea: {
+                                     height: "50%",
+                                     width: "50%"
+                                 }
+                                         },
+                                         title: {
+                                                 display: true,
+                                                 text: 'Campaign Report'
+                                             }
+                             }
+                         }
+                     });
+                 }
+                 $('#mdlAddEditCampaign').modal('show');
+             })
+             .fail(function (xhr, status, error) {
+                 console.error(xhr.responseText);
+             });
+     }
+     var usedColors = [];
+     function getRandomColor() {
+         var letters = '0123456789ABCDEF';
+         var color = '#';
+         var newColor;
+         do {
+             for (var i = 0; i < 6; i++) {
+                 color += letters[Math.floor(Math.random() * 16)];
+             }
+             newColor = color;
+         } while (usedColors.includes(newColor));
+         usedColors.push(newColor);
+         return newColor;
+     }
+
+     //Download the data
+
+     function OnDownloadClicked(rcsCampaignId) {
+        //exportData(rcsCampaignId, 'Csv');
+          document.getElementById('download').style.display = 'block';
+
+          exportData(rcsCampaignId, 'Csv');
+
+    }
+     function exportData(rcsCampaignId, fileType) {
+        var url = `/RCSMessage/RCSCampaignReport/Export${fileType}?rcsCampaignId=${rcsCampaignId}`;
+
+        $.ajax({
+            url: url,
+            type: 'GET',
+            success: function (response) {
+                if (typeof response === "object" && response.success === false) {
+                    showNotification('danger', response.message);
+                    document.getElementById('download').style.display = 'none';
+                } else {
+                    // File response - trigger download
+                    window.location.href = url;
+                    showNotification('success', 'File downloaded successfully.');
+                    setTimeout(function () {
+                        document.getElementById('download').style.display = 'none';
+                    }, 300);
+                }
+            },
+            error: function () {
+                showNotification('danger', 'Export failed. Please try again later.');
+                document.getElementById('download').style.display = 'none';
+            }
+        });
+    }
+
+    //   function OnDownloadCtaReport(campaignId) {
+    //     const number = $('#Number').val() || '';
+    //     const startDate = $('input[name="startDate"]').val() || '';
+    //     const endDate = $('input[name="endDate"]').val() || '';
+
+    //     const url = `/RCSMessage/RcsCTAReports/ExportRcsCTAReportCsv?Number=${encodeURIComponent(number)}&CampaignId=${campaignId}&startDate=${startDate}&endDate=${endDate}`;
+
+    //     // Close modal before triggering download
+    //     const modal = bootstrap.Modal.getInstance(document.getElementById('mdlCTAReport'));
+    //     if (modal) {
+    //         modal.hide();
+    //     }
+
+    //     // Trigger file download
+    //     window.location.href = url;
+    // }
+
+        function OnDownloadCtaReport(campaignId) {
+        try {
+            const number = $('#Number').val() || '';
+            const startDate = $('input[name="startDate"]').val() || '';
+            const endDate = $('input[name="endDate"]').val() || '';
+            const url = `/RCSMessage/RcsCTAReports/ExportRcsCTAReportCsv?Number=${encodeURIComponent(number)}&CampaignId=${campaignId}&startDate=${startDate}&endDate=${endDate}`;
+
+            // Close modal before triggering download
+            const modal = bootstrap.Modal.getInstance(document.getElementById('mdlCTAReport'));
+            if (modal) {
+                modal.hide();
+            }
+
+            // Make AJAX request to check response
+            fetch(url)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.blob();
+                })
+                .then(blob => {
+                    // Check if blob has content (more than just headers)
+                    if (blob.size <= 100) { // Assuming empty CSV with just headers is less than 100 bytes
+                        showNotification('danger', 'No data available to download.');
+                        return;
+                    }
+
+                    // Create download link and trigger download
+                    const downloadUrl = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = downloadUrl;
+                    a.download = `CTA_Report_${campaignId}_${new Date().toISOString().split('T')[0]}.csv`;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    window.URL.revokeObjectURL(downloadUrl);
+
+                    // Show success notification
+                    showNotification('success', 'File downloaded successfully!');
+                })
+                .catch(error => {
+                    // Show error notification
+                    showNotification('danger', 'No data available to download.');
+                });
+
+        } catch (error) {
+            // Show error notification
+            showNotification('danger', 'No data available to download.');
+        }
+    }
+
+</script>

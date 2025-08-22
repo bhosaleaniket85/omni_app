@@ -1,0 +1,180 @@
+﻿@using OmniApp.Domain.Commons
+@using Newtonsoft.Json
+
+
+@{
+    string commaSeperated = string.Empty;
+    List<OmniApp.UI.Areas.SmppConfig.Models.ViewRoutingGatewayModel> list = null;
+    if (TempData["GatewayList"] != null)
+    {
+        var gatewayListJson = TempData["GatewayList"] as string;
+        if (gatewayListJson != null)
+        {
+            list = JsonConvert.DeserializeObject<List<OmniApp.UI.Areas.SmppConfig.Models.ViewRoutingGatewayModel>>(gatewayListJson);
+        }
+    }
+}
+
+<style>
+    .pagination.pagination-square .page-item.square-box {
+        border-radius: 0; /* Remove rounded corners */
+    }
+
+    .pagination.pagination-square .page-link {
+        border-radius: 0; /* Remove rounded corners */
+    }
+.alt-color-1 {
+    color: #0b68b4; /* Example color: Blue */
+}
+
+.alt-color-2 {
+    color: #e91745; /* Example color: Red */
+}
+
+</style>
+
+<div class="row  justify-content-end">
+    <div class="col-md-3">
+        <input type="search" class="form-control" id="searchInput" placeholder=" Search here ...">
+       </div>
+</div>
+    <table class="table table-bordered mt-3 " >
+        <thead>
+        <tr class=" bg-secondary text-dark" style="font-size: 14px;">
+                <th hidden>Route Id</th>
+                <th> Configured Date</th>
+                <th> Route Name</th>
+                <th> Gateway Type</th>
+                <th> Status</th>
+                <th>Default</th>
+                <th>Open Template</th>
+                <th> Gateway Details</th>
+                <th> Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in list)
+            {
+                <tr class="">
+                    <td hidden>@item.RouteId</td>
+                  @*   <td>@item.ConfiguredDate</td> *@
+                    <td style="font-size: 12px;">@item.ConfiguredDate.ToString("dd/MM/yyyy") @item.ConfiguredDate.ToString("h:mm:ss tt")</td>
+                    <td><span>@item.RouteName</span></td>
+                 <td style="font-size: 12px;">
+                        @if (((int)item.RouteType) == (int)EnumRouteType.Domestic)
+                        {
+                            <span class="text-success fw-bold">Domestic</span>
+                        }
+                        else
+                        {
+                            <span class="text-info fw-bold">International</span>
+                        }
+                    </td>
+                    <td>
+                    
+                        @if(item.IsActive){
+                         <p  class="text-primary fs-xl"><i class="fa-solid fa-circle-check"></i></p>
+                        }else{
+                          <p class="text-danger fs-xl"><i class="fa-solid fa-circle-xmark"></i></p>
+
+                        }
+
+
+                    </td>
+                    <td>
+                     
+
+                        @if(item.IsDefault ){
+                         <p class="text-primary fs-xl"><i class="fa-solid fa-circle-check"></i></p>
+
+                        }else{
+                            <p class="text-danger fs-xl"><i class="fa-solid fa-circle-xmark"></i></p>
+                        }
+                    </td>
+                    <td>
+                  <span class="">
+                            @if (item.IsOpentTemplateRoute)
+                            {
+                                <p class="text-primary fs-xl"><i class="fa-solid fa-circle-check"></i></p>
+                            }
+                            else
+                            {
+                                <p class="text-danger fs-xl"><i class="fa-solid fa-circle-xmark"></i></p>
+                            }
+                        </span>
+                    </td>
+                    <td>
+                        @if (item.Gatewaylist.Any())
+                        {
+                            <div class="gateway-data" data-routeid="@item.RouteId" data-gatewayids='@Json.Serialize(item.Gatewaylist.Select(g => g.GatewayId).ToList())'></div>
+                            int index = 0;
+                            foreach (var gateway in item.Gatewaylist)
+                            {
+                                commaSeperated += gateway.GatewayName;
+                            var colorClass = index % 2 == 0 ? "alt-color-1" : "alt-color-2";
+                            <span class="fw-bold @colorClass">@commaSeperated</span>
+                                        <input type="hidden" name="gatewayIds" value="@gateway.GatewayId" />
+                                commaSeperated = ", ";
+                                index++;
+                            }
+                        } 
+                    </td>
+                    <td>
+                        <button type='button' class='btn btn-outline-primary btn-icon'  aria-label='Bookmark' id="btnEdit" onclick='OnEditActoinClicked(@item.RouteId)'> <i class='fa fa-pencil'></i></button>&nbsp;
+                        <button type='button' class='btn btn-outline-danger btn-icon ' aria-label='Bookmark' onclick='confirmDelete(@item.RouteId)'> <i class='fa fa-trash-can'></i></button>&nbsp;
+                        <button type='button' class='btn btn-outline-info btn-icon ' data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Add Gateway" aria-label='Bookmark' onclick='OnGatewayActionClicked(@item.RouteId, [@string.Join(",", item.Gatewaylist.Select(gateway => gateway.GatewayId))])'>
+                            <i class='fa fa-plug'></i>
+                        </button>
+                    </td>
+                </tr>
+         
+            }
+        </tbody>
+    </table>
+@* <div class="row">
+    <div class="col-md-6">
+        <div class="dataTables_info" id="dataTable_info" role="status" aria-live="polite">
+            Showing @list.Count entries of Total 
+        </div>
+    </div>
+</div> *@
+
+<div id="noResultsMessage" style="display: none; text-align: center; margin-top: 15px;">
+    No matching records found.
+</div>
+<script>
+    document.getElementById('searchInput').addEventListener('input', function () {
+        var searchText = this.value.toLowerCase();
+        var rows = document.querySelectorAll('tbody tr');
+        var noResultsMessage = document.getElementById('noResultsMessage');
+        var anyRowVisible = false;
+
+        rows.forEach(function (row) {
+            var cells = row.querySelectorAll('td');
+            var found = false;
+
+            cells.forEach(function (cell) {
+                var text = cell.textContent.toLowerCase();
+                if (text.includes(searchText)) {
+                    found = true;
+                }
+            });
+
+            if (found) {
+                row.style.display = '';
+                anyRowVisible = true;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        if (anyRowVisible) {
+            noResultsMessage.style.display = 'none';
+        } else {
+            noResultsMessage.style.display = 'block';
+        }
+    });
+</script>
+
+
+

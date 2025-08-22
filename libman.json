@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "defaultProvider": "cdnjs",
+  "libraries": [
+    {
+      "library": "datatable@2.0.2",
+      "destination": "wwwroot/jquey/datatable/"
+    },
+    {
+      "library": "jquery@3.7.1",
+      "destination": "wwwroot/NewFolder/jquery/"
+    },
+    {
+      "library": "datatables.net@2.1.1",
+      "destination": "wwwroot/NewFolder/jquery/datatables.net/"
+    },
+    {
+      "library": "sweetalert2@11.10.5",
+      "destination": "wwwroot/sweetalert2/"
+    },
+    {
+      "library": "bootstrap-daterangepicker@3.0.5",
+      "destination": "wwwroot/bootstrap-daterangepicker/"
+    }
+  ]
+}

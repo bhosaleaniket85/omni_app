@@ -1,0 +1,35 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels
+@model IQueryable<UserTemplates>
+
+@(
+Html.Grid(Model)
+    .Build(columns =>
+    {
+        @* columns.Add().Encoded(false).RenderedAs(model => $"<a href='#' onclick='SelectTemplate(\"{model.DLTTemplateId}\", \"{model.TemplateType}\", \"{model.TemplateText}\");' class='link-muted'>Select</a>"); *@
+        columns.Add().Encoded(false).RenderedAs(model => Html.CheckBox("checked", new
+        {
+            @class = "check-item form-check-input",
+            ID = model.UserTemplateId,
+            onchange = $"onSelectTemplate(this,'{model.DLTTemplateId}','{model.TemplateType}','{model.TemplateText}')"
+        }));
+        columns.Add(model => model.TemplateName).Titled("Template Name");
+        columns.Add(model => model.TemplateText).Titled("Template Text");
+        columns.Add(model => model.DLTTemplateId).Titled("DLTTemplateId");
+    })
+    .UsingUrl(Url.Action("TemplateList", "ComposeSMS", new { area = "SMS" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        //pager.PageSizes = new Dictionary<Int32, String> { { int.MaxValue, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        //pager.ShowPageSizes = true;
+        //pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 10;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+    .Id("TemplateGrid")
+)

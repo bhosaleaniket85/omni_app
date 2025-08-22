@@ -1,0 +1,28 @@
+﻿@using NonFactors.Mvc.Grid
+@using OmniApp.Data.DBModels;
+@model IQueryable<Groups>
+
+@(Html.Grid(Model)
+    .Build(columns =>
+    {
+        columns.Add(column => column.GroupName).Titled("Group Name").Encoded(false).Sortable(false);
+        columns.Add(column => column.TotalContacts).Titled("Total Contacts").Encoded(false).Sortable(false);
+        columns.Add(column => "").Titled("Actions").Encoded(false).RenderedAs(model => $@"
+        <button class='btn btn-outline-info btn-icon ' title='Export to Csv' onclick='ExportCsvData({model.GroupId});'><i class='fa-file-csv fa-solid'></i></button>"
+        );
+    })
+    .UsingUrl(Url.Action("GroupList", "ExportContacts", new { area = "Client" }))
+    .Empty("No data found")
+    .Using(GridProcessingMode.Manual)
+     .Pageable(pager =>
+    {
+        pager.PageSizes = new Dictionary<Int32, String> { { ViewBag.TotalRows, "All" }, { 10, "10" }, { 20, "20" }, { 50, "50" }, { 100, "100" } };
+        pager.TotalRows = ViewBag.TotalRows;
+        pager.ShowPageSizes = true;
+        pager.PagesToDisplay = 5;
+        pager.RowsPerPage = 2;
+    })
+    .Sortable()
+    .Css("css-classes")
+    .AppendCss("table-hover")
+)

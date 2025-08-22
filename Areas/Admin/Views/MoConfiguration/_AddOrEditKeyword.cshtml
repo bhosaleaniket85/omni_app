@@ -1,0 +1,99 @@
+﻿@model OmniApp.Data.DBModels.Keywords
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<form method="post" asp-area="Admin" asp-controller="MoConfiguration" asp-action="AddOrEditKeyword" id="AddOrEditForm">
+    <div class="modal-body">
+        <input type="hidden" class="form-control" asp-for="KeywordId" />
+        <div class="mb-3">
+            <label class="from-label">Keyword </label>
+            <input asp-for="Keyword" type="text" placeholder="Enter Keyword" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="from-label">MO Channel </label>
+            <select asp-for="ChannelId" asp-items="ViewBag.GetChannelList" placeholder="" class="form-control form-select">
+                <option value="">Select Channel</option>
+            </select>
+        </div>
+        <div class="col-md-4 form-check">
+            <label class="form-label"> Is Active   </label>
+            <input asp-for="IsActvie" type="checkbox" class="form-check-input" />
+        </div>
+        <div class="mb-3">
+            <label class="from-label">Keyword Expiry Date </label>
+            <input asp-for="EndDate" type="date" placeholder="" class="form-control" />
+        </div>
+
+        <div class="nav-tabs-vertical" data-plugin="tabs">
+            <ul class="nav" role="tablist" id="notifyTab">
+                <li class="nav-item"><a href="#tab_1" class="nav-link active" data-toggle="tab" role="tab" aria-selected="true" style="font-size:small;">Auto Reply</a></li>
+                <li class="nav-item"><a href="#tab_2" class="nav-link" data-toggle="tab" role="tab" aria-selected="false" style="font-size:small;">Email Notify</a></li>
+                <li class="nav-item"><a href="#tab_3" class="nav-link" data-toggle="tab" role="tab" aria-selected="false" style="font-size:small;">Mobile Notify</a></li>
+                <li class="nav-item"><a href="#tab_4" class="nav-link" data-toggle="tab" role="tab" aria-selected="false" style="font-size:small;">URL Notify</a></li>
+            </ul>
+            <hr />
+            <div class="tab-content ">
+                <div class="tab-pane fade show active" id="tab_1" role="tabpanel">
+                    <div class="form-check ">
+                        <label class="form-label"> Send Auto Reply  </label>
+                        <input type="checkbox" class="form-check-input" asp-for="KeywordService.SendAutoReply" />
+                    </div>
+                    <div id="divKeywordService_SendAutoReply" style="display:none;">
+                        <div>
+                            <label class="from-label">Auto Reply Channel</label>
+                            <select asp-for="KeywordService.AutoReplyChannel" placeholder="Enter Auto Reply Channel" class="form-control form-select">
+                                <option value="">Select Channel</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="from-label">Auto Reply SenderId</label>
+                            <select asp-for="KeywordService.SenderId" placeholder="Enter Auto Reply SenderId" class="form-control form-select">
+                                <option value="">Select Senderid</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="from-label">Auto Reply Text</label>
+                            <textarea asp-for="KeywordService.ReplyText" maxlength="1120" lengthcut="true" placeholder="Enter Auto Reply Text" class="form-control" style="height:80px"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tab_2" role="tabpanel">
+                    <div class="form-check">
+                        <label class="form-label"> Send Email  </label>
+                        <input type="checkbox" class="form-check-input" asp-for="KeywordService.SendAutoEmail" />
+                    </div>
+                    <div id="divKeywordService_SendAutoEmail" style="display:none;">
+                        @* <label class="form-label">Email Id</label> *@
+                        <input class="form-control" type="email" asp-for="KeywordService.EmailId" placeholder="Enter Email Address" />
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tab_3" role="tabpanel">
+                    <div class="form-check">
+                        <label class="form-label"> Send Mobile  </label>
+                        <input type="checkbox" class="form-check-input" asp-for="KeywordService.SendAutoMobile" />
+                    </div>
+                    <div id="divKeywordService_SendAutoMobile" style="display:none;">
+                        <input class="form-control" type="tel" asp-for="KeywordService.MobileNumber" maxlength="10" placeholder="Enter Mobile Number" oninput="this.value = this.value.replace(/[^0-9]/g, '')" />
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="tab_4" role="tabpanel">
+                    <div class="form-check">
+                        <label class="form-label"> Send URL  </label>
+                        <input type="checkbox" class="form-check-input" asp-for="KeywordService.SendAutoURL" />
+                    </div>
+                    <div id="divKeywordService_SendAutoURL" style="display:none;">
+                        <textarea asp-for="KeywordService.URL" maxlength="1120" lengthcut="true" placeholder="Enter URL"
+                                  class="form-control" style="height:80px"></textarea>
+                        <div class="text-end">
+                            <input type="checkbox" asp-for="KeywordService.SendDynamicResponse" class="form-check-input" data-toggle="toggle" />
+                            <label class="form-label">Send Dynamic Response</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <input type="submit" class="btn btn-primary" value="Save" />
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
